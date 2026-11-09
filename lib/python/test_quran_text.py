@@ -141,7 +141,7 @@ class TestWordIndex(unittest.TestCase):
         self.assertEqual(idx.word(11).form("warsh"), "مَلِكِ")
         self.assertEqual(idx.find(2, 255, 3).rasm_uthmani, "إِلَٰهَ")
         self.assertIn(11, [w.number for w in idx.search("مالك")])
-        self.assertEqual(len(idx.differing()), 62676)
+        self.assertEqual(len(idx.differing()), 62614)
 
 
 if __name__ == "__main__":

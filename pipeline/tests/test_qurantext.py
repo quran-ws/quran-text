@@ -976,6 +976,9 @@ class TestHqpbDecoding(unittest.TestCase):
                 {"font": "HQPB4", "gid": 12, "kind": "mark", "text": "ّ"},   # shadda
                 {"font": "HQPB2", "gid": 40, "kind": "marklike", "text": ""},
                 {"font": "HQPB4", "gid": 41, "kind": "mark", "text": "ٰ"},   # dagger alif
+                {"font": "HQPB4", "gid": 42, "kind": "mark", "text": "ٓ"},   # madda
+                {"font": "HQPB2", "gid": 50, "kind": "base", "text": "لا"},  # lam-alef ligature
+                {"font": "HQPB1", "gid": 51, "kind": "base", "text": "ا"},
             ],
             "context": [{"prev": None, "font": "HQPB2", "gid": 3, "marks": [["HQPB4", 41]], "text": "ن"}],
             "ligatures": [{"font": "HQPB3", "gid": 7, "marks": [["HQPB4", 10]], "text": "لِلهِ"}],
@@ -1012,6 +1015,21 @@ class TestHqpbDecoding(unittest.TestCase):
         self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "نٰ")
         glyphs = [(("HQPB3", 7), False), (("HQPB4", 10), True)]
         self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لِلهِ")
+
+    def test_a_mark_on_a_ligature_goes_to_the_letter_it_is_printed_over(self):
+        # لا with one fatḥah: the stream says where on the glyph the mark sits
+        # (0 = right edge, 9 = left); over the right half it is the lām's
+        glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True, 2)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لِا")
+        glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True, 7)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لاِ")
+        # without positions (an older stream) a lone mark stays at the end
+        glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لاِ")
+
+    def test_alef_madda_stays_decomposed_as_the_releases_write_it(self):
+        glyphs = [(("HQPB1", 51), False), (("HQPB4", 42), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "ا\u0653")
 
     def stream(self, lines):
         return {"fonts": self.FONTS, "colors": ["#000000", "#ff00ff"],

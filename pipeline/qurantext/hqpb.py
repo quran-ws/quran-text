@@ -106,6 +106,11 @@ class Table:
         for e in doc.get("ligatures", []):
             marks = tuple((f, g) for f, g in e["marks"])
             self.lig[((e["font"], e["gid"]), marks)] = e["text"]
+        #: two consecutive letter glyphs that together are one letter (a tooth and a
+        #: tail set as two glyphs): (first, second) -> the letter
+        self.pairs: dict[tuple[Key, Key], str] = {}
+        for e in doc.get("pairs", []):
+            self.pairs[((e["prev"][0], e["prev"][1]), (e["font"], e["gid"]))] = e["text"]
         self.order: dict[str, int] = doc.get("mark_order", {})
         joins = doc.get("joins", {})
         self.never_final: set[Key] = {tuple(k) for k in joins.get("never_final", [])}
@@ -126,57 +131,91 @@ class Decoded:
     colors: list[str] = field(default_factory=list)
 
 
-def split_units(glyphs: list[tuple[Key, bool]], marklike: set[Key]) -> list[tuple[Key | None, list[Key]]]:
-    """Group a word's glyphs into letter units: a base and the marks on it."""
-    units: list[tuple[Key | None, list[Key]]] = []
-    for k, is_mark in glyphs:
+#: a glyph as the stream gives it: ``(key, is_mark)`` or ``(key, is_mark, dx)``, dx the
+#: mark's position on its letter, 0 (right edge) to 9 (left edge), when the stream has it
+Glyph = tuple
+
+
+def split_units(glyphs: list[Glyph], marklike: set[Key]) -> list[tuple[Key | None, list[tuple[Key, int | None]]]]:
+    """Group a word's glyphs into letter units: a base and the marks on it (with their positions)."""
+    units: list[tuple[Key | None, list[tuple[Key, int | None]]]] = []
+    for g in glyphs:
+        k, is_mark = g[0], g[1]
+        dx = g[2] if len(g) > 2 else None
         if is_mark or k in marklike:
             if units:
-                units[-1][1].append(k)
+                units[-1][1].append((k, dx))
             else:
-                units.append((None, [k]))
+                units.append((None, [(k, dx)]))
         else:
             units.append((k, []))
     return units
 
 
-def decode_word(glyphs: list[tuple[Key, bool]], table: Table) -> Decoded:
+def _sorted_marks(spans: list[str], order: dict[str, int]) -> str:
+    return "".join(sorted("".join(spans), key=lambda c: order.get(c, 99)))
+
+
+def decode_word(glyphs: list[Glyph], table: Table) -> Decoded:
     out = ""
     unknown: list[Key] = []
     units = split_units(glyphs, table.marklike)
+    # a letter set as two glyphs: the first emits nothing, the second the letter
+    paired: dict[int, str] = {}
+    if table.pairs:
+        for i in range(1, len(units)):
+            a, b = units[i - 1][0], units[i][0]
+            if a is not None and b is not None and (a, b) in table.pairs:
+                paired[i - 1] = ""
+                paired[i] = table.pairs[(a, b)]
     for i, (base, marks) in enumerate(units):
         prev = units[i - 1][0] if i else None
-        mk = tuple(marks)
-        if base is not None and (base, mk) in table.lig:
+        mk = tuple(k for k, _dx in marks)
+        if i in paired:
+            letters = paired[i]
+        elif base is not None and (base, mk) in table.lig:
             out += table.lig[(base, mk)]
             continue
-        letters = ""
-        if base is not None:
-            letters = table.letters(prev, base, mk)
-            if letters is None:
-                unknown.append(base)
-                letters = UNKNOWN
-        spans = []
-        for m in marks:
+        else:
+            letters = ""
+            if base is not None:
+                letters = table.letters(prev, base, mk)
+                if letters is None:
+                    unknown.append(base)
+                    letters = UNKNOWN
+        spans: list[tuple[str, int | None]] = []
+        for m, dx in marks:
             t = table.mark.get(m)
             if t is None and m in table.marklike:
                 continue                      # a glyph that stands for nothing (a seat, a stroke)
             if t is None:
                 unknown.append(m)
                 t = UNKNOWN
-            spans.append(t)
+            spans.append((t, dx))
         letter_list = [c for c in letters if not unicodedata.combining(c)] or [""]
-        if len(letter_list) >= 2 and len(spans) >= 2:
-            # a ligature glyph (لأ, لا …) with one mark glyph per letter: the marks are
-            # in reading order, so the k-th goes on the k-th letter
-            groups = [[] for _ in letter_list]
-            for k, t in enumerate(spans):
-                groups[min(k, len(groups) - 1)].append(t)
+        n = len(letter_list)
+        if n >= 2 and spans and all(dx is not None for _t, dx in spans):
+            # a ligature glyph (لا, لأ, لله …): each mark goes on the letter it is
+            # printed over, read from its position across the glyph (right to left)
+            groups: list[list[str]] = [[] for _ in letter_list]
+            for t, dx in spans:
+                groups[min(n - 1, dx * n // 10)].append(t)
             for letter, g in zip(letter_list, groups):
-                out += letter + "".join(sorted("".join(g), key=lambda c: table.order.get(c, 99)))
+                out += letter + _sorted_marks(g, table.order)
+        elif n >= 2 and len(spans) >= 2:
+            # no positions (an older stream): one mark glyph per letter, in reading order
+            groups = [[] for _ in letter_list]
+            for k, (t, _dx) in enumerate(spans):
+                groups[min(k, n - 1)].append(t)
+            for letter, g in zip(letter_list, groups):
+                out += letter + _sorted_marks(g, table.order)
         else:
-            out += letters + "".join(sorted("".join(spans), key=lambda c: table.order.get(c, 99)))
-    return Decoded(unicodedata.normalize("NFC", out), unknown)
+            out += letters + _sorted_marks([t for t, _dx in spans], table.order)
+    text = unicodedata.normalize("NFC", out)
+    # NFC composes alef + madda to U+0622; the KFGQPC releases and the learned
+    # table write the madda as a mark, so the composed letter is undone
+    text = text.replace("\u0622", "\u0627\u0653")
+    return Decoded(text, unknown)
 
 
 @dataclass
@@ -226,7 +265,7 @@ def decode_stream(stream: dict, table: Table) -> list[Surah]:
                 toks = by_line[nxt]
                 if any(t["k"] in ("m", "b", "s") for t in toks):
                     break
-                words = [decode_word([((fonts[f], gid), bool(m)) for f, gid, _c, m in t["g"]], table).text
+                words = [decode_word([((fonts[f], gid), bool(m), *rest) for f, gid, _c, m, *rest in t["g"]], table).text
                          for t in toks if t["k"] == "w"]
                 if _is_header_line(words):
                     skip.add(nxt)
@@ -274,12 +313,12 @@ def decode_stream(stream: dict, table: Table) -> list[Surah]:
                     cur.colors.append(frozenset())
                     cur.pages.append(page["n"]); cur.lines.append(line_no)
                     continue
-                glyphs = [((fonts[f], gid), bool(is_mark)) for f, gid, _c, is_mark in tok["g"]]
+                glyphs = [((fonts[f], gid), bool(is_mark), *rest) for f, gid, _c, is_mark, *rest in tok["g"]]
                 d = decode_word(glyphs, table)
                 for u in d.unknown:
                     cur.unknown[u] += 1
-                word_colors_ = frozenset(colors[c] for _f, _g, c, _m in tok["g"] if colors[c] != "#000000")
-                bases = [k for k, is_mark in glyphs if not is_mark and k not in table.marklike]
+                word_colors_ = frozenset(colors[c] for _f, _g, c, _m, *_rest in tok["g"] if colors[c] != "#000000")
+                bases = [g[0] for g in glyphs if not g[1] and g[0] not in table.marklike]
                 # the typist's spaces inside a word: a medial glyph form at the word's end, a
                 # kashida at its end, a lone hamza-alef (never a word), a word opening with a
                 # final glyph form or with a mark

@@ -39,7 +39,21 @@ uses, so the thresholds below read as pixels at 108 dpi):
 Stream tokens: ``w`` word, ``m`` āyah medallion (``n`` = the printed number),
 ``b`` the basmalah ligature, ``h`` ۞, ``s`` a sūrah header (its text is not
 kept: the name and āyah count printed there are not scripture).  Each glyph is
-``[font index, glyph id, colour index, 1 if a mark else 0]``.
+``[font index, glyph id, colour index, 1 if a mark else 0]``; a mark carries a
+fifth number, 0–9, its position within its letter's width counted from the
+right, so that a mark on a ligature glyph (لا, لله) can be given to the letter
+it sits over.
+
+**Font versions.**  The same font name does not always mean the same glyph: the
+files were set with two or three releases of each HQPB font, and in a few
+glyph ids the releases differ in design — HQPB5 139 is a sign under the
+letter in one and a cluster of signs above it in another — while most ids are
+the same design with slightly different metrics.  Every glyph is therefore
+checked against the outline in the embedded font.  A design that differs
+from the one first recorded for that id gets its own name, ``HQPB5~1``, in
+the stream, so the decoder table can read it on its own; the registry of
+designs is ``sources/islamweb/decoder/glyph-variants.json``, committed so
+the names stay stable across runs and files.
 """
 
 from __future__ import annotations
@@ -47,6 +61,7 @@ from __future__ import annotations
 import datetime as _dt
 import gzip
 import hashlib
+import io
 import json
 import re
 import sys
@@ -62,7 +77,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ISLAMWEB = ROOT / "sources" / "islamweb"
 URL = "https://dl2.islamweb.net/Audio_Path/quran_list/{slug}/quran.pdf"
 
-EXTRACTOR_VERSION = 15
+EXTRACTOR_VERSION = 16
+VARIANTS = ISLAMWEB / "decoder" / "glyph-variants.json"
 SCALE = 1.5
 LINE_TOL = 8
 #: The fonts whose glyphs are text.  «Hamdy2/4/5» are a second sign family a
@@ -108,16 +124,121 @@ def fam(name: str) -> str:
 # reading the PDF
 # --------------------------------------------------------------------------
 
-def page_items(page) -> list[dict]:
+# --------------------------------------------------------------------------
+# font versions: the same glyph id may be a different design in another file
+# --------------------------------------------------------------------------
+
+def glyph_signature(tt, gid: int):
+    """The design of one glyph, as a shape independent of the font's metrics.
+
+    Contour count, point count and every point's position within the glyph's
+    own box on an 8×8 grid — equal for the same design set in two releases of
+    a font whose side bearings differ, unequal for two designs.  ``None`` for
+    a glyph without an outline (a space)."""
+    order = tt.getGlyphOrder()
+    if gid >= len(order):
+        return None
+    glyf = tt["glyf"]
+    g = glyf[order[gid]]
+    if g.numberOfContours in (0, None):
+        return None
+    if g.isComposite():
+        return ["composite"] + [[c.glyphName, c.x, c.y] for c in g.components]
+    coords, ends, _flags = g.getCoordinates(glyf)
+    xs = [x for x, _y in coords]
+    ys = [y for _x, y in coords]
+    w = max(max(xs) - min(xs), 1)
+    h = max(max(ys) - min(ys), 1)
+    return [g.numberOfContours, len(coords), [[round(8 * (x - min(xs)) / w), round(8 * (y - min(ys)) / h)] for x, y in coords]]
+
+
+class Variants:
+    """The registry of glyph designs per (family, glyph id).
+
+    ``name(family, gid, signature)`` is the family name the stream writes for
+    this design: the family itself for the first design recorded for that id,
+    ``family~k`` for the k-th different one.  Registered designs are kept in
+    ``glyph-variants.json`` with the files that use them."""
+
+    def __init__(self, path: Path = VARIANTS):
+        self.path = path
+        self.reg: dict[str, list[dict]] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        self.changed = False
+
+    def name(self, family: str, gid: int, sig, slug: str) -> str:
+        if sig is None:
+            return family
+        key = f"{family}:{gid}"
+        designs = self.reg.setdefault(key, [])
+        for k, d in enumerate(designs):
+            if d["design"] == sig:
+                if slug not in d["files"]:
+                    d["files"].append(slug); d["files"].sort(); self.changed = True
+                return family if k == 0 else f"{family}~{k}"
+        designs.append({"design": sig, "files": [slug]})
+        self.changed = True
+        k = len(designs) - 1
+        return family if k == 0 else f"{family}~{k}"
+
+    def save(self) -> None:
+        if self.changed:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(dict(sorted(self.reg.items())), ensure_ascii=False, separators=(",", ":")) + "\n",
+                                 encoding="utf-8")
+            self.changed = False
+
+
+class PageFonts:
+    """For one PDF: the embedded fonts, parsed once, and per page the map from a
+    span's font name (which carries no subset prefix) to the font object."""
+
+    def __init__(self, doc, slug: str, variants: Variants):
+        self.doc, self.slug, self.variants = doc, slug, variants
+        self._fonts: dict[int, object] = {}
+        self._names: dict[tuple[int, str, int], str] = {}
+
+    def _font(self, xref: int):
+        if xref not in self._fonts:
+            try:
+                from fontTools.ttLib import TTFont
+                tt = TTFont(io.BytesIO(self.doc.extract_font(xref)[3]))
+                self._fonts[xref] = tt if "glyf" in tt else None
+            except Exception:
+                self._fonts[xref] = None
+        return self._fonts[xref]
+
+    def family_of(self, page, span_font: str, gid: int) -> str:
+        """The stream's family name for this glyph: the font family, with a
+        variant suffix when its design differs from the registered one."""
+        family = fam(span_font)
+        if not BODY.search(family):
+            return family
+        key = (page.number, family, gid)
+        if key in self._names:
+            return self._names[key]
+        xrefs = [x[0] for x in page.get_fonts(full=True) if fam(x[3]) == family]
+        sig = None
+        for xref in xrefs:                 # two same-named fonts on one page: the one that draws this id
+            tt = self._font(xref)
+            s = glyph_signature(tt, gid) if tt is not None else None
+            if s is not None:
+                sig = s
+                break
+        name = self.variants.name(family, gid, sig, self.slug)
+        self._names[key] = name
+        return name
+
+
+def page_items(page, fonts: "PageFonts | None" = None) -> list[dict]:
     """One dict per drawn glyph, with its font family, glyph id, colour and geometry."""
     items = []
     for sp in page.get_texttrace():
-        family = fam(sp["font"])
         r, g, b = (sp["color"][:3] if sp.get("color") else (0, 0, 0))
         color = "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
         size = round(sp["size"] * SCALE)
         for uc, gid, origin, bbox in sp["chars"]:
             x0, y0, x1, y1 = bbox
+            family = fonts.family_of(page, sp["font"], gid) if fonts is not None else fam(sp["font"])
             items.append(dict(
                 family=family, gid=gid, ch=chr(uc), color=color, size=size,
                 top=round(y0 * SCALE), ox=origin[0] * SCALE,
@@ -126,8 +247,15 @@ def page_items(page) -> list[dict]:
     return items
 
 
+def skey(g: dict) -> tuple[str, int]:
+    """The glyph's key without a design-variant suffix: the structural glyphs
+    (medallion halves, digits, ۞, the basmalah ligature, the header brackets)
+    are recognised by id whatever release of the font drew them."""
+    return (g["family"].split("~", 1)[0], g["gid"])
+
+
 def _is_header_item(i: dict) -> bool:
-    return (i["family"], i["gid"]) in HEADER_GIDS
+    return skey(i) in HEADER_GIDS
 
 
 def _is_count_item(i: dict) -> bool:
@@ -215,7 +343,7 @@ def dedupe(word: list[dict]) -> list[dict]:
     for g in word:
         k = (g["family"], g["gid"])
         overprintable = g["kind"] == "mark" or SIGN_FONT.match(g["family"])
-        if overprintable and k not in MEDALLION and k not in DIGIT_GID \
+        if overprintable and skey(g) not in MEDALLION and skey(g) not in DIGIT_GID \
                 and any((o["family"], o["gid"]) == k and abs(o["x"] - g["x"]) <= 1.5 for o in out):
             continue
         out.append(g)
@@ -239,7 +367,11 @@ def attach_marks(word: list[dict]) -> list[dict]:
     out = []
     for b in bases:
         out.append(b)
-        out.extend(sorted(slots[id(b)], key=lambda m: -m["x"]))
+        width = max(b["x1"] - b["x0"], 0.01)
+        for m in sorted(slots[id(b)], key=lambda m: -m["x"]):
+            # where on the letter the mark sits, 0 = its right edge, 9 = its left
+            m["dx"] = min(9, max(0, round(9 * (b["x1"] - m["x"]) / width)))
+            out.append(m)
     return out
 
 
@@ -261,7 +393,7 @@ def words_of_line(line: list[dict]) -> list[list[dict]]:
             if not in_med:
                 flush()
             continue
-        k = (g["family"], g["gid"])
+        k = skey(g)
         if k in MEDALLION:
             # The Hishām file doubles the halves of some medallions («∪∪٦∩∩»);
             # a repeated half belongs to the medallion it repeats.
@@ -291,7 +423,7 @@ def words_of_line(line: list[dict]) -> list[list[dict]]:
 def marker_number(word: list[dict]) -> int | None:
     digits = []
     for g in word:
-        k = (g["family"], g["gid"])
+        k = skey(g)
         if k in MEDALLION:
             continue
         if k in DIGIT_GID:
@@ -305,7 +437,7 @@ def marker_number(word: list[dict]) -> int | None:
 
 
 def classify(word: list[dict]) -> str:
-    ks = [(g["family"], g["gid"]) for g in word]
+    ks = [skey(g) for g in word]
     if MEDALLION & set(ks):
         return "marker"
     if set(ks) in BASMALAH_GIDS:
@@ -321,8 +453,16 @@ def classify(word: list[dict]) -> str:
 # the stream
 # --------------------------------------------------------------------------
 
-def extract(pdf_path: Path) -> dict:
+def _entry(fi, ci, g: dict, is_mark: int) -> list:
+    e = [fi(g["family"]), g["gid"], ci(g["color"]), is_mark]
+    if is_mark and "dx" in g:
+        e.append(g["dx"])
+    return e
+
+
+def extract(pdf_path: Path, slug: str = "", variants: "Variants | None" = None) -> dict:
     doc = fitz.open(pdf_path)
+    page_fonts = PageFonts(doc, slug, variants) if variants is not None else None
     fonts: list[str] = []
     colors: list[str] = []
     f_idx: dict[str, int] = {}
@@ -345,7 +485,7 @@ def extract(pdf_path: Path) -> dict:
     for pno in range(doc.page_count):
         lines_out = []
         prev_header = False
-        for is_header, line in lines_of(page_items(doc[pno])):
+        for is_header, line in lines_of(page_items(doc[pno], page_fonts)):
             if is_header:
                 if not prev_header:            # one token per header block, not per header line
                     lines_out.append([{"k": "s", "g": []}])
@@ -358,10 +498,10 @@ def extract(pdf_path: Path) -> dict:
                 kind = classify(w)
                 if kind == "marks" and toks and toks[-1]["k"] == "w":
                     # a sign set off by spaces belongs to the word before it
-                    toks[-1]["g"].extend([fi(g["family"]), g["gid"], ci(g["color"]), 1] for g in w)
+                    toks[-1]["g"].extend(_entry(fi, ci, g, 1) for g in w)
                     continue
                 tok = {"k": {"word": "w", "marker": "m", "basmalah": "b", "hizb": "h", "marks": "w"}[kind],
-                       "g": [[fi(g["family"]), g["gid"], ci(g["color"]), 0 if g["kind"] == "base" else 1] for g in w]}
+                       "g": [_entry(fi, ci, g, 0 if g["kind"] == "base" else 1) for g in w]}
                 if kind == "marker":
                     tok["n"] = marker_number(w)
                 toks.append(tok)
@@ -395,12 +535,14 @@ def source_record(slug: str, pdf_path: Path, doc_meta: dict) -> dict:
 
 
 def main(slugs: list[str]) -> None:
+    variants = Variants()
     for slug in slugs:
         d = ISLAMWEB / slug
         pdf = d / "quran.pdf"
         if not pdf.exists():
             raise SystemExit(f"{pdf} is missing; download it from {URL.format(slug=slug)}")
-        stream = extract(pdf)
+        stream = extract(pdf, slug, variants)
+        variants.save()
         doc = fitz.open(pdf)
         src = source_record(slug, pdf, doc.metadata)
         src["pages"] = doc.page_count

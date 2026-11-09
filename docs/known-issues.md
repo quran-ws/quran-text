@@ -615,10 +615,20 @@ different glyphs — final nūn and the small yāʾ of ṣilah — to one charac
 glyph on *font family + glyph id* through PyMuPDF, and the decoder table is
 keyed the same way. The same map turns some letter glyphs into blanks — the
 sīn of إِسۡرَٰٓءِيلَ maps to a non-breaking space — so a blank is a word
-separator only when it comes from a text font, never from the HQPB fonts. Glyph ids are identical across all fourteen files, including
-the two produced by Ghostscript rather than Distiller — which, however, spell
-the sign font «MshQuraan1», a name the extractor folds to the others' spelling
-so that the imālah dots of the Isḥāq file are not dropped with it. Four files
+separator only when it comes from a text font, never from the HQPB fonts. A
+font name does not always name one glyph set: the files were set with two or
+three releases of each HQPB font, and in a few ids the releases differ in
+design — HQPB5 139 is a sign under the letter in the Shuʿbah file and a
+cluster of signs above it in the Qālūn file; HQPB5 150 is a madda in one and
+empty in the other — while most ids are the same design with slightly
+different metrics. Read by name alone, one id carried two meanings and the
+table learned nonsense for both (`ٱللهِۭ` for ٱللَّهَ). The extractor therefore
+checks every glyph against the outline in the embedded font and names a
+design that differs from the first one registered for that id `HQPB5~1`;
+the registry is `sources/islamweb/decoder/glyph-variants.json`. The two
+files produced by Ghostscript rather than Distiller spell the sign font
+«MshQuraan1», a name the extractor folds to the others' spelling so that the
+imālah dots of the Isḥāq file are not dropped with it. Four files
 (Abū Jaʿfar's two, Yaʿqūb's two) reach for a second sign family, Hamdy2/4/5,
 for about a hundred glyphs in all — a dagger alef, a hamzah seat, a sign after
 ٱئۡتِنَا; its ids are not Hamd2's, so it is kept under its own name and read
@@ -704,7 +714,7 @@ the record of what was checked.
 
 ### 18. Glyphs read by sight, and the signs left unread
 
-Some hundred and ten glyphs occur only in the tier-2 documents and in too few
+Some hundred and twenty glyphs occur only in the tier-2 documents and in too few
 distinct words for alignment to settle them. They were read by the model from
 rendered crops with the glyph boxed, and where a crop left doubt from the
 glyph's outline drawn out of the embedded font — Qunbul's small sīn over ṣād

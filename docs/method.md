@@ -237,8 +237,15 @@ are what keep the method honest:
    every āyah whose word count the two agree on, the n-th glyph word is paired
    with the n-th KFGQPC word; glyphs already known pin the letters they stand
    for, the letters left over go to the glyphs not yet known, and the combining
-   marks left over in each letter unit go to its unknown mark glyphs. Rounds
-   repeat until nothing new is learned. The first round, with nothing known
+   marks left over in each letter unit go to its unknown mark glyphs. A mark
+   that the target carries on a letter whose glyph has no mark glyph at all,
+   in nine tenths of all that glyph's words, is drawn into the glyph (the
+   لّا of إِلَّا, the ىٰ of فَسَوَّىٰهُنَّ) and becomes part of its reading; a
+   ligature string may place marks on the glyph's letters but never add a
+   letter. A reading already learned is re-opened wherever it fails to fit a
+   word that has marks left unexplained, so two early words cannot lock in a
+   wrong sign (a shadda once read as «ّٜ» stood in 2,900 words until this
+   rule). Rounds repeat until nothing new is learned. The first round, with nothing known
    yet, is steered by the association between a glyph and the letters of the
    words it occurs in — a statement about the corpus, not about any glyph.
 2. **Evidence is counted per distinct word, not per occurrence.** A word
@@ -250,26 +257,44 @@ are what keep the method honest:
    Ḥamzah's readers and the like occur in the target documents only; each word
    containing one is paired with every KFGQPC word of the same rasm at its
    position in the sūrah, across all seven KFGQPC texts, and the residual is
-   counted as above. Such entries are marked `method: "aligned-cross"`.
+   counted as above. Such entries are marked `method: "aligned-cross"`. This
+   stage teaches only what is still unknown: a reading the calibration
+   riwāyāt settled is not revised by the noisier cross-riwāyah votes (they
+   once pared the ḍammatān glyph from a settled reading to an unsettled one).
 
 4. **What alignment cannot settle is settled by shape, then by sight, and
    both are on the record.** A glyph still unknown after step 3 is compared,
    as a contour outline read from the embedded fonts, with every glyph the
    table knows; an identical outline is the same design and takes its
-   reading (`method: "shape"`). What remains — some hundred and ten glyphs, most
+   reading (`method: "shape"`). What remains — some hundred and twenty glyphs, most
    with a few dozen occurrences — was read by the model from rendered crops
    of the documents with the glyph boxed, and recorded in
    `sources/islamweb/decoder/inspected.json` with the reader, the page and the
-   word (`method: "inspected"`). Thirteen of those are signs the crop did not
+   word (`method: "inspected"`). Sixteen of those are signs the crop did not
    settle or that have no codepoint; they are entered as emitting nothing, and
    `docs/known-issues.md` §18 lists them so that they are a known gap and not
    a silent one. No human read any glyph.
 
+5. **A glyph is a design, not a name.** The files were set with more than one
+   release of each HQPB font, and in a few ids the releases draw different
+   signs. The extractor compares every glyph with the outline in the embedded
+   font and gives a design that differs from the one first registered for its
+   id a name of its own (`HQPB5~1`), so that the table never has to read one
+   id as two things; the registry is `sources/islamweb/decoder/glyph-variants.json`.
+   Two designs that differ by no more than one step of the comparison grid
+   are the same sign set with other metrics, and a variant read from fewer
+   than three words defers to the reading of such a twin.
+
 What the decoder then does is a lookup and nothing more (`qurantext/hqpb.py`):
 letters from the base glyphs, marks from the mark glyphs on each letter in the
 order the KFGQPC texts use, ligature glyphs (لله, لا, لأ) from their learned
-strings, NFC at the end. A glyph with no entry becomes U+FFFD and is counted;
-the build refuses to publish a file with any (`check_decoder`).
+strings or, failing one, with each mark on the letter it is printed over (the
+stream records where on the glyph a mark sits), a letter set as two glyphs
+(a tooth and a coloured tail) from its recorded pair, NFC at the end with the
+alef-madda kept decomposed as the releases write it. A glyph with no entry
+becomes U+FFFD and is counted; the build refuses to publish a file with any
+(`check_decoder`), as it refuses a decoded word longer than any word a
+package prints — the sign of a line the extractor failed to split.
 
 **Notation.** The KFGQPC texts the table was learned from spell the same
 things differently between releases — the waṣl alef as U+0671 or as the

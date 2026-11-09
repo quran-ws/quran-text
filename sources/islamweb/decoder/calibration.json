@@ -4,9 +4,9 @@
   "qaloon": {
    "slug": "qaloon",
    "against": "qalun",
-   "words": 77863,
-   "rasm_agreement": 0.9872,
-   "exact_light_agreement": 0.7104,
+   "words": 77426,
+   "rasm_agreement": 0.9951,
+   "exact_light_agreement": 0.7859,
    "words_with_unknown_glyph": 4,
    "unknown_glyphs": [
     {
@@ -34,9 +34,9 @@
   "shuaba": {
    "slug": "shuaba",
    "against": "shubah",
-   "words": 77631,
-   "rasm_agreement": 0.9948,
-   "exact_light_agreement": 0.7877,
+   "words": 77432,
+   "rasm_agreement": 0.9991,
+   "exact_light_agreement": 0.8511,
    "words_with_unknown_glyph": 1,
    "unknown_glyphs": [
     {
@@ -54,11 +54,16 @@
   "warsh": {
    "slug": "warsh",
    "against": "warsh",
-   "words": 77862,
-   "rasm_agreement": 0.9796,
-   "exact_light_agreement": 0.7765,
-   "words_with_unknown_glyph": 4,
+   "words": 77427,
+   "rasm_agreement": 0.9984,
+   "exact_light_agreement": 0.9086,
+   "words_with_unknown_glyph": 10,
    "unknown_glyphs": [
+    {
+     "font": "HQPB5~1",
+     "gid": 20,
+     "n": 6
+    },
     {
      "font": "Hamd2",
      "gid": 129,
@@ -88,8 +93,14 @@
    "surahs": 114,
    "ayahs": 6222,
    "words": 77570,
-   "words_with_unknown_glyph": 0,
-   "unknown_glyphs": [],
+   "words_with_unknown_glyph": 1,
+   "unknown_glyphs": [
+    {
+     "font": "HQPB5~1",
+     "gid": 37,
+     "n": 1
+    }
+   ],
    "printed_number_slips": 7
   },
   "hesham": {
@@ -188,8 +199,8 @@
    "font": "MSH-Quraan1",
    "gid": 55,
    "kind": "mark",
-   "types": 27,
-   "share": 0.37,
+   "types": 26,
+   "share": 0.385,
    "readings": [
     [
      "",

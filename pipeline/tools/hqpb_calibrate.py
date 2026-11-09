@@ -70,7 +70,8 @@ SETTLED = 0.45       # a plurality is enough when every contending reading has t
                      # the letters on the line are not in doubt, only the hand's spelling
 KNOWN_MARK = 0.6     # marks: the KFGQPC hands differ among themselves on shaddah and waqf
                      # conventions, so a mark glyph's votes split by riwāyah, not by error
-MIN_TYPES = 3        # distinct word types that must support an entry
+MIN_TYPES = 3
+INLINE = 0.9      # share of a letter glyph's mark-less types that must carry the same marks for them to be read as drawn into the glyph
 WAQF = set("\u06d6\u06d7\u06d8\u06d9\u06da\u06db\u06dc\u08cc")
 IMALAH_DOTS = {"\u06ea", "\u065c"}
 PLAIN = set("\u064e\u064f\u0650\u0652\u0651\u06e1")   # fatha, damma, kasra, sukun, shadda
@@ -98,7 +99,7 @@ _CUE_ON_WASL = re.compile("ٱ[\u06ec\u06ea\u06eb\u065c]+")
 
 
 def light(word: str) -> str:
-    w = "".join(LIGHT.get(c, c) for c in word if c != chars.TATWEEL and c not in chars.EDITORIAL)
+    w = "".join(LIGHT.get(c, c) for c in word if c != chars.TATWEEL and c not in chars.EDITORIAL and c != "\u200f")
     w = _CUE_ON_WASL.sub("ٱ", w)
     w = unicodedata.normalize("NFC", w)
     w = _TANWIN_AFTER_SEAT.sub(r"\2\1", w)
@@ -139,7 +140,7 @@ def stream_words(slug: str) -> tuple[dict, list[dict]]:
         for line in page["lines"]:
             for t in line:
                 toks.append(dict(kind=t["k"], n=t.get("n"), page=page["n"],
-                                 glyphs=[((fonts[f], gid), bool(m)) for f, gid, _c, m in t["g"]]))
+                                 glyphs=[((fonts[f], gid), bool(m)) for f, gid, _c, m, *_rest in t["g"]]))
     return st, toks
 
 
@@ -197,6 +198,10 @@ class Tables:
         self.marklike: set[Key] = set()
         self.order: dict[str, int] = {}
         self.method: dict = {}
+        #: marks drawn into a letter glyph (no mark glyph carries them): glyph -> marks
+        self.inline: dict[Key, str] = {}
+        #: two consecutive letter glyphs that are one letter: (first, second) -> text
+        self.pairs: dict[tuple[Key, Key], str] = {}
 
     def letters(self, prev, bk, marks):
         for key in ((prev, bk, tuple(marks)), (None, bk, tuple(marks))):
@@ -216,7 +221,13 @@ class Tables:
         joins = getattr(self, "joins", {"never_final": [], "never_initial": []})
         for (f, g), v in sorted(self.base.items()):
             if accepted(v, KNOWN) or v.get("n") == 0:
-                entries.append(dict(font=f, gid=g, kind="base", text=v["span"], types=v["n"], share=round(v["share"], 3),
+                text = v["span"]
+                if (f, g) in self.inline:
+                    # marks drawn into the glyph sit on its first letter (the لّ of لّا)
+                    letters = [c for c in text if not unicodedata.combining(c)]
+                    text = letters[0] + self.inline[(f, g)] + "".join(letters[1:]) if len(letters) > 1 else text + self.inline[(f, g)]
+                entries.append(dict(font=f, gid=g, kind="base", text=text, types=v["n"], share=round(v["share"], 3),
+                                    **({"inline_marks": self.inline[(f, g)]} if (f, g) in self.inline else {}),
                                     **({"contested": True} if v["share"] < KNOWN else {}),
                                     **self.method.get(("base", (f, g)), {"method": "aligned"})))
         for (f, g), v in sorted(self.mark.items()):
@@ -232,12 +243,24 @@ class Tables:
                                     marks=[list(m) for m in marks], text=v["span"], types=v["n"], share=round(v["share"], 3)))
         ligatures = []
         for (bk, marks), v in sorted(self.lig.items(), key=str):
-            if v["share"] >= KNOWN_MARK and v["n"] >= 5:
+            if v["share"] >= KNOWN_MARK and v["n"] >= 5 and self._lig_consistent(bk, v["span"]):
                 ligatures.append(dict(font=bk[0], gid=bk[1], marks=[list(m) for m in marks], text=v["span"],
                                       types=v["n"], share=round(v["share"], 3)))
+        pairs = [dict(prev=list(a), font=b[0], gid=b[1], text=t, **self.method.get(("pair", (a, b)), {}))
+                 for (a, b), t in sorted(self.pairs.items(), key=str)]
         return dict(format="hqpb-decoder", version=TABLE_VERSION, notation=LIGHT_NOTE,
-                    entries=entries, context=context, ligatures=ligatures, mark_order=self.order,
+                    entries=entries, context=context, ligatures=ligatures, pairs=pairs, mark_order=self.order,
                     joins=joins)
+
+    def _lig_consistent(self, bk: Key, text: str) -> bool:
+        """A ligature string places marks on the letters a glyph already stands
+        for; it may not add a letter.  Eight words in which a typist dropped the
+        alef of ـَآءِ taught the hamzah glyph «آءِ», and every ٱلسَّمَآءِ paid."""
+        v = self.base.get(bk)
+        if not v or not accepted(v, KNOWN):
+            return True
+        letters = lambda t: "".join(c for c in t if not unicodedata.combining(c) and c not in "\u06e5\u06e6").replace("ٱ", "ا")
+        return letters(text) == letters(v["span"])
 
 
 def split_g(G, marklike):
@@ -312,7 +335,7 @@ def align(gs, us, T, a_b):
 
 
 def learn_round(types, T, a_b):
-    bco, cco, mco, lco = (defaultdict(Counter) for _ in range(4))
+    bco, cco, mco, lco, ico = (defaultdict(Counter) for _ in range(5))
     used = 0
     for G, U in types:
         gs, us = split_g(G, T.marklike), split_u(U)
@@ -332,27 +355,40 @@ def learn_round(types, T, a_b):
                 cco[(prev, bk, tuple(marks))][letters] += 1
                 if len(idx) >= 2:
                     lco[(bk, tuple(marks))]["".join(us[t][0] + us[t][1] for t in idx)] += 1
+                if not marks:
+                    # a letter glyph with no mark glyph on it: the marks the target
+                    # carries here are either omitted by this hand or drawn into the
+                    # glyph itself (the لّا of إِلَّا, the ىٰ of فَسَوَّىٰهُنَّ); counted per type
+                    ico[bk][cmarks] += 1
             residual = Counter(cmarks)
-            unknown, bad = [], False
+            unknown, misfit = [], []
             for mk in marks:
                 kn = T.mark.get(mk)
-                if kn and kn["share"] >= KNOWN_MARK:
-                    for c in kn["span"]:
-                        if residual[c] > 0:
-                            residual[c] -= 1
-                        else:
-                            bad = True
-                else:
+                if not (kn and kn["share"] >= KNOWN_MARK):
                     unknown.append(mk)
-            if bad:
-                continue
+                elif kn["span"] and all(residual[c] >= k for c, k in Counter(kn["span"]).items()):
+                    residual.subtract(Counter(kn["span"]))
+                else:
+                    # a known reading that does not fit here (or an empty one): if marks
+                    # are left over that nothing else explains, this glyph is a candidate
+                    # for them.  Without this a reading learned from two early words
+                    # locked itself in: every later word contradicting it was discarded
+                    # as inconsistent, and «ّٜ» stood for a plain shadda in 2,900 words.
+                    misfit.append(mk)
             res = "".join(sorted(residual.elements(), key=lambda c: unicodedata.combining(c)))
-            if len(unknown) == 1:
-                mco[unknown[0]][res] += 1
-            elif not unknown and not res:
+            if misfit and not res:
+                # the hand omits the sign here: nothing to learn about a sign; but a glyph
+                # read as nothing is confirmed, else its rare residuals would outvote it
+                for mk in misfit:
+                    if T.mark[mk]["span"] == "" and not unknown and len(misfit) == 1:
+                        mco[mk][""] += 1
+                continue
+            if len(unknown) + len(misfit) == 1:
+                mco[(unknown + misfit)[0]][res] += 1
+            elif not unknown and not misfit and not res:
                 for mk in marks:
                     mco[mk][T.mark[mk]["span"]] += 1
-    return used, bco, cco, mco, lco
+    return used, bco, cco, mco, lco, ico
 
 
 def rasm_settled(v) -> bool:
@@ -450,7 +486,7 @@ def learn_order(types):
     return {c: sum(1 for d in cps if d != c and prec[(d, c)] > prec[(c, d)]) for c in cps}
 
 
-def train(pairs, T=None, rounds=6, log=print):
+def train(pairs, T=None, rounds=6, log=print, learn_inline=False, protect_known=False):
     types = word_types(pairs)
     T = T or Tables()
     if not T.order:
@@ -459,14 +495,40 @@ def train(pairs, T=None, rounds=6, log=print):
     before = None
     for r in range(rounds):
         a_b = association(types, T.marklike)
-        used, bco, cco, mco, lco = learn_round(types, T, a_b)
+        used, bco, cco, mco, lco, ico = learn_round(types, T, a_b)
+        for g, c in (ico.items() if learn_inline else ()):
+            # marks drawn into a letter glyph: present in (nearly) every type that has
+            # no mark glyph on it.  A hand that merely omits a sign is far from that.
+            # Learned from the calibration pairs only: the cross-riwāyah pairs carry
+            # another riwāyah's marks, which say nothing about this glyph's design.
+            best, n = c.most_common(1)[0]
+            total = T.base[g]["n"] if g in T.base else sum(c.values())
+            # measured against every type the glyph occurs in, not only the mark-less
+            # ones: a letter nearly always carries a vowel glyph, so its mark-less
+            # types are few and skewed (for rāʾ they were Warsh's taqlīl words alone)
+            if best and n >= MIN_TYPES and n >= INLINE * total:
+                T.inline[g] = best
+            else:
+                T.inline.pop(g, None)
         for g, v in table_from(bco).items():
+            if protect_known and g in T.base and accepted(T.base[g], KNOWN):
+                continue               # cross-riwāyah pairs teach what is unknown; they do not revise
             if g not in T.base or v["n"] >= T.base[g]["n"] * 0.5:
                 T.base[g] = v
         for g, v in table_from(cco).items():
+            if protect_known and g in T.ctx and accepted(T.ctx[g], KNOWN):
+                continue
             T.ctx[g] = v
         for g, v in table_from(mco, marks=True).items():
-            if g not in T.mark or v["n"] >= T.mark[g]["n"] * 0.5:
+            old = T.mark.get(g)
+            if protect_known and old is not None and accepted(old, KNOWN_MARK):
+                continue
+            # a reading changes only on more evidence than it had: the re-opened votes
+            # of a hand that prints a sign the target lacks (a madda the Shuʿbah
+            # release omits) must not pare a well-supported reading down to the subset
+            if (old is None or not accepted(old, KNOWN_MARK) or v["span"] == old["span"] or v["n"] >= old["n"]
+                    or (old["span"] == "" and v["span"] and v["share"] >= KNOWN_MARK)):
+                # … and a drawn glyph read as nothing yields to any settled sign
                 T.mark[g] = v
         for g, v in table_from(lco).items():
             T.lig[g] = v
@@ -518,13 +580,13 @@ def cross_pairs(slug: str, T: Tables, kf_all: dict) -> list[tuple[list, str]]:
     fonts = st["fonts"]
     # glyph lists per sūrah in word order (hqpb.Surah keeps only text; rebuild from the stream)
     toks = [t for page in st["pages"] for line in page["lines"] for t in line]
-    glyph_words = iter([((fonts[f], gid), bool(m)) for f, gid, _c, m in t["g"]] for t in toks if t["k"] == "w")
+    glyph_words = iter([((fonts[f], gid), bool(m)) for f, gid, _c, m, *_rest in t["g"]] for t in toks if t["k"] == "w")
     known = set(table.base) | set(table.mark) | set(table.marklike)
     colors = st["colors"]
     for t in toks:
         if t["k"] == "w":
-            COLOURED.update((fonts[f], gid) for f, gid, c, m in t["g"] if colors[c] != "#000000" and (fonts[f], gid) not in known)
-    coloured_unknown = iter(any(colors[c] != "#000000" and (fonts[f], gid) not in known for f, gid, c, m in t["g"])
+            COLOURED.update((fonts[f], gid) for f, gid, c, m, *_rest in t["g"] if colors[c] != "#000000" and (fonts[f], gid) not in known)
+    coloured_unknown = iter(any(colors[c] != "#000000" and (fonts[f], gid) not in known for f, gid, c, m, *_rest in t["g"])
                             for t in toks if t["k"] == "w")
     pairs = []
     for s in surahs:
@@ -576,7 +638,7 @@ def identify(T: Tables, kf_all: dict, log=print) -> Tables:
             break
         known_before = set(T.base) | set(T.mark) | set(T.marklike)
         log(f"identification round {round_}: {len(pairs)} cross-riwāyah pairs")
-        T = train(pairs, T, rounds=3, log=log)
+        T = train(pairs, T, rounds=3, log=log, protect_known=True)
         new = (set(T.base) | set(T.mark) | set(T.marklike)) - known_before
         for g in new:
             kind = "base" if g in T.base else "mark" if g in T.mark else "marklike"
@@ -592,64 +654,51 @@ def identify(T: Tables, kf_all: dict, log=print) -> Tables:
 # --------------------------------------------------------------------------
 
 def outlines() -> dict:
-    """``(family, gid) -> outline signature`` for every glyph in the embedded fonts.
-
-    Needs PyMuPDF and fontTools (``.venv``); without them this stage is skipped
-    and says so.  A signature is the glyph's contour point list, translated to
-    its own origin, so two glyphs drawn from the same design compare equal.
-    """
-    try:
-        import io
-        import pymupdf
-        from fontTools.ttLib import TTFont
-    except ImportError:
+    """``(family, gid) -> design`` for every glyph the streams can name, from the
+    registry the extractor keeps (``glyph-variants.json``): the family carries the
+    variant suffix the stream uses, so two names compare equal only when the
+    embedded fonts draw the same design."""
+    reg_path = ISLAMWEB / "decoder" / "glyph-variants.json"
+    if not reg_path.exists():
         return {}
     out = {}
-    for d in sorted(ISLAMWEB.iterdir()):
-        pdf = d / "quran.pdf"
-        if not pdf.exists():
-            continue
-        doc = pymupdf.open(pdf)
-        done = set()
-        for pno in range(doc.page_count):
-            for xref, _ext, _typ, name, *_ in doc.get_page_fonts(pno, full=True):
-                fam = name.split("+")[-1]
-                if xref in done or not (fam.startswith("HQPB") or fam in ("MSH-Quraan1", "Hamd2")):
-                    continue
-                done.add(xref)
-                try:
-                    tt = TTFont(io.BytesIO(doc.extract_font(xref)[3]))
-                except Exception:
-                    continue
-                glyf = tt["glyf"]
-                for gid, gname in enumerate(tt.getGlyphOrder()):
-                    g = glyf[gname]
-                    if g.numberOfContours in (0, None) or (fam, gid) in out:
-                        continue
-                    if g.isComposite():
-                        out[(fam, gid)] = ("composite", tuple((c.glyphName, c.x, c.y) for c in g.components))
-                        continue
-                    coords, ends, _flags = g.getCoordinates(glyf)
-                    x0 = min(x for x, _y in coords); y0 = min(y for _x, y in coords)
-                    out[(fam, gid)] = (tuple(ends), tuple((x - x0, y - y0) for x, y in coords))
+    for key, designs in json.loads(reg_path.read_text(encoding="utf-8")).items():
+        family, gid = key.rsplit(":", 1)
+        for k, d in enumerate(designs):
+            name = family if k == 0 else f"{family}~{k}"
+            out[(name, int(gid))] = json.dumps(d["design"])
     return out
 
 
+def same_design(a: str, b: str, tolerance: int = 1) -> bool:
+    """Two registered designs are the same glyph when they have the same contours
+    and points and no point lies more than ``tolerance`` grid steps apart: a
+    font release that moved a side bearing shifts a rounded coordinate here and
+    there, a different sign changes the point count or the shape."""
+    if a == b:
+        return True
+    da, db = json.loads(a), json.loads(b)
+    if da[0] == "composite" or db[0] == "composite" or da[:2] != db[:2]:
+        return False
+    return all(abs(x - u) <= tolerance and abs(y - v) <= tolerance for (x, y), (u, v) in zip(da[2], db[2]))
+
+
 def twins(T: Tables, unknown: set, log=print) -> int:
-    """Give an unknown glyph the reading of a known glyph with the identical outline."""
+    """Give an unknown glyph the reading of a known glyph of the same design.
+
+    The design is the registered outline (see ``outlines``); the other glyph
+    may be the same id under another variant name — the same sign in another
+    release of the font — or a different id drawn alike."""
     sig = outlines()
     if not sig:
-        log("  outline stage skipped: PyMuPDF/fontTools not available")
+        log("  outline stage skipped: glyph-variants.json not found")
         return 0
-    by_sig = defaultdict(list)
-    for k, v in sig.items():
-        by_sig[v].append(k)
     found = 0
     for g in sorted(unknown):
         if g not in sig:
             continue
-        for twin in by_sig[sig[g]]:
-            if twin == g:
+        for twin in sorted(sig):
+            if twin == g or not same_design(sig[g], sig[twin]):
                 continue
             for kind, tab, bar in (("base", T.base, KNOWN), ("mark", T.mark, KNOWN_MARK)):
                 v = tab.get(twin)
@@ -671,6 +720,34 @@ def twins(T: Tables, unknown: set, log=print) -> int:
 INSPECTED = DECODER / "inspected.json"
 
 
+_VARIANT_REG: dict | None = None
+
+
+def variant_name(font: str, gid: int, evidence: str) -> str:
+    """The stream's name for the glyph an inspected entry describes.
+
+    An entry names the font as the PDF does; the stream names a design that
+    differs from the first registered one ``font~k``.  The entry's evidence
+    begins with the slug of the file it was read from, and the registry
+    (``glyph-variants.json``) says which design that file draws for the id."""
+    global _VARIANT_REG
+    if "~" in font:
+        return font
+    if _VARIANT_REG is None:
+        path = ISLAMWEB / "decoder" / "glyph-variants.json"
+        _VARIANT_REG = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    designs = _VARIANT_REG.get(f"{font}:{gid}", [])
+    if len(designs) < 2:
+        return font
+    m = re.match(r"([a-z]+) p\d", evidence)
+    if not m:
+        return font
+    for k, d in enumerate(designs):
+        if m.group(1) in d["files"]:
+            return font if k == 0 else f"{font}~{k}"
+    return font
+
+
 def inspected(T: Tables, log=print) -> int:
     """Entries read off rendered crops and recorded by hand in ``inspected.json``.
 
@@ -680,12 +757,18 @@ def inspected(T: Tables, log=print) -> int:
         return 0
     n = 0
     for e in json.loads(INSPECTED.read_text(encoding="utf-8"))["entries"]:
-        g = (e["font"], e["gid"])
+        g = (variant_name(e["font"], e["gid"], e.get("evidence", "")), e["gid"])
         v = dict(span=e["text"], share=1.0, n=MIN_TYPES, alts=[[e["text"], 0]])
         if e["kind"] == "context":
             marks = tuple((f, gg) for f, gg in e.get("marks", []))
             prev = tuple(e["prev"]) if e.get("prev") else None
             T.ctx[(prev, g, marks)] = v
+        elif e["kind"] == "pair":
+            prev = (variant_name(e["prev"][0], e["prev"][1], e.get("evidence", "")), e["prev"][1])
+            T.pairs[(prev, g)] = e["text"]
+            T.method[("pair", (prev, g))] = {"method": "inspected", "by": e.get("by", ""), "evidence": e.get("evidence", "")}
+            n += 1
+            continue
         elif e["kind"] == "base":
             T.base[g] = v
         elif e["kind"] == "mark":
@@ -717,10 +800,11 @@ def score(slug: str, key: str, T: Tables, kf: list) -> dict:
     unk_words = 0
     unknown = Counter()
     for s in surahs:
-        words = [w for w in s.words if w != hqpb.AYAH_SIGN]
+        # ۞ is a sign, not a word; the documents set it where the line allows
+        words = [w for w in s.words if w not in (hqpb.AYAH_SIGN, hqpb.HIZB)]
         unk_words += sum(hqpb.UNKNOWN in w for w in words)
         unknown.update(s.unknown)
-        R = ref.get(s.index, [])
+        R = [w for w in ref.get(s.index, []) if w != hqpb.HIZB]
         sm = difflib.SequenceMatcher(None, [normalize.rasm(w) for w in R], [normalize.rasm(w) for w in words], autojunk=False)
         tot += len(R)
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -771,7 +855,7 @@ def main(argv):
     for slug, key in CALIBRATION.items():
         pairs.extend(calibration_pairs(slug, kf_all[key]))
     log("== learning from Qālūn, Shuʿbah, Warsh")
-    T = train(pairs, log=log)
+    T = train(pairs, log=log, learn_inline=True)
     T.joins = word_edge_forms(CALIBRATION)
     log(f"  word-edge forms: {len(T.joins['never_final'])} glyphs never end a word, {len(T.joins['never_initial'])} never begin one")
     log("== identifying target-only glyphs across the KFGQPC riwāyāt")
@@ -781,6 +865,10 @@ def main(argv):
     still = set()
     for slug in TARGETS:
         still.update((u["font"], u["gid"]) for u in coverage(slug, T)["unknown_glyphs"])
+    # a design variant read from fewer than MIN_TYPES words is as good as unread: if
+    # the same design is known under another name, that reading is the better evidence
+    for tab in (T.base, T.mark):
+        still.update(g for g, v in tab.items() if "~" in g[0] and v["n"] < MIN_TYPES)
     if still:
         twins(T, still, log=log)
     DECODER.mkdir(parents=True, exist_ok=True)
