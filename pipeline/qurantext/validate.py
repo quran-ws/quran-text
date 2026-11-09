@@ -316,7 +316,9 @@ def release_text(r: Riwayah) -> str:
         from .sources import ISLAMWEB
         stream = hqpb.load_stream(ISLAMWEB / spec.slug / "glyphs.json.gz")
         table = hqpb.load_table(ISLAMWEB / "decoder" / "table-v1.json")
-        paragraphs = hqpb.paragraphs(hqpb.decode_stream(stream, table))
+        surahs = hqpb.decode_stream(stream, table)
+        hqpb.apply_yeh(surahs, r.decoded.get("yeh_lexicon", {}))   # the same ى/ي lexicon the loader applied
+        paragraphs = hqpb.paragraphs(surahs)
         kept, opened = [], False
         for paragraph in paragraphs:
             if _is_bare_basmalah(paragraph):

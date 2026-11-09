@@ -30,7 +30,9 @@ This project has not had a tagged release yet; everything below is unreleased.
   counting anchors, the plene/defective ā warrant is tested on tier 1 alone,
   and a tier-2 file's unexplained āyah ends are listed, not failed. The shared
   numbering grows from 77,434 to 77,442 — eight words only tier-2 riwāyāt
-  read; tier-1 files are otherwise unchanged in content.
+  read; tier-1 files are otherwise unchanged in content. The decoder's one
+  inference — ى or ي for the dotless final yāʾ, as the tier-1 texts spell the
+  word — is declared per file as `layers.derived.text.yeh_resolved`.
 
 - **The two counting questions are spelled the same way in both repositories,
   and a printed count names the release it was measured from.** The `counting`

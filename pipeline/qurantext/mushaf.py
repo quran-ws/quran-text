@@ -514,8 +514,11 @@ def _layers(r: Riwayah, line_check: dict, has_juz: bool, mark_count: int) -> dic
                            "reason": "no second source states this document's lines"}
         derived["text"] = {
             "how": "decoded glyph by glyph from the document with the shared table; "
-                   "every codepoint is a table lookup, none is inferred",
+                   "every codepoint is a table lookup, with one inference after it: the "
+                   "dotless final yāʾ, one glyph for ى and ي, is written as the tier-1 "
+                   "KFGQPC texts write the word of the same rasm, where they all agree",
             "table": r.decoded["table"]["file"],
+            "yeh_resolved": r.decoded.get("yeh_resolved", 0),
             "unknown_glyph_occurrences": sum(r.decoded["unknown"].values()),
             "unknown_glyphs": [{"font": f, "gid": g, "occurrences": n}
                                for (f, g), n in r.decoded["unknown"].most_common()],

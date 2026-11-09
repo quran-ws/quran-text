@@ -503,8 +503,10 @@ a `decoder` block naming the glyph table that read it, the table's checksum,
 the riwāyāt it was learned from and the accuracy measured on each. Its
 `normalization.applied` is `"decoded"` rather than `"none"`, its `font` block
 names a stand-in with `guaranteed: false`, and `layers.derived.text` states the
-notation, the unknown-glyph count (always zero in a published file) and every
-place the document's printed āyah number disagrees with the āyah's position.
+notation, the unknown-glyph count (always zero in a published file), every
+place the document's printed āyah number disagrees with the āyah's position,
+and `yeh_resolved`, the number of words whose dotless final yāʾ was written ى
+or ي as the tier-1 texts write that rasm (`docs/method.md`, *Decoding*).
 Format 1.1 adds these fields; a 1.0 reader that ignores unknown fields reads a
 tier-1 file unchanged.
 

@@ -363,6 +363,66 @@ def _ayah_mark(n: int) -> str:
     return NBSP + AYAH_SIGN + "".join(digits[d] for d in str(n))
 
 
+# --------------------------------------------------------------------------
+# the one inference: ى or ي for the dotless final yāʾ
+# --------------------------------------------------------------------------
+
+YEH = "\u064a\u0649"
+
+
+def yeh_pattern(word: str) -> str:
+    """The ى/ي letters of a word, in order."""
+    return "".join(c for c in word if c in YEH)
+
+
+def yeh_lexicon(words) -> dict[str, str]:
+    """``rasm -> the ى/ي letters in order`` for every rasm the given texts spell one way.
+
+    The documents' dotless final yāʾ is one glyph for two letters, ى and ي,
+    which the KFGQPC releases distinguish by the word (تَجۡرِي, عَلَى). The
+    releases are the only witness to that choice, so the lexicon is built from
+    the tier-1 texts: a rasm whose every occurrence in them carries the same
+    ى/ي letters, in the same order, maps to those letters; a rasm the texts
+    spell two ways is left out and the glyph keeps the table's reading."""
+    from collections import defaultdict
+    from .normalize import fold_notation, rasm
+    seen: dict[str, set[str]] = defaultdict(set)
+    for w in words:
+        f = fold_notation(w)
+        pat = yeh_pattern(f)
+        if pat:
+            seen[rasm(f)].add(pat)
+    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+
+
+def resolve_yeh(word: str, lexicon: dict[str, str]) -> str | None:
+    """``word`` with its ى/ي letters as the lexicon spells that rasm, or None when
+    the lexicon has nothing to say (unknown rasm, or a different count of yāʾs)."""
+    from .normalize import rasm
+    pat = yeh_pattern(word)
+    if not pat:
+        return None
+    want = lexicon.get(rasm(word))
+    if want is None or len(want) != len(pat) or want == pat:
+        return None
+    it = iter(want)
+    return "".join(next(it) if c in YEH else c for c in word)
+
+
+def apply_yeh(surahs: list[Surah], lexicon: dict[str, str]) -> int:
+    """Rewrite the ى/ي of every decoded word the lexicon settles; the number of words changed."""
+    n = 0
+    for s in surahs:
+        for i, w in enumerate(s.words):
+            if w in (AYAH_SIGN, HIZB):
+                continue
+            r = resolve_yeh(w, lexicon)
+            if r is not None:
+                s.words[i] = r
+                n += 1
+    return n
+
+
 def paragraphs(surahs: list[Surah]) -> list[str]:
     """The paragraph list :func:`qurantext.sources.paragraphs_to_ayahs` expects."""
     out: list[str] = []

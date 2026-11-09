@@ -291,7 +291,18 @@ order the KFGQPC texts use, ligature glyphs (لله, لا, لأ) from their lear
 strings or, failing one, with each mark on the letter it is printed over (the
 stream records where on the glyph a mark sits), a letter set as two glyphs
 (a tooth and a coloured tail) from its recorded pair, NFC at the end with the
-alef-madda kept decomposed as the releases write it. A glyph with no entry
+alef-madda kept decomposed as the releases write it.
+
+**One inference follows the lookup, and it is declared.** The documents'
+dotless final yāʾ is one glyph for two letters: ى in عَلَى, ي in تَجۡرِي.
+Nothing in the glyph tells them apart; the KFGQPC releases do, word by word.
+So every rasm that the seven tier-1 texts spell with one and the same
+pattern of ى/ي letters is written that way in the decoded text, and a rasm
+they spell two ways keeps the table's reading. The lexicon is built from the
+tier-1 texts at build time, never from a document; the number of words it
+changed is `layers.derived.text.yeh_resolved` in every tier-2 file. The
+calibration figures are measured with the same lexicon built *without* the
+riwāyah being scored, so the figure is what a reader of a tier-2 file gets. A glyph with no entry
 becomes U+FFFD and is counted; the build refuses to publish a file with any
 (`check_decoder`), as it refuses a decoded word longer than any word a
 package prints — the sign of a line the extractor failed to split.

@@ -437,8 +437,13 @@ def _extract(zip_name: str, member: str) -> Path:
     return dest
 
 
-def load_hqpb(spec: SourceSpec) -> Riwayah:
-    """A tier-2 riwāyah: decode its glyph stream with the shared table."""
+def load_hqpb(spec: SourceSpec, yeh_lexicon: dict | None = None) -> Riwayah:
+    """A tier-2 riwāyah: decode its glyph stream with the shared table.
+
+    ``yeh_lexicon`` (see :func:`hqpb.yeh_lexicon`) is built from the tier-1
+    texts and settles ى against ي for the dotless final yāʾ; the words it
+    changed are counted in ``decoded["yeh_resolved"]`` and declared under
+    ``layers.derived.text``."""
     import json
     from . import hqpb
     from .layout import Place
@@ -450,6 +455,7 @@ def load_hqpb(spec: SourceSpec) -> Riwayah:
     surahs = hqpb.decode_stream(stream, table)
     if len(surahs) != 114:
         raise ValueError(f"{spec.slug}: the stream decodes into {len(surahs)} sūrahs, expected 114")
+    yeh_resolved = hqpb.apply_yeh(surahs, yeh_lexicon) if yeh_lexicon else 0
     source_record = json.loads((d / "SOURCE.json").read_text(encoding="utf-8"))
     ayahs = paragraphs_to_ayahs(hqpb.paragraphs(surahs), spec.slug)
     r = Riwayah(spec.key, spec.name_en, spec.name_ar, spec.qiraah_en, spec.qiraah_ar,
@@ -471,6 +477,8 @@ def load_hqpb(spec: SourceSpec) -> Riwayah:
         "table": {"file": table_path.name, "version": table.version},
         "unknown": sum((s.unknown for s in surahs), start=__import__("collections").Counter()),
         "printed_number_slips": hqpb.printed_number_slips(surahs),
+        "yeh_resolved": yeh_resolved,
+        "yeh_lexicon": yeh_lexicon or {},
         "colors": hqpb.word_colors(surahs),
         "words": {s.index: [w for w in s.words if w != hqpb.AYAH_SIGN] for s in surahs},
         "surahs_without_basmalah": [s.index for s in surahs if not s.basmalah],
@@ -480,9 +488,16 @@ def load_hqpb(spec: SourceSpec) -> Riwayah:
 
 def load_all() -> list[Riwayah]:
     riwayahs = []
+    yeh_lexicon = None
     for spec in REGISTRY:
         if spec.primary_kind == "hqpb":
-            riwayahs.append(load_hqpb(spec))
+            if yeh_lexicon is None:
+                from . import hqpb
+                tier1 = [r for r in riwayahs if r.spec.tier == 1]
+                if not tier1:
+                    raise RuntimeError("tier-2 riwāyāt are loaded after the tier-1 texts they borrow the ى/ي lexicon from")
+                yeh_lexicon = hqpb.yeh_lexicon(w for r in tier1 for a in r.ayahs for w in a.text.split())
+            riwayahs.append(load_hqpb(spec, yeh_lexicon))
             continue
         path = _extract(spec.primary_zip, spec.primary_member)
         if spec.primary_kind == "docx":

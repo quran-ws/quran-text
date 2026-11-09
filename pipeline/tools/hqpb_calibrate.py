@@ -787,11 +787,19 @@ def inspected(T: Tables, log=print) -> int:
 # scoring
 # --------------------------------------------------------------------------
 
-def score(slug: str, key: str, T: Tables, kf: list) -> dict:
+def held_out_lexicon(kf_all: dict, key: str) -> dict[str, str]:
+    """The ى/ي lexicon the build applies, built here without the riwāyah being scored."""
+    return hqpb.yeh_lexicon(w for k, ayahs in kf_all.items() if k != key
+                            for _s, _a, t in ayahs for w in light(t).split())
+
+
+def score(slug: str, key: str, T: Tables, kf: list, lexicon: dict | None = None) -> dict:
     import difflib
     table = T.as_hqpb()
     st = hqpb.load_stream(ISLAMWEB / slug / "glyphs.json.gz")
     surahs = hqpb.decode_stream(st, table)
+    if lexicon:
+        hqpb.apply_yeh(surahs, lexicon)
     ref = defaultdict(list)
     for s, a, t in kf:
         if a > 0:
@@ -885,7 +893,8 @@ def main(argv):
                 for g, v in tab.items() if not accepted(v, bar) and v["n"] >= MIN_TYPES],
                key=lambda e: -e["types"])}
     for slug, key in CALIBRATION.items():
-        cal["calibration"][slug] = score(slug, key, T, kf_all[key])
+        # scored as the build publishes: with the ى/ي lexicon, built without this riwāyah's own text
+        cal["calibration"][slug] = score(slug, key, T, kf_all[key], held_out_lexicon(kf_all, key))
         log(f"  {slug}: rasm {cal['calibration'][slug]['rasm_agreement']} exact {cal['calibration'][slug]['exact_light_agreement']}")
     for slug in TARGETS:
         cal["targets"][slug] = coverage(slug, T)

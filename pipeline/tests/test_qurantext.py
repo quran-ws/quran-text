@@ -1027,6 +1027,15 @@ class TestHqpbDecoding(unittest.TestCase):
         glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True)]
         self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لاِ")
 
+    def test_the_yeh_lexicon_follows_the_tier1_texts_where_they_agree(self):
+        lex = hqpb.yeh_lexicon(["تَجۡرِي", "تَجْرِي", "عَلَى", "عَلَىٰ", "هُدًى", "هُدَيَّ"])
+        self.assertEqual(hqpb.resolve_yeh("تَجْرِى", lex), "تَجْرِي")      # the releases write ي
+        self.assertEqual(hqpb.resolve_yeh("عَلَي", lex), "عَلَى")          # … and ى here
+        self.assertIsNone(hqpb.resolve_yeh("عَلَى", lex))                  # already as they write it
+        self.assertIsNone(hqpb.resolve_yeh("كِتَٰبٍ", lex))                # no yāʾ, nothing to say
+        self.assertIsNone(hqpb.resolve_yeh("رَمَى", lex))                  # a rasm the texts never spell
+        self.assertNotIn(hqpb.yeh_lexicon(["هُدًى", "هُدَيَّ"]).get("هدى"), ("ى", "ي"))  # two spellings: left out
+
     def test_alef_madda_stays_decomposed_as_the_releases_write_it(self):
         glyphs = [(("HQPB1", 51), False), (("HQPB4", 42), True)]
         self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "ا\u0653")
