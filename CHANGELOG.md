@@ -29,10 +29,25 @@ This project has not had a tagged release yet; everything below is unreleased.
   Tier 2 is never preferred over tier 1: only tier-1 editions vote on
   counting anchors, the plene/defective ā warrant is tested on tier 1 alone,
   and a tier-2 file's unexplained āyah ends are listed, not failed. The shared
-  numbering grows from 77,434 to 77,442 — eight words only tier-2 riwāyāt
-  read; tier-1 files are otherwise unchanged in content. The decoder's one
+  numbering grows from 77,434 to 77,440 — six words only tier-2 files
+  carry; tier-1 files are otherwise unchanged in content. The decoder's one
   inference — ى or ي for the dotless final yāʾ, as the tier-1 texts spell the
   word — is declared per file as `layers.derived.text.yeh_resolved`.
+  The decoder was then held to the page, glyph by glyph. The first table
+  read as nothing every waqf sign of every document (the Warsh and Qālūn
+  releases do not encode them, and outvoted the Shuʿbah release), the waṣl
+  sign after a prefix, the red imālah dot of the Khallād file, the small yāʾ
+  of إِبْرَٰهِۧمَ and a dozen rarer signs; it read the HQPB7 font — a mark font —
+  as letters, which put two one-letter "words" into the Abū Jaʿfar files; and
+  it set the marks of لله and لِأَ on the wrong letters. All of that is
+  corrected (`docs/method.md`, *Decoding*), the tier-2 files carry their waqf
+  signs, and against the Shuʿbah release the decoded Shuʿbah document now
+  agrees in 99.98% of words by rasm and 99.4% sign for sign.
+  `calibration.json` gains the declared differences of hand between the
+  documents and the releases, the list of every word outside them, and for
+  every file the glyphs read as nothing. The stand-in font of a tier-2 file is
+  the Shuʿbah v3.0 font, the one KFGQPC font measured to place every sign the
+  texts use.
 
 - **The two counting questions are spelled the same way in both repositories,
   and a printed count names the release it was measured from.** The `counting`

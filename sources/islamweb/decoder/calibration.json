@@ -1,14 +1,2344 @@
 {
  "table": "table-v1.json",
+ "conventions": [
+  {
+   "name": "waqf",
+   "what": "Waqf signs. The documents print the Ḥafṣ set (ۖ ۗ ۚ ۛ ۘ) where their source placed them; the Warsh release prints none, the Qālūn release one sign (ۖ) for every pause and at every āyah end, and the Shuʿbah release places some of them differently."
+  },
+  {
+   "name": "wasl",
+   "what": "The waṣl alef. The documents draw the sign on every ٱ; the Warsh and Qālūn releases write a plain alef after a prefix (بِاللَّهِ) and add the vowel the word begins with (ٱَذْكُرُواْ)."
+  },
+  {
+   "name": "lam-shaddah",
+   "what": "The lām of ٱلَّذِي, ٱلَّتِي, ٱلَّيْل. The documents print its shaddah and fatḥah; the Warsh and Qālūn releases leave the lām bare."
+  },
+  {
+   "name": "idgham",
+   "what": "Nūn sākinah and tanwīn before the letters of idghām. The Warsh and Qālūn releases write the sukūn on the nūn and a shaddah on the next word's first letter (مَنْ يَّقُولُ); the documents write neither (مَن يَقُولُ)."
+  },
+  {
+   "name": "sajdah",
+   "what": "The word of a sajdah. The releases mark it with U+06E4; the documents draw a line over it, which is not a glyph."
+  },
+  {
+   "name": "silent-alef",
+   "what": "The ring over a letter that falls in connected reading (أَنَا۠). The documents print it; the Warsh and Qālūn releases do not."
+  },
+  {
+   "name": "yeh-under-dagger",
+   "what": "The yāʾ that seats a dagger alef. One dotless glyph in the documents, written ى here; the Warsh and Qālūn releases write ي inside a word (هَدَيٰكُمْ)."
+  },
+  {
+   "name": "imalah-dot",
+   "what": "The dot under a letter. One sign in the documents, written U+06EA; the Warsh and Shuʿbah releases write U+065C."
+  },
+  {
+   "name": "hamzah-below",
+   "what": "A hamzah that carries a kasrah on the line. The documents draw it above the stroke; the Warsh and Qālūn releases write U+0655, below."
+  },
+  {
+   "name": "dagger-alef",
+   "what": "Alef written in full or as a dagger. The documents and the releases choose differently in some words (ٱلْغَمَٰمَ / ٱلْغَمَامَ); the letter read is the same."
+  }
+ ],
  "calibration": {
   "qaloon": {
    "slug": "qaloon",
    "against": "qalun",
    "words": 77426,
-   "rasm_agreement": 0.9951,
-   "exact_light_agreement": 0.7892,
-   "words_with_unknown_glyph": 4,
+   "rasm_agreement": 0.9967,
+   "exact_light_agreement": 0.805,
+   "conventions_agreement": 0.9951,
+   "words_explained_by_convention": {
+    "waqf": 8923,
+    "wasl": 2764,
+    "lam-shaddah": 1524,
+    "idgham": 1464,
+    "yeh-under-dagger": 334,
+    "combined": 228,
+    "dagger-alef": 205,
+    "silent-alef": 47,
+    "hamzah-below": 24
+   },
+   "residual_words": 378,
+   "residual": [
+    {
+     "surah": 1,
+     "word": 1,
+     "release": "",
+     "document": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    },
+    {
+     "surah": 1,
+     "word": 4,
+     "release": "ٱلْعَٰلَمِينَ",
+     "document": "ل�ْعَٰلَمِينَ"
+    },
+    {
+     "surah": 1,
+     "word": 5,
+     "release": "ٱلرَّحْمَٰنِ",
+     "document": "ٱلرَّحْمَٰن"
+    },
+    {
+     "surah": 2,
+     "word": 1,
+     "release": "أَلَٓمِّٓۖ",
+     "document": "الٓمٓۚ"
+    },
+    {
+     "surah": 2,
+     "word": 825,
+     "release": "يُغْفَرْ",
+     "document": "يُغْفَِرْ"
+    },
+    {
+     "surah": 2,
+     "word": 862,
+     "release": "عَلِمَ",
+     "document": "ع لَِمَ"
+    },
+    {
+     "surah": 2,
+     "word": 927,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 2,
+     "word": 1103,
+     "release": "ٱءَلْٰنَ",
+     "document": "ٱلَْٰٔنَ"
+    },
+    {
+     "surah": 2,
+     "word": 1113,
+     "release": "فَادَّٰرَٰءْتُمْ",
+     "document": "فَٱدَّٰرَءْتُمْ"
+    },
+    {
+     "surah": 2,
+     "word": 1584,
+     "release": "أَبَداَۢ",
+     "document": "أَبَدَۢا"
+    },
+    {
+     "surah": 2,
+     "word": 2462,
+     "release": "",
+     "document": "ءَ�"
+    },
+    {
+     "surah": 2,
+     "word": 2462,
+     "release": "ءَٰٱنتُمْ",
+     "document": "انتُمْ"
+    },
+    {
+     "surah": 2,
+     "word": 2512,
+     "release": "ٱِلَىٰ",
+     "document": "اِلَىٰ"
+    },
+    {
+     "surah": 2,
+     "word": 3163,
+     "release": "وَالنَّبِيِٕٓينَ",
+     "document": "وَٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 2,
+     "word": 3204,
+     "release": "ٱلْقَتْلَىۖ",
+     "document": "ٱلْقَتْلَيۖ"
+    },
+    {
+     "surah": 2,
+     "word": 3260,
+     "release": "بَعْدَ مَا",
+     "document": "بَعْدَمَا"
+    },
+    {
+     "surah": 2,
+     "word": 3418,
+     "release": "فَاءَلْٰنَ",
+     "document": "فَٱلَْٰٔنَ"
+    },
+    {
+     "surah": 2,
+     "word": 3954,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 2,
+     "word": 3978,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 2,
+     "word": 3994,
+     "release": "ٱِلَىٰ",
+     "document": "اِلَىٰ"
+    },
+    {
+     "surah": 2,
+     "word": 4679,
+     "release": "مَتَٰعاَۢ",
+     "document": "مَتَٰعَۢا"
+    },
+    {
+     "surah": 2,
+     "word": 4858,
+     "release": "عَسِيتُمْ",
+     "document": "عَسِيْتُمْ"
+    },
+    {
+     "surah": 2,
+     "word": 5628,
+     "release": "فَنِعٜمَّا",
+     "document": "فَِنعمَّا"
+    },
+    {
+     "surah": 2,
+     "word": 5637,
+     "release": "وَنُكَفِّرْ",
+     "document": "ونُكَفِّرْ"
+    },
+    {
+     "surah": 2,
+     "word": 5928,
+     "release": "ٱِذَا",
+     "document": "اِذَا"
+    },
+    {
+     "surah": 3,
+     "word": 1,
+     "release": "أَلَٓمِّٓۖ",
+     "document": "الٓمٓۚ"
+    },
+    {
+     "surah": 3,
+     "word": 63,
+     "release": "ٱلذِي",
+     "document": "ٱلَّذِيٓ"
+    },
+    {
+     "surah": 3,
+     "word": 198,
+     "release": "ٱِنَّ",
+     "document": "اِنَّ"
+    },
+    {
+     "surah": 3,
+     "word": 202,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 3,
+     "word": 229,
+     "release": "أَٰوْءنَبِّئُكُم",
+     "document": "أَوءٰنَبِّئُكُم"
+    },
+    {
+     "surah": 3,
+     "word": 279,
+     "release": "قَآئِماَۢ",
+     "document": "قَآئِمَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 303,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 320,
+     "release": "ٱتَّبَعَنِۦۖ",
+     "document": "ٱتَّبَعَنۦِۗ"
+    },
+    {
+     "surah": 3,
+     "word": 325,
+     "release": "وَالْأُمِّيِّينَ",
+     "document": "وَٱلْأُمِّيِّۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 345,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 531,
+     "release": "أَمَداَۢ",
+     "document": "أَمَدَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 632,
+     "release": "زَكَرِيَّآءُۖ",
+     "document": "زَكَرِيَّاءُٓۖ"
+    },
+    {
+     "surah": 3,
+     "word": 636,
+     "release": "زَكَرِيَّآءُ",
+     "document": "زَكَرِيَّاءُٓ"
+    },
+    {
+     "surah": 3,
+     "word": 660,
+     "release": "زَكَرِيَّآءُ",
+     "document": "زَكَرِيَّاءُٓ"
+    },
+    {
+     "surah": 3,
+     "word": 684,
+     "release": "مُصَدِّقاَۢ",
+     "document": "مُصَدِّقَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 811,
+     "release": "ٱِذَا",
+     "document": "اِذَا"
+    },
+    {
+     "surah": 3,
+     "word": 844,
+     "release": "طَٰٓئِراَۢ",
+     "document": "طَٰئِٓرَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 1143,
+     "release": "لَلذِينَ",
+     "document": "لَلَّذِينَ"
+    },
+    {
+     "surah": 3,
+     "word": 1268,
+     "release": "ٱلْأُمِّيِّينَ",
+     "document": "ٱلْأُمِّيِّۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1361,
+     "release": "رَبَّٰنِيِّينَ",
+     "document": "رَبَّٰنِيِّۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1374,
+     "release": "وَالنَّبِيِٕٓينَ",
+     "document": "وَٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1386,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1629,
+     "release": "لَلذِي",
+     "document": "لَلَّذِي"
+    },
+    {
+     "surah": 3,
+     "word": 1958,
+     "release": "وَلَا",
+     "document": "ولَا"
+    },
+    {
+     "surah": 3,
+     "word": 2541,
+     "release": "غَمّاَۢ",
+     "document": "غَمّا"
+    },
+    {
+     "surah": 3,
+     "word": 2908,
+     "release": "أَمْوَٰتاَۢۖ",
+     "document": "أَمْوَٰتَۢاۚ"
+    },
+    {
+     "surah": 3,
+     "word": 3296,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 4,
+     "word": 459,
+     "release": "ٱءَلْٰنَ",
+     "document": "ٱلَْٰٔنَ"
+    },
+    {
+     "surah": 4,
+     "word": 538,
+     "release": "ٱلنِّسَآء",
+     "document": "ٱلنِّسَااء"
+    },
+    {
+     "surah": 4,
+     "word": 605,
+     "release": "ٱلنِّسَآء",
+     "document": "ٱلنِّسَااء"
+    },
+    {
+     "surah": 4,
+     "word": 1100,
+     "release": "لَيّاَۢ",
+     "document": "لَيّا"
+    },
+    {
+     "surah": 4,
+     "word": 1323,
+     "release": "نِعٜمَّا",
+     "document": "نِعمَّا"
+    },
+    {
+     "surah": 4,
+     "word": 1329,
+     "release": "سَمِيعاَۢ",
+     "document": "سَمِيعَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 1387,
+     "release": "ضَلَٰلاَۢ",
+     "document": "ضَلَٰلَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 1434,
+     "release": "قَوْلاَۢ",
+     "document": "قَوْلَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 1506,
+     "release": "لَّأٓتَيْنَٰهُم",
+     "document": "لَّأَتَيْنَٰهُم"
+    },
+    {
+     "surah": 4,
+     "word": 1525,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 4,
+     "word": 1688,
+     "release": "لَوْلَا",
+     "document": "لَولَا"
+    },
+    {
+     "surah": 4,
+     "word": 2007,
+     "release": "مَارُدُّواْ",
+     "document": "مَا رُدُّواْ"
+    },
+    {
+     "surah": 4,
+     "word": 2603,
+     "release": "ضَلَٰلاَۢ",
+     "document": "ضَلَٰلَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 2913,
+     "release": "سَمِيعاَۢ",
+     "document": "سَمِيعَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 2978,
+     "release": "ضَلَٰلاَۢ",
+     "document": "ضَلَٰلَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 2999,
+     "release": "سَبِيلاَۢۖ",
+     "document": "سَبِيلَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 3373,
+     "release": "يَقِيناَۢۖ",
+     "document": "يَقِينَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 3457,
+     "release": "وَالنَّبِيِٕٓينَ",
+     "document": "وَٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 4,
+     "word": 3526,
+     "release": "ضَلَٰلاَۢ",
+     "document": "ضَلَٰلَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 384,
+     "release": "لَّأُكَفِّرَنَّ",
+     "document": "لأَُّكَفِّرَنَّ"
+    },
+    {
+     "surah": 5,
+     "word": 742,
+     "release": "بَسَطْتَّ",
+     "document": "بَسَطتَ"
+    },
+    {
+     "surah": 5,
+     "word": 814,
+     "release": "نَفْساَۢ",
+     "document": "نَفْسَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 2214,
+     "release": "هَدْياَۢ",
+     "document": "هَدْيَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 2571,
+     "release": "طَٰٓئِراَۢ",
+     "document": "طَٰئِٓرَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 2601,
+     "release": "ٱلْحَوَارِيِّينَ",
+     "document": "ٱلْحَوَارِيِّۧنَ"
+    },
+    {
+     "surah": 6,
+     "word": 383,
+     "release": "إِلَّا",
+     "document": "إلَّا"
+    },
+    {
+     "surah": 6,
+     "word": 463,
+     "release": "حَتَّىٰ",
+     "document": "حَتَّىٰٓ"
+    },
+    {
+     "surah": 6,
+     "word": 629,
+     "release": "أَرَٰيْتَكُمْ",
+     "document": "أَرَيْتَكُمْ"
+    },
+    {
+     "surah": 6,
+     "word": 710,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 6,
+     "word": 733,
+     "release": "أَرَٰيْتَكُمْ",
+     "document": "أَرَيْتَكُمْ"
+    },
+    {
+     "surah": 6,
+     "word": 871,
+     "release": "سُوٓءاَۢ",
+     "document": "سُوٓءَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 1398,
+     "release": "ٱِنَّ",
+     "document": "اِنَّ"
+    },
+    {
+     "surah": 6,
+     "word": 1423,
+     "release": "وَزَكَرِيَّآءَ",
+     "document": "وَزَكَرِيَّاءَٓ"
+    },
+    {
+     "surah": 6,
+     "word": 1858,
+     "release": "عَدْواَۢ",
+     "document": "عَدْوَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 1933,
+     "release": "نَبِيٓءٍ",
+     "document": "نَبِيءٍٓ"
+    },
+    {
+     "surah": 6,
+     "word": 1953,
+     "release": "وَلِتَصْغَىٰ",
+     "document": "وَلِتَصْغَى"
+    },
+    {
+     "surah": 6,
+     "word": 2254,
+     "release": "بَعْضاَۢ",
+     "document": "بَعْضَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 2451,
+     "release": "سَفَهاَۢ",
+     "document": "سَفَهَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 2988,
+     "release": "وَمَحْيَآيْ",
+     "document": "وَمَحْيَايْ"
+    },
+    {
+     "surah": 7,
+     "word": 1,
+     "release": "أَلَٓمِّٓصَٓۖ",
+     "document": "الٓمٓصٓۚ"
+    },
+    {
+     "surah": 7,
+     "word": 468,
+     "release": "يَسْتَْٔخِرُونَ",
+     "document": "يَسْتَأْخِرُونَ"
+    },
+    {
+     "surah": 7,
+     "word": 720,
+     "release": "كُلّاَۢ",
+     "document": "كُلاَّۢ"
+    },
+    {
+     "surah": 7,
+     "word": 920,
+     "release": "نُشُراَۢ",
+     "document": "نُشُرَۢا"
+    },
+    {
+     "surah": 7,
+     "word": 2041,
+     "release": "كَلِمَةُ",
+     "document": "كَلِمَتُ"
+    },
+    {
+     "surah": 7,
+     "word": 2559,
+     "release": "مُوسَىٰ",
+     "document": "مُوسَى"
+    },
+    {
+     "surah": 7,
+     "word": 3020,
+     "release": "وَنَذَرُهُمْ",
+     "document": "ونَذَرُهُمْ"
+    },
+    {
+     "surah": 7,
+     "word": 3082,
+     "release": "ٱِنْ",
+     "document": "اِنْ"
+    },
+    {
+     "surah": 7,
+     "word": 3123,
+     "release": "شِرْكࣰا",
+     "document": "شِرْكاࣰ"
+    },
+    {
+     "surah": 7,
+     "word": 3197,
+     "release": "وَلِيِّيَ",
+     "document": "وَلِِّۧيَ"
+    },
+    {
+     "surah": 8,
+     "word": 652,
+     "release": "حَيِيَ",
+     "document": "حَِۧيَ"
+    },
+    {
+     "surah": 8,
+     "word": 1033,
+     "release": "ٱءَلْٰنَ",
+     "document": "ٱلَْٰٔنَ"
+    },
+    {
+     "surah": 9,
+     "word": 207,
+     "release": "أَيٜمَّةَ",
+     "document": "أَئِمَّةَ"
+    },
+    {
+     "surah": 9,
+     "word": 377,
+     "release": "عِندَهُۥ",
+     "document": "عِندَهُۥٓ"
+    },
+    {
+     "surah": 9,
+     "word": 2009,
+     "release": "حَكِيمٌۖ",
+     "document": "حَكِيمࣱ"
+    },
+    {
+     "surah": 9,
+     "word": 2015,
+     "release": "وَتَفْرِيقاَۢ",
+     "document": "وَتَفْرِيقَۢا"
+    },
+    {
+     "surah": 9,
+     "word": 2073,
+     "release": "هٜارࣲ",
+     "document": "ها۪رࣲ"
+    },
+    {
+     "surah": 9,
+     "word": 2198,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 10,
+     "word": 1,
+     "release": "أَلَٓرَۖ",
+     "document": "الٓرۚ"
+    },
+    {
+     "surah": 10,
+     "word": 271,
+     "release": "تِلْقَآءِيْ",
+     "document": "تِلْقَآيِٕ"
+    },
+    {
+     "surah": 10,
+     "word": 520,
+     "release": "ٱِلَىٰ",
+     "document": "اِلَىٰ"
+    },
+    {
+     "surah": 10,
+     "word": 586,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 10,
+     "word": 914,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 10,
+     "word": 1027,
+     "release": "أَرَٰيْتُم",
+     "document": "أَرَيْتُم"
+    },
+    {
+     "surah": 10,
+     "word": 1735,
+     "release": "فَلَا",
+     "document": "فَلا"
+    },
+    {
+     "surah": 11,
+     "word": 1,
+     "release": "أَلَٓرَۖ",
+     "document": "الٓرۚ"
+    },
+    {
+     "surah": 11,
+     "word": 455,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 11,
+     "word": 620,
+     "release": "مَلَأࣱ",
+     "document": "مَلأࣱَ"
+    },
+    {
+     "surah": 11,
+     "word": 1051,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 11,
+     "word": 1239,
+     "release": "سيٓءَ",
+     "document": "سييٓءَ"
+    },
+    {
+     "surah": 11,
+     "word": 1306,
+     "release": "فَاسْرِ",
+     "document": "فَاسْْرِ"
+    },
+    {
+     "surah": 11,
+     "word": 1414,
+     "release": "ٱِنَّكَ",
+     "document": "اِنَّكَ"
+    },
+    {
+     "surah": 11,
+     "word": 1420,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 12,
+     "word": 1,
+     "release": "أَلَٓرَۖ",
+     "document": "الٓرۚ"
+    },
+    {
+     "surah": 12,
+     "word": 240,
+     "release": "يَٰبُشْرَٰيَ",
+     "document": "يَٰبُشْرَٰىَ"
+    },
+    {
+     "surah": 12,
+     "word": 602,
+     "release": "يَٰصَٰحِبَيِ",
+     "document": "يَٰصَىٰحِبَيِ"
+    },
+    {
+     "surah": 12,
+     "word": 643,
+     "release": "يَٰصَٰحِبَيِ",
+     "document": "يَٰصَىٰحِبَيِ"
+    },
+    {
+     "surah": 12,
+     "word": 826,
+     "release": "ٱءَلْٰنَ",
+     "document": "ٱلَْٰٔنَ"
+    },
+    {
+     "surah": 12,
+     "word": 854,
+     "release": "بِالسُّوِّ",
+     "document": "بِٱلسُّوِِّ"
+    },
+    {
+     "surah": 12,
+     "word": 1286,
+     "release": "فَرَّطْتُّمْ",
+     "document": "فَرَّطتُمْ"
+    },
+    {
+     "surah": 12,
+     "word": 1603,
+     "release": "ٱِنَّهُۥ",
+     "document": "اِنَّهُۥ"
+    },
+    {
+     "surah": 12,
+     "word": 1620,
+     "release": "وَلِيِّۦ",
+     "document": "وَلِيِۦّ"
+    },
+    {
+     "surah": 12,
+     "word": 1760,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 13,
+     "word": 1,
+     "release": "أَلَٓمِّٓرَۖ",
+     "document": "الٓمٓرۚ"
+    },
+    {
+     "surah": 13,
+     "word": 676,
+     "release": "وَصَدُّواْ",
+     "document": "وَصدُّواْ"
+    },
+    {
+     "surah": 13,
+     "word": 751,
+     "release": "بَعْدَ مَا",
+     "document": "بَعْدَمَا"
+    },
+    {
+     "surah": 13,
+     "word": 848,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 14,
+     "word": 1,
+     "release": "أَلَٓرَۖ",
+     "document": "الٓرۚ"
+    },
+    {
+     "surah": 14,
+     "word": 17,
+     "release": "ٱللَّهُ",
+     "document": "ٱلل�ه"
+    },
+    {
+     "surah": 14,
+     "word": 78,
+     "release": "بِأَييَّٰمِ",
+     "document": "بِأَيَّىٰمِ"
+    },
+    {
+     "surah": 15,
+     "word": 1,
+     "release": "أَلَٓرَۖ",
+     "document": "الٓرۚ"
+    },
+    {
+     "surah": 15,
+     "word": 44,
+     "release": "لَّوْمَا",
+     "document": "لَّوْ مَا"
+    },
+    {
+     "surah": 15,
+     "word": 448,
+     "release": "فَاسْرِ",
+     "document": "فَاسْْرِ"
+    },
+    {
+     "surah": 16,
+     "word": 1,
+     "release": "أَتَىٰ",
+     "document": "أَتَى"
+    },
+    {
+     "surah": 16,
+     "word": 774,
+     "release": "إِلَىٰ",
+     "document": "إِلَى"
+    },
+    {
+     "surah": 16,
+     "word": 1273,
+     "release": "وَإِيتَآءِيْ",
+     "document": "وَإِيتَآيِٕ"
+    },
+    {
+     "surah": 16,
+     "word": 1315,
+     "release": "دَخَلاَۢ",
+     "document": "دَخَلَۢا"
+    },
+    {
+     "surah": 16,
+     "word": 1356,
+     "release": "دَخَلاَۢ",
+     "document": "دَخَلَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 95,
+     "release": "لِيَسُُٔواْ",
+     "document": "لِيَسُسُٓٔواْ"
+    },
+    {
+     "surah": 17,
+     "word": 240,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 290,
+     "release": "وَلَلْأٓخِرَةُ",
+     "document": "وَلَلأْٓخِرَةُ"
+    },
+    {
+     "surah": 17,
+     "word": 407,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 741,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 17,
+     "word": 855,
+     "release": "قَالْ",
+     "document": "قَالَ"
+    },
+    {
+     "surah": 17,
+     "word": 856,
+     "release": "أَرَٰيْتَكَ",
+     "document": "أَرَيْتَكَ"
+    },
+    {
+     "surah": 17,
+     "word": 1104,
+     "release": "وَقُلْ",
+     "document": "وَقُل"
+    },
+    {
+     "surah": 17,
+     "word": 1323,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 1329,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 1403,
+     "release": "لَّأَمْسَكْتُمْ",
+     "document": "لَّأََمْسَكْتُمْ"
+    },
+    {
+     "surah": 17,
+     "word": 1556,
+     "release": "تَكْبِيراَۢۖ",
+     "document": "تَكْبِيرَۢا"
+    },
+    {
+     "surah": 18,
+     "word": 11,
+     "release": "عِوَجࣰاۖ",
+     "document": "عِوَجاࣰ"
+    },
+    {
+     "surah": 18,
+     "word": 336,
+     "release": "رَجْماَۢ",
+     "document": "رَجْمَۢا"
+    },
+    {
+     "surah": 18,
+     "word": 379,
+     "release": "يَّهْدِيَنِۦ",
+     "document": "يَهْدِيَنۦِ"
+    },
+    {
+     "surah": 18,
+     "word": 898,
+     "release": "هُزُؤࣰاۖ",
+     "document": "هُزࣰُٔا"
+    },
+    {
+     "surah": 18,
+     "word": 993,
+     "release": "أَرَٰيْتَ",
+     "document": "أَرَيْتَ"
+    },
+    {
+     "surah": 18,
+     "word": 1277,
+     "release": "فَاتَّبَعَ",
+     "document": "فَاسْتَّبَعَ"
+    },
+    {
+     "surah": 18,
+     "word": 1330,
+     "release": "ٱتَّبَعَ",
+     "document": "اسْتَّبَعَ"
+    },
+    {
+     "surah": 18,
+     "word": 1354,
+     "release": "ٱتَّبَعَ",
+     "document": "اسْتَّبَعَ"
+    },
+    {
+     "surah": 18,
+     "word": 1437,
+     "release": "دَكࣰّا",
+     "document": "دَكّ�اۖ"
+    },
+    {
+     "surah": 18,
+     "word": 1579,
+     "release": "أَحَداَۢۖ",
+     "document": "أَحَدَۢا"
+    },
+    {
+     "surah": 19,
+     "word": 1,
+     "release": "كَٓهَيَعَٓصَٓۖ",
+     "document": "كٓهيعٓصٓۚ"
+    },
+    {
+     "surah": 19,
+     "word": 6,
+     "release": "زَكَرِيَّآءَ",
+     "document": "زَكَرِيَّااءَ"
+    },
+    {
+     "surah": 19,
+     "word": 47,
+     "release": "يَٰزَكَرِيَّآءُ",
+     "document": "يَٰزَكَرِيَّااءُ"
+    },
+    {
+     "surah": 19,
+     "word": 48,
+     "release": "ٱِنَّا",
+     "document": "اِنَّا"
+    },
+    {
+     "surah": 19,
+     "word": 124,
+     "release": "وَبَرّاَۢ",
+     "document": "وَبَرّا"
+    },
+    {
+     "surah": 19,
+     "word": 152,
+     "release": "",
+     "document": ""
+    },
+    {
+     "surah": 19,
+     "word": 307,
+     "release": "وَبَرّاَۢ",
+     "document": "وَبَرّا"
+    },
+    {
+     "surah": 19,
+     "word": 347,
+     "release": "وَأَنَّ",
+     "document": "وأَنَّ"
+    },
+    {
+     "surah": 19,
+     "word": 573,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 19,
+     "word": 804,
+     "release": "أَفَرَٰيْتَ",
+     "document": "أَفَرَيْتَ"
+    },
+    {
+     "surah": 19,
+     "word": 961,
+     "release": "رِكْزاَۢۖ",
+     "document": "رِكْزَۢا"
+    },
+    {
+     "surah": 20,
+     "word": 1,
+     "release": "طَهَۖ",
+     "document": "طهۚ"
+    },
+    {
+     "surah": 20,
+     "word": 82,
+     "release": "طُوَىٰۖ",
+     "document": "طُوىٰ"
+    },
+    {
+     "surah": 20,
+     "word": 405,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 20,
+     "word": 656,
+     "release": "ٱسْرِ",
+     "document": "اسْْرِ"
+    },
+    {
+     "surah": 20,
+     "word": 1162,
+     "release": "جَمِيعاَۢۖ",
+     "document": "جَمِيعَۢاۖ"
+    },
+    {
+     "surah": 20,
+     "word": 1169,
+     "release": "هُدࣰى",
+     "document": "هُدىࣰ"
+    },
+    {
+     "surah": 20,
+     "word": 1232,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 20,
+     "word": 1256,
+     "release": "ءَانَآءِيْ",
+     "document": "ءَانَآيِٕ"
+    },
+    {
+     "surah": 22,
+     "word": 86,
+     "release": "ٱِلَىٰ",
+     "document": "اِلَىٰ"
+    },
+    {
+     "surah": 22,
+     "word": 1230,
+     "release": "تُفْلِحُونَۖ",
+     "document": "تُفْلِحُونَ۩"
+    },
+    {
+     "surah": 23,
+     "word": 146,
+     "release": "لِّلْأٓكِلِينَۖ",
+     "document": "لِّلأْٓكِلِينَ"
+    },
+    {
+     "surah": 23,
+     "word": 476,
+     "release": "وَأَنَّ",
+     "document": "وأَنَّ"
+    },
+    {
+     "surah": 23,
+     "word": 897,
+     "release": "فَلَا",
+     "document": "فَليل"
+    },
+    {
+     "surah": 23,
+     "word": 1019,
+     "release": "لَا",
+     "document": "لَآ"
+    },
+    {
+     "surah": 24,
+     "word": 91,
+     "release": "ٱِلَّا",
+     "document": "اِلَّا"
+    },
+    {
+     "surah": 24,
+     "word": 844,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 24,
+     "word": 871,
+     "release": "ٱِنَّ",
+     "document": "اِنَّ"
+    },
+    {
+     "surah": 24,
+     "word": 885,
+     "release": "ٱِلَىٰ",
+     "document": "اِلَىٰ"
+    },
+    {
+     "surah": 24,
+     "word": 1295,
+     "release": "أَلَا",
+     "document": "ألَا"
+    },
+    {
+     "surah": 25,
+     "word": 146,
+     "release": "قُصُوراَۢۖ",
+     "document": "قُصُورَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 212,
+     "release": "ءَٰٱنتُمْ",
+     "document": "ءَٰاَنتُمْ"
+    },
+    {
+     "surah": 25,
+     "word": 239,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 454,
+     "release": "وَقُرُوناَۢ",
+     "document": "وَقُرُونَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 509,
+     "release": "أَرَٰيْتَ",
+     "document": "أَرَيْتَ"
+    },
+    {
+     "surah": 25,
+     "word": 569,
+     "release": "نُشُراَۢ",
+     "document": "نُشُرَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 578,
+     "release": "لِّنُحْيِيَ",
+     "document": "لِّنُحِْۧيَ"
+    },
+    {
+     "surah": 25,
+     "word": 893,
+     "release": "لِزَاماَۢۖ",
+     "document": "لِزَامَۢا"
+    },
+    {
+     "surah": 26,
+     "word": 1,
+     "release": "طَسِٓمِّٓۖ",
+     "document": "طسٓمٓۚ"
+    },
+    {
+     "surah": 26,
+     "word": 327,
+     "release": "ءَٱٰمَنتُمْ",
+     "document": "ءَااٰمَنتُمْ"
+    },
+    {
+     "surah": 26,
+     "word": 339,
+     "release": "تَعْلَمُونَۖ",
+     "document": "تَعْلَمُون"
+    },
+    {
+     "surah": 26,
+     "word": 340,
+     "release": "",
+     "document": "َ"
+    },
+    {
+     "surah": 26,
+     "word": 369,
+     "release": "ٱسْرِ",
+     "document": "اسْْرِ"
+    },
+    {
+     "surah": 26,
+     "word": 1191,
+     "release": "أَفَرَٰيْتَ",
+     "document": "أَفَرَيْتَ"
+    },
+    {
+     "surah": 27,
+     "word": 1,
+     "release": "طَسِٓۖ",
+     "document": "طسٓۚ"
+    },
+    {
+     "surah": 27,
+     "word": 106,
+     "release": "حُسْناَۢ",
+     "document": "حُسْنَۢا"
+    },
+    {
+     "surah": 27,
+     "word": 260,
+     "release": "أَحَطْتُّ",
+     "document": "أَحَطتُ"
+    },
+    {
+     "surah": 27,
+     "word": 341,
+     "release": "ٱِنِّيَ",
+     "document": "اِنِّيَ"
+    },
+    {
+     "surah": 27,
+     "word": 411,
+     "release": "ءَاتَيٰنِࣉَ",
+     "document": "ءَاتَىٰنَِۦ"
+    },
+    {
+     "surah": 27,
+     "word": 483,
+     "release": "ءَٰٱشْكُرُ",
+     "document": "اشْكُرُ"
+    },
+    {
+     "surah": 27,
+     "word": 484,
+     "release": "أَمْ",
+     "document": "ءَٰأَمْ"
+    },
+    {
+     "surah": 27,
+     "word": 789,
+     "release": "نُشُراَۢ",
+     "document": "نُشُرَۢا"
+    },
+    {
+     "surah": 27,
+     "word": 850,
+     "release": "إِذَا",
+     "document": "إِِذَا"
+    },
+    {
+     "surah": 27,
+     "word": 1065,
+     "release": "ءَاتُوهُ",
+     "document": "ءَاتُوْهُ"
+    },
+    {
+     "surah": 28,
+     "word": 1,
+     "release": "طَسِٓمِّٓۖ",
+     "document": "طسٓمٓۚ"
+    },
+    {
+     "surah": 28,
+     "word": 273,
+     "release": "نَفْساَۢ",
+     "document": "نَفْسَۢا"
+    },
+    {
+     "surah": 28,
+     "word": 337,
+     "release": "يَسْقُونَ",
+     "document": "يَسْقُون"
+    },
+    {
+     "surah": 28,
+     "word": 481,
+     "release": "شَٰطِيِٕ",
+     "document": "شَٰطِيِ"
+    },
+    {
+     "surah": 28,
+     "word": 1091,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 28,
+     "word": 1110,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 29,
+     "word": 1,
+     "release": "أَلَٓمِّٓۖ",
+     "document": "الٓمٓۚ"
+    },
+    {
+     "surah": 29,
+     "word": 462,
+     "release": "سيٓءَ",
+     "document": "سييٓءَ"
+    },
+    {
+     "surah": 29,
+     "word": 772,
+     "release": "وَلَوْلَا",
+     "document": "وَلَولَا"
+    },
+    {
+     "surah": 30,
+     "word": 1,
+     "release": "أَلَٓمِّٓۖ",
+     "document": "الٓمٓۚ"
+    },
+    {
+     "surah": 30,
+     "word": 72,
+     "release": "بِلِقَآءِ",
+     "document": "بِلِقَآيِٕ"
+    },
+    {
+     "surah": 30,
+     "word": 161,
+     "release": "وَلِقَآءِ",
+     "document": "وَلِقَآيِٕ"
+    },
+    {
+     "surah": 31,
+     "word": 1,
+     "release": "أَلَٓمِّٓۖ",
+     "document": "الٓمٓۚ"
+    },
+    {
+     "surah": 31,
+     "word": 39,
+     "release": "هُزُؤًاۖ",
+     "document": "هُزؤًاۚ"
+    },
+    {
+     "surah": 32,
+     "word": 1,
+     "release": "أَلَٓمِّٓۖ",
+     "document": "الٓمٓۚ"
+    },
+    {
+     "surah": 32,
+     "word": 112,
+     "release": "إِنَّا",
+     "document": "إِِنَّا"
+    },
+    {
+     "surah": 32,
+     "word": 233,
+     "release": "نُزُلاَۢ",
+     "document": "نُزُلَۢا"
+    },
+    {
+     "surah": 33,
+     "word": 120,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 33,
+     "word": 231,
+     "release": "لَأَتَوْهَا",
+     "document": "لَأَٓتَوْهَا"
+    },
+    {
+     "surah": 33,
+     "word": 740,
+     "release": "ٱلنَّبِيِٕٓينَۖ",
+     "document": "ٱلنَّبِيِٓٔۧنَۗ"
+    },
+    {
+     "surah": 33,
+     "word": 777,
+     "release": "يَٰأَيُّهَا",
+     "document": "يَٰٓأَيُّهَا"
+    },
+    {
+     "surah": 33,
+     "word": 779,
+     "release": "ٱِنَّا",
+     "document": "اِنَّا"
+    },
+    {
+     "surah": 33,
+     "word": 834,
+     "release": "ٱِنَّا",
+     "document": "اِنَّا"
+    },
+    {
+     "surah": 33,
+     "word": 864,
+     "release": "لِلنَّبِيِّ",
+     "document": "لِلنَّبِي"
+    },
+    {
+     "surah": 33,
+     "word": 959,
+     "release": "ٱلنَّبِيِّ",
+     "document": "ٱلنَّبِي"
+    },
+    {
+     "surah": 33,
+     "word": 1208,
+     "release": "ٱلسَّبِيلَاۖ",
+     "document": "ٱلسَّبِيليل"
+    },
+    {
+     "surah": 33,
+     "word": 1287,
+     "release": "رَّحِيماَۢۖ",
+     "document": "رَّحِيمَۢا"
+    },
+    {
+     "surah": 35,
+     "word": 19,
+     "release": "ٱِنَّ",
+     "document": "اِنَّ"
+    },
+    {
+     "surah": 35,
+     "word": 294,
+     "release": "ٱِلَى",
+     "document": "اِلَى"
+    },
+    {
+     "surah": 35,
+     "word": 444,
+     "release": "ٱِنَّ",
+     "document": "اِنَّ"
+    },
+    {
+     "surah": 35,
+     "word": 625,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 35,
+     "word": 699,
+     "release": "ٱلسَّيِّئِيۖ",
+     "document": "ٱلسَّيِّيِۚ"
+    },
+    {
+     "surah": 35,
+     "word": 704,
+     "release": "ٱِلَّا",
+     "document": "اِلَّا"
+    },
+    {
+     "surah": 35,
+     "word": 775,
+     "release": "بَصِيراَۢۖ",
+     "document": "بَصِيرَۢا"
+    },
+    {
+     "surah": 36,
+     "word": 1,
+     "release": "يَسِٓۖ",
+     "document": "يسٓۚ"
+    },
+    {
+     "surah": 36,
+     "word": 52,
+     "release": "ءَٰٱنذَرْتَهُمْ",
+     "document": "ءَٰاَنذَرْتَهُمْ"
+    },
+    {
+     "surah": 36,
+     "word": 431,
+     "release": "يَخصِّمُونَۖ",
+     "document": "يَ�صِّمُونَ"
+    },
+    {
+     "surah": 36,
+     "word": 596,
+     "release": "لِّتُنذِرَ",
+     "document": "لتُنذِرَ"
+    },
+    {
+     "surah": 37,
+     "word": 454,
+     "release": "ضَرْباَۢ",
+     "document": "ضَرْبَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 1,
+     "release": "صَٓۖ",
+     "document": "صٓۚ"
+    },
+    {
+     "surah": 38,
+     "word": 349,
+     "release": "مَسْحاَۢ",
+     "document": "مَسْحَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 528,
+     "release": "مَرْحَباَۢ",
+     "document": "مَرْحَبَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 537,
+     "release": "مَرْحَباَۢ",
+     "document": "مَرْحَبَۢا"
+    },
+    {
+     "surah": 39,
+     "word": 551,
+     "release": "جَزَٰٓؤُاْ",
+     "document": "جَزَآءُ"
+    },
+    {
+     "surah": 39,
+     "word": 601,
+     "release": "أَفَرَٰيْتُم",
+     "document": "أَفَرَيْتُم"
+    },
+    {
+     "surah": 39,
+     "word": 903,
+     "release": "فَرَّطْتُّ",
+     "document": "فَرَّطتُ"
+    },
+    {
+     "surah": 39,
+     "word": 1059,
+     "release": "وَجِيٓءَ",
+     "document": "وَجِاْيٓءَ"
+    },
+    {
+     "surah": 39,
+     "word": 1060,
+     "release": "بِالنَّبِيِٕٓينَ",
+     "document": "بِٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 40,
+     "word": 1,
+     "release": "حَمِٓۖ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 41,
+     "word": 1,
+     "release": "حَمِٓۖ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 41,
+     "word": 492,
+     "release": "تَعْبُدُونَۖ۩",
+     "document": "تَعْبُدُونَ"
+    },
+    {
+     "surah": 41,
+     "word": 504,
+     "release": "يَسَْٔمُونَۖ",
+     "document": "يَسَْٔمُونَ۩"
+    },
+    {
+     "surah": 41,
+     "word": 748,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 42,
+     "word": 1,
+     "release": "حَمِٓ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 42,
+     "word": 2,
+     "release": "عَٓسِٓقَٓۖ",
+     "document": "عٓسٓقٓۚ"
+    },
+    {
+     "surah": 42,
+     "word": 204,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 42,
+     "word": 476,
+     "release": "ٱِنَّهُۥ",
+     "document": "اِنَّهُۥ"
+    },
+    {
+     "surah": 42,
+     "word": 614,
+     "release": "وَجَزَٰٓؤُا",
+     "document": "وَجَزَٰٓؤُاْ"
+    },
+    {
+     "surah": 42,
+     "word": 781,
+     "release": "ٱِنَٰثࣰا",
+     "document": "اِنَٰثࣰا"
+    },
+    {
+     "surah": 42,
+     "word": 807,
+     "release": "وَّرَآءِيْ",
+     "document": "وَرَآيِٕ"
+    },
+    {
+     "surah": 42,
+     "word": 816,
+     "release": "ٱِنَّهُۥ",
+     "document": "اِنَّهُۥ"
+    },
+    {
+     "surah": 43,
+     "word": 1,
+     "release": "حَمِٓۖ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 43,
+     "word": 469,
+     "release": "يَٰأَيُّهَ",
+     "document": "يَٰٓأَيُّهَ"
+    },
+    {
+     "surah": 43,
+     "word": 541,
+     "release": "لِّلْأٓخِرِينَۖ",
+     "document": "لِّلأْٓخِرِينَ"
+    },
+    {
+     "surah": 43,
+     "word": 552,
+     "release": "ءَٱٰلِهَتُنَا",
+     "document": "ءَاَٰلِهَتُنَا"
+    },
+    {
+     "surah": 43,
+     "word": 560,
+     "release": "جَدَلاَۢۖ",
+     "document": "جَدَلَۢاۚ"
+    },
+    {
+     "surah": 43,
+     "word": 654,
+     "release": "يَٰعِبَادِي",
+     "document": "يَٰعِبَادِۦ"
+    },
+    {
+     "surah": 44,
+     "word": 1,
+     "release": "حَمِٓۖ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 44,
+     "word": 138,
+     "release": "فَاسْرِ",
+     "document": "فَاسْْرِ"
+    },
+    {
+     "surah": 45,
+     "word": 1,
+     "release": "حَمِٓۖ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 45,
+     "word": 154,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 45,
+     "word": 194,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 45,
+     "word": 271,
+     "release": "أَفَرَٰيْتَ",
+     "document": "أَفَرَيْتَ"
+    },
+    {
+     "surah": 46,
+     "word": 1,
+     "release": "حَمِٓۖ",
+     "document": "حمٓۚ"
+    },
+    {
+     "surah": 46,
+     "word": 24,
+     "release": "أَرَٰيْتُم",
+     "document": "أَرَيْتُم"
+    },
+    {
+     "surah": 46,
+     "word": 112,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 46,
+     "word": 143,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 46,
+     "word": 591,
+     "release": "يُّحْيِيَ",
+     "document": "يُحِْۧيَ"
+    },
+    {
+     "surah": 47,
+     "word": 57,
+     "release": "مَنّاَۢ",
+     "document": "مَنّا"
+    },
+    {
+     "surah": 48,
+     "word": 160,
+     "release": "نَفْعاَۢۖ",
+     "document": "نَفْعَۢاۚ"
+    },
+    {
+     "surah": 48,
+     "word": 166,
+     "release": "خَبِيراَۢۖ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 48,
+     "word": 185,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 48,
+     "word": 560,
+     "release": "عَظِيماَۢۖ",
+     "document": "عَظِيمَۢا"
+    },
+    {
+     "surah": 49,
+     "word": 86,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 50,
+     "word": 1,
+     "release": "قَٓۖ",
+     "document": "قٓۚ"
+    },
+    {
+     "surah": 50,
+     "word": 240,
+     "release": "ٱمْتَلَأْتِ",
+     "document": "ٱمْتَلأَْتِ"
+    },
+    {
+     "surah": 51,
+     "word": 261,
+     "release": "بِأَيَيْدࣲۖ",
+     "document": "بِأَيْيْدࣲ"
+    },
+    {
+     "surah": 52,
+     "word": 81,
+     "release": "هَنِيٓٔاَۢ",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 53,
+     "word": 238,
+     "release": "أَفَرَٰيْتَ",
+     "document": "أَفَرَيْتَ"
+    },
+    {
+     "surah": 53,
+     "word": 314,
+     "release": "ٱلُّاؤْلَىٰ",
+     "document": "ٱلاؤْلَىٰ"
+    },
+    {
+     "surah": 55,
+     "word": 80,
+     "release": "ٱللُّؤْلُؤُاْ",
+     "document": "ٱللُّؤْلُؤُ"
+    },
+    {
+     "surah": 55,
+     "word": 88,
+     "release": "ٱلْمُنشَأَٰتُ",
+     "document": "ٱلْمُنشََٔاتُ"
+    },
+    {
+     "surah": 55,
+     "word": 248,
+     "release": "وَجَنَا",
+     "document": "وَجَنَى"
+    },
+    {
+     "surah": 56,
+     "word": 75,
+     "release": "ٱللُّؤْلُوِٕ",
+     "document": "ٱللُّؤْلُوِ"
+    },
+    {
+     "surah": 56,
+     "word": 201,
+     "release": "أَفَرَٰيْتُم",
+     "document": "أَفَرَيْتُم"
+    },
+    {
+     "surah": 56,
+     "word": 231,
+     "release": "أَفَرَٰيْتُم",
+     "document": "أَفَرَيْتُم"
+    },
+    {
+     "surah": 56,
+     "word": 250,
+     "release": "أَفَرَٰيْتُمُ",
+     "document": "أَفَرَيْتُمُ"
+    },
+    {
+     "surah": 56,
+     "word": 254,
+     "release": "ءَٰٱنتُمْ",
+     "document": "ءَاٰنتُمَْنتُمْ"
+    },
+    {
+     "surah": 56,
+     "word": 267,
+     "release": "أَفَرَٰيْتُمُ",
+     "document": "أَفَرَيْتُمُ"
+    },
+    {
+     "surah": 56,
+     "word": 271,
+     "release": "ءَٰٱنتُمْ",
+     "document": "ءَاٰنتُمَْنتُمْ"
+    },
+    {
+     "surah": 56,
+     "word": 286,
+     "release": "فَلَا",
+     "document": "فَليل"
+    },
+    {
+     "surah": 58,
+     "word": 295,
+     "release": "ءَٰٱشْفَقْتُمْ",
+     "document": "ءَٰاَشْفَقْتُمْ"
+    },
+    {
+     "surah": 58,
+     "word": 362,
+     "release": "وَلَا",
+     "document": "ولَا"
+    },
+    {
+     "surah": 60,
+     "word": 294,
+     "release": "ٱِذَا",
+     "document": "اِذَا"
+    },
+    {
+     "surah": 61,
+     "word": 80,
+     "release": "وَمُبَشِّراَۢ",
+     "document": "وَمُبَشِّرَۢا"
+    },
+    {
+     "surah": 61,
+     "word": 192,
+     "release": "لِّلهِ",
+     "document": "لِِّلَّهِِِ"
+    },
+    {
+     "surah": 61,
+     "word": 198,
+     "release": "لِلْحَوَارِيِّينَ",
+     "document": "لِلْحَوَارِيِّۧنَ"
+    },
+    {
+     "surah": 61,
+     "word": 200,
+     "release": "أَنصَارِيَ",
+     "document": "أَنصَارِي"
+    },
+    {
+     "surah": 62,
+     "word": 17,
+     "release": "ٱلْأُمِّيِّينَ",
+     "document": "ٱلْأُمِّيِّۧنَ"
+    },
+    {
+     "surah": 62,
+     "word": 62,
+     "release": "أَسْفَاراَۢۖ",
+     "document": "أَسْفَارَۢاۚ"
+    },
+    {
+     "surah": 62,
+     "word": 94,
+     "release": "أَبَداَۢ",
+     "document": "أَبَدَۢا"
+    },
+    {
+     "surah": 64,
+     "word": 124,
+     "release": "وَنُدْخِلْهُ",
+     "document": "ونُدْخِلْهُ"
+    },
+    {
+     "surah": 65,
+     "word": 3,
+     "release": "ٱِذَا",
+     "document": "اِذَا"
+    },
+    {
+     "surah": 65,
+     "word": 287,
+     "release": "عِلْماَۢۖ",
+     "document": "عِلْمَۢا"
+    },
+    {
+     "surah": 66,
+     "word": 29,
+     "release": "ٱِلَىٰ",
+     "document": "اِلَىٰ"
+    },
+    {
+     "surah": 67,
+     "word": 286,
+     "release": "سيَٓٔتْ",
+     "document": "سييَٓٔتْ"
+    },
+    {
+     "surah": 67,
+     "word": 297,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 67,
+     "word": 325,
+     "release": "أَرَٰيْتُمْ",
+     "document": "أَرَيْتُمْ"
+    },
+    {
+     "surah": 68,
+     "word": 1,
+     "release": "نُٓۖ",
+     "document": "نٓۚ"
+    },
+    {
+     "surah": 69,
+     "word": 127,
+     "release": "هَنِيٓٔاَۢ",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 69,
+     "word": 153,
+     "release": "مَالِيَهۖ",
+     "document": "مَالِيَهْۜ"
+    },
+    {
+     "surah": 69,
+     "word": 194,
+     "release": "فَلَا",
+     "document": "فَليل"
+    },
+    {
+     "surah": 70,
+     "word": 177,
+     "release": "فَلَا",
+     "document": "فَليل"
+    },
+    {
+     "surah": 71,
+     "word": 226,
+     "release": "تَبَاراَۢۖ",
+     "document": "تَبَارَۢا"
+    },
+    {
+     "surah": 72,
+     "word": 152,
+     "release": "وَأَن لَّوِ",
+     "document": "وَأَلَّوِ"
+    },
+    {
+     "surah": 72,
+     "word": 286,
+     "release": "عَدَداَۢۖ",
+     "document": "عَدَدَۢا"
+    },
+    {
+     "surah": 74,
+     "word": 115,
+     "release": "ءَامَنُواْ",
+     "document": "ءَامَنُوٓاْ"
+    },
+    {
+     "surah": 75,
+     "word": 163,
+     "release": "يُّحْيِيَ",
+     "document": "يُحِْۧيَ"
+    },
+    {
+     "surah": 76,
+     "word": 20,
+     "release": "سَمِيعاَۢ",
+     "document": "سَمِيعَۢا"
+    },
+    {
+     "surah": 76,
+     "word": 32,
+     "release": "سَلَٰسِلࣰا",
+     "document": "سَلَٰسِلاࣰ"
+    },
+    {
+     "surah": 76,
+     "word": 243,
+     "release": "أَلِيماَۢۖ",
+     "document": "أَلِيمَۢا"
+    },
+    {
+     "surah": 77,
+     "word": 150,
+     "release": "هَنِيٓٔاَۢ",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 78,
+     "word": 173,
+     "release": "تُرَٰباَۢۖ",
+     "document": "تُرَٰبَۢا"
+    },
+    {
+     "surah": 79,
+     "word": 51,
+     "release": "طُوَىۖ",
+     "document": "طُوىٰ"
+    },
+    {
+     "surah": 79,
+     "word": 92,
+     "release": "ءَٰٱنتُمْ",
+     "document": "ءَٰاَنتُمْ"
+    },
+    {
+     "surah": 81,
+     "word": 44,
+     "release": "فَلَا",
+     "document": "فَليل"
+    },
+    {
+     "surah": 84,
+     "word": 65,
+     "release": "فَلَا",
+     "document": "فَليَل"
+    },
+    {
+     "surah": 84,
+     "word": 87,
+     "release": "يَسْجُدُونَۖ",
+     "document": "يَسْجُدُونَ۩"
+    },
+    {
+     "surah": 85,
+     "word": 109,
+     "release": "مَّحْفُوظُۢۖ",
+     "document": "مَّحْفُوظۥ"
+    },
+    {
+     "surah": 86,
+     "word": 61,
+     "release": "رُوَيْداَۢۖ",
+     "document": "رُوَيْدَۢا"
+    },
+    {
+     "surah": 89,
+     "word": 103,
+     "release": "وَجِيٓءَ",
+     "document": "وَجِاْيٓءَ"
+    },
+    {
+     "surah": 91,
+     "word": 52,
+     "release": "فَلَا",
+     "document": "فَليل"
+    },
+    {
+     "surah": 92,
+     "word": 41,
+     "release": "لَلْأٓخِرَةَ",
+     "document": "لَلأْٓخِرَةَ"
+    },
+    {
+     "surah": 93,
+     "word": 10,
+     "release": "وَلَلْأٓخِرَةُ",
+     "document": "وَلَلأْٓخِرَةُ"
+    },
+    {
+     "surah": 96,
+     "word": 32,
+     "release": "أَرَٰيْتَ",
+     "document": "أَرَيْتَ"
+    },
+    {
+     "surah": 96,
+     "word": 38,
+     "release": "أَرَٰيْتَ",
+     "document": "أَرَيْتَ"
+    },
+    {
+     "surah": 96,
+     "word": 46,
+     "release": "أَرَٰيْتَ",
+     "document": "أَرَيْتَ"
+    },
+    {
+     "surah": 96,
+     "word": 59,
+     "release": "لَنَسْفَعاَۢ",
+     "document": "لَنَسْفَعَۢا"
+    },
+    {
+     "surah": 96,
+     "word": 72,
+     "release": "وَاقْتَرِبۖ",
+     "document": "وَٱقْتَرِب۩"
+    },
+    {
+     "surah": 106,
+     "word": 3,
+     "release": "إِيلَٰفِهِمْ",
+     "document": "إِۦلَٰفِهِمْ"
+    },
+    {
+     "surah": 107,
+     "word": 1,
+     "release": "أَرَٰيْتَ",
+     "document": "أَرَيْتَ"
+    },
+    {
+     "surah": 109,
+     "word": 13,
+     "release": "وَلَا",
+     "document": "ولَا"
+    },
+    {
+     "surah": 110,
+     "word": 19,
+     "release": "تَوَّاباَۢۖ",
+     "document": "تَوَّابَۢا"
+    }
+   ],
+   "words_with_unknown_glyph": 5,
    "unknown_glyphs": [
+    {
+     "font": "HQPB5",
+     "gid": 7,
+     "n": 1
+    },
     {
      "font": "HQPB7",
      "gid": 138,
@@ -29,14 +2359,385 @@
      "gid": 22,
      "n": 1
     }
+   ],
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 93
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 51
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 40,
+     "n": 5
+    },
+    {
+     "font": "HQPB7",
+     "gid": 95,
+     "n": 3
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 32,
+     "n": 1
+    }
    ]
   },
   "shuaba": {
    "slug": "shuaba",
    "against": "shubah",
    "words": 77432,
-   "rasm_agreement": 0.9991,
-   "exact_light_agreement": 0.859,
+   "rasm_agreement": 0.9998,
+   "exact_light_agreement": 0.9936,
+   "conventions_agreement": 0.9993,
+   "words_explained_by_convention": {
+    "waqf": 354,
+    "imalah-dot": 60,
+    "sajdah": 26,
+    "idgham": 3
+   },
+   "residual_words": 54,
+   "residual": [
+    {
+     "surah": 2,
+     "word": 1113,
+     "release": "فَٱدَّٰرَٰءْتُمْ",
+     "document": "فَٱدَّٰرَءْتُمْ"
+    },
+    {
+     "surah": 2,
+     "word": 1632,
+     "release": "وَبُشْرَىٰ",
+     "document": "وَبُشْر ىَٰ"
+    },
+    {
+     "surah": 2,
+     "word": 3204,
+     "release": "ٱلْقَتْلَىۖ",
+     "document": "ٱلْقَتْلَيۖ"
+    },
+    {
+     "surah": 2,
+     "word": 3260,
+     "release": "بَعْدَ مَا",
+     "document": "بَعْدَمَا"
+    },
+    {
+     "surah": 2,
+     "word": 5628,
+     "release": "فَنِعْمَّا",
+     "document": "فَنِعمَّا"
+    },
+    {
+     "surah": 3,
+     "word": 202,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 3,
+     "word": 3296,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 4,
+     "word": 1323,
+     "release": "نِعْمَّا",
+     "document": "نِعمَّا"
+    },
+    {
+     "surah": 4,
+     "word": 1506,
+     "release": "لَّأٓتَيْنَٰهُم",
+     "document": "لَّأَتَيْنَٰهُم"
+    },
+    {
+     "surah": 5,
+     "word": 384,
+     "release": "لَّأُكَفِّرَنَّ",
+     "document": "لأَُّكَفِّرَنَّ"
+    },
+    {
+     "surah": 5,
+     "word": 1648,
+     "release": "رِسَالَٰتِهِۦۚ",
+     "document": "رِسَالَتِٰهِۦۚ"
+    },
+    {
+     "surah": 5,
+     "word": 2534,
+     "release": "ٱلْغِيُوبِ",
+     "document": "ٱلْغِِيُوبِ"
+    },
+    {
+     "surah": 6,
+     "word": 1890,
+     "release": "أَنَّهَآ",
+     "document": "إِنَّهَآ"
+    },
+    {
+     "surah": 6,
+     "word": 2156,
+     "release": "رِسَٰلَٰتِهِۦۗ",
+     "document": "رِسَٰلَتِٰهِۦۗ"
+    },
+    {
+     "surah": 6,
+     "word": 2185,
+     "release": "يَصَّٰعَدُ",
+     "document": "يَصَّٰعددُ"
+    },
+    {
+     "surah": 7,
+     "word": 720,
+     "release": "كُلَّۢا",
+     "document": "كُلاَّۢ"
+    },
+    {
+     "surah": 7,
+     "word": 2692,
+     "release": "بَئَْسِۭ",
+     "document": "بَِٔيسِۭ"
+    },
+    {
+     "surah": 10,
+     "word": 1755,
+     "release": "لِلدِّينِ",
+     "document": "لِلد يِّنِ"
+    },
+    {
+     "surah": 11,
+     "word": 620,
+     "release": "مَلَأࣱ",
+     "document": "مَلأࣱَ"
+    },
+    {
+     "surah": 12,
+     "word": 602,
+     "release": "يَٰصَٰحِبَيِ",
+     "document": "يَٰصَىٰحِبَيِ"
+    },
+    {
+     "surah": 12,
+     "word": 643,
+     "release": "يَٰصَٰحِبَيِ",
+     "document": "يَٰصَىٰحِبَيِ"
+    },
+    {
+     "surah": 12,
+     "word": 1620,
+     "release": "وَلِيِّۦ",
+     "document": "وَلِيِۦّ"
+    },
+    {
+     "surah": 12,
+     "word": 1760,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 13,
+     "word": 751,
+     "release": "بَعْدَ مَا",
+     "document": "بَعْدَمَا"
+    },
+    {
+     "surah": 15,
+     "word": 44,
+     "release": "لَّوْمَا",
+     "document": "لَّوْ مَا"
+    },
+    {
+     "surah": 15,
+     "word": 424,
+     "release": "قَدَرْنَآ",
+     "document": "قَدَرْنَااۙ"
+    },
+    {
+     "surah": 18,
+     "word": 1400,
+     "release": "ٱءْتُونِي",
+     "document": "ٱئْتُونِي"
+    },
+    {
+     "surah": 18,
+     "word": 1415,
+     "release": "ٱءْتُونِيٓ",
+     "document": "ٱئْتُونِيٓ"
+    },
+    {
+     "surah": 20,
+     "word": 393,
+     "release": "بِهِۦٓ",
+     "document": "بِهِهٓ"
+    },
+    {
+     "surah": 20,
+     "word": 405,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 20,
+     "word": 430,
+     "release": "مِّثْلِهِۦ",
+     "document": "مِّثْلِهِه"
+    },
+    {
+     "surah": 20,
+     "word": 1119,
+     "release": "وَإِنَّكَ",
+     "document": "وإِنَّكَ"
+    },
+    {
+     "surah": 20,
+     "word": 1232,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 21,
+     "word": 922,
+     "release": "وَزَكَرِيَّآءَ",
+     "document": "وَزَكَرِيَّااءَ"
+    },
+    {
+     "surah": 22,
+     "word": 800,
+     "release": "أَخَذتُّهَا",
+     "document": "أَخَذتُّهاَ"
+    },
+    {
+     "surah": 24,
+     "word": 844,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 28,
+     "word": 481,
+     "release": "شَٰطِيِٕ",
+     "document": "شَٰطِيِ"
+    },
+    {
+     "surah": 29,
+     "word": 708,
+     "release": "ءَايَٰتُۢ",
+     "document": "ءَايََٰتُۢ"
+    },
+    {
+     "surah": 33,
+     "word": 893,
+     "release": "تُرْجِئُ",
+     "document": "تُرْ �ِ�ُ"
+    },
+    {
+     "surah": 34,
+     "word": 855,
+     "release": "ٱلتَّنَآؤُشُ",
+     "document": "ٱلتَّنَااؤُشُ"
+    },
+    {
+     "surah": 35,
+     "word": 699,
+     "release": "ٱلسَّيِّيِٕۚ",
+     "document": "ٱلسَّيِّيِۚ"
+    },
+    {
+     "surah": 36,
+     "word": 481,
+     "release": "تَعْمَلُونَ",
+     "document": "تَعْمَلُون"
+    },
+    {
+     "surah": 37,
+     "word": 125,
+     "release": "مَّسُْٔولُونَ",
+     "document": "مَّسُْٔولُون"
+    },
+    {
+     "surah": 39,
+     "word": 960,
+     "release": "بِمَفَازَٰتِهِمْ",
+     "document": "بِمَفَازدٰتِهِمْ"
+    },
+    {
+     "surah": 47,
+     "word": 76,
+     "release": "قَٰتَلُواْ",
+     "document": "قَتَٰلُواْ"
+    },
+    {
+     "surah": 50,
+     "word": 240,
+     "release": "ٱمْتَلَأْتِ",
+     "document": "ٱمْتَلأَْتِ"
+    },
+    {
+     "surah": 52,
+     "word": 81,
+     "release": "هَنِيَٓٔۢا",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 52,
+     "word": 129,
+     "release": "لُولُؤࣱ",
+     "document": "لولُؤࣱ"
+    },
+    {
+     "surah": 55,
+     "word": 88,
+     "release": "ٱلْمُنشَِٔاتُ",
+     "document": "ٱلْمُنشََٔاتُ"
+    },
+    {
+     "surah": 56,
+     "word": 75,
+     "release": "ٱللُّولُوِٕ",
+     "document": "ٱللُّولُوِ"
+    },
+    {
+     "surah": 69,
+     "word": 127,
+     "release": "هَنِيَٓٔۢا",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 76,
+     "word": 32,
+     "release": "سَلَٰسِلࣰا",
+     "document": "سَلَٰسلࣰا"
+    },
+    {
+     "surah": 77,
+     "word": 150,
+     "release": "هَنِيَٓٔۢا",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 97,
+     "word": 7,
+     "release": "أَدْرٜىٰكَ",
+     "document": "أَدْرَىٰكَ"
+    }
+   ],
    "words_with_unknown_glyph": 1,
    "unknown_glyphs": [
     {
@@ -49,15 +2750,2768 @@
      "gid": 118,
      "n": 1
     }
+   ],
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 66
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 5
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 4
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 2
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 2
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 2
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 39,
+     "n": 2
+    }
    ]
   },
   "warsh": {
    "slug": "warsh",
    "against": "warsh",
    "words": 77427,
-   "rasm_agreement": 0.9984,
-   "exact_light_agreement": 0.9123,
-   "words_with_unknown_glyph": 10,
+   "rasm_agreement": 0.9988,
+   "exact_light_agreement": 0.8477,
+   "conventions_agreement": 0.9942,
+   "words_explained_by_convention": {
+    "waqf": 4296,
+    "wasl": 2733,
+    "imalah-dot": 1817,
+    "lam-shaddah": 1525,
+    "idgham": 1467,
+    "yeh-under-dagger": 395,
+    "combined": 283,
+    "silent-alef": 50,
+    "hamzah-below": 24,
+    "dagger-alef": 2
+   },
+   "residual_words": 450,
+   "residual": [
+    {
+     "surah": 1,
+     "word": 1,
+     "release": "",
+     "document": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    },
+    {
+     "surah": 2,
+     "word": 1,
+     "release": "أَلَٓمِّٓ",
+     "document": "الٓمٓ"
+    },
+    {
+     "surah": 2,
+     "word": 138,
+     "release": "ٱلَىٰ",
+     "document": "ٱلَى"
+    },
+    {
+     "surah": 2,
+     "word": 927,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 2,
+     "word": 1103,
+     "release": "ٱلَٰنَ",
+     "document": "ٱلٰنَ"
+    },
+    {
+     "surah": 2,
+     "word": 1113,
+     "release": "فَادَّٰرْٔتُمْ",
+     "document": "فَٱدَّٰرَءْتُمْ"
+    },
+    {
+     "surah": 2,
+     "word": 1584,
+     "release": "أَبَداَۢ",
+     "document": "أَبَدَۢا"
+    },
+    {
+     "surah": 2,
+     "word": 1632,
+     "release": "وَبُشْرٜىٰ",
+     "document": "وَبُشر۪ىٰ"
+    },
+    {
+     "surah": 2,
+     "word": 2462,
+     "release": "آٓنتُمُۥٓ",
+     "document": "اٰآنتُمُۥٓ"
+    },
+    {
+     "surah": 2,
+     "word": 2697,
+     "release": "لِيَلَّا",
+     "document": "�ِ �لَّا"
+    },
+    {
+     "surah": 2,
+     "word": 3163,
+     "release": "وَالنَّبِيِٕٓينَ",
+     "document": "وَٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 2,
+     "word": 3204,
+     "release": "ٱلْقَتْلَى",
+     "document": "ٱلْقَتْلَيۖ"
+    },
+    {
+     "surah": 2,
+     "word": 3260,
+     "release": "بَعْدَ مَا",
+     "document": "بَعْدَمَا"
+    },
+    {
+     "surah": 2,
+     "word": 3418,
+     "release": "فَالَٰنَ",
+     "document": "فَٱلٰنَ"
+    },
+    {
+     "surah": 2,
+     "word": 3954,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 2,
+     "word": 3978,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 2,
+     "word": 4205,
+     "release": "مُّومِنَةٌ",
+     "document": "مُّومَِنةٌ"
+    },
+    {
+     "surah": 2,
+     "word": 4679,
+     "release": "مَتَٰعاَۢ",
+     "document": "مَتَٰعَۢا"
+    },
+    {
+     "surah": 2,
+     "word": 5409,
+     "release": "حَبَّةࣲ",
+     "document": "حَبَّةٍۗ"
+    },
+    {
+     "surah": 2,
+     "word": 5750,
+     "release": "فَانتَهٜىٰ",
+     "document": "فَٱنتَه۪يى"
+    },
+    {
+     "surah": 3,
+     "word": 1,
+     "release": "أَلَٓمِّٓ",
+     "document": "الٓمٓ"
+    },
+    {
+     "surah": 3,
+     "word": 202,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 3,
+     "word": 229,
+     "release": "ٱوْءنَبِّئُكُم",
+     "document": "ٱوءنَبِّئُكُم"
+    },
+    {
+     "surah": 3,
+     "word": 279,
+     "release": "قَآئِماَۢ",
+     "document": "قَآئِمَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 303,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 325,
+     "release": "وَالُامِّيِّينَ",
+     "document": "وَٱلُامِّيِّۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 345,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 531,
+     "release": "أَمَداَۢ",
+     "document": "أَمَدَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 684,
+     "release": "مُصَدِّقاَۢ",
+     "document": "مُصَدِّقَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 844,
+     "release": "طَٰٓئِراَۢ",
+     "document": "طَٰٓئِرَۢا"
+    },
+    {
+     "surah": 3,
+     "word": 1106,
+     "release": "هَآنتُمْ",
+     "document": "هآنتُمْ"
+    },
+    {
+     "surah": 3,
+     "word": 1143,
+     "release": "لَلذِينَ",
+     "document": "لَلَّذِينَ"
+    },
+    {
+     "surah": 3,
+     "word": 1268,
+     "release": "ٱلُامِّيِّينَ",
+     "document": "ٱلُامِّيِّۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1292,
+     "release": "قَلِيلًا",
+     "document": "قَلِيلࣰا"
+    },
+    {
+     "surah": 3,
+     "word": 1361,
+     "release": "رَبَّٰنِيِّينَ",
+     "document": "رَبَّٰنِيِّۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1374,
+     "release": "وَالنَّبِيِٕٓينَ",
+     "document": "وَٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1386,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 3,
+     "word": 1629,
+     "release": "لَلذِي",
+     "document": "لَلَّذِي"
+    },
+    {
+     "surah": 3,
+     "word": 2022,
+     "release": "هَآنتُمُۥٓ",
+     "document": "هآنتُمُۥٓ"
+    },
+    {
+     "surah": 3,
+     "word": 2098,
+     "release": "أَذِلَّةࣱ",
+     "document": "أَذِلࣰّةࣱۖ"
+    },
+    {
+     "surah": 3,
+     "word": 2541,
+     "release": "غَمّاَۢ",
+     "document": "غَمّا"
+    },
+    {
+     "surah": 3,
+     "word": 2908,
+     "release": "أَمْوَٰتاَۢ",
+     "document": "أَمْوَٰتَۢاۚ"
+    },
+    {
+     "surah": 3,
+     "word": 3296,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 3,
+     "word": 3441,
+     "release": "لِّلَابْرٜارِ",
+     "document": "لِّابْر۪ارِ"
+    },
+    {
+     "surah": 4,
+     "word": 390,
+     "release": "وَالتِي",
+     "document": "وَٱلَّٰتِي"
+    },
+    {
+     "surah": 4,
+     "word": 561,
+     "release": "ٱلتِيٓ",
+     "document": "ٱلَّٰتِيٓ"
+    },
+    {
+     "surah": 4,
+     "word": 569,
+     "release": "ٱلتِي",
+     "document": "ٱلَّٰتِي"
+    },
+    {
+     "surah": 4,
+     "word": 574,
+     "release": "ٱلتِي",
+     "document": "ٱلَّٰتِي"
+    },
+    {
+     "surah": 4,
+     "word": 774,
+     "release": "ٱن",
+     "document": "إِن"
+    },
+    {
+     "surah": 4,
+     "word": 853,
+     "release": "وَالتِي",
+     "document": "وَٱلَّٰتِي"
+    },
+    {
+     "surah": 4,
+     "word": 1100,
+     "release": "لَيّاَۢ",
+     "document": "لَيّا"
+    },
+    {
+     "surah": 4,
+     "word": 1169,
+     "release": "ٱفْتَرٜىٰٓ",
+     "document": "ٱفْتر۪ىٰٓ"
+    },
+    {
+     "surah": 4,
+     "word": 1329,
+     "release": "سَمِيعاَۢ",
+     "document": "سَمِيعَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 1365,
+     "release": "ءَامَنُواْ",
+     "document": "اٰمَنُواْ"
+    },
+    {
+     "surah": 4,
+     "word": 1506,
+     "release": "لَّأٓتَيْنَٰهُم",
+     "document": "لَّأَتَيْنَٰهُم"
+    },
+    {
+     "surah": 4,
+     "word": 1525,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 4,
+     "word": 2063,
+     "release": "مُّومِنَةࣲ",
+     "document": "مُُّومِنَةࣲۖ"
+    },
+    {
+     "surah": 4,
+     "word": 2187,
+     "release": "ٱنَّ",
+     "document": "إِنَّ"
+    },
+    {
+     "surah": 4,
+     "word": 2279,
+     "release": "خِفْتُمُۥٓ",
+     "document": "خِفتُمُۥٓ"
+    },
+    {
+     "surah": 4,
+     "word": 2451,
+     "release": "هَآنتُمْ",
+     "document": "هآنتُمْ"
+    },
+    {
+     "surah": 4,
+     "word": 2761,
+     "release": "ٱلتِي",
+     "document": "ٱلَّٰتِي"
+    },
+    {
+     "surah": 4,
+     "word": 2914,
+     "release": "سَمِيعاَۢ",
+     "document": "سَمِيعَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 3153,
+     "release": "ٱلَّا",
+     "document": "إِلَّا"
+    },
+    {
+     "surah": 4,
+     "word": 3374,
+     "release": "يَقِيناَۢ",
+     "document": "يَقِينَۢا"
+    },
+    {
+     "surah": 4,
+     "word": 3458,
+     "release": "وَالنَّبِيِٕٓينَ",
+     "document": "وَٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 4,
+     "word": 3493,
+     "release": "لِيَلَّا",
+     "document": "لِ ��"
+    },
+    {
+     "surah": 4,
+     "word": 3747,
+     "release": "عَلِيمࣱ",
+     "document": "عَلِيمُۢ"
+    },
+    {
+     "surah": 5,
+     "word": 384,
+     "release": "لَّأُكَفِّرَنَّ",
+     "document": "لأَُّكَفِّرَنَّ"
+    },
+    {
+     "surah": 5,
+     "word": 742,
+     "release": "بَسَطْتَّ",
+     "document": "بَسَطتَ"
+    },
+    {
+     "surah": 5,
+     "word": 814,
+     "release": "نَفْساَۢ",
+     "document": "نَفْسَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 1192,
+     "release": "وَلْيَحْكُمَ",
+     "document": "وَلْيَحْكمَ"
+    },
+    {
+     "surah": 5,
+     "word": 1558,
+     "release": "ٱيْدِيهِمْ",
+     "document": "أَيْدِيهِمْ"
+    },
+    {
+     "surah": 5,
+     "word": 2214,
+     "release": "هَدْياَۢ",
+     "document": "هَدْيَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 2571,
+     "release": "طَٰٓئِراَۢ",
+     "document": "طَٰٓئِرَۢا"
+    },
+    {
+     "surah": 5,
+     "word": 2601,
+     "release": "ٱلْحَوَارِيِّينَ",
+     "document": "ٱلْحَوَارِيِّۧنَ"
+    },
+    {
+     "surah": 5,
+     "word": 2804,
+     "release": "قَدِيرٌ",
+     "document": "قَدِيرُۢ"
+    },
+    {
+     "surah": 6,
+     "word": 629,
+     "release": "ٱرَٰٓيْتَكُمُۥٓ",
+     "document": "ٱرايْتَكُمُۥٓ"
+    },
+    {
+     "surah": 6,
+     "word": 710,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 6,
+     "word": 733,
+     "release": "ٱرَٰٓيْتَكُمُۥٓ",
+     "document": "ٱرايْتَكُمُۥٓ"
+    },
+    {
+     "surah": 6,
+     "word": 752,
+     "release": "فَمَنَ",
+     "document": "فَمَن"
+    },
+    {
+     "surah": 6,
+     "word": 871,
+     "release": "سُوٓءاَۢ",
+     "document": "سُوٓءَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 1202,
+     "release": "ٱيتِنَا",
+     "document": "ٱئْتِنَاۗ"
+    },
+    {
+     "surah": 6,
+     "word": 1252,
+     "release": "اٰلِهَةً",
+     "document": "ءَالِهَةًۖ"
+    },
+    {
+     "surah": 6,
+     "word": 1511,
+     "release": "مَنَ",
+     "document": "مَن"
+    },
+    {
+     "surah": 6,
+     "word": 1858,
+     "release": "عَدْواَۢ",
+     "document": "عَدْوَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 1974,
+     "release": "مُفَصَّلࣰا",
+     "document": "مُفَصَّلࣰّاۚ"
+    },
+    {
+     "surah": 6,
+     "word": 2156,
+     "release": "رِسَٰلَٰتِهِۦ",
+     "document": "رِسَٰلَتِٰهِۦۗ"
+    },
+    {
+     "surah": 6,
+     "word": 2254,
+     "release": "بَعْضاَۢ",
+     "document": "بَعْضَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 2289,
+     "release": "رَّبُّكَ",
+     "document": "رَّبُّك"
+    },
+    {
+     "surah": 6,
+     "word": 2325,
+     "release": "لَأٓتࣲ",
+     "document": "لَأَتࣲۖ"
+    },
+    {
+     "surah": 6,
+     "word": 2451,
+     "release": "سَفَهاَۢ",
+     "document": "سَفَهَۢا"
+    },
+    {
+     "surah": 6,
+     "word": 2522,
+     "release": "آٓلذَّكَرَيْنِ",
+     "document": "اٰآلذَّكَرَيْنِ"
+    },
+    {
+     "surah": 6,
+     "word": 2543,
+     "release": "آٓلذَّكَرَيْنِ",
+     "document": "اٰآلذَّكَرَيْنِ"
+    },
+    {
+     "surah": 6,
+     "word": 2988,
+     "release": "وَمَحْيٜآيْ",
+     "document": "وَمَحْي۪اايْ"
+    },
+    {
+     "surah": 6,
+     "word": 3050,
+     "release": "رَّحِيمٌ",
+     "document": "رَّحِيمُۢ"
+    },
+    {
+     "surah": 7,
+     "word": 1,
+     "release": "ٱلَٓمِّٓصَٓ",
+     "document": "الٓمٓصٓ"
+    },
+    {
+     "surah": 7,
+     "word": 297,
+     "release": "وَلِبَاسَ",
+     "document": "وَلِبَاس"
+    },
+    {
+     "surah": 7,
+     "word": 479,
+     "release": "عَلَيْكُمُۥٓ",
+     "document": "عَلَيْكمُۥٓ"
+    },
+    {
+     "surah": 7,
+     "word": 720,
+     "release": "كُلّاَۢ",
+     "document": "كُلا"
+    },
+    {
+     "surah": 7,
+     "word": 920,
+     "release": "نُشُراَۢ",
+     "document": "نُشُرَۢا"
+    },
+    {
+     "surah": 7,
+     "word": 1305,
+     "release": "إِنَّكُمْ",
+     "document": "إِِنَّكُمْ"
+    },
+    {
+     "surah": 7,
+     "word": 1591,
+     "release": "أَوَٱمِنَ",
+     "document": "أَوَ ٱمِنَ"
+    },
+    {
+     "surah": 7,
+     "word": 2179,
+     "release": "وَأَنَآ",
+     "document": "وَأَنَاا"
+    },
+    {
+     "surah": 7,
+     "word": 3197,
+     "release": "وَلِيِّيَ",
+     "document": "وَلِِّۧيَ"
+    },
+    {
+     "surah": 8,
+     "word": 430,
+     "release": "عَلَيْهِمُۥٓ",
+     "document": "عَلَيْهُِمُۥٓ"
+    },
+    {
+     "surah": 8,
+     "word": 652,
+     "release": "حَيِيَ",
+     "document": "حَِۧيَ"
+    },
+    {
+     "surah": 9,
+     "word": 178,
+     "release": "ٱلࣰّا",
+     "document": "ٱلا"
+    },
+    {
+     "surah": 9,
+     "word": 207,
+     "release": "أَيٜمَّةَ",
+     "document": "أئِمَّةَ"
+    },
+    {
+     "surah": 9,
+     "word": 883,
+     "release": "يَسْتَٰذِنُكَ",
+     "document": "يَسْتٰذِنُكَ"
+    },
+    {
+     "surah": 9,
+     "word": 2009,
+     "release": "حَكِيمٌ",
+     "document": "حَكِيمࣱ"
+    },
+    {
+     "surah": 9,
+     "word": 2015,
+     "release": "وَتَفْرِيقاَۢ",
+     "document": "وَتَفْرِيقَۢا"
+    },
+    {
+     "surah": 9,
+     "word": 2198,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 10,
+     "word": 1,
+     "release": "أَلَٓرٜ",
+     "document": "الٓر۪ۚ"
+    },
+    {
+     "surah": 10,
+     "word": 271,
+     "release": "تِلْقَآءِيْ",
+     "document": "تِلْقَآيِٕ"
+    },
+    {
+     "surah": 10,
+     "word": 586,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 10,
+     "word": 914,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 10,
+     "word": 931,
+     "release": "ءَالَٰنَ",
+     "document": "ءَآلَٰنَ"
+    },
+    {
+     "surah": 10,
+     "word": 1027,
+     "release": "ٱرَٰٓيْتُم",
+     "document": "ٱرَايْتُم"
+    },
+    {
+     "surah": 10,
+     "word": 1039,
+     "release": "آٓللَّهُ",
+     "document": "اٰآللَّهُ"
+    },
+    {
+     "surah": 10,
+     "word": 1273,
+     "release": "ٱجْرِيَ",
+     "document": "أجْرِيَ"
+    },
+    {
+     "surah": 10,
+     "word": 1544,
+     "release": "ءَالَٰنَ",
+     "document": "ءَآلَٰنَ"
+    },
+    {
+     "surah": 10,
+     "word": 1755,
+     "release": "لِلدِّينِ",
+     "document": "لِلد يِّنِ"
+    },
+    {
+     "surah": 11,
+     "word": 1,
+     "release": "أَلَٓرٜ",
+     "document": "الٓر۪ۚ"
+    },
+    {
+     "surah": 11,
+     "word": 401,
+     "release": "مَثَلًا",
+     "document": "مَثَلࣰاۚ"
+    },
+    {
+     "surah": 11,
+     "word": 455,
+     "release": "أَرَٰٓيْتُمُۥٓ",
+     "document": "أَرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 11,
+     "word": 620,
+     "release": "مَلَأࣱ",
+     "document": "مَلأࣱَ"
+    },
+    {
+     "surah": 11,
+     "word": 766,
+     "release": "تَسَْٔلَنِّۦ",
+     "document": "تَسَْٔلَنِۦّ"
+    },
+    {
+     "surah": 11,
+     "word": 1051,
+     "release": "أَرَٰٓيْتُمُۥٓ",
+     "document": "أَرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 11,
+     "word": 1239,
+     "release": "سيٓءَ",
+     "document": "سييٓءَ"
+    },
+    {
+     "surah": 11,
+     "word": 1420,
+     "release": "أَرَٰٓيْتُمُۥٓ",
+     "document": "أَرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 12,
+     "word": 1,
+     "release": "أَلَٓرٜ",
+     "document": "الٓر۪ۚ"
+    },
+    {
+     "surah": 12,
+     "word": 556,
+     "release": "نَبَّأْتُكُمَا",
+     "document": "نَبَّأتُكُمَا"
+    },
+    {
+     "surah": 12,
+     "word": 560,
+     "release": "يَّاتِيَكُمَا",
+     "document": "يَاتِيكُمَاۚ"
+    },
+    {
+     "surah": 12,
+     "word": 602,
+     "release": "يَٰصَٰحِبَيِ",
+     "document": "يَٰصَىٰحِبَيِ"
+    },
+    {
+     "surah": 12,
+     "word": 643,
+     "release": "يَٰصَٰحِبَيِ",
+     "document": "يَٰصَىٰحِبَيِ"
+    },
+    {
+     "surah": 12,
+     "word": 719,
+     "release": "ٱنَآ",
+     "document": "ٱنَاا"
+    },
+    {
+     "surah": 12,
+     "word": 800,
+     "release": "ٱلتِي",
+     "document": "ٱلَّٰتِي"
+    },
+    {
+     "surah": 12,
+     "word": 1113,
+     "release": "أَنَآ",
+     "document": "أَنَاا"
+    },
+    {
+     "surah": 12,
+     "word": 1286,
+     "release": "فَرَّطْتُّمْ",
+     "document": "فَرَّطتُمْ"
+    },
+    {
+     "surah": 12,
+     "word": 1609,
+     "release": "اٰتَيْتَنِي",
+     "document": "ءَاتَيْتَنِي"
+    },
+    {
+     "surah": 12,
+     "word": 1620,
+     "release": "وَلِيِّۦ",
+     "document": "وَلِيِۦّ"
+    },
+    {
+     "surah": 12,
+     "word": 1760,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 13,
+     "word": 1,
+     "release": "أَلَٓمِّٓرٜ",
+     "document": "الٓمٓر۪ۚ"
+    },
+    {
+     "surah": 13,
+     "word": 287,
+     "release": "وَالَاصَالِ۩",
+     "document": "وَٱلأصَالِ۩"
+    },
+    {
+     "surah": 13,
+     "word": 751,
+     "release": "بَعْدَ مَا",
+     "document": "بَعْدَمَا"
+    },
+    {
+     "surah": 13,
+     "word": 848,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 14,
+     "word": 1,
+     "release": "أَلَٓرٜ",
+     "document": "الٓر۪ۚ"
+    },
+    {
+     "surah": 14,
+     "word": 78,
+     "release": "بِأَييَّٰمِ",
+     "document": "بِأَيَّىٰمِ"
+    },
+    {
+     "surah": 15,
+     "word": 1,
+     "release": "أَلَٓرٜ",
+     "document": "الٓر۪ۚ"
+    },
+    {
+     "surah": 15,
+     "word": 44,
+     "release": "لَّوْمَا",
+     "document": "لَّوْ مَا"
+    },
+    {
+     "surah": 15,
+     "word": 174,
+     "release": "نُحْيِۦ",
+     "document": "نُحيِۦْ"
+    },
+    {
+     "surah": 16,
+     "word": 1222,
+     "release": "ٱلَى",
+     "document": "إلَى"
+    },
+    {
+     "surah": 16,
+     "word": 1273,
+     "release": "وَإِيتَآءِيْ",
+     "document": "وَإِيتَآيِٕ"
+    },
+    {
+     "surah": 16,
+     "word": 1527,
+     "release": "بِالِايمَٰنِ",
+     "document": "بِٱلْإِيمَٰنِ"
+    },
+    {
+     "surah": 17,
+     "word": 11,
+     "release": "ٱلَاقْصَا",
+     "document": "ٱلَاقْصا"
+    },
+    {
+     "surah": 17,
+     "word": 95,
+     "release": "لِيَسُُٔواْ",
+     "document": "لِيَسُسُٓٔواْ"
+    },
+    {
+     "surah": 17,
+     "word": 240,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 257,
+     "release": "يَصْلَيٰهَا",
+     "document": "يَصْل۪ىٰهَا"
+    },
+    {
+     "surah": 17,
+     "word": 290,
+     "release": "وَلَلَاخِرَةُ",
+     "document": "وَلَاخِرَةُ"
+    },
+    {
+     "surah": 17,
+     "word": 351,
+     "release": "لِلَاوَّٰبِينَ",
+     "document": "لِاوَّٰبِينَ"
+    },
+    {
+     "surah": 17,
+     "word": 407,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 741,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 17,
+     "word": 856,
+     "release": "أَرَٰٓيْتَكَ",
+     "document": "أَرايْتَكَ"
+    },
+    {
+     "surah": 17,
+     "word": 938,
+     "release": "ٱلِانسَٰنُ",
+     "document": "ٱلَانسَٰنُ"
+    },
+    {
+     "surah": 17,
+     "word": 1145,
+     "release": "وَنَٜٔا",
+     "document": "وَن۪۪ٔا"
+    },
+    {
+     "surah": 17,
+     "word": 1323,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 1329,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 17,
+     "word": 1499,
+     "release": "لِلَاذْقَانِ",
+     "document": "لِاذْقَانِ"
+    },
+    {
+     "surah": 17,
+     "word": 1510,
+     "release": "لِلَاذْقَانِ",
+     "document": "لِاذْقَانِ"
+    },
+    {
+     "surah": 17,
+     "word": 1556,
+     "release": "تَكْبِيرًا",
+     "document": "تَكْبِيرَۢا"
+    },
+    {
+     "surah": 18,
+     "word": 91,
+     "release": "ٱوَى",
+     "document": "ٱوَي"
+    },
+    {
+     "surah": 18,
+     "word": 317,
+     "release": "رَّبُّهُمُۥٓ",
+     "document": "رَّبُّهمُۥٓ"
+    },
+    {
+     "surah": 18,
+     "word": 336,
+     "release": "رَجْماَۢ",
+     "document": "رَجْمَۢا"
+    },
+    {
+     "surah": 18,
+     "word": 914,
+     "release": "قُلُوبِهِمُۥٓ",
+     "document": "قُلُوبِهُمُۥٓ"
+    },
+    {
+     "surah": 18,
+     "word": 993,
+     "release": "أَرَٰٓيْتَ",
+     "document": "أَرَايْتَ"
+    },
+    {
+     "surah": 18,
+     "word": 1187,
+     "release": "ٱمَّا",
+     "document": "أَمَّا"
+    },
+    {
+     "surah": 18,
+     "word": 1579,
+     "release": "أَحَدࣰا",
+     "document": "أَحَدَۢا"
+    },
+    {
+     "surah": 19,
+     "word": 1,
+     "release": "كَٓهٜيٜعَٓصَٓ",
+     "document": "كٓه۪ي۪عٓصٓ"
+    },
+    {
+     "surah": 19,
+     "word": 124,
+     "release": "وَبَرّاَۢ",
+     "document": "وَبَرّا"
+    },
+    {
+     "surah": 19,
+     "word": 173,
+     "release": "لِاَهَبَ",
+     "document": "لاهَبَ"
+    },
+    {
+     "surah": 19,
+     "word": 307,
+     "release": "وَبَرّاَۢ",
+     "document": "وَبَرّا"
+    },
+    {
+     "surah": 19,
+     "word": 404,
+     "release": "نَّبِيًٓٔا",
+     "document": "نَّبِيࣰٓٔا"
+    },
+    {
+     "surah": 19,
+     "word": 573,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 19,
+     "word": 681,
+     "release": "ٱلِانسَٰنُ",
+     "document": "ٱلَانسَٰنُ"
+    },
+    {
+     "surah": 19,
+     "word": 757,
+     "release": "وَكَمَ",
+     "document": "وَكمَ"
+    },
+    {
+     "surah": 19,
+     "word": 804,
+     "release": "ٱفَرَٰٓيْتَ",
+     "document": "ٱفَرَايْتَ"
+    },
+    {
+     "surah": 19,
+     "word": 948,
+     "release": "وَكَمَ",
+     "document": "وَكمَ"
+    },
+    {
+     "surah": 19,
+     "word": 961,
+     "release": "رِكْزࣰا",
+     "document": "رِكْزَۢا"
+    },
+    {
+     "surah": 20,
+     "word": 1,
+     "release": "طَهٜ",
+     "document": "طه۪"
+    },
+    {
+     "surah": 20,
+     "word": 160,
+     "release": "اٰيَةً",
+     "document": "ءَايَةً"
+    },
+    {
+     "surah": 20,
+     "word": 405,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 20,
+     "word": 1162,
+     "release": "جَمِيعاَۢ",
+     "document": "جَمِيعَۢاۖ"
+    },
+    {
+     "surah": 20,
+     "word": 1232,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 20,
+     "word": 1256,
+     "release": "اٰنَآءِيْ",
+     "document": "اٰنَآيِٕ"
+    },
+    {
+     "surah": 20,
+     "word": 1305,
+     "release": "ٱلُاولٜىٰ",
+     "document": "ٱلَاول۪ىٰ"
+    },
+    {
+     "surah": 20,
+     "word": 1335,
+     "release": "ٱهْتَدَى",
+     "document": "ٱهْتَد۪ىٰ"
+    },
+    {
+     "surah": 21,
+     "word": 108,
+     "release": "قَرْيَةࣲ",
+     "document": "قَرْيَةٍ"
+    },
+    {
+     "surah": 21,
+     "word": 387,
+     "release": "ٱلِانسَٰنُ",
+     "document": "ٱلَانسَٰنُ"
+    },
+    {
+     "surah": 21,
+     "word": 1086,
+     "release": "لِلْكِتَٰبِ",
+     "document": "لِلْكِٰتَبِۚ"
+    },
+    {
+     "surah": 22,
+     "word": 233,
+     "release": "وَلَبِيسَ",
+     "document": "ولَبِيسَ"
+    },
+    {
+     "surah": 22,
+     "word": 800,
+     "release": "أَخَذتُّهَا",
+     "document": "أَخَذتُّهاَ"
+    },
+    {
+     "surah": 22,
+     "word": 1043,
+     "release": "ان",
+     "document": "آن"
+    },
+    {
+     "surah": 22,
+     "word": 1230,
+     "release": "تُفْلِحُونَ",
+     "document": "تُفْلِحُونَ۩"
+    },
+    {
+     "surah": 23,
+     "word": 146,
+     "release": "لِّلَاكِلِينَ",
+     "document": "لِّاكِلِينَ"
+    },
+    {
+     "surah": 23,
+     "word": 735,
+     "release": "ٱنَّا",
+     "document": "إِنَّا"
+    },
+    {
+     "surah": 24,
+     "word": 844,
+     "release": "لِّأُوْلِي",
+     "document": "لِأُّوْلِي"
+    },
+    {
+     "surah": 24,
+     "word": 1133,
+     "release": "ٱلتِي",
+     "document": "ٱلَّٰتِي"
+    },
+    {
+     "surah": 24,
+     "word": 1316,
+     "release": "عَلِيمࣱ",
+     "document": "عَلِيمُۢ"
+    },
+    {
+     "surah": 25,
+     "word": 146,
+     "release": "قُصُوراَۢ",
+     "document": "قُصُورَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 155,
+     "release": "ٱذَا",
+     "document": "إِذَا"
+    },
+    {
+     "surah": 25,
+     "word": 239,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 454,
+     "release": "وَقُرُوناَۢ",
+     "document": "وَقُرُونَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 509,
+     "release": "ٱرَٰٓيْتَ",
+     "document": "أَرَايْتَ"
+    },
+    {
+     "surah": 25,
+     "word": 569,
+     "release": "نُشُراَۢ",
+     "document": "نُشُرَۢا"
+    },
+    {
+     "surah": 25,
+     "word": 578,
+     "release": "لِّنُحْيِيَ",
+     "document": "لِّنُحِْۧيَ"
+    },
+    {
+     "surah": 25,
+     "word": 893,
+     "release": "لِزَامࣰا",
+     "document": "لِزَامَۢا"
+    },
+    {
+     "surah": 26,
+     "word": 1,
+     "release": "طَسِٓمِّٓ",
+     "document": "طسٓمٓ"
+    },
+    {
+     "surah": 26,
+     "word": 19,
+     "release": "فَظَلَّتَ",
+     "document": "فَظَلَّتْ"
+    },
+    {
+     "surah": 26,
+     "word": 20,
+     "release": "ٱعْنَٰقُهُمْ",
+     "document": "أَعْنَٰقُهُمْ"
+    },
+    {
+     "surah": 26,
+     "word": 279,
+     "release": "أَئِنَّ",
+     "document": "أَئنَّ"
+    },
+    {
+     "surah": 26,
+     "word": 484,
+     "release": "أَفَرَٰٓيْتُم",
+     "document": "أَفَرَايْتُم"
+    },
+    {
+     "surah": 26,
+     "word": 556,
+     "release": "ٱتَى",
+     "document": "ٱتَي"
+    },
+    {
+     "surah": 26,
+     "word": 576,
+     "release": "يَنصُرُونَكُمُۥٓ",
+     "document": "يَنصُرُونكُمُۥٓ"
+    },
+    {
+     "surah": 26,
+     "word": 637,
+     "release": "لَهُمُۥٓ",
+     "document": "لَهمُۥٓ"
+    },
+    {
+     "surah": 26,
+     "word": 1191,
+     "release": "أَفَرَٰٓيْتَ",
+     "document": "أَفَرَايْتَ"
+    },
+    {
+     "surah": 26,
+     "word": 1241,
+     "release": "ٱلَاقْرَبِينَ",
+     "document": "ٱلْأَقْرَبِينَ"
+    },
+    {
+     "surah": 27,
+     "word": 1,
+     "release": "طَسِٓ",
+     "document": "طسٓۚ"
+    },
+    {
+     "surah": 27,
+     "word": 95,
+     "release": "تَخَفِ",
+     "document": "تَخَفْ"
+    },
+    {
+     "surah": 27,
+     "word": 96,
+     "release": "ٱنِّي",
+     "document": "إِنِّي"
+    },
+    {
+     "surah": 27,
+     "word": 106,
+     "release": "حُسْناَۢ",
+     "document": "حُسْنَۢا"
+    },
+    {
+     "surah": 27,
+     "word": 260,
+     "release": "أَحَطْتُّ",
+     "document": "أَحَطتُ"
+    },
+    {
+     "surah": 27,
+     "word": 411,
+     "release": "ءَاتٜيٰنِࣉَ",
+     "document": "ءَات۪ىٰنَِۦ"
+    },
+    {
+     "surah": 27,
+     "word": 636,
+     "release": "مَكْرِهِمُۥٓ",
+     "document": "مَكْرِهُمُۥٓ"
+    },
+    {
+     "surah": 27,
+     "word": 789,
+     "release": "نُشُراَۢ",
+     "document": "نُشُرَۢا"
+    },
+    {
+     "surah": 27,
+     "word": 1065,
+     "release": "اٰتُوهُ",
+     "document": "ءَاتُوهُ"
+    },
+    {
+     "surah": 28,
+     "word": 1,
+     "release": "طَسِٓمِّٓ",
+     "document": "طسٓمٓ"
+    },
+    {
+     "surah": 28,
+     "word": 273,
+     "release": "نَفْساَۢ",
+     "document": "نَفْسَۢا"
+    },
+    {
+     "surah": 28,
+     "word": 481,
+     "release": "شَٰطِيِٕ",
+     "document": "شَٰطِيِ"
+    },
+    {
+     "surah": 28,
+     "word": 663,
+     "release": "أَئِمَّةࣰ",
+     "document": "أئِمَّةࣰ"
+    },
+    {
+     "surah": 28,
+     "word": 1091,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 28,
+     "word": 1110,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 28,
+     "word": 1403,
+     "release": "ٱنزِلَتِ",
+     "document": "ٱنزِلَتْ"
+    },
+    {
+     "surah": 28,
+     "word": 1404,
+     "release": "ٱلَيْكَ",
+     "document": "إِلَيْكَۖ"
+    },
+    {
+     "surah": 29,
+     "word": 1,
+     "release": "أَلَٓمِّٓ",
+     "document": "الٓمٓ"
+    },
+    {
+     "surah": 29,
+     "word": 462,
+     "release": "سيٓءَ",
+     "document": "سييٓءَ"
+    },
+    {
+     "surah": 29,
+     "word": 708,
+     "release": "ءَايَٰتُۢ",
+     "document": "ءَايََٰتُۢ"
+    },
+    {
+     "surah": 29,
+     "word": 727,
+     "release": "قُلِ",
+     "document": "قُلَ"
+    },
+    {
+     "surah": 30,
+     "word": 1,
+     "release": "أَلَٓمِّٓ",
+     "document": "الٓمٓ"
+    },
+    {
+     "surah": 30,
+     "word": 72,
+     "release": "بِلِقَآءِ",
+     "document": "بِلِقَآيِٕ"
+    },
+    {
+     "surah": 30,
+     "word": 161,
+     "release": "وَلِقَآءِ",
+     "document": "وَلِقَآيِٕ"
+    },
+    {
+     "surah": 31,
+     "word": 1,
+     "release": "أَلَٓمِّٓ",
+     "document": "الٓمٓ"
+    },
+    {
+     "surah": 31,
+     "word": 546,
+     "release": "خَبِيرٌ",
+     "document": "خَبِيرُۢ"
+    },
+    {
+     "surah": 32,
+     "word": 1,
+     "release": "ٱلَٓمِّٓ",
+     "document": "الٓمٓ"
+    },
+    {
+     "surah": 33,
+     "word": 43,
+     "release": "ٱلٜيْ",
+     "document": "ٱلَّٰٓلي"
+    },
+    {
+     "surah": 33,
+     "word": 120,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 33,
+     "word": 740,
+     "release": "ٱلنَّبِيِٕٓينَ",
+     "document": "ٱلنَّبِيِٓٔۧنَۗ"
+    },
+    {
+     "surah": 33,
+     "word": 838,
+     "release": "ٱلتِيٓ",
+     "document": "ٱلَّٰتِيٓ"
+    },
+    {
+     "surah": 33,
+     "word": 856,
+     "release": "ٱلتِي",
+     "document": "ٱلَّٰتِي"
+    },
+    {
+     "surah": 33,
+     "word": 1287,
+     "release": "رَّحِيمًا",
+     "document": "رَّحِيمَۢا"
+    },
+    {
+     "surah": 34,
+     "word": 767,
+     "release": "نَكِيرِۦ",
+     "document": "نَكِيرِ"
+    },
+    {
+     "surah": 34,
+     "word": 883,
+     "release": "مُّرِيبٍ",
+     "document": "مُّرِيبِۢ"
+    },
+    {
+     "surah": 35,
+     "word": 625,
+     "release": "ٱرَٰٓيْتُمْ",
+     "document": "ٱرَايْتُمْ"
+    },
+    {
+     "surah": 35,
+     "word": 699,
+     "release": "ٱلسَّيِّيِٕ",
+     "document": "ٱلسَّيِّيِۚ"
+    },
+    {
+     "surah": 35,
+     "word": 775,
+     "release": "بَصِيرࣰا",
+     "document": "بَصِيرَۢا"
+    },
+    {
+     "surah": 36,
+     "word": 1,
+     "release": "يَسِٓ",
+     "document": "يسٓ"
+    },
+    {
+     "surah": 36,
+     "word": 144,
+     "release": "أَئِن",
+     "document": "أَئن"
+    },
+    {
+     "surah": 36,
+     "word": 195,
+     "release": "ٱنِّيَ",
+     "document": "ٱنِّىَ"
+    },
+    {
+     "surah": 36,
+     "word": 247,
+     "release": "كَمَ",
+     "document": "كمَ"
+    },
+    {
+     "surah": 37,
+     "word": 407,
+     "release": "ٱلَاخَرِينَ",
+     "document": "ٱلَاخِرِينَ"
+    },
+    {
+     "surah": 37,
+     "word": 454,
+     "release": "ضَرْباَۢ",
+     "document": "ضَرْبَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 1,
+     "release": "صَٓ",
+     "document": "صٓۚ"
+    },
+    {
+     "surah": 38,
+     "word": 349,
+     "release": "مَسْحاَۢ",
+     "document": "مَسْحَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 528,
+     "release": "مَرْحَباَۢ",
+     "document": "مَرْحَبَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 529,
+     "release": "بِهِمُۥٓ",
+     "document": "بِهِمْۚ"
+    },
+    {
+     "surah": 38,
+     "word": 537,
+     "release": "مَرْحَباَۢ",
+     "document": "مَرْحَبَۢا"
+    },
+    {
+     "surah": 38,
+     "word": 582,
+     "release": "مِنِ",
+     "document": "مِنَ"
+    },
+    {
+     "surah": 38,
+     "word": 733,
+     "release": "حِينࣲ",
+     "document": "حِينِۢ"
+    },
+    {
+     "surah": 39,
+     "word": 236,
+     "release": "ٱنِّيَ",
+     "document": "إِنِّيَ"
+    },
+    {
+     "surah": 39,
+     "word": 250,
+     "release": "ٱنِّيَ",
+     "document": "إِنِّيَ"
+    },
+    {
+     "surah": 39,
+     "word": 551,
+     "release": "جَزَٰٓؤُاْ",
+     "document": "جَزَٰٓؤاْ"
+    },
+    {
+     "surah": 39,
+     "word": 601,
+     "release": "ٱفَرَٰٓيْتُم",
+     "document": "ٱفَرَايْتُم"
+    },
+    {
+     "surah": 39,
+     "word": 675,
+     "release": "قَضٜىٰ",
+     "document": "قَضَ۪ىٰ"
+    },
+    {
+     "surah": 39,
+     "word": 903,
+     "release": "فَرَّطْتُّ",
+     "document": "فَرَّطتُ"
+    },
+    {
+     "surah": 39,
+     "word": 1059,
+     "release": "وَجِيٓءَ",
+     "document": "وَجِاْيٓءَ"
+    },
+    {
+     "surah": 39,
+     "word": 1060,
+     "release": "بِالنَّبِيِٕٓينَ",
+     "document": "بِٱلنَّبِيِٓٔۧنَ"
+    },
+    {
+     "surah": 40,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 40,
+     "word": 44,
+     "release": "أُمَّةِۢ",
+     "document": "أُمَّةِة"
+    },
+    {
+     "surah": 40,
+     "word": 1086,
+     "release": "نَعِدُهُمُۥٓ",
+     "document": "نَعِدُ هُمُۥٓ"
+    },
+    {
+     "surah": 41,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 41,
+     "word": 107,
+     "release": "وَلِلَارْضِ",
+     "document": "وَلِارْضِ"
+    },
+    {
+     "surah": 41,
+     "word": 492,
+     "release": "تَعْبُدُونَ۩",
+     "document": "تَعْبُدُونَ"
+    },
+    {
+     "surah": 41,
+     "word": 504,
+     "release": "يَسَْٔمُونَ",
+     "document": "يَسَْٔمُونَ۩"
+    },
+    {
+     "surah": 41,
+     "word": 748,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 41,
+     "word": 794,
+     "release": "مُّحِيطٌ",
+     "document": "مُّحِيطُۢ"
+    },
+    {
+     "surah": 42,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 42,
+     "word": 2,
+     "release": "عَٓسِٓقَٓ",
+     "document": "عٓسٓقٓ"
+    },
+    {
+     "surah": 42,
+     "word": 204,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 42,
+     "word": 333,
+     "release": "ٱلدُّنْيٜا",
+     "document": "ٱلدُّنْيا۪"
+    },
+    {
+     "surah": 42,
+     "word": 512,
+     "release": "مُّصِيبَةِۢ",
+     "document": "مُّصِيبَةِة"
+    },
+    {
+     "surah": 42,
+     "word": 807,
+     "release": "وَّرَآءِيْ",
+     "document": "وَرَآيِٕ"
+    },
+    {
+     "surah": 42,
+     "word": 860,
+     "release": "ٱلُامُورُ",
+     "document": "ٱلَامُورُ"
+    },
+    {
+     "surah": 43,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 43,
+     "word": 158,
+     "release": "ٱَشْهِدُواْ",
+     "document": "ٱءشْهِدُواْ"
+    },
+    {
+     "surah": 43,
+     "word": 462,
+     "release": "مِنُ",
+     "document": "مِنَ"
+    },
+    {
+     "surah": 43,
+     "word": 541,
+     "release": "لِّلَاخِرِينَ",
+     "document": "لِّاخِرِينَ"
+    },
+    {
+     "surah": 43,
+     "word": 560,
+     "release": "جَدَلاَ",
+     "document": "جَدَلاَۢۚ"
+    },
+    {
+     "surah": 43,
+     "word": 754,
+     "release": "فَأَنَآ",
+     "document": "فَأَنَاا"
+    },
+    {
+     "surah": 44,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 44,
+     "word": 86,
+     "release": "قَلِيلًا",
+     "document": "قَلِيلࣰاۚ"
+    },
+    {
+     "surah": 44,
+     "word": 207,
+     "release": "ٱلُاولٜىٰ",
+     "document": "ٱلَاول۪ىٰ"
+    },
+    {
+     "surah": 44,
+     "word": 328,
+     "release": "ٱلُاولٜىٰ",
+     "document": "ٱلَاول۪ىٰۖ"
+    },
+    {
+     "surah": 44,
+     "word": 329,
+     "release": "وَوَقٜيٰهُمْ",
+     "document": "وَوَقىٰ۪هُمْ"
+    },
+    {
+     "surah": 45,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 45,
+     "word": 20,
+     "release": "اٰيَٰتࣱ",
+     "document": "ءَايَٰتࣱ"
+    },
+    {
+     "surah": 45,
+     "word": 154,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 45,
+     "word": 194,
+     "release": "بَغْياَۢ",
+     "document": "بَغْيَۢا"
+    },
+    {
+     "surah": 45,
+     "word": 271,
+     "release": "أَفَرَٰٓيْتَ",
+     "document": "أَفَرَايْتَ"
+    },
+    {
+     "surah": 46,
+     "word": 1,
+     "release": "حٜمِٓ",
+     "document": "ح۪مٓ"
+    },
+    {
+     "surah": 46,
+     "word": 24,
+     "release": "ٱرَٰٓيْتُم",
+     "document": "ٱرَايْتُم"
+    },
+    {
+     "surah": 46,
+     "word": 112,
+     "release": "شَهِيداَۢ",
+     "document": "شَهِيدَۢا"
+    },
+    {
+     "surah": 46,
+     "word": 143,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 46,
+     "word": 591,
+     "release": "يُّحْيِيَ",
+     "document": "يُحِْۧيَ"
+    },
+    {
+     "surah": 47,
+     "word": 57,
+     "release": "مَنّاَۢ",
+     "document": "مَنّا"
+    },
+    {
+     "surah": 47,
+     "word": 76,
+     "release": "قَٰتَلُواْ",
+     "document": "قَتَٰلُواْ"
+    },
+    {
+     "surah": 47,
+     "word": 175,
+     "release": "لَهُمُۥٓ",
+     "document": "لَهُمْ"
+    },
+    {
+     "surah": 47,
+     "word": 500,
+     "release": "يُوتِكُمُۥٓ",
+     "document": "يُوتِكمُۥٓ"
+    },
+    {
+     "surah": 47,
+     "word": 539,
+     "release": "أَمْثَٰلَكُمُۥٓ",
+     "document": "أَمْثَٰلَكُم"
+    },
+    {
+     "surah": 48,
+     "word": 160,
+     "release": "نَفْعاَۢ",
+     "document": "نَفْعَۢاۚ"
+    },
+    {
+     "surah": 48,
+     "word": 166,
+     "release": "خَبِيراَۢ",
+     "document": "خَبِيرَۢا"
+    },
+    {
+     "surah": 48,
+     "word": 185,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 48,
+     "word": 560,
+     "release": "عَظِيمࣰا",
+     "document": "عَظِيمَۢا"
+    },
+    {
+     "surah": 49,
+     "word": 86,
+     "release": "قَوْماَۢ",
+     "document": "قَوْمَۢا"
+    },
+    {
+     "surah": 50,
+     "word": 1,
+     "release": "قَٓ",
+     "document": "قٓۚ"
+    },
+    {
+     "surah": 50,
+     "word": 240,
+     "release": "ٱمْتَلَأْتِ",
+     "document": "ٱمْتَلأَْتِ"
+    },
+    {
+     "surah": 51,
+     "word": 261,
+     "release": "بِأَيَيْدࣲ",
+     "document": "بِأَيْيْدࣲ"
+    },
+    {
+     "surah": 52,
+     "word": 81,
+     "release": "هَنِيٓٔاَۢ",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 53,
+     "word": 75,
+     "release": "أَفَرَٰٓيْتُمُ",
+     "document": "أَفَرَايْتُمُ"
+    },
+    {
+     "surah": 53,
+     "word": 238,
+     "release": "أَفَرَٰٓيْتَ",
+     "document": "أَفَرَايْتَ"
+    },
+    {
+     "surah": 53,
+     "word": 314,
+     "release": "ٱلُّاولٜىٰ",
+     "document": "ٱلاول۪ىٰ"
+    },
+    {
+     "surah": 53,
+     "word": 360,
+     "release": "وَاعْبُدُواْ",
+     "document": "وَٱعْبُدُواْ۩"
+    },
+    {
+     "surah": 54,
+     "word": 342,
+     "release": "مُّقْتَدِرٍ",
+     "document": "مُّقْتَدِرِۢ"
+    },
+    {
+     "surah": 55,
+     "word": 30,
+     "release": "لِلَانَامِ",
+     "document": "لِانَامِ"
+    },
+    {
+     "surah": 55,
+     "word": 80,
+     "release": "ٱللُّؤْلُؤُاْ",
+     "document": "ٱللُّؤْلُؤُ"
+    },
+    {
+     "surah": 55,
+     "word": 88,
+     "release": "ٱلْمُنشَأَٰتُ",
+     "document": "ٱلْمُنشََٔاتُ"
+    },
+    {
+     "surah": 56,
+     "word": 75,
+     "release": "ٱللُّؤْلُوِٕ",
+     "document": "ٱللُّؤْلُوِ"
+    },
+    {
+     "surah": 56,
+     "word": 201,
+     "release": "أَفَرَٰٓيْتُم",
+     "document": "أَفَرَايْتُم"
+    },
+    {
+     "surah": 56,
+     "word": 228,
+     "release": "ٱلُاولٜىٰ",
+     "document": "ٱلَاول۪ىٰ"
+    },
+    {
+     "surah": 56,
+     "word": 231,
+     "release": "أَفَرَٰٓيْتُم",
+     "document": "أَفَرَايْتُم"
+    },
+    {
+     "surah": 56,
+     "word": 250,
+     "release": "أَفَرَٰٓيْتُمُ",
+     "document": "أَفَرَايْتُمُ"
+    },
+    {
+     "surah": 56,
+     "word": 267,
+     "release": "أَفَرَٰٓيْتُمُ",
+     "document": "أَفَرَايْتُمُ"
+    },
+    {
+     "surah": 57,
+     "word": 73,
+     "release": "ٱلُامُورُ",
+     "document": "ٱلَامُورُ"
+    },
+    {
+     "surah": 57,
+     "word": 514,
+     "release": "عَلَيْهِمُۥٓ",
+     "document": "عَلَيْهُِمُۥٓ"
+    },
+    {
+     "surah": 57,
+     "word": 526,
+     "release": "مِنْهُمُۥٓ",
+     "document": "مِنْهُُمُۥٓ"
+    },
+    {
+     "surah": 57,
+     "word": 552,
+     "release": "لِّيَلَّا",
+     "document": "لِّيللَّا"
+    },
+    {
+     "surah": 58,
+     "word": 30,
+     "release": "ٱلٜيْ",
+     "document": "ٱلَّٰٓلي"
+    },
+    {
+     "surah": 58,
+     "word": 295,
+     "release": "آٓشْفَقْتُمُۥٓ",
+     "document": "اٰآشْفَقْتُمُۥٓ"
+    },
+    {
+     "surah": 59,
+     "word": 60,
+     "release": "ٱلدُّنْيٜا",
+     "document": "ٱلدُّنْياۖ"
+    },
+    {
+     "surah": 61,
+     "word": 80,
+     "release": "وَمُبَشِّراَۢ",
+     "document": "وَمُبَشِّرَۢا"
+    },
+    {
+     "surah": 61,
+     "word": 198,
+     "release": "لِلْحَوَارِيِّينَ",
+     "document": "لِلْحَوَارِيِّۧنَ"
+    },
+    {
+     "surah": 62,
+     "word": 17,
+     "release": "ٱلُامِّيِّينَ",
+     "document": "ٱلُامِّيِّۧنَ"
+    },
+    {
+     "surah": 62,
+     "word": 62,
+     "release": "أَسْفَاراَۢ",
+     "document": "أَسْفَارَۢاۚ"
+    },
+    {
+     "surah": 62,
+     "word": 94,
+     "release": "أَبَداَۢ",
+     "document": "أَبَدَۢا"
+    },
+    {
+     "surah": 65,
+     "word": 93,
+     "release": "وَالٜيْ",
+     "document": "وَٱلَّٰٓلي"
+    },
+    {
+     "surah": 65,
+     "word": 104,
+     "release": "وَالٜيْ",
+     "document": "وَٱلَّٰٓلي"
+    },
+    {
+     "surah": 65,
+     "word": 287,
+     "release": "عِلْمࣰا",
+     "document": "عِلْمَۢا"
+    },
+    {
+     "surah": 67,
+     "word": 286,
+     "release": "سيَٓٔتْ",
+     "document": "سييَٓٔتْ"
+    },
+    {
+     "surah": 67,
+     "word": 297,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 67,
+     "word": 325,
+     "release": "ٱرَٰٓيْتُمُۥٓ",
+     "document": "ٱرَايْتُمُۥٓ"
+    },
+    {
+     "surah": 67,
+     "word": 333,
+     "release": "مَّعِينࣲ",
+     "document": "مَّعِينِۢ"
+    },
+    {
+     "surah": 68,
+     "word": 1,
+     "release": "نُّٓ",
+     "document": "نٓۚ"
+    },
+    {
+     "surah": 69,
+     "word": 127,
+     "release": "هَنِيٓٔاَۢ",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 71,
+     "word": 226,
+     "release": "تَبَارࣰا",
+     "document": "تَبَارَۢا"
+    },
+    {
+     "surah": 72,
+     "word": 152,
+     "release": "وَأَن لَّوِ",
+     "document": "وَأَلَّوِ"
+    },
+    {
+     "surah": 72,
+     "word": 286,
+     "release": "عَدَدࣰا",
+     "document": "عَدَدَۢا"
+    },
+    {
+     "surah": 73,
+     "word": 199,
+     "release": "رَّحِيمࣱ",
+     "document": "رَّحِيمُۢ"
+    },
+    {
+     "surah": 74,
+     "word": 246,
+     "release": "تَذْكُرُونَ",
+     "document": "تَذكُرُونَ"
+    },
+    {
+     "surah": 75,
+     "word": 163,
+     "release": "يُّحْيِيَ",
+     "document": "يُحِْۧيَ"
+    },
+    {
+     "surah": 76,
+     "word": 20,
+     "release": "سَمِيعاَۢ",
+     "document": "سَمِيعَۢا"
+    },
+    {
+     "surah": 76,
+     "word": 32,
+     "release": "سَلَٰسِلࣰا",
+     "document": "سَلَٰسلࣰا"
+    },
+    {
+     "surah": 76,
+     "word": 243,
+     "release": "ٱلِيمࣰا",
+     "document": "ٱلِيمَۢا"
+    },
+    {
+     "surah": 77,
+     "word": 150,
+     "release": "هَنِيٓٔاَۢ",
+     "document": "هَنِيَۢٓٔا"
+    },
+    {
+     "surah": 78,
+     "word": 173,
+     "release": "تُرَٰبࣰا",
+     "document": "تُرَٰبَۢا"
+    },
+    {
+     "surah": 79,
+     "word": 97,
+     "release": "بَنَيٰهَا",
+     "document": "بَن۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 100,
+     "release": "فَسَوَّيٰهَا",
+     "document": "فَسَوّ۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 104,
+     "release": "ضُحَيٰهَا",
+     "document": "ضُح۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 108,
+     "release": "دَحَيٰهَآ",
+     "document": "دَح۪ىٰهَآ"
+    },
+    {
+     "surah": 79,
+     "word": 112,
+     "release": "وَمَرْعَيٰهَا",
+     "document": "وَمَرْع۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 114,
+     "release": "أَرْسَيٰهَا",
+     "document": "أَرْس۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 158,
+     "release": "مُرْسَيٰهَا",
+     "document": "مُرْس۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 165,
+     "release": "مُنتَهَيٰهَآ",
+     "document": "مُنتَه۪ىٰهَآ"
+    },
+    {
+     "surah": 79,
+     "word": 170,
+     "release": "يَّخْشَيٰهَا",
+     "document": "يَخْش۪ىٰهَا"
+    },
+    {
+     "surah": 79,
+     "word": 179,
+     "release": "ضُحَيٰهَا",
+     "document": "ضُح۪ىٰهَا"
+    },
+    {
+     "surah": 80,
+     "word": 5,
+     "release": "ٱلَاعْمٜىٰ",
+     "document": "ٱلَاعْم�ىٰ"
+    },
+    {
+     "surah": 80,
+     "word": 9,
+     "release": "يَزَّكّٜىٰٓ",
+     "document": "يَزَّكّ�ىٰٓ"
+    },
+    {
+     "surah": 80,
+     "word": 19,
+     "release": "تَصَّدّٜىٰ",
+     "document": "تَصَّدّ�ىٰ"
+    },
+    {
+     "surah": 80,
+     "word": 23,
+     "release": "يَزَّكّٜىٰ",
+     "document": "يَزَّكّ�ىٰ"
+    },
+    {
+     "surah": 80,
+     "word": 27,
+     "release": "يَسْعٜىٰ",
+     "document": "يَسْع�ىٰ"
+    },
+    {
+     "surah": 80,
+     "word": 29,
+     "release": "يَخْشٜىٰ",
+     "document": "يَخْش�ىٰ"
+    },
+    {
+     "surah": 84,
+     "word": 107,
+     "release": "مَمْنُونࣲ",
+     "document": "مَمْنُونِۢ"
+    },
+    {
+     "surah": 85,
+     "word": 109,
+     "release": "مَّحْفُوظࣱ",
+     "document": "مَّحْفُوظُۢ"
+    },
+    {
+     "surah": 86,
+     "word": 61,
+     "release": "رُوَيْدࣰا",
+     "document": "رُوَيْدَۢا"
+    },
+    {
+     "surah": 87,
+     "word": 39,
+     "release": "ٱلَاشْقَي",
+     "document": "ٱلَاشْقَى"
+    },
+    {
+     "surah": 88,
+     "word": 10,
+     "release": "تَصْلَىٰ",
+     "document": "تَصْل۪ىٰ"
+    },
+    {
+     "surah": 89,
+     "word": 103,
+     "release": "وَجِيٓءَ",
+     "document": "وَجِاْيٓءَ"
+    },
+    {
+     "surah": 90,
+     "word": 82,
+     "release": "مُّوصَدَةࣱ",
+     "document": "مُّوصَدَةُۢ"
+    },
+    {
+     "surah": 91,
+     "word": 2,
+     "release": "وَضُحَيٰهَا",
+     "document": "وَضُح۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 5,
+     "release": "تَلَيٰهَا",
+     "document": "تَل۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 8,
+     "release": "جَلَّيٰهَا",
+     "document": "جَلّ۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 11,
+     "release": "يَغْشَيٰهَا",
+     "document": "يَغْش۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 14,
+     "release": "بَنَيٰهَا",
+     "document": "بَن۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 17,
+     "release": "طَحَيٰهَا",
+     "document": "طَح۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 20,
+     "release": "سَوَّيٰهَا",
+     "document": "سَوّ۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 23,
+     "release": "وَتَقْوَيٰهَا",
+     "document": "وَتَقْو۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 24,
+     "release": "قَدَ",
+     "document": "قَد"
+    },
+    {
+     "surah": 91,
+     "word": 27,
+     "release": "زَكَّيٰهَا",
+     "document": "زَكّ۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 31,
+     "release": "دَسَّيٰهَا",
+     "document": "دَسّ۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 34,
+     "release": "بِطَغْوَيٰهَآ",
+     "document": "بِطَغْو۪ىٰهَآ"
+    },
+    {
+     "surah": 91,
+     "word": 37,
+     "release": "أَشْقَيٰهَا",
+     "document": "أَشْق۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 44,
+     "release": "وَسُقْيَاهَا",
+     "document": "وَسُقْي۪اهَا"
+    },
+    {
+     "surah": 91,
+     "word": 51,
+     "release": "فَسَوَّيٰهَا",
+     "document": "فَسَوّ۪ىٰهَا"
+    },
+    {
+     "surah": 91,
+     "word": 54,
+     "release": "عُقْبَٰهَا",
+     "document": "عُقْبٰ۪هَا"
+    },
+    {
+     "surah": 92,
+     "word": 41,
+     "release": "لَلَاخِرَةَ",
+     "document": "لَاخِرَةَ"
+    },
+    {
+     "surah": 92,
+     "word": 47,
+     "release": "يَصْلَيٰهَآ",
+     "document": "يَصْل۪ىٰهَآ"
+    },
+    {
+     "surah": 92,
+     "word": 49,
+     "release": "ٱلَاشْقَي",
+     "document": "ٱلَاشْقَى"
+    },
+    {
+     "surah": 92,
+     "word": 54,
+     "release": "ٱلَاتْقَي",
+     "document": "ٱلَاتْقَى"
+    },
+    {
+     "surah": 93,
+     "word": 10,
+     "release": "وَلَلَاخِرَةُ",
+     "document": "وَلَاخِرَةُ"
+    },
+    {
+     "surah": 93,
+     "word": 24,
+     "release": "ضَآلࣰّا",
+     "document": "ضَآلا"
+    },
+    {
+     "surah": 93,
+     "word": 40,
+     "release": "فَحَدِّثَ",
+     "document": "فَحَدِّثْ"
+    },
+    {
+     "surah": 94,
+     "word": 1,
+     "release": "ٱلَمْ",
+     "document": "أَلَمْ"
+    },
+    {
+     "surah": 94,
+     "word": 27,
+     "release": "فَارْغَبْ",
+     "document": "فَٱرْغَب"
+    },
+    {
+     "surah": 96,
+     "word": 32,
+     "release": "أَرَٰٓيْتَ",
+     "document": "أَرَايْتَ"
+    },
+    {
+     "surah": 96,
+     "word": 38,
+     "release": "أَرَٰٓيْتَ",
+     "document": "أَرَايْتَ"
+    },
+    {
+     "surah": 96,
+     "word": 46,
+     "release": "أَرَٰٓيْتَ",
+     "document": "أَرَايْتَ"
+    },
+    {
+     "surah": 96,
+     "word": 59,
+     "release": "لَنَسْفَعاَۢ",
+     "document": "لَنَسْفَعَۢا"
+    },
+    {
+     "surah": 96,
+     "word": 72,
+     "release": "وَاقْتَرِبِ۩",
+     "document": "وَٱقْتَرِب۩"
+    },
+    {
+     "surah": 97,
+     "word": 1,
+     "release": "ٱنَّآ",
+     "document": "إِنَّآ"
+    },
+    {
+     "surah": 98,
+     "word": 94,
+     "release": "رَبَّهُۥٓ",
+     "document": "رَبَّهُۥ"
+    },
+    {
+     "surah": 100,
+     "word": 40,
+     "release": "لَّخَبِيرٌ",
+     "document": "لَّخَبِيرُۢ"
+    },
+    {
+     "surah": 101,
+     "word": 36,
+     "release": "حَامِيَةٌ",
+     "document": "حَامِيَةُۢ"
+    },
+    {
+     "surah": 102,
+     "word": 1,
+     "release": "ٱلْهٜيٰكُمُ",
+     "document": "أَلْه۪ىٰكُمُ"
+    },
+    {
+     "surah": 104,
+     "word": 32,
+     "release": "عَمَدࣲ",
+     "document": "عََمدࣲ"
+    },
+    {
+     "surah": 104,
+     "word": 33,
+     "release": "مُّمَدَّدَةٍ",
+     "document": "مُّمَدَّدَةِۢ"
+    },
+    {
+     "surah": 105,
+     "word": 1,
+     "release": "ٱلَمْ",
+     "document": "أَلَمْ"
+    },
+    {
+     "surah": 105,
+     "word": 23,
+     "release": "مَّاكُولࣲ",
+     "document": "مَّاكُولِۢ"
+    },
+    {
+     "surah": 106,
+     "word": 3,
+     "release": "ٱيلَٰفِهِمْ",
+     "document": "ٱۦلَٰفِهِمْ"
+    },
+    {
+     "surah": 106,
+     "word": 17,
+     "release": "خَوْفٍ",
+     "document": "خَوْفِۢ"
+    },
+    {
+     "surah": 107,
+     "word": 1,
+     "release": "ٱرَٰٓيْتَ",
+     "document": "أَرَايْتَ"
+    },
+    {
+     "surah": 110,
+     "word": 19,
+     "release": "تَوَّابࣰا",
+     "document": "تَوَّابَۢا"
+    },
+    {
+     "surah": 111,
+     "word": 23,
+     "release": "مَّسَدࣲ",
+     "document": "مَّسَدِۢ"
+    },
+    {
+     "surah": 112,
+     "word": 15,
+     "release": "ٱحَدࣱ",
+     "document": "ٱحَدُۢ"
+    }
+   ],
+   "words_with_unknown_glyph": 9,
    "unknown_glyphs": [
     {
      "font": "HQPB5~1",
@@ -70,11 +5524,6 @@
      "n": 2
     },
     {
-     "font": "HQPB7",
-     "gid": 96,
-     "n": 2
-    },
-    {
      "font": "Hamd2",
      "gid": 130,
      "n": 1
@@ -82,6 +5531,48 @@
     {
      "font": "Hamd2",
      "gid": 107,
+     "n": 1
+    }
+   ],
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 115
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 46
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 20
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 17
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 4
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 1
+    },
+    {
+     "font": "HQPB7",
+     "gid": 111,
      "n": 1
     }
    ]
@@ -92,7 +5583,7 @@
    "slug": "qunbol",
    "surahs": 114,
    "ayahs": 6222,
-   "words": 77570,
+   "words": 77595,
    "words_with_unknown_glyph": 1,
    "unknown_glyphs": [
     {
@@ -101,7 +5592,44 @@
      "n": 1
     }
    ],
-   "printed_number_slips": 7
+   "printed_number_slips": 7,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 65
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 11
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 40,
+     "n": 4
+    },
+    {
+     "font": "HQPB7",
+     "gid": 95,
+     "n": 3
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "Hamd2",
+     "gid": 70,
+     "n": 1
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 1
+    }
+   ]
   },
   "hesham": {
    "slug": "hesham",
@@ -110,149 +5638,569 @@
    "words": 77627,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 64
+   "printed_number_slips": 64,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 294
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 40,
+     "n": 83
+    },
+    {
+     "font": "HQPB7",
+     "gid": 3,
+     "n": 51
+    },
+    {
+     "font": "HQPB7",
+     "gid": 7,
+     "n": 9
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 72,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 2
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 45,
+     "n": 1
+    }
+   ]
   },
   "khalaf": {
    "slug": "khalaf",
    "surahs": 114,
    "ayahs": 6236,
-   "words": 77656,
+   "words": 77630,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 0
+   "printed_number_slips": 0,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 177
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 80
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 14
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 11
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 4
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 178,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 70,
+     "n": 1
+    }
+   ]
   },
   "khallad": {
    "slug": "khallad",
    "surahs": 114,
    "ayahs": 6236,
-   "words": 77641,
+   "words": 77630,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 0
+   "printed_number_slips": 0,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 64
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 34,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 51,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "Hamd2",
+     "gid": 174,
+     "n": 1
+    }
+   ]
   },
   "alhareth": {
    "slug": "alhareth",
    "surahs": 114,
    "ayahs": 6236,
-   "words": 77644,
+   "words": 77631,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 0
+   "printed_number_slips": 0,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 231
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 39,
+     "n": 58
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 8
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 6
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 5
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 3
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "HQPB7",
+     "gid": 111,
+     "n": 1
+    },
+    {
+     "font": "HQPB5",
+     "gid": 166,
+     "n": 1
+    }
+   ]
   },
   "wardan": {
    "slug": "wardan",
    "surahs": 114,
    "ayahs": 6214,
-   "words": 77609,
+   "words": 77629,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 28
+   "printed_number_slips": 28,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "Hamdy2",
+     "gid": 167,
+     "n": 15
+    },
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 11
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 7
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 5
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 40,
+     "n": 5
+    },
+    {
+     "font": "HQPB7",
+     "gid": 95,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 39,
+     "n": 2
+    },
+    {
+     "font": "Hamdy4",
+     "gid": 92,
+     "n": 2
+    },
+    {
+     "font": "Hamdy2",
+     "gid": 168,
+     "n": 1
+    },
+    {
+     "font": "Hamdy5",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "Hamd2",
+     "gid": 194,
+     "n": 1
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "HQPB2",
+     "gid": 192,
+     "n": 1
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 1
+    }
+   ]
   },
   "jammaz": {
    "slug": "jammaz",
    "surahs": 114,
    "ayahs": 6214,
-   "words": 77609,
+   "words": 77629,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 28
+   "printed_number_slips": 28,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "Hamdy2",
+     "gid": 167,
+     "n": 15
+    },
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 10
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 7
+    },
+    {
+     "font": "HQPB1",
+     "gid": 3,
+     "n": 5
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 40,
+     "n": 5
+    },
+    {
+     "font": "HQPB7",
+     "gid": 95,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 39,
+     "n": 2
+    },
+    {
+     "font": "Hamdy4",
+     "gid": 92,
+     "n": 2
+    },
+    {
+     "font": "Hamdy2",
+     "gid": 168,
+     "n": 1
+    },
+    {
+     "font": "Hamdy5",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "Hamd2",
+     "gid": 194,
+     "n": 1
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "HQPB2",
+     "gid": 192,
+     "n": 1
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 1
+    }
+   ]
   },
   "ruwis": {
    "slug": "ruwis",
    "surahs": 114,
    "ayahs": 6204,
-   "words": 77514,
+   "words": 77517,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 9
+   "printed_number_slips": 9,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 111
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 39,
+     "n": 57
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 23
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 4
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 32,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 191,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 192,
+     "n": 1
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 40,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 34,
+     "n": 1
+    },
+    {
+     "font": "Hamdy4",
+     "gid": 98,
+     "n": 1
+    }
+   ]
   },
   "rawh": {
    "slug": "rawh",
    "surahs": 114,
    "ayahs": 6206,
-   "words": 77553,
+   "words": 77554,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 7
+   "printed_number_slips": 7,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 24
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 32,
+     "n": 1
+    },
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 191,
+     "n": 1
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 192,
+     "n": 1
+    }
+   ]
   },
   "eshaq": {
    "slug": "eshaq",
    "surahs": 114,
    "ayahs": 6236,
-   "words": 77632,
+   "words": 77630,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 0
+   "printed_number_slips": 0,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 49
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 6
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 5
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 4
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 2
+    }
+   ]
   },
   "edris": {
    "slug": "edris",
    "surahs": 114,
    "ayahs": 6236,
-   "words": 77632,
+   "words": 77630,
    "words_with_unknown_glyph": 0,
    "unknown_glyphs": [],
-   "printed_number_slips": 0
+   "printed_number_slips": 0,
+   "glyphs_read_as_nothing": [
+    {
+     "font": "HQPB2",
+     "gid": 164,
+     "n": 49
+    },
+    {
+     "font": "HQPB5",
+     "gid": 3,
+     "n": 6
+    },
+    {
+     "font": "HQPB4",
+     "gid": 3,
+     "n": 5
+    },
+    {
+     "font": "HQPB2",
+     "gid": 3,
+     "n": 4
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 3,
+     "n": 3
+    },
+    {
+     "font": "MSH-Quraan1",
+     "gid": 55,
+     "n": 2
+    }
+   ]
   }
  },
- "contested": [
-  {
-   "font": "MSH-Quraan1",
-   "gid": 55,
-   "kind": "mark",
-   "types": 26,
-   "share": 0.385,
-   "readings": [
-    [
-     "",
-     10
-    ],
-    [
-     "ٔ",
-     6
-    ],
-    [
-     "ٕ",
-     5
-    ],
-    [
-     "ٰ",
-     3
-    ]
-   ]
-  },
-  {
-   "font": "MSH-Quraan1",
-   "gid": 47,
-   "kind": "base",
-   "types": 14,
-   "share": 0.5,
-   "readings": [
-    [
-     "ي",
-     7
-    ],
-    [
-     "",
-     7
-    ]
-   ]
-  },
-  {
-   "font": "HQPB7",
-   "gid": 89,
-   "kind": "base",
-   "types": 9,
-   "share": 0.556,
-   "readings": [
-    [
-     "",
-     5
-    ],
-    [
-     "ي",
-     4
-    ]
-   ]
-  }
- ]
+ "contested": []
 }

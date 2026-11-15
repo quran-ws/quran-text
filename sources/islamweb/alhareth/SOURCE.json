@@ -4,7 +4,7 @@
   "file": "quran.pdf",
   "bytes": 10895140,
   "sha256": "41247e45b79f15a6de5c29335a84617a5f1ee272073b854eeeb642b21d8701ac",
-  "fetched": "2026-11-08",
+  "fetched": "2026-11-15",
   "pdf": {
     "format": "PDF 1.6",
     "title": "<4D6963726F736F667420576F7264202D20C7E1DED1C2E420C7E1DFD1EDE32020C8D1E6C7EDC920C3C8ED20C7E1CDC7D1CB20DAE420C7E1DFD3C7C6ED312D382D323030372E646F63>",
@@ -16,7 +16,7 @@
   },
   "extractor": {
     "tool": "pipeline/tools/hqpb_extract.py",
-    "version": 16,
+    "version": 17,
     "pymupdf": "2.1"
   },
   "pages": 604

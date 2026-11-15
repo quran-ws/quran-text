@@ -680,15 +680,39 @@ other by two āyāt (6,204 and 6,206). None of this is corrected.
 ### 15. The KFGQPC 2026 hand and the 2005 documents disagree on marks
 
 Compared word for word on the three riwāyāt both carry, the documents and the
-2026 KFGQPC releases agree on the rasm almost everywhere and disagree
-systematically on three kinds of mark: the KFGQPC Qālūn and Warsh releases
-write ۖ on every āyah-final word and the documents write nothing there; those
-two releases omit the shaddah of the lām shamsiyyah after ٱل and the documents
-print it; and the documents place the open tanwīn on the letter while the
-releases place it after the silent alef or alef maqṣūrah. The decoded text
-keeps the documents' marks. The exact-agreement figure in
-`sources/islamweb/decoder/calibration.json` is low for this reason, and the
-rasm-agreement figure is the one that measures the decoding.
+2026 KFGQPC releases agree on the rasm almost everywhere and differ
+systematically in notation. Each difference was checked in the glyphs — the
+sign is drawn, or it is not — and is declared, with the number of words it
+accounts for, in `sources/islamweb/decoder/calibration.json` (`conventions`):
+
+- **Waqf signs.** The documents print the Ḥafṣ set (ۖ ۗ ۚ ۛ ۘ, and the «لا» sign
+  U+06D9, which no release prints) where their source placed them. The Warsh
+  release prints none; the Qālūn release prints one sign, ۖ, for every pause
+  and at every āyah end; the Shuʿbah release places a few hundred of them
+  differently.
+- **The waṣl alef.** The documents draw the sign on every ٱ. The Warsh and
+  Qālūn releases write a plain alef after a prefix (بِاللَّهِ) and add the vowel
+  the word begins with (ٱَذْكُرُواْ).
+- **The lām of ٱلَّذِي, ٱلَّتِي, ٱلَّيْل.** The documents print its shaddah and
+  fatḥah; the Warsh and Qālūn releases leave it bare.
+- **Idghām.** The Warsh and Qālūn releases write the sukūn of the nūn and a
+  shaddah on the next word's first letter (مَنْ يَّقُولُ); the documents write
+  neither.
+- **Smaller ones**: the line over a sajdah's words (U+06E4 in the releases, a
+  drawn line in the documents); the ring over an alef that falls in connected
+  reading; ى or ي under a dagger alef; U+065C or U+06EA for the dot under a
+  letter; a hamzah with kasrah above or below the stroke; an alef written in
+  full or as a dagger.
+
+The decoded text keeps what the documents print. The exact-agreement figure is
+low for the Qālūn and Warsh files for this reason and high for the Shuʿbah
+file, whose release shares the documents' notation; the figure under the
+declared conventions is the one that measures the decoding, and every word
+outside it is listed in the calibration record by sūrah and word. What is
+left there is of four kinds: marks on a lām-alef ligature set on the wrong one
+of its two letters, a handful of glyphs still misread, the Maghribī spelling
+of a tanwīn of iqlāb and of the small yāʾ of ٱلنَّبِيِّۧنَ, and the typists'
+own slips (a dropped vowel, a space inside a word).
 
 ### 16. Colours are an annotation of the riwāyah's uṣūl, not a diff
 
@@ -739,15 +763,25 @@ small wāw, read as U+064F U+06E5 after the Warsh release's spelling; and the
 Ruways file marks his imālah of كَٰفِرِينَ with a red dot under the kāf, read as
 U+06EA after the Dūrī release.
 
-Sixteen signs are entered as emitting nothing. Two are understood but have no
+Every glyph the table reads as nothing is listed per file, with how often it
+is drawn, in `calibration.json` (`glyphs_read_as_nothing`), because nothing
+else reports a sign left out of the text: the first table read the waqf signs
+of every document, the red imālah dot of the Khallād file (670 words) and the
+small yāʾ of إِبْرَٰهِۧمَ as nothing, and every check passed. Apart from the
+fonts' space glyph and the kashida, what is on that list now is this.
+
+Seventeen signs are entered as emitting nothing. Two are understood but have no
 codepoint: the **ishmām sign** (and its outline twins) that the Hishām and Abū
 al-Ḥārith files set over قِيلَ, غِيضَ, سِيءَ and the like, and the dot the
 Ruways file sets over the qāf of قِيلَ at 75:27 (p. 578) — no KFGQPC release
 prints one, Unicode has none, and the word is coloured, so the colour layer
-carries the reading. Two are ornaments: an eight-pointed star between words
+carries the reading. The same dot, in the bold sign font, stands on the stroke
+after the qāf of قِيلَ in the Abū al-Ḥārith and Ruways files and over the alef
+of ءَانتُمْ in the Hishām file, where a second small sign is printed on the
+same spot; both are left unread with it. Two are ornaments: an eight-pointed star between words
 (Abū al-Ḥārith, p. 553) and strokes drawn over وَلَأَدۡرَىٰكُم (Qunbul's file,
 p. 210). The rest could not be read from the crops: signs after the final
-letter of وَلِتَصۡغَىٰ (Ibn Jammāz, p. 142), يَٰبُنَيِّ ×3 (Abū al-Ḥārith, p. 412),
+letter of وَلِتَصۡغَىٰ (Ibn Jammāz, p. 142),
 نَّقۡضِىَ (Rawḥ, p. 320), عِظَٰمࣰا (Khallād, p. 583), طَآئِفَةࣱ (Rawḥ and Khallād, p. 197),
 ٱللَّهُ (Hishām, p. 450) and ٱلۡمُخۡلَصِينَ (Hishām, pp. 447, 452); signs before نِعۡمَةࣰ (Rawḥ, p. 413) and
 مَلَكُ (Khalaf, p. 222); a sign over the dhāl of وَأَذِّن (Khallād, p. 335); and a

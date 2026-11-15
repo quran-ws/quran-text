@@ -592,10 +592,12 @@ class TestPublishedFiles(unittest.TestCase):
 
     def test_numbering_tiles_the_master(self):
         self.assertEqual(check_numbering(self.all_docs), [])
-        # 77,434 numbers from the seven KFGQPC muṣḥafs, plus the eight words only
-        # tier-2 riwāyāt read (e.g. Abū Jaʿfar's أَمِنَ, Ḥamzah's تُصْلِحُواْ).
+        # 77,434 numbers from the seven KFGQPC muṣḥafs, plus the six words only
+        # tier-2 files carry (e.g. Abū Jaʿfar's أَمِنَ, Ibn ʿĀmir's ءَابَآؤُنَا).  There were
+        # eight while two marks of the Abū Jaʿfar files were read as letters and
+        # counted as words of their own (a «ى» after مُوسَىٰ, a «ر» after هَٰرُونَ).
         self.assertEqual({d["numbering"]["total"] for d in self.docs.values()},
-                         {77442})
+                         {77440})
 
     def test_positions_are_well_formed(self):
         self.assertEqual(check_positions(self.docs), [])
@@ -607,19 +609,19 @@ class TestPublishedFiles(unittest.TestCase):
                 for k, d in self.docs.items()
                 for j in d["numbering"]["written_joined"]}
         self.assertEqual(seen, {
-            ("hafs", (73958, 73959)), ("shubah", (73958, 73959)),
-            ("bazzi", (73958, 73959)),
-            ("duri", (74234, 74235)), ("susi", (74234, 74235))})
+            ("hafs", (73956, 73957)), ("shubah", (73956, 73957)),
+            ("bazzi", (73956, 73957)),
+            ("duri", (74232, 74233)), ("susi", (74232, 74233))})
 
-    def test_missing_is_the_tier1_three_plus_the_tier2_eight(self):
+    def test_missing_is_the_tier1_three_plus_the_tier2_six(self):
         # Among the seven KFGQPC muṣḥafs the gaps are Bazzī's مِن (9:101) and
-        # Warsh's أَوۡ and هُوَ; the eight numbers every tier-1 file lacks are words
-        # only tier-2 riwāyāt read, and they are the same eight in each.
+        # Warsh's أَوۡ and هُوَ; the six numbers every tier-1 file lacks are words
+        # only tier-2 files carry, and they are the same six in each.
         missing = {k: d["numbering"]["missing"] for k, d in self.docs.items()}
-        tier2_only = [4319, 20821, 28039, 33540, 40887, 44296, 57494, 69063]
+        tier2_only = [4319, 20821, 28039, 33540, 57492, 69061]
         self.assertEqual(missing["hafs"], sorted(tier2_only + [25687]))          # Bazzī's مِن
-        self.assertEqual(missing["warsh"], sorted(tier2_only + [25687, 60529, 69728]))  # + أَوۡ, هُوَ
-        self.assertEqual(missing["bazzi"], sorted(tier2_only + [60529]))
+        self.assertEqual(missing["warsh"], sorted(tier2_only + [25687, 60527, 69726]))  # + أَوۡ, هُوَ
+        self.assertEqual(missing["bazzi"], sorted(tier2_only + [60527]))
 
     def test_ayah_slices_are_correct_in_all_seven(self):
         for k, d in self.docs.items():
@@ -771,8 +773,8 @@ class TestPublishedFiles(unittest.TestCase):
         if not path.exists():
             self.skipTest("word index not built")
         index = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual([w["number"] for w in index["words"]], list(range(1, 77443)))
-        law = index["words"][73958]
+        self.assertEqual([w["number"] for w in index["words"]], list(range(1, 77441)))
+        law = index["words"][73956]
         # The text is the release's own codepoints, which order a shaddah and
         # its vowel the other way round from NFC: compare the way the file
         # tells a consumer to compare.
@@ -780,7 +782,7 @@ class TestPublishedFiles(unittest.TestCase):
         nfc = lambda t: unicodedata.normalize("NFC", t)
         self.assertEqual(nfc(law["rasm_uthmani"]), nfc("لَّوِ"))  # not Ḥafṣ's joined form
         self.assertEqual(nfc(law["forms"]["hafs"]), nfc("وَأَلَّوِ"))
-        self.assertEqual(law["hafs"], index["words"][73957]["hafs"])
+        self.assertEqual(law["hafs"], index["words"][73955]["hafs"])
         self.assertIsNone(index["words"][25686]["hafs"])   # Ḥafṣ lacks مِن
         self.assertEqual(index["words"][25686]["missing"],
                          ["hafs", "shubah", "warsh", "qalun", "duri", "susi"] + TIER2)
@@ -1035,6 +1037,52 @@ class TestHqpbDecoding(unittest.TestCase):
         self.assertIsNone(hqpb.resolve_yeh("كِتَٰبٍ", lex))                # no yāʾ, nothing to say
         self.assertIsNone(hqpb.resolve_yeh("رَمَى", lex))                  # a rasm the texts never spell
         self.assertNotIn(hqpb.yeh_lexicon(["هُدًى", "هُدَيَّ"]).get("هدى"), ("ى", "ي"))  # two spellings: left out
+
+    def signs(self):
+        """The table with a waqf sign, the waṣl sign and a composite mark added."""
+        t = self.table()
+        t.mark[("HQPB4", 22)] = "ۚ"
+        t.mark[("HQPB5", 7)] = hqpb.WASL
+        t.spread[("HQPB5", 52)] = ["ِ", "َ"]
+        t.base[("HQPB2", 60)] = "ي"
+        return t
+
+    def test_a_waqf_sign_is_the_words_not_the_letters(self):
+        # the ligature rule is keyed on the letter's own marks: a ۚ set on the same
+        # letter must not hide it, and is written after the letter's marks
+        glyphs = [(("HQPB3", 7), False), (("HQPB4", 10), True), (("HQPB4", 22), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "لِلهِۚ")
+        glyphs = [(("HQPB2", 3), False), (("HQPB4", 41), True), (("HQPB4", 22), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "نٰۚ")
+
+    def test_a_waqf_sign_closes_its_word_wherever_it_is_set(self):
+        t = self.signs()
+        # over the middle letter: at the end of the word
+        glyphs = [(("HQPB1", 1), False), (("HQPB2", 2), False), (("HQPB4", 22), True), (("HQPB2", 3), False)]
+        self.assertEqual(hqpb.decode_word(glyphs, t).text, "بسمۚ")
+        # over the first letter: it closes the word before
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 22), True), (("HQPB2", 2), False)]
+        d = hqpb.decode_word(glyphs, t)
+        self.assertEqual((d.text, d.lead), ("بس", "ۚ"))
+
+    def test_the_wasl_sign_and_its_alef_are_one_letter(self):
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 10), True), (("HQPB1", 51), False), (("HQPB5", 7), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "بِٱ")
+
+    def test_a_composite_mark_gives_each_letter_of_a_ligature_its_own_signs(self):
+        glyphs = [(("HQPB2", 50), False), (("HQPB5", 52), True, 5)]
+        d = hqpb.decode_word(glyphs, self.signs())
+        self.assertEqual(d.text, "لِاَ")
+        self.assertEqual(d.unknown, [])
+
+    def test_a_yeh_under_a_dagger_alef_is_written_as_alef_maqsurah(self):
+        glyphs = [(("HQPB2", 60), False), (("HQPB4", 41), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "ىٰ")
+
+    def test_the_yeh_lexicon_tells_words_of_one_rasm_apart_by_their_vowels(self):
+        lex = hqpb.yeh_lexicon(["إِلَىٰ", "إِلَى", "إِلَيَّ"])
+        self.assertEqual(hqpb.resolve_yeh("إِلَي", lex), "إِلَى")     # the rasm is spelled two ways; the word is not
+        self.assertIsNone(hqpb.resolve_yeh("إِلَيَّ", lex))
 
     def test_alef_madda_stays_decomposed_as_the_releases_write_it(self):
         glyphs = [(("HQPB1", 51), False), (("HQPB4", 42), True)]

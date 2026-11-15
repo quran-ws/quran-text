@@ -2,6 +2,7 @@
 """Extract the glyph stream of an islamweb HQPB muṣḥaf PDF.
 
     .venv/bin/python pipeline/tools/hqpb_extract.py <slug> [<slug> ...]
+    .venv/bin/python pipeline/tools/hqpb_extract.py --boxes      # where each design sits, into the registry
 
 Reads ``sources/islamweb/<slug>/quran.pdf`` and writes, beside it,
 ``glyphs.json.gz`` (the glyph stream the build decodes) and ``SOURCE.json``
@@ -40,9 +41,12 @@ Stream tokens: ``w`` word, ``m`` āyah medallion (``n`` = the printed number),
 ``b`` the basmalah ligature, ``h`` ۞, ``s`` a sūrah header (its text is not
 kept: the name and āyah count printed there are not scripture).  Each glyph is
 ``[font index, glyph id, colour index, 1 if a mark else 0]``; a mark carries a
-fifth number, 0–9, its position within its letter's width counted from the
-right, so that a mark on a ligature glyph (لا, لله) can be given to the letter
-it sits over.
+fifth number, 0–9, the position of its ink within its letter's width counted
+from the right, so that a mark on a ligature glyph (لا, لله) can be given to
+the letter it sits over.  The ink is measured on the glyph's outline in the
+embedded font: a mark has no advance and is drawn from its letter's origin, so
+its origin says nothing — the fonts carry each sign several times over, at the
+offsets the letters of different widths need.
 
 **Font versions.**  The same font name does not always mean the same glyph: the
 files were set with two or three releases of each HQPB font, and in a few
@@ -77,7 +81,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ISLAMWEB = ROOT / "sources" / "islamweb"
 URL = "https://dl2.islamweb.net/Audio_Path/quran_list/{slug}/quran.pdf"
 
-EXTRACTOR_VERSION = 16
+EXTRACTOR_VERSION = 17
 VARIANTS = ISLAMWEB / "decoder" / "glyph-variants.json"
 SCALE = 1.5
 LINE_TOL = 8
@@ -89,7 +93,11 @@ BODY = re.compile(r"HQPB\d|MSH-Quraan1|Hamd2|Hamdy\d")
 #: the Isḥāq file at 19 (p. 566) and a word of the Khalaf file at 18 (p. 483),
 #: squeezed to fit the page.  A cut at 20 silently lost both.
 MIN_BODY_SIZE = 18
-MARK_FONT = re.compile(r"HQPB[45]")
+#: The mark fonts.  HQPB7 is one of them: every glyph any file draws from it has
+#: no advance, and its ids repeat HQPB5's signs (22 and 23 are the dagger alef
+#: of HQPB5 22 and 23, 82–95 the vowel strokes).  Read as a letter font it gave
+#: the table a dagger alef that "was" ى and a fatḥah that "was" ر.
+MARK_FONT = re.compile(r"HQPB[457]")
 #: the sign fonts, whose glyphs the typists overprint to make them bold
 SIGN_FONT = re.compile(r"MSH-Quraan1|Hamd2|Hamdy\d")
 
@@ -196,6 +204,7 @@ class PageFonts:
         self.doc, self.slug, self.variants = doc, slug, variants
         self._fonts: dict[int, object] = {}
         self._names: dict[tuple[int, str, int], str] = {}
+        self._ink: dict[tuple[int, str, int], tuple[float, float] | None] = {}
 
     def _font(self, xref: int):
         if xref not in self._fonts:
@@ -206,6 +215,34 @@ class PageFonts:
             except Exception:
                 self._fonts[xref] = None
         return self._fonts[xref]
+
+    def ink_of(self, page, span_font: str, gid: int) -> tuple[float, float] | None:
+        """The horizontal extent of the glyph's outline, in ems from its origin."""
+        family = fam(span_font)
+        key = (page.number, family, gid)
+        if key not in self._ink:
+            ink = None
+            for x in page.get_fonts(full=True):
+                if fam(x[3]) != family:
+                    continue
+                tt = self._font(x[0])
+                if tt is None:
+                    continue
+                try:
+                    order = tt.getGlyphOrder()
+                    glyf = tt["glyf"]
+                    g = glyf[order[gid]]
+                    if g.numberOfContours in (0, None):
+                        continue
+                    coords, _ends, _flags = g.getCoordinates(glyf)
+                    xs = [c[0] for c in coords]
+                    upm = tt["head"].unitsPerEm
+                    ink = (min(xs) / upm, max(xs) / upm)
+                    break
+                except Exception:
+                    continue
+            self._ink[key] = ink
+        return self._ink[key]
 
     def family_of(self, page, span_font: str, gid: int) -> str:
         """The stream's family name for this glyph: the font family, with a
@@ -239,11 +276,17 @@ def page_items(page, fonts: "PageFonts | None" = None) -> list[dict]:
         for uc, gid, origin, bbox in sp["chars"]:
             x0, y0, x1, y1 = bbox
             family = fonts.family_of(page, sp["font"], gid) if fonts is not None else fam(sp["font"])
-            items.append(dict(
+            it = dict(
                 family=family, gid=gid, ch=chr(uc), color=color, size=size,
                 top=round(y0 * SCALE), ox=origin[0] * SCALE,
                 width=(x1 - x0) * SCALE,
-            ))
+            )
+            if fonts is not None and MARK_FONT.match(family):
+                ink = fonts.ink_of(page, sp["font"], gid)
+                if ink is not None:
+                    em = sp["size"] * SCALE
+                    it["ink"] = origin[0] * SCALE + em * (ink[0] + ink[1]) / 2
+            items.append(it)
     return items
 
 
@@ -327,6 +370,7 @@ def glyphs_of_line(line: list[dict]) -> list[dict]:
             kind="mark" if MARK_FONT.match(it["family"]) else "base",
             x=(x0 + x1) / 2, x0=x0, x1=x1,
             family=it["family"], gid=it["gid"], color=it["color"],
+            **({"ink": it["ink"]} if "ink" in it else {}),
         ))
     gl.sort(key=lambda g: (-round(g["x"]), 0 if g["kind"] != "mark" else 1))
     return gl
@@ -368,9 +412,11 @@ def attach_marks(word: list[dict]) -> list[dict]:
     for b in bases:
         out.append(b)
         width = max(b["x1"] - b["x0"], 0.01)
-        for m in sorted(slots[id(b)], key=lambda m: -m["x"]):
-            # where on the letter the mark sits, 0 = its right edge, 9 = its left
-            m["dx"] = min(9, max(0, round(9 * (b["x1"] - m["x"]) / width)))
+        for m in sorted(slots[id(b)], key=lambda m: -m.get("ink", m["x"])):
+            # where on the letter the mark's ink sits, 0 = its right edge, 9 = its left;
+            # a mark whose outline could not be read carries no position
+            if "ink" in m:
+                m["dx"] = min(9, max(0, round(9 * (b["x1"] - m["ink"]) / width)))
             out.append(m)
     return out
 
@@ -534,7 +580,56 @@ def source_record(slug: str, pdf_path: Path, doc_meta: dict) -> dict:
     }
 
 
+def record_boxes(slugs: list[str]) -> None:
+    """Write each registered design's extent into the registry (``box``: x and y
+    of its ink in thousandths of an em, from the glyph's origin and baseline).
+
+    The design itself is recorded without its position, so that two releases of
+    a font with different bearings compare equal; but where a sign sits is part
+    of what it is — the same stroke is a fatḥah above the line and a kasrah
+    below it, the same dot an imālah under a letter and a tashīl over one — and
+    the calibration tool needs it to tell an outline's twin from its mirror."""
+    from fontTools.ttLib import TTFont
+    variants = Variants()
+    for slug in slugs:
+        doc = fitz.open(ISLAMWEB / slug / "quran.pdf")
+        seen: set[int] = set()
+        for pno in range(doc.page_count):
+            for xref, _ext, _type, name, *_ in doc.get_page_fonts(pno, full=True):
+                family = fam(name)
+                if xref in seen or not BODY.search(family):
+                    continue
+                seen.add(xref)
+                try:
+                    tt = TTFont(io.BytesIO(doc.extract_font(xref)[3]))
+                    glyf, upm, order = tt["glyf"], tt["head"].unitsPerEm, tt.getGlyphOrder()
+                except Exception:
+                    continue
+                for gid in range(len(order)):
+                    designs = variants.reg.get(f"{family}:{gid}")
+                    if not designs:
+                        continue
+                    try:
+                        sig = glyph_signature(tt, gid)
+                        g = glyf[order[gid]]
+                        if sig is None or g.isComposite():
+                            continue
+                        coords, _e, _f = g.getCoordinates(glyf)
+                    except Exception:
+                        continue
+                    xs, ys = [c[0] for c in coords], [c[1] for c in coords]
+                    box = [round(1000 * v / upm) for v in (min(xs), min(ys), max(xs), max(ys))]
+                    for d in designs:
+                        if d["design"] == sig and d.get("box") != box and "box" not in d:
+                            d["box"] = box
+                            variants.changed = True
+        variants.save()
+        print(f"{slug:9s} boxes recorded", flush=True)
+
+
 def main(slugs: list[str]) -> None:
+    if slugs and slugs[0] == "--boxes":
+        return record_boxes(slugs[1:] or sorted(p.name for p in ISLAMWEB.iterdir() if (p / "quran.pdf").exists()))
     variants = Variants()
     for slug in slugs:
         d = ISLAMWEB / slug

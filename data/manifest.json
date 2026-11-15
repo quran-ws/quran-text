@@ -201,7 +201,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/hesham/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 10792674,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -220,7 +220,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -228,16 +228,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -252,7 +258,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/khalaf/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 10893074,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -271,7 +277,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -279,16 +285,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -303,7 +315,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/khallad/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 10812397,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -322,7 +334,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -330,16 +342,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -354,7 +372,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/alhareth/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 10895140,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -373,7 +391,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -381,16 +399,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -405,7 +429,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/wardan/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 4460329,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -423,7 +447,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -431,16 +455,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -455,7 +485,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/jammaz/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 4532816,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -473,7 +503,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -481,16 +511,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -505,7 +541,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/ruwis/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 4446809,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -523,7 +559,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -531,16 +567,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -555,7 +597,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/rawh/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 4387586,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -573,7 +615,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -581,16 +623,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -605,7 +653,7 @@
     "origin": {
      "recorded": true,
      "url": "https://dl2.islamweb.net/Audio_Path/quran_list/eshaq/quran.pdf",
-     "fetched": "2026-11-08",
+     "fetched": "2026-11-15",
      "bytes": 8117607,
      "publisher": "islamweb.net",
      "author": "not stated in the document",
@@ -623,7 +671,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "0dd488c751e373144ff2d54e3fcc7573a8faec8a78b0c95c98242798971b78c5",
+    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -631,16 +679,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9951,
-      "exact_agreement": 0.7892
+      "rasm_agreement": 0.9967,
+      "exact_agreement": 0.805,
+      "conventions_agreement": 0.9951,
+      "residual_words": 378
      },
      "shuaba": {
-      "rasm_agreement": 0.9991,
-      "exact_agreement": 0.859
+      "rasm_agreement": 0.9998,
+      "exact_agreement": 0.9936,
+      "conventions_agreement": 0.9993,
+      "residual_words": 54
      },
      "warsh": {
-      "rasm_agreement": 0.9984,
-      "exact_agreement": 0.9123
+      "rasm_agreement": 0.9988,
+      "exact_agreement": 0.8477,
+      "conventions_agreement": 0.9942,
+      "residual_words": 450
      }
     },
     "unknown_glyphs": 0
@@ -664,33 +718,33 @@
  "files": [
   {
    "path": "data/ayah-map.csv",
-   "bytes": 1125251,
-   "sha256": "774f9905bf70e242b2bb1dd41244744a4b7873eb670f2aa77bdd04fa3fa57f91"
+   "bytes": 1125110,
+   "sha256": "8518c0a7d29857222542391fe8da44d426c40cea9ff6c8b0d8819e6294f4abbc"
   },
   {
    "path": "data/ayah-map.json",
-   "bytes": 5167157,
-   "sha256": "7c47686c93c8d73fd63895a0fd460e44c1dd91fceb455835ab3d01d2e8aacf95"
+   "bytes": 5167016,
+   "sha256": "8918af4199c11bcee932dee11d0a9cd93f30c1420a1db58e11126f6262bb8327"
   },
   {
    "path": "data/catalog.json",
-   "bytes": 72004,
-   "sha256": "477142b11221ac62cc80bbcca3593969c0301854787c3e03ff1210a324921169"
+   "bytes": 72031,
+   "sha256": "66ffda97652cd847cbb1bac6c6889e4aa11dd5c9e65d4728c2571a4954be88da"
   },
   {
    "path": "data/counting.json",
-   "bytes": 482534,
-   "sha256": "7e5b461b52cf819450779c7eaa52ecdcc0963b9465b117f776cacc2781f30fcd"
+   "bytes": 481304,
+   "sha256": "bd9c7f92f7a5eb72364aebc9593edba4583911b3eaeca8fab3697fd9da97c2d0"
   },
   {
    "path": "data/differences.csv",
-   "bytes": 449632,
-   "sha256": "be72122c8560e10b44188bb6436185db21f0656e9a606d533a64cb826175bd74"
+   "bytes": 390837,
+   "sha256": "8c49c764f197511b892d11751ca3bf8b85b73c16388d36487324454ef7835f7d"
   },
   {
    "path": "data/differences.json",
-   "bytes": 2235508,
-   "sha256": "7d8ad0b9ebc3973f3be40767ee48a1d7245c7ca93d4288b1953e562878c0165c"
+   "bytes": 2011295,
+   "sha256": "ec11774651e622c37d2f6cdcb8298ef192bc9f440f158d81fe9d831c9f0bb192"
   },
   {
    "path": "data/fonts/UthmanicBazzi-v-3.0.ttf",
@@ -729,288 +783,288 @@
   },
   {
    "path": "data/mushaf/abu-al-harith.csv.gz",
-   "bytes": 1043376,
-   "sha256": "466847c7475897720d2d9edc162ec6cb5a0b08e5ee2f56000af52495a3a80fff"
+   "bytes": 1051402,
+   "sha256": "da1d28a2a40e10e91df4e0122bc2dd7cd8c469b04542f2dd8a771f9f80ce62ce"
   },
   {
    "path": "data/mushaf/abu-al-harith.json",
-   "bytes": 1954706,
-   "sha256": "3e2cc4d6e5cae40d966b4f2d9846c5e1b960c98ae6d1aecb78ef488817e19598"
+   "bytes": 2056282,
+   "sha256": "9af1050f697dc19b76861e12af16d2af907508d199ed2b2b5d47b6c8ceb5fbc1"
   },
   {
    "path": "data/mushaf/abu-al-harith.nested.json.gz",
-   "bytes": 1268485,
-   "sha256": "2f7c950adcce55538ed25c45e0a4c08cb715ad81f784db57adc3ac4098e60fc4"
+   "bytes": 1277913,
+   "sha256": "b02bb0efef3d38e330e0459d60dea575a7624c9dc758561a3d7edb935968a339"
   },
   {
    "path": "data/mushaf/bazzi.csv.gz",
-   "bytes": 1042913,
-   "sha256": "dc3092425c09d7cc15642822f447f861789beafb46bac7fbbded3d4d0949f1a6"
+   "bytes": 1042968,
+   "sha256": "c638c53cd7ea49da8bf25574fb4f510a09227c5c3bcb4002e1eb012ec11e3d0b"
   },
   {
    "path": "data/mushaf/bazzi.json",
-   "bytes": 2004248,
-   "sha256": "7839b2f51bd92fad0177f204ca52de573305c39d93b97d2dc5e40570dcb3c196"
+   "bytes": 2004228,
+   "sha256": "2fd63f19f8bbeda37f53257962cb6a6de9dd2b70caf76352206770042bce985a"
   },
   {
    "path": "data/mushaf/bazzi.nested.json.gz",
-   "bytes": 1273173,
-   "sha256": "7d96ce2fbbd8ce62dac74a446fea637a5c86451cc419cd46390f59534a52edd0"
+   "bytes": 1273403,
+   "sha256": "038da5ae093eecdefa2f5256b1327750c4670b5c3cd6f39eb63a2315690e2e08"
   },
   {
    "path": "data/mushaf/duri.csv.gz",
-   "bytes": 1061469,
-   "sha256": "0830d2302da0d338c02f7bbb2aea6fe5bde70f46eee7150f6d77bcb7d5900a90"
+   "bytes": 1061731,
+   "sha256": "7c081bb3040331507850bd51035d8180a52412606397654105550fbfd8726b53"
   },
   {
    "path": "data/mushaf/duri.json",
-   "bytes": 2047990,
-   "sha256": "1d3229ea89f6a65c708c41f2b7c58f7b77e6466109bf57c1a9ac2ecb5d98384d"
+   "bytes": 2047970,
+   "sha256": "87a228940f1d06f4d34c3058cadd9a81ad51a2b9a79f235867dfd04c4f5f51cb"
   },
   {
    "path": "data/mushaf/duri.nested.json.gz",
-   "bytes": 1321659,
-   "sha256": "74d94236a7b71afe3086d9a47c3d3cb99eec533437d1233380c8939b45f4220b"
+   "bytes": 1321890,
+   "sha256": "8bda7f6ea6d48e65f2f6d4deb7f959a2b0f8bb9c1359e58ccd547d10c81fd237"
   },
   {
    "path": "data/mushaf/hafs.csv.gz",
-   "bytes": 1297744,
-   "sha256": "6cae2862505af2af285bb08f73ef8830d2f09d8d289f14e5f629a3c59ed2561d"
+   "bytes": 1298018,
+   "sha256": "7d3d65d6249f4da0c7c912690fa9c818b3b2d8923b47d33a99f2a5718369b39d"
   },
   {
    "path": "data/mushaf/hafs.json",
-   "bytes": 3121034,
-   "sha256": "ecff4f87e5f9d1f5815e5f2165434d26ddbd73065c56d5f53a52d37d02c90872"
+   "bytes": 3121014,
+   "sha256": "85a1961320e1b5ca11ad4730c359b580cd25435edf790b1da474316ae7eff236"
   },
   {
    "path": "data/mushaf/hafs.nested.json.gz",
-   "bytes": 1753164,
-   "sha256": "3dee58185ff79a8ddc1a8676853535ac6e58cb3a49b16810a53982022b350fad"
+   "bytes": 1753375,
+   "sha256": "f00123f5c3e145389e099634b8735711eb022e2f7a8ceda75a69008f243b555f"
   },
   {
    "path": "data/mushaf/hisham.csv.gz",
-   "bytes": 1041906,
-   "sha256": "aaef38e9c78697b2f8737a54b8a0c6590f7c7c8b41e5efc4ad282e4589fd61af"
+   "bytes": 1050607,
+   "sha256": "3e5347f76509febca04d4a7d329714d10d238492976a0ae3920499ff9bd4dad8"
   },
   {
    "path": "data/mushaf/hisham.json",
-   "bytes": 1915856,
-   "sha256": "5c4a9a394574e37a11cb0d07c84c21166b0ea5f42754610677767f2ff3206912"
+   "bytes": 2016843,
+   "sha256": "602269a5ed374396e4f8e0b598aac117b302492b4bd54adc6cc6645ba462b692"
   },
   {
    "path": "data/mushaf/hisham.nested.json.gz",
-   "bytes": 1264591,
-   "sha256": "1bad7ec6dfe3b2a7e37da297926915d6c3fa66020a31421ac441c29c1b1a9648"
+   "bytes": 1276396,
+   "sha256": "a829bd78729e86ed7bfb580e23b53f0f87fbc3f6fe4fc0bb82043c48fd01b6bd"
   },
   {
    "path": "data/mushaf/ibn-jammaz.csv.gz",
-   "bytes": 1036926,
-   "sha256": "5729d10b0d29ccffb809e587ebe1b89987b4778f4a40ca7ed7929d7736eee6b9"
+   "bytes": 1043562,
+   "sha256": "76a3d1408ff2363c141c9d63f593c0cba98b2c50dd0cc8408ec9c5984cc7fc08"
   },
   {
    "path": "data/mushaf/ibn-jammaz.json",
-   "bytes": 2127012,
-   "sha256": "e6c529ad709dab618571ed8364b9a980c041609bee90a4e5567866deaf4c3de9"
+   "bytes": 2229389,
+   "sha256": "67a06b9767fb1c30f9e5167d78de0a8490392eefc8bd83a8dd76583d4e002628"
   },
   {
    "path": "data/mushaf/ibn-jammaz.nested.json.gz",
-   "bytes": 1261644,
-   "sha256": "1d4eaf264457832531b78f08a86583c1977ba24f9d0b170e6be5686485464042"
+   "bytes": 1276637,
+   "sha256": "58f8da9b9dcfbee7e0a3cb1062fefaa5c4cc1c708d42fe2222b4542ef70b33c6"
   },
   {
    "path": "data/mushaf/ibn-wardan.csv.gz",
-   "bytes": 1036892,
-   "sha256": "f3e7dc4bac1ac12b12536bbe24be657531fa7fc27f7709e64952f7edf68ef0d6"
+   "bytes": 1043540,
+   "sha256": "c179963c1f034825a22384cc32d8fe9a09fb43e4234e6bd0b6de03bf56c2c1ce"
   },
   {
    "path": "data/mushaf/ibn-wardan.json",
-   "bytes": 2127504,
-   "sha256": "73de98ac5090b44d8df7f94bf342dcddbab4883824ec4a1630f6e74df4184309"
+   "bytes": 2229881,
+   "sha256": "ef3a1dcb0ed34b6d29a027fa0bab391c1be1a1636a843ea7107cb2d5036fd983"
   },
   {
    "path": "data/mushaf/ibn-wardan.nested.json.gz",
-   "bytes": 1261638,
-   "sha256": "f8fd42e192a2109c49b9b5953b25bbca13909173c0a3abc54c911b2d09173f93"
+   "bytes": 1276643,
+   "sha256": "229e5b4b6aceb523ac946b7009681934b046a0388d415a4d1a3a77a611a3210d"
   },
   {
    "path": "data/mushaf/ishaq.csv.gz",
-   "bytes": 1040943,
-   "sha256": "19ea68655ee1d1cb928e1f77bd52398f994e12b2e688c5f1bc9d3b1822a1fd20"
+   "bytes": 1049454,
+   "sha256": "00be23d58029ec22524a4d486c0c8bff7260653ed7dd1e0f15fa10315085c064"
   },
   {
    "path": "data/mushaf/ishaq.json",
-   "bytes": 1965307,
-   "sha256": "c7923d049fb02b92ed70c565bec15e4a846576a808e0cf7decec69049e4c9fc9"
+   "bytes": 2067053,
+   "sha256": "b80864e5c6ccad3e3af031de21169a23d3ab765caed220478dfab8c1a696d00d"
   },
   {
    "path": "data/mushaf/ishaq.nested.json.gz",
-   "bytes": 1271177,
-   "sha256": "f353c3c93b927041ec90a5fb48a4e9907bd5fb591d96d07aea6962e9d6d95dd5"
+   "bytes": 1284391,
+   "sha256": "d2a9de46dcd7f2f27dbe193a17176b38c5b41fc0845cf65fd0d6aed49add0008"
   },
   {
    "path": "data/mushaf/khalaf.csv.gz",
-   "bytes": 1046945,
-   "sha256": "42c1bd308c3a2924e3c6fae4d217d1b38ad6f5a75f72dabdd2f6e1a59ab057cf"
+   "bytes": 1054778,
+   "sha256": "54f0fd77056185e97ac16c5d911f8a6382e48d8f3c63d7ca943c54bda0bdb41b"
   },
   {
    "path": "data/mushaf/khalaf.json",
-   "bytes": 2216018,
-   "sha256": "1c5cb5594b8ae44a624c9d276a91d27f71adcbf289ad649c4a77923485034020"
+   "bytes": 2318062,
+   "sha256": "28a86971668b31a25272d6bdb25d1fe806d32d18ebd0b2688b55e13ff5ad34ad"
   },
   {
    "path": "data/mushaf/khalaf.nested.json.gz",
-   "bytes": 1272991,
-   "sha256": "72ed84240942a01d6ade5ac834dd02d9e90cf3486350c332a750350f4c967e14"
+   "bytes": 1281574,
+   "sha256": "01cb3567694bc5386b8718ec268696002cd66dc6586e9e38c47b1803b1b47f60"
   },
   {
    "path": "data/mushaf/khallad.csv.gz",
-   "bytes": 1043687,
-   "sha256": "34b00fa68000723ab2acac5ed94fe3ca15f087433a01a6749d07f140cff1bac1"
+   "bytes": 1051617,
+   "sha256": "f24afd88b24a1a71a075feb4337426269200d4453b64f888d40646cd9962a202"
   },
   {
    "path": "data/mushaf/khallad.json",
-   "bytes": 1991951,
-   "sha256": "e13a15d365f2745b4d138c7f699c465c4b06535ec9193cd1d48d1dfc2720a598"
+   "bytes": 2093402,
+   "sha256": "dca43882a59dbd90fc07b991730d10e0a6e9fcabfdcb0e80bd96bf61c0916960"
   },
   {
    "path": "data/mushaf/khallad.nested.json.gz",
-   "bytes": 1269636,
-   "sha256": "af45880dabad21816f21544b342437778fdf4d0b4b850d8d06b2c31dcf07fe66"
+   "bytes": 1277819,
+   "sha256": "a04606cb2778bee21738b0b201d87cfa15401386a71fd90548c8c3690ba904c6"
   },
   {
    "path": "data/mushaf/qalun.csv.gz",
-   "bytes": 1062548,
-   "sha256": "bd849f52a39a213110ec5458ab2510db35ffa23791b679beab6dc9adab8c3908"
+   "bytes": 1062683,
+   "sha256": "03a9b0e6eb75318d95e1fbdc6bc752e3006f11a7e492bd6116436be44214b083"
   },
   {
    "path": "data/mushaf/qalun.json",
-   "bytes": 2158320,
-   "sha256": "1bcf62befb6b6f12f0c09d0cae624dad7fdc244b433fef347c627c400ae693f9"
+   "bytes": 2158300,
+   "sha256": "3797f7a8079c34d0c0d1f8589be5a1d788dd7d684c41752385aae7c19cd43af0"
   },
   {
    "path": "data/mushaf/qalun.nested.json.gz",
-   "bytes": 1325381,
-   "sha256": "a8c7e1f18cb3c2d8536ebfd9d371161f2d254e72fe426dec1544e6b99a0e0a78"
+   "bytes": 1325599,
+   "sha256": "4894b0a59bab831fc8707bf48def5c620e523d1f9075e756d4f4f411a436bb31"
   },
   {
    "path": "data/mushaf/rawh.csv.gz",
-   "bytes": 1037060,
-   "sha256": "e798534ebec858bddf7ad5b287d4cabfd0848ae890228abb266206d593371f08"
+   "bytes": 1045791,
+   "sha256": "06b2f6b148db472a4a9aab97fded72739b257cca44452619d17d7ad11ed829bc"
   },
   {
    "path": "data/mushaf/rawh.json",
-   "bytes": 1935255,
-   "sha256": "99f21533bce899b882ea444be813cd3ec0132e1ac07a61bd5b25f3e6ce4572c0"
+   "bytes": 2037930,
+   "sha256": "f10a24387c7f6331213f7e65d2c9c3839c0b6e5cf4e96e4136d63ce334da70d0"
   },
   {
    "path": "data/mushaf/rawh.nested.json.gz",
-   "bytes": 1265032,
-   "sha256": "445f5f1ae3f701a3e9efc71b322cb063df3609f4b67326283dfb9aa02cbc35ba"
+   "bytes": 1279762,
+   "sha256": "ed448c0f2c33dad38be4ed27da21649624bd90cabb3018517dc0f0bfa275cf96"
   },
   {
    "path": "data/mushaf/ruways.csv.gz",
-   "bytes": 1038912,
-   "sha256": "e237ef15f7c36bb329759da7fdaa3e0c5ce97c3b18b06d279d1f021b54f53676"
+   "bytes": 1047857,
+   "sha256": "c887d7b130c1275719b03a4a82f60362ba3a40b16c9a18bb0468728c0f016b15"
   },
   {
    "path": "data/mushaf/ruways.json",
-   "bytes": 1944937,
-   "sha256": "07b03a3593fb81eb7361fc2d71ce02677fd209ff6ff1df23d07b34e46370a63f"
+   "bytes": 2047664,
+   "sha256": "8b7842cc280921f2a242a2a017d30373ba788a20e8546512718cdf90fd9db8b5"
   },
   {
    "path": "data/mushaf/ruways.nested.json.gz",
-   "bytes": 1264666,
-   "sha256": "d35aa9e7a3bc490da43d18a74b56354d499d4ba8174cf2660f2a91d6e524a238"
+   "bytes": 1279542,
+   "sha256": "392a98e3ed736db4109003549554e9a7c91397e603c2a2c95da8965711a718d4"
   },
   {
    "path": "data/mushaf/shubah.csv.gz",
-   "bytes": 1050694,
-   "sha256": "0c41db5d40aa6a242cc4645c99215741b087b38ebf024fb25dc5a4b847ed53b6"
+   "bytes": 1050805,
+   "sha256": "0f1cec0c5bc3183dc77f6681e2f90fb243fbea3cc2fb5685a0dec079ab3f24ee"
   },
   {
    "path": "data/mushaf/shubah.json",
-   "bytes": 1995434,
-   "sha256": "f61a10253175d6db5a9095a2c88ab4e78495495bf3e73a1085fda15725eb7ff2"
+   "bytes": 1995414,
+   "sha256": "69baf4b77b6e15130041f42826c5315c09cfc5d81a59a5b647d733f412e97499"
   },
   {
    "path": "data/mushaf/shubah.nested.json.gz",
-   "bytes": 1305836,
-   "sha256": "3cde1f786a13043183bb33d9e6793a8666fae337389e48b1612f21fdcc107bd1"
+   "bytes": 1306124,
+   "sha256": "415dc371caeb2c45ed740ad3f230b2925201b66475d4f188783b8204152f3db8"
   },
   {
    "path": "data/mushaf/susi.csv.gz",
-   "bytes": 1058870,
-   "sha256": "0041eb10b37b6e472c769d61cbc4900cc56c05a3e63089fcf7cdae94501928c7"
+   "bytes": 1059131,
+   "sha256": "1887e018a35a0353590a105ac86546d8e5755c6118840524009bc138bc3f692a"
   },
   {
    "path": "data/mushaf/susi.json",
-   "bytes": 2034476,
-   "sha256": "55c4be3d62156907c7eac951c638398ba880187b198395e117f8982017f74af0"
+   "bytes": 2034456,
+   "sha256": "46cc2143e7e33f28d2203484ea1e04b0a3e0f9375599f5707922145b22d3b043"
   },
   {
    "path": "data/mushaf/susi.nested.json.gz",
-   "bytes": 1320086,
-   "sha256": "2401a3bee4c36cb6eec464a019e056cb01b6a916a391b30ee2ccbe28fb25345e"
+   "bytes": 1320245,
+   "sha256": "0110aa0175da185aec64d641b6ec277c3f0667372c57a43c142ed0dc48f613b8"
   },
   {
    "path": "data/mushaf/warsh.csv.gz",
-   "bytes": 1071222,
-   "sha256": "4ae949c47b14ecfda0aafc6f9c951f0e7d51bbce10b3d5427f5bcecad80958fa"
+   "bytes": 1071391,
+   "sha256": "cdc6772c1848757f4afa82a3461535d0fe71dcbdcc95ed11d165cf4ad784c6eb"
   },
   {
    "path": "data/mushaf/warsh.json",
-   "bytes": 2161259,
-   "sha256": "f74388efad35562352cbcd21ffabe336e3dca70dc537d8d615a862c37a03051f"
+   "bytes": 2161239,
+   "sha256": "f3581cb2f2f457ad6ff6fed5a24f4dd81e6110c98b6747b11435a538d0c97eb7"
   },
   {
    "path": "data/mushaf/warsh.nested.json.gz",
-   "bytes": 1337568,
-   "sha256": "aaa643ec0f28e2d2be9f2ed8741053f01c7bd1d381a6c3273783dc7fadaac6c8"
+   "bytes": 1337841,
+   "sha256": "75008b3a0cba2cace35d2440c2062a7d1fbc15140cf741579be39152d3b48eb5"
   },
   {
    "path": "data/quran.sqlite.gz",
-   "bytes": 44071497,
-   "sha256": "b51a69b5d63c398cd7baeeb83621e439a4257f564b74c8380b7645b2e7f904c8"
+   "bytes": 44523561,
+   "sha256": "9482d400937c507be29b7c2c468870792eb49bb28a733d0e7dc8b6ea80ee03b4"
   },
   {
    "path": "data/reports/COMPARISON.md",
-   "bytes": 616311,
-   "sha256": "e2804d8c3a3092f622dda234b15983e19424bba710d262d3007f6fee8cd841ff"
+   "bytes": 534677,
+   "sha256": "7e94d85b00066e12bd49171e440340713828f4678674b80ce0fd350e11b05c77"
   },
   {
    "path": "data/reports/agreement-matrix.csv",
    "bytes": 5543,
-   "sha256": "d48021b106bdf081ca13ba98444a5346285b05ca642f04295c7e10d314972484"
+   "sha256": "a73a91a3de257096cebaa7b6d40bc514dfd0e875613d136559634210abc18c20"
   },
   {
    "path": "data/reports/compare.html",
-   "bytes": 2540541,
-   "sha256": "54da33f5810b2828d0dfc4f3f538f03ec5058350aecbd742beef8a8717605837"
+   "bytes": 2511601,
+   "sha256": "f5669497e74b39d06978f762de95e736c35594126b58848a3319021c63950186"
   },
   {
    "path": "data/reports/rasm-variants.md",
-   "bytes": 605248,
-   "sha256": "882b71c260373ff0e85cc816782fd116fc95a74f6fbda4f224079ec675235ddd"
+   "bytes": 529681,
+   "sha256": "ae1e7e83c7345ab401258dd75b294e89e22fbd7dd5ab1dfbfd05521e67e37a4d"
   },
   {
    "path": "data/reports/resegmentation.csv",
-   "bytes": 28893,
-   "sha256": "3b9259d0e2ce84fab70b5db73b99fefd8e6f51cc00634e5584e9954a82a9bbac"
+   "bytes": 27302,
+   "sha256": "aee6d517f540eb55517ea5ceab3ef0904cbe51bb0f305d4fc2c72487bbde12c8"
   },
   {
    "path": "data/reports/variants.csv",
-   "bytes": 49134575,
-   "sha256": "7f055a0bdc8e6d47c7c2cf9c9b14fdaf4ab2f72341cb7fbccbeb62286e5b1f91"
+   "bytes": 48430978,
+   "sha256": "d235c49ec57e97be84a72da819ea004501b3af0a3be4aeb540dabc29c361b46f"
   },
   {
    "path": "data/word-index.csv",
-   "bytes": 32854819,
-   "sha256": "4fedfdf98402cccf296e7699445e1410ca0dbc67609d2cb1f012de10810f421c"
+   "bytes": 32848683,
+   "sha256": "d7806bef500708db0b26dba41e73f32a47af7901ae14bef2ad1159e433446738"
   },
   {
    "path": "data/word-index.json",
-   "bytes": 89959077,
-   "sha256": "4e9b38b427d79de42c9a88c822cb7212aa75cc4ed5c290474b4bb42217301b01"
+   "bytes": 90173272,
+   "sha256": "9a1979233651246f332e6187d5ac8fde7892d61216925a06d38f0238d9473f83"
   }
  ]
 }

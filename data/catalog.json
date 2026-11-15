@@ -2,7 +2,7 @@
  "format": "quran-catalog",
  "format_version": "1.0",
  "generated": "2026-09-08",
- "word_count": 77442,
+ "word_count": 77440,
  "surah_count": 114,
  "riwayahs": [
   {
@@ -209,8 +209,8 @@
    "crosscheck_source": "",
    "file": "data/mushaf/hisham.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -235,8 +235,8 @@
    "crosscheck_source": "",
    "file": "data/mushaf/khalaf.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -261,8 +261,8 @@
    "crosscheck_source": "",
    "file": "data/mushaf/khallad.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -287,8 +287,8 @@
    "crosscheck_source": "",
    "file": "data/mushaf/abu-al-harith.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -308,13 +308,13 @@
     "release_year": 2017
    },
    "ayah_count": 6214,
-   "word_count": 77410,
+   "word_count": 77431,
    "source": "islamweb/wardan/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/ibn-wardan.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -334,13 +334,13 @@
     "release_year": 2017
    },
    "ayah_count": 6214,
-   "word_count": 77410,
+   "word_count": 77431,
    "source": "islamweb/jammaz/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/ibn-jammaz.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -360,13 +360,13 @@
     "release_year": 2017
    },
    "ayah_count": 6204,
-   "word_count": 77387,
+   "word_count": 77388,
    "source": "islamweb/ruwis/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/ruways.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -391,8 +391,8 @@
    "crosscheck_source": "",
    "file": "data/mushaf/rawh.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   },
   {
@@ -417,8 +417,8 @@
    "crosscheck_source": "",
    "file": "data/mushaf/ishaq.json",
    "font": {
-    "family": "KFGQPC HAFS Uthmanic Script",
-    "file": "UthmanicHafs-v-3.0.ttf"
+    "family": "KFGQPC Shuba Uthmanic Script",
+    "file": "UthmanicShubah-v-3.0.ttf"
    }
   }
  ],
@@ -941,9 +941,9 @@
    "name_ar": "طه",
    "name_en": "Ṭā-Hā",
    "revelation": "makki",
-   "word_count": 1336,
+   "word_count": 1335,
    "first_number": 40091,
-   "last_number": 41426,
+   "last_number": 41425,
    "ayah_count": {
     "hafs": 135,
     "shubah": 135,
@@ -969,8 +969,8 @@
    "name_en": "Al-Anbiyā’",
    "revelation": "makki",
    "word_count": 1169,
-   "first_number": 41427,
-   "last_number": 42595,
+   "first_number": 41426,
+   "last_number": 42594,
    "ayah_count": {
     "hafs": 112,
     "shubah": 112,
@@ -996,8 +996,8 @@
    "name_en": "Al-Ḥajj",
    "revelation": "makki",
    "word_count": 1274,
-   "first_number": 42596,
-   "last_number": 43869,
+   "first_number": 42595,
+   "last_number": 43868,
    "ayah_count": {
     "hafs": 78,
     "shubah": 78,
@@ -1022,9 +1022,9 @@
    "name_ar": "المؤمنُون",
    "name_en": "Al-Mu’minūn",
    "revelation": "makki",
-   "word_count": 1051,
-   "first_number": 43870,
-   "last_number": 44920,
+   "word_count": 1050,
+   "first_number": 43869,
+   "last_number": 44918,
    "ayah_count": {
     "hafs": 118,
     "shubah": 118,
@@ -1050,8 +1050,8 @@
    "name_en": "An-Nūr",
    "revelation": "madani",
    "word_count": 1316,
-   "first_number": 44921,
-   "last_number": 46236,
+   "first_number": 44919,
+   "last_number": 46234,
    "ayah_count": {
     "hafs": 64,
     "shubah": 64,
@@ -1077,8 +1077,8 @@
    "name_en": "Al-Furqān",
    "revelation": "makki",
    "word_count": 893,
-   "first_number": 46237,
-   "last_number": 47129,
+   "first_number": 46235,
+   "last_number": 47127,
    "ayah_count": {
     "hafs": 77,
     "shubah": 77,
@@ -1104,8 +1104,8 @@
    "name_en": "Ash-Shu‘arā’",
    "revelation": "makki",
    "word_count": 1318,
-   "first_number": 47130,
-   "last_number": 48447,
+   "first_number": 47128,
+   "last_number": 48445,
    "ayah_count": {
     "hafs": 227,
     "shubah": 227,
@@ -1131,8 +1131,8 @@
    "name_en": "An-Naml",
    "revelation": "makki",
    "word_count": 1151,
-   "first_number": 48448,
-   "last_number": 49598,
+   "first_number": 48446,
+   "last_number": 49596,
    "ayah_count": {
     "hafs": 93,
     "shubah": 93,
@@ -1158,8 +1158,8 @@
    "name_en": "Al-Qaṣaṣ",
    "revelation": "makki",
    "word_count": 1430,
-   "first_number": 49599,
-   "last_number": 51028,
+   "first_number": 49597,
+   "last_number": 51026,
    "ayah_count": {
     "hafs": 88,
     "shubah": 88,
@@ -1185,8 +1185,8 @@
    "name_en": "Al-‘Ankabūt",
    "revelation": "makki",
    "word_count": 976,
-   "first_number": 51029,
-   "last_number": 52004,
+   "first_number": 51027,
+   "last_number": 52002,
    "ayah_count": {
     "hafs": 69,
     "shubah": 69,
@@ -1212,8 +1212,8 @@
    "name_en": "Ar-Rūm",
    "revelation": "makki",
    "word_count": 817,
-   "first_number": 52005,
-   "last_number": 52821,
+   "first_number": 52003,
+   "last_number": 52819,
    "ayah_count": {
     "hafs": 60,
     "shubah": 60,
@@ -1239,8 +1239,8 @@
    "name_en": "Luqmān",
    "revelation": "makki",
    "word_count": 546,
-   "first_number": 52822,
-   "last_number": 53367,
+   "first_number": 52820,
+   "last_number": 53365,
    "ayah_count": {
     "hafs": 34,
     "shubah": 34,
@@ -1266,8 +1266,8 @@
    "name_en": "As-Sajdah",
    "revelation": "makki",
    "word_count": 372,
-   "first_number": 53368,
-   "last_number": 53739,
+   "first_number": 53366,
+   "last_number": 53737,
    "ayah_count": {
     "hafs": 30,
     "shubah": 30,
@@ -1293,8 +1293,8 @@
    "name_en": "Al-Aḥzāb",
    "revelation": "madani",
    "word_count": 1287,
-   "first_number": 53740,
-   "last_number": 55026,
+   "first_number": 53738,
+   "last_number": 55024,
    "ayah_count": {
     "hafs": 73,
     "shubah": 73,
@@ -1320,8 +1320,8 @@
    "name_en": "Saba’",
    "revelation": "makki",
    "word_count": 883,
-   "first_number": 55027,
-   "last_number": 55909,
+   "first_number": 55025,
+   "last_number": 55907,
    "ayah_count": {
     "hafs": 54,
     "shubah": 54,
@@ -1347,8 +1347,8 @@
    "name_en": "Fāṭir",
    "revelation": "makki",
    "word_count": 775,
-   "first_number": 55910,
-   "last_number": 56684,
+   "first_number": 55908,
+   "last_number": 56682,
    "ayah_count": {
     "hafs": 45,
     "shubah": 45,
@@ -1374,8 +1374,8 @@
    "name_en": "Yā-Sīn",
    "revelation": "makki",
    "word_count": 725,
-   "first_number": 56685,
-   "last_number": 57409,
+   "first_number": 56683,
+   "last_number": 57407,
    "ayah_count": {
     "hafs": 83,
     "shubah": 83,
@@ -1401,8 +1401,8 @@
    "name_en": "Aṣ-Ṣāffāt",
    "revelation": "makki",
    "word_count": 862,
-   "first_number": 57410,
-   "last_number": 58271,
+   "first_number": 57408,
+   "last_number": 58269,
    "ayah_count": {
     "hafs": 182,
     "shubah": 182,
@@ -1428,8 +1428,8 @@
    "name_en": "Ṣād",
    "revelation": "makki",
    "word_count": 733,
-   "first_number": 58272,
-   "last_number": 59004,
+   "first_number": 58270,
+   "last_number": 59002,
    "ayah_count": {
     "hafs": 88,
     "shubah": 88,
@@ -1455,8 +1455,8 @@
    "name_en": "Az-Zumar",
    "revelation": "makki",
    "word_count": 1172,
-   "first_number": 59005,
-   "last_number": 60176,
+   "first_number": 59003,
+   "last_number": 60174,
    "ayah_count": {
     "hafs": 75,
     "shubah": 75,
@@ -1482,8 +1482,8 @@
    "name_en": "Ghāfir",
    "revelation": "makki",
    "word_count": 1219,
-   "first_number": 60177,
-   "last_number": 61395,
+   "first_number": 60175,
+   "last_number": 61393,
    "ayah_count": {
     "hafs": 85,
     "shubah": 85,
@@ -1509,8 +1509,8 @@
    "name_en": "Fuṣṣilat",
    "revelation": "makki",
    "word_count": 794,
-   "first_number": 61396,
-   "last_number": 62189,
+   "first_number": 61394,
+   "last_number": 62187,
    "ayah_count": {
     "hafs": 54,
     "shubah": 54,
@@ -1536,8 +1536,8 @@
    "name_en": "Ash-Shūra",
    "revelation": "makki",
    "word_count": 860,
-   "first_number": 62190,
-   "last_number": 63049,
+   "first_number": 62188,
+   "last_number": 63047,
    "ayah_count": {
     "hafs": 53,
     "shubah": 53,
@@ -1563,8 +1563,8 @@
    "name_en": "Az-Zukhruf",
    "revelation": "makki",
    "word_count": 830,
-   "first_number": 63050,
-   "last_number": 63879,
+   "first_number": 63048,
+   "last_number": 63877,
    "ayah_count": {
     "hafs": 89,
     "shubah": 89,
@@ -1590,8 +1590,8 @@
    "name_en": "Ad-Dukhān",
    "revelation": "makki",
    "word_count": 346,
-   "first_number": 63880,
-   "last_number": 64225,
+   "first_number": 63878,
+   "last_number": 64223,
    "ayah_count": {
     "hafs": 59,
     "shubah": 59,
@@ -1617,8 +1617,8 @@
    "name_en": "Al-Jāthiyah",
    "revelation": "makki",
    "word_count": 488,
-   "first_number": 64226,
-   "last_number": 64713,
+   "first_number": 64224,
+   "last_number": 64711,
    "ayah_count": {
     "hafs": 37,
     "shubah": 37,
@@ -1644,8 +1644,8 @@
    "name_en": "Al-Aḥqāf",
    "revelation": "makki",
    "word_count": 643,
-   "first_number": 64714,
-   "last_number": 65356,
+   "first_number": 64712,
+   "last_number": 65354,
    "ayah_count": {
     "hafs": 35,
     "shubah": 35,
@@ -1671,8 +1671,8 @@
    "name_en": "Muḥammad",
    "revelation": "madani",
    "word_count": 539,
-   "first_number": 65357,
-   "last_number": 65895,
+   "first_number": 65355,
+   "last_number": 65893,
    "ayah_count": {
     "hafs": 38,
     "shubah": 38,
@@ -1698,8 +1698,8 @@
    "name_en": "Al-Fatḥ",
    "revelation": "madani",
    "word_count": 560,
-   "first_number": 65896,
-   "last_number": 66455,
+   "first_number": 65894,
+   "last_number": 66453,
    "ayah_count": {
     "hafs": 29,
     "shubah": 29,
@@ -1725,8 +1725,8 @@
    "name_en": "Al-Ḥujurāt",
    "revelation": "madani",
    "word_count": 347,
-   "first_number": 66456,
-   "last_number": 66802,
+   "first_number": 66454,
+   "last_number": 66800,
    "ayah_count": {
     "hafs": 18,
     "shubah": 18,
@@ -1752,8 +1752,8 @@
    "name_en": "Qāf",
    "revelation": "makki",
    "word_count": 373,
-   "first_number": 66803,
-   "last_number": 67175,
+   "first_number": 66801,
+   "last_number": 67173,
    "ayah_count": {
     "hafs": 45,
     "shubah": 45,
@@ -1779,8 +1779,8 @@
    "name_en": "Adh-Dhāriyāt",
    "revelation": "makki",
    "word_count": 360,
-   "first_number": 67176,
-   "last_number": 67535,
+   "first_number": 67174,
+   "last_number": 67533,
    "ayah_count": {
     "hafs": 60,
     "shubah": 60,
@@ -1806,8 +1806,8 @@
    "name_en": "Aṭ-Ṭūr",
    "revelation": "makki",
    "word_count": 312,
-   "first_number": 67536,
-   "last_number": 67847,
+   "first_number": 67534,
+   "last_number": 67845,
    "ayah_count": {
     "hafs": 49,
     "shubah": 49,
@@ -1833,8 +1833,8 @@
    "name_en": "An-Najm",
    "revelation": "makki",
    "word_count": 360,
-   "first_number": 67848,
-   "last_number": 68207,
+   "first_number": 67846,
+   "last_number": 68205,
    "ayah_count": {
     "hafs": 62,
     "shubah": 62,
@@ -1860,8 +1860,8 @@
    "name_en": "Al-Qamar",
    "revelation": "makki",
    "word_count": 342,
-   "first_number": 68208,
-   "last_number": 68549,
+   "first_number": 68206,
+   "last_number": 68547,
    "ayah_count": {
     "hafs": 55,
     "shubah": 55,
@@ -1887,8 +1887,8 @@
    "name_en": "Ar-Raḥmān",
    "revelation": "makki",
    "word_count": 351,
-   "first_number": 68550,
-   "last_number": 68900,
+   "first_number": 68548,
+   "last_number": 68898,
    "ayah_count": {
     "hafs": 78,
     "shubah": 78,
@@ -1914,8 +1914,8 @@
    "name_en": "Al-Wāqi‘ah",
    "revelation": "makki",
    "word_count": 380,
-   "first_number": 68901,
-   "last_number": 69280,
+   "first_number": 68899,
+   "last_number": 69278,
    "ayah_count": {
     "hafs": 96,
     "shubah": 96,
@@ -1941,8 +1941,8 @@
    "name_en": "Al-Ḥadīd",
    "revelation": "madani",
    "word_count": 574,
-   "first_number": 69281,
-   "last_number": 69854,
+   "first_number": 69279,
+   "last_number": 69852,
    "ayah_count": {
     "hafs": 29,
     "shubah": 29,
@@ -1968,8 +1968,8 @@
    "name_en": "Al-Mujādilah",
    "revelation": "madani",
    "word_count": 472,
-   "first_number": 69855,
-   "last_number": 70326,
+   "first_number": 69853,
+   "last_number": 70324,
    "ayah_count": {
     "hafs": 22,
     "shubah": 22,
@@ -1995,8 +1995,8 @@
    "name_en": "Al-Ḥashr",
    "revelation": "madani",
    "word_count": 445,
-   "first_number": 70327,
-   "last_number": 70771,
+   "first_number": 70325,
+   "last_number": 70769,
    "ayah_count": {
     "hafs": 24,
     "shubah": 24,
@@ -2022,8 +2022,8 @@
    "name_en": "Al-Mumtaḥanah",
    "revelation": "madani",
    "word_count": 348,
-   "first_number": 70772,
-   "last_number": 71119,
+   "first_number": 70770,
+   "last_number": 71117,
    "ayah_count": {
     "hafs": 13,
     "shubah": 13,
@@ -2049,8 +2049,8 @@
    "name_en": "Aṣ-Ṣaff",
    "revelation": "madani",
    "word_count": 221,
-   "first_number": 71120,
-   "last_number": 71340,
+   "first_number": 71118,
+   "last_number": 71338,
    "ayah_count": {
     "hafs": 14,
     "shubah": 14,
@@ -2076,8 +2076,8 @@
    "name_en": "Al-Jumu‘ah",
    "revelation": "madani",
    "word_count": 175,
-   "first_number": 71341,
-   "last_number": 71515,
+   "first_number": 71339,
+   "last_number": 71513,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -2103,8 +2103,8 @@
    "name_en": "Al-Munāfiqūn",
    "revelation": "madani",
    "word_count": 180,
-   "first_number": 71516,
-   "last_number": 71695,
+   "first_number": 71514,
+   "last_number": 71693,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -2130,8 +2130,8 @@
    "name_en": "At-Taghābun",
    "revelation": "madani",
    "word_count": 241,
-   "first_number": 71696,
-   "last_number": 71936,
+   "first_number": 71694,
+   "last_number": 71934,
    "ayah_count": {
     "hafs": 18,
     "shubah": 18,
@@ -2157,8 +2157,8 @@
    "name_en": "Aṭ-Ṭalāq",
    "revelation": "madani",
    "word_count": 287,
-   "first_number": 71937,
-   "last_number": 72223,
+   "first_number": 71935,
+   "last_number": 72221,
    "ayah_count": {
     "hafs": 12,
     "shubah": 12,
@@ -2184,8 +2184,8 @@
    "name_en": "At-Taḥrīm",
    "revelation": "madani",
    "word_count": 249,
-   "first_number": 72224,
-   "last_number": 72472,
+   "first_number": 72222,
+   "last_number": 72470,
    "ayah_count": {
     "hafs": 12,
     "shubah": 12,
@@ -2211,8 +2211,8 @@
    "name_en": "Al-Mulk",
    "revelation": "makki",
    "word_count": 333,
-   "first_number": 72473,
-   "last_number": 72805,
+   "first_number": 72471,
+   "last_number": 72803,
    "ayah_count": {
     "hafs": 30,
     "shubah": 30,
@@ -2238,8 +2238,8 @@
    "name_en": "Al-Qalam",
    "revelation": "makki",
    "word_count": 300,
-   "first_number": 72806,
-   "last_number": 73105,
+   "first_number": 72804,
+   "last_number": 73103,
    "ayah_count": {
     "hafs": 52,
     "shubah": 52,
@@ -2265,8 +2265,8 @@
    "name_en": "Al-Ḥāqqah",
    "revelation": "makki",
    "word_count": 258,
-   "first_number": 73106,
-   "last_number": 73363,
+   "first_number": 73104,
+   "last_number": 73361,
    "ayah_count": {
     "hafs": 52,
     "shubah": 52,
@@ -2292,8 +2292,8 @@
    "name_en": "Al-Ma‘ārij",
    "revelation": "makki",
    "word_count": 217,
-   "first_number": 73364,
-   "last_number": 73580,
+   "first_number": 73362,
+   "last_number": 73578,
    "ayah_count": {
     "hafs": 44,
     "shubah": 44,
@@ -2319,8 +2319,8 @@
    "name_en": "Nūḥ",
    "revelation": "makki",
    "word_count": 226,
-   "first_number": 73581,
-   "last_number": 73806,
+   "first_number": 73579,
+   "last_number": 73804,
    "ayah_count": {
     "hafs": 28,
     "shubah": 28,
@@ -2346,8 +2346,8 @@
    "name_en": "Al-Jinn",
    "revelation": "makki",
    "word_count": 286,
-   "first_number": 73807,
-   "last_number": 74092,
+   "first_number": 73805,
+   "last_number": 74090,
    "ayah_count": {
     "hafs": 28,
     "shubah": 28,
@@ -2373,8 +2373,8 @@
    "name_en": "Al-Muzzammil",
    "revelation": "makki",
    "word_count": 199,
-   "first_number": 74093,
-   "last_number": 74291,
+   "first_number": 74091,
+   "last_number": 74289,
    "ayah_count": {
     "hafs": 20,
     "shubah": 20,
@@ -2400,8 +2400,8 @@
    "name_en": "Al-Muddaththir",
    "revelation": "makki",
    "word_count": 255,
-   "first_number": 74292,
-   "last_number": 74546,
+   "first_number": 74290,
+   "last_number": 74544,
    "ayah_count": {
     "hafs": 56,
     "shubah": 56,
@@ -2427,8 +2427,8 @@
    "name_en": "Al-Qiyāmah",
    "revelation": "makki",
    "word_count": 164,
-   "first_number": 74547,
-   "last_number": 74710,
+   "first_number": 74545,
+   "last_number": 74708,
    "ayah_count": {
     "hafs": 40,
     "shubah": 40,
@@ -2454,8 +2454,8 @@
    "name_en": "Al-Insān",
    "revelation": "makki",
    "word_count": 243,
-   "first_number": 74711,
-   "last_number": 74953,
+   "first_number": 74709,
+   "last_number": 74951,
    "ayah_count": {
     "hafs": 31,
     "shubah": 31,
@@ -2481,8 +2481,8 @@
    "name_en": "Al-Mursalāt",
    "revelation": "makki",
    "word_count": 181,
-   "first_number": 74954,
-   "last_number": 75134,
+   "first_number": 74952,
+   "last_number": 75132,
    "ayah_count": {
     "hafs": 50,
     "shubah": 50,
@@ -2508,8 +2508,8 @@
    "name_en": "An-Naba’",
    "revelation": "makki",
    "word_count": 173,
-   "first_number": 75135,
-   "last_number": 75307,
+   "first_number": 75133,
+   "last_number": 75305,
    "ayah_count": {
     "hafs": 40,
     "shubah": 40,
@@ -2535,8 +2535,8 @@
    "name_en": "An-Nāzi‘āt",
    "revelation": "makki",
    "word_count": 179,
-   "first_number": 75308,
-   "last_number": 75486,
+   "first_number": 75306,
+   "last_number": 75484,
    "ayah_count": {
     "hafs": 46,
     "shubah": 46,
@@ -2562,8 +2562,8 @@
    "name_en": "‘Abasa",
    "revelation": "makki",
    "word_count": 133,
-   "first_number": 75487,
-   "last_number": 75619,
+   "first_number": 75485,
+   "last_number": 75617,
    "ayah_count": {
     "hafs": 42,
     "shubah": 42,
@@ -2589,8 +2589,8 @@
    "name_en": "At-Takwīr",
    "revelation": "makki",
    "word_count": 104,
-   "first_number": 75620,
-   "last_number": 75723,
+   "first_number": 75618,
+   "last_number": 75721,
    "ayah_count": {
     "hafs": 29,
     "shubah": 29,
@@ -2616,8 +2616,8 @@
    "name_en": "Al-Infiṭār",
    "revelation": "makki",
    "word_count": 80,
-   "first_number": 75724,
-   "last_number": 75803,
+   "first_number": 75722,
+   "last_number": 75801,
    "ayah_count": {
     "hafs": 19,
     "shubah": 19,
@@ -2643,8 +2643,8 @@
    "name_en": "Al-Muṭaffifīn",
    "revelation": "makki",
    "word_count": 169,
-   "first_number": 75804,
-   "last_number": 75972,
+   "first_number": 75802,
+   "last_number": 75970,
    "ayah_count": {
     "hafs": 36,
     "shubah": 36,
@@ -2670,8 +2670,8 @@
    "name_en": "Al-Inshiqāq",
    "revelation": "makki",
    "word_count": 107,
-   "first_number": 75973,
-   "last_number": 76079,
+   "first_number": 75971,
+   "last_number": 76077,
    "ayah_count": {
     "hafs": 25,
     "shubah": 25,
@@ -2697,8 +2697,8 @@
    "name_en": "Al-Burūj",
    "revelation": "makki",
    "word_count": 109,
-   "first_number": 76080,
-   "last_number": 76188,
+   "first_number": 76078,
+   "last_number": 76186,
    "ayah_count": {
     "hafs": 22,
     "shubah": 22,
@@ -2724,8 +2724,8 @@
    "name_en": "Aṭ-Ṭāriq",
    "revelation": "makki",
    "word_count": 61,
-   "first_number": 76189,
-   "last_number": 76249,
+   "first_number": 76187,
+   "last_number": 76247,
    "ayah_count": {
     "hafs": 17,
     "shubah": 17,
@@ -2751,8 +2751,8 @@
    "name_en": "Al-A‘lā",
    "revelation": "makki",
    "word_count": 72,
-   "first_number": 76250,
-   "last_number": 76321,
+   "first_number": 76248,
+   "last_number": 76319,
    "ayah_count": {
     "hafs": 19,
     "shubah": 19,
@@ -2778,8 +2778,8 @@
    "name_en": "Al-Ghāshiyah",
    "revelation": "makki",
    "word_count": 92,
-   "first_number": 76322,
-   "last_number": 76413,
+   "first_number": 76320,
+   "last_number": 76411,
    "ayah_count": {
     "hafs": 26,
     "shubah": 26,
@@ -2805,8 +2805,8 @@
    "name_en": "Al-Fajr",
    "revelation": "makki",
    "word_count": 137,
-   "first_number": 76414,
-   "last_number": 76550,
+   "first_number": 76412,
+   "last_number": 76548,
    "ayah_count": {
     "hafs": 30,
     "shubah": 30,
@@ -2832,8 +2832,8 @@
    "name_en": "Al-Balad",
    "revelation": "makki",
    "word_count": 82,
-   "first_number": 76551,
-   "last_number": 76632,
+   "first_number": 76549,
+   "last_number": 76630,
    "ayah_count": {
     "hafs": 20,
     "shubah": 20,
@@ -2859,8 +2859,8 @@
    "name_en": "Ash-Shams",
    "revelation": "makki",
    "word_count": 54,
-   "first_number": 76633,
-   "last_number": 76686,
+   "first_number": 76631,
+   "last_number": 76684,
    "ayah_count": {
     "hafs": 15,
     "shubah": 15,
@@ -2886,8 +2886,8 @@
    "name_en": "Al-Lail",
    "revelation": "makki",
    "word_count": 71,
-   "first_number": 76687,
-   "last_number": 76757,
+   "first_number": 76685,
+   "last_number": 76755,
    "ayah_count": {
     "hafs": 21,
     "shubah": 21,
@@ -2913,8 +2913,8 @@
    "name_en": "Aḍ-Ḍuḥā",
    "revelation": "makki",
    "word_count": 40,
-   "first_number": 76758,
-   "last_number": 76797,
+   "first_number": 76756,
+   "last_number": 76795,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -2940,8 +2940,8 @@
    "name_en": "Ash-Sharḥ",
    "revelation": "makki",
    "word_count": 27,
-   "first_number": 76798,
-   "last_number": 76824,
+   "first_number": 76796,
+   "last_number": 76822,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -2967,8 +2967,8 @@
    "name_en": "At-Tīn",
    "revelation": "makki",
    "word_count": 34,
-   "first_number": 76825,
-   "last_number": 76858,
+   "first_number": 76823,
+   "last_number": 76856,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -2994,8 +2994,8 @@
    "name_en": "Al-‘Alaq",
    "revelation": "makki",
    "word_count": 72,
-   "first_number": 76859,
-   "last_number": 76930,
+   "first_number": 76857,
+   "last_number": 76928,
    "ayah_count": {
     "hafs": 19,
     "shubah": 19,
@@ -3021,8 +3021,8 @@
    "name_en": "Al-Qadr",
    "revelation": "makki",
    "word_count": 30,
-   "first_number": 76931,
-   "last_number": 76960,
+   "first_number": 76929,
+   "last_number": 76958,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3048,8 +3048,8 @@
    "name_en": "Al-Bayyinah",
    "revelation": "madani",
    "word_count": 94,
-   "first_number": 76961,
-   "last_number": 77054,
+   "first_number": 76959,
+   "last_number": 77052,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -3075,8 +3075,8 @@
    "name_en": "Az-Zalzalah",
    "revelation": "madani",
    "word_count": 36,
-   "first_number": 77055,
-   "last_number": 77090,
+   "first_number": 77053,
+   "last_number": 77088,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -3102,8 +3102,8 @@
    "name_en": "Al-‘Ādiyāt",
    "revelation": "makki",
    "word_count": 40,
-   "first_number": 77091,
-   "last_number": 77130,
+   "first_number": 77089,
+   "last_number": 77128,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -3129,8 +3129,8 @@
    "name_en": "Al-Qāri‘ah",
    "revelation": "makki",
    "word_count": 36,
-   "first_number": 77131,
-   "last_number": 77166,
+   "first_number": 77129,
+   "last_number": 77164,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -3156,8 +3156,8 @@
    "name_en": "At-Takāthur",
    "revelation": "makki",
    "word_count": 28,
-   "first_number": 77167,
-   "last_number": 77194,
+   "first_number": 77165,
+   "last_number": 77192,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -3183,8 +3183,8 @@
    "name_en": "Al-‘Aṣr",
    "revelation": "makki",
    "word_count": 14,
-   "first_number": 77195,
-   "last_number": 77208,
+   "first_number": 77193,
+   "last_number": 77206,
    "ayah_count": {
     "hafs": 3,
     "shubah": 3,
@@ -3210,8 +3210,8 @@
    "name_en": "Al-Humazah",
    "revelation": "makki",
    "word_count": 33,
-   "first_number": 77209,
-   "last_number": 77241,
+   "first_number": 77207,
+   "last_number": 77239,
    "ayah_count": {
     "hafs": 9,
     "shubah": 9,
@@ -3237,8 +3237,8 @@
    "name_en": "Al-Fīl",
    "revelation": "makki",
    "word_count": 23,
-   "first_number": 77242,
-   "last_number": 77264,
+   "first_number": 77240,
+   "last_number": 77262,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3264,8 +3264,8 @@
    "name_en": "Quraish",
    "revelation": "makki",
    "word_count": 17,
-   "first_number": 77265,
-   "last_number": 77281,
+   "first_number": 77263,
+   "last_number": 77279,
    "ayah_count": {
     "hafs": 4,
     "shubah": 4,
@@ -3291,8 +3291,8 @@
    "name_en": "Al-Mā‘ūn",
    "revelation": "makki",
    "word_count": 25,
-   "first_number": 77282,
-   "last_number": 77306,
+   "first_number": 77280,
+   "last_number": 77304,
    "ayah_count": {
     "hafs": 7,
     "shubah": 7,
@@ -3318,8 +3318,8 @@
    "name_en": "Al-Kauthar",
    "revelation": "makki",
    "word_count": 10,
-   "first_number": 77307,
-   "last_number": 77316,
+   "first_number": 77305,
+   "last_number": 77314,
    "ayah_count": {
     "hafs": 3,
     "shubah": 3,
@@ -3345,8 +3345,8 @@
    "name_en": "Al-Kāfirūn",
    "revelation": "makki",
    "word_count": 26,
-   "first_number": 77317,
-   "last_number": 77342,
+   "first_number": 77315,
+   "last_number": 77340,
    "ayah_count": {
     "hafs": 6,
     "shubah": 6,
@@ -3372,8 +3372,8 @@
    "name_en": "An-Naṣr",
    "revelation": "madani",
    "word_count": 19,
-   "first_number": 77343,
-   "last_number": 77361,
+   "first_number": 77341,
+   "last_number": 77359,
    "ayah_count": {
     "hafs": 3,
     "shubah": 3,
@@ -3399,8 +3399,8 @@
    "name_en": "Al-Masad",
    "revelation": "makki",
    "word_count": 23,
-   "first_number": 77362,
-   "last_number": 77384,
+   "first_number": 77360,
+   "last_number": 77382,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3426,8 +3426,8 @@
    "name_en": "Al-Ikhlāṣ",
    "revelation": "makki",
    "word_count": 15,
-   "first_number": 77385,
-   "last_number": 77399,
+   "first_number": 77383,
+   "last_number": 77397,
    "ayah_count": {
     "hafs": 4,
     "shubah": 4,
@@ -3453,8 +3453,8 @@
    "name_en": "Al-Falaq",
    "revelation": "makki",
    "word_count": 23,
-   "first_number": 77400,
-   "last_number": 77422,
+   "first_number": 77398,
+   "last_number": 77420,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3480,8 +3480,8 @@
    "name_en": "An-Nās",
    "revelation": "makki",
    "word_count": 20,
-   "first_number": 77423,
-   "last_number": 77442,
+   "first_number": 77421,
+   "last_number": 77440,
    "ayah_count": {
     "hafs": 6,
     "shubah": 6,

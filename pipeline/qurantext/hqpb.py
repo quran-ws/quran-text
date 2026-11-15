@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
@@ -66,6 +67,21 @@ def _is_header_line(words: list[str]) -> bool:
     return line.startswith(_skeleton("سُورَةُ")) or line in HEADER_LINES
 #: Signs that are neither letters nor combining: the sajdah sign, the waqf signs, the small letters.
 SIGNS = set("\u06d6\u06d7\u06d8\u06d9\u06da\u06db\u06dc\u06e9\u08cc\u06e5\u06e6")
+#: The waqf signs.  They belong to the word, not to a letter of it: a glyph that reads as
+#: one is set aside before a letter's marks are looked up (the composite mark of «لله»
+#: is the same glyph with or without a ۖ after it) and written at the end of the word,
+#: whichever letter the typist set it over («بِهِمَا» with the ۚ over the mīm).  A sign over
+#: a word's first letter stands in the gap before it and closes the word before.
+#: U+06DC is not among them: the small sīn is also the sign over the ṣād of بَصۜطَةࣰ.
+WAQF = set("\u06d6\u06d7\u06d8\u06d9\u06da\u06db")
+#: The waṣl sign, as the table writes it.  The documents draw ٱ as an alef and a sign
+#: over it, two glyphs; Unicode has the pair only as one letter, U+0671.  The table
+#: gives the sign glyph this private-use character and :func:`_notation` composes
+#: alef + sign to U+0671, so the sign is read wherever it is printed — the Warsh and
+#: Qālūn releases write a plain alef after a prefix (بِاللَّهِ) where the documents and
+#: the other releases have ٱ, and counted by the word the sign "stood for nothing".
+WASL = "\ue000"
+_WASL_ON_ALEF = re.compile("\u0627([\u064b-\u065f\u0670\u06d6-\u06ed]*)" + WASL)
 BASMALAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"   # in the decoded (2022) notation: U+0652 sukun
 
 Key = tuple[str, int]
@@ -111,10 +127,17 @@ class Table:
         self.pairs: dict[tuple[Key, Key], str] = {}
         for e in doc.get("pairs", []):
             self.pairs[((e["prev"][0], e["prev"][1]), (e["font"], e["gid"]))] = e["text"]
+        #: a mark glyph drawn for a ligature: the marks of each of its letters, in order
+        self.spread: dict[Key, list[str]] = {(e["font"], e["gid"]): e["marks"] for e in doc.get("spread", [])}
         self.order: dict[str, int] = doc.get("mark_order", {})
         joins = doc.get("joins", {})
         self.never_final: set[Key] = {tuple(k) for k in joins.get("never_final", [])}
         self.never_initial: set[Key] = {tuple(k) for k in joins.get("never_initial", [])}
+
+    def detached(self, mark: Key) -> bool:
+        """True for a mark glyph that reads as a waqf sign."""
+        t = self.mark.get(mark)
+        return bool(t) and all(c in WAQF for c in t)
 
     def letters(self, prev: Key | None, base: Key, marks: tuple[Key, ...]) -> str | None:
         for key in ((prev, base, marks), (None, base, marks)):
@@ -129,6 +152,8 @@ class Decoded:
     unknown: list[Key] = field(default_factory=list)
     #: colour of each glyph, in reading order, as the stream's colour strings
     colors: list[str] = field(default_factory=list)
+    #: waqf signs set over the word's first letter: they close the word before this one
+    lead: str = ""
 
 
 #: a glyph as the stream gives it: ``(key, is_mark)`` or ``(key, is_mark, dx)``, dx the
@@ -143,6 +168,8 @@ def split_units(glyphs: list[Glyph], marklike: set[Key]) -> list[tuple[Key | Non
         k, is_mark = g[0], g[1]
         dx = g[2] if len(g) > 2 else None
         if is_mark or k in marklike:
+            if k in marklike and units and units[-1][1] and units[-1][1][-1][0] == k:
+                continue          # a sign in a letter font typed again on the same letter, to embolden it
             if units:
                 units[-1][1].append((k, dx))
             else:
@@ -156,8 +183,25 @@ def _sorted_marks(spans: list[str], order: dict[str, int]) -> str:
     return "".join(sorted("".join(spans), key=lambda c: order.get(c, 99)))
 
 
+def _notation(text: str) -> str:
+    """The decoded text's normal form: NFC, with two spellings settled.
+
+    NFC composes alef + madda to U+0622; the KFGQPC releases and the learned
+    table write the madda as a mark, so the composed letter is undone.  And a
+    yāʾ that carries a dagger alef is the seat of an alef, ى: the Ḥafṣ, Shuʿbah,
+    Sūsī and Bazzī releases write it so everywhere, the Warsh, Qālūn and Dūrī
+    releases write ي inside a word (هَدَيٰكُمْ).  One glyph, one spelling: the former.
+    Applied to every word, and again wherever two pieces of a word are joined,
+    since joining can bring an alef and its madda together."""
+    text = unicodedata.normalize("NFC", text).replace("\u0622", "\u0627\u0653")
+    text = _WASL_ON_ALEF.sub("\u0671\\1", text)
+    return text.replace("\u064a\u0670", "\u0649\u0670")
+
+
 def decode_word(glyphs: list[Glyph], table: Table) -> Decoded:
     out = ""
+    lead = ""          # waqf signs over the first letter
+    close = ""         # waqf signs over any other letter
     unknown: list[Key] = []
     units = split_units(glyphs, table.marklike)
     # a letter set as two glyphs: the first emits nothing, the second the letter
@@ -170,6 +214,12 @@ def decode_word(glyphs: list[Glyph], table: Table) -> Decoded:
                 paired[i] = table.pairs[(a, b)]
     for i, (base, marks) in enumerate(units):
         prev = units[i - 1][0] if i else None
+        signs = "".join(table.mark[k] for k, _dx in marks if table.detached(k))
+        if i == 0 and len(units) > 1:
+            lead += signs
+        else:
+            close += signs
+        marks = [(k, dx) for k, dx in marks if not table.detached(k)]
         mk = tuple(k for k, _dx in marks)
         if i in paired:
             letters = paired[i]
@@ -183,39 +233,51 @@ def decode_word(glyphs: list[Glyph], table: Table) -> Decoded:
                 if letters is None:
                     unknown.append(base)
                     letters = UNKNOWN
-        spans: list[tuple[str, int | None]] = []
+        letter_list = [c for c in letters if not unicodedata.combining(c)] or [""]
+        n = len(letter_list)
+        # each mark glyph as (text, position, the marks of each letter if the glyph is
+        # one drawn for a whole ligature — the «َِّ» of لله, the «ُِ» of لِأُ)
+        spans: list[tuple[str, int | None, list[str] | None]] = []
         for m, dx in marks:
+            parts = table.spread.get(m)
+            if n >= 2 and parts is not None and len(parts) == n:
+                spans.append(("", dx, parts))
+                continue
             t = table.mark.get(m)
             if t is None and m in table.marklike:
                 continue                      # a glyph that stands for nothing (a seat, a stroke)
             if t is None:
                 unknown.append(m)
                 t = UNKNOWN
-            spans.append((t, dx))
-        letter_list = [c for c in letters if not unicodedata.combining(c)] or [""]
-        n = len(letter_list)
-        if n >= 2 and spans and all(dx is not None for _t, dx in spans):
-            # a ligature glyph (لا, لأ, لله …): each mark goes on the letter it is
-            # printed over, read from its position across the glyph (right to left)
+            spans.append((t, dx, None))
+        if n >= 2 and spans:
+            # a ligature glyph (لا, لأ, لله …): a composite mark knows its letters; any
+            # other mark goes on the letter it is printed over, read from its position
+            # across the glyph (right to left); without positions (an older stream), one
+            # mark glyph per letter in reading order, a lone mark at the end
+            placed = all(dx is not None for _t, dx, parts in spans if parts is None)
+            plain = [k for k, (_t, _dx, parts) in enumerate(spans) if parts is None]
             groups: list[list[str]] = [[] for _ in letter_list]
-            for t, dx in spans:
-                groups[min(n - 1, dx * n // 10)].append(t)
-            for letter, g in zip(letter_list, groups):
-                out += letter + _sorted_marks(g, table.order)
-        elif n >= 2 and len(spans) >= 2:
-            # no positions (an older stream): one mark glyph per letter, in reading order
-            groups = [[] for _ in letter_list]
-            for k, (t, _dx) in enumerate(spans):
-                groups[min(k, n - 1)].append(t)
+            for k, (t, dx, parts) in enumerate(spans):
+                if parts is not None:
+                    for g, part in zip(groups, parts):
+                        g.append(part)
+                elif placed:
+                    groups[min(n - 1, dx * n // 10)].append(t)
+                elif len(plain) >= 2:
+                    groups[min(plain.index(k), n - 1)].append(t)
+                else:
+                    groups[-1].append(t)
             for letter, g in zip(letter_list, groups):
                 out += letter + _sorted_marks(g, table.order)
         else:
-            out += letters + _sorted_marks([t for t, _dx in spans], table.order)
-    text = unicodedata.normalize("NFC", out)
-    # NFC composes alef + madda to U+0622; the KFGQPC releases and the learned
-    # table write the madda as a mark, so the composed letter is undone
-    text = text.replace("\u0622", "\u0627\u0653")
-    return Decoded(text, unknown)
+            out += letters + _sorted_marks([t for t, _dx, _p in spans], table.order)
+    text = _notation(out + close)
+    if WASL in text:
+        # a waṣl sign that is not on an alef is a glyph misread: say so, do not print it
+        unknown.extend(k for k, *_rest in glyphs if table.mark.get(k) == WASL)
+        text = text.replace(WASL, UNKNOWN)
+    return Decoded(text, unknown, lead=lead)
 
 
 @dataclass
@@ -315,6 +377,11 @@ def decode_stream(stream: dict, table: Table) -> list[Surah]:
                     continue
                 glyphs = [((fonts[f], gid), bool(is_mark), *rest) for f, gid, _c, is_mark, *rest in tok["g"]]
                 d = decode_word(glyphs, table)
+                if d.lead:
+                    if cur.words and cur.words[-1] not in (AYAH_SIGN, HIZB):
+                        cur.words[-1] = _notation(cur.words[-1] + d.lead)
+                    else:
+                        d.text = _notation(d.text + d.lead)     # nothing before it to close
                 for u in d.unknown:
                     cur.unknown[u] += 1
                 word_colors_ = frozenset(colors[c] for _f, _g, c, _m, *_rest in tok["g"] if colors[c] != "#000000")
@@ -329,7 +396,7 @@ def decode_stream(stream: dict, table: Table) -> list[Surah]:
                 opens_closed = (bool(bases) and bases[0] in table.never_initial) \
                     or (bool(d.text) and unicodedata.combining(d.text[0]))
                 if (join_next or opens_closed) and cur.words and cur.words[-1] not in (AYAH_SIGN, HIZB):
-                    cur.words[-1] = unicodedata.normalize("NFC", cur.words[-1] + d.text)
+                    cur.words[-1] = _notation(cur.words[-1] + d.text)
                     cur.colors[-1] = cur.colors[-1] | word_colors_
                     join_next = ends_in_stroke or ends_open
                     continue
@@ -342,14 +409,14 @@ def decode_stream(stream: dict, table: Table) -> list[Surah]:
                     join_next = True
                 elif hamza_only and cur.words and cur.words[-1] not in (AYAH_SIGN, HIZB):
                     # a hamza with tanwīn typed apart from the word it closes (دِفۡءٌ → «دِفۡ» «ءٌ»)
-                    cur.words[-1] = unicodedata.normalize("NFC", cur.words[-1] + d.text)
+                    cur.words[-1] = _notation(cur.words[-1] + d.text)
                     cur.colors[-1] = cur.colors[-1] | word_colors_
                     continue
                 if d.text and all(unicodedata.combining(c) or c in SIGNS for c in d.text) \
                         and cur.words and cur.words[-1] not in (AYAH_SIGN, HIZB):
                     # a sign set apart by a space (۩, a waqf sign) belongs to the word
                     # before it, which is where the KFGQPC releases write it
-                    cur.words[-1] = unicodedata.normalize("NFC", cur.words[-1] + d.text)
+                    cur.words[-1] = _notation(cur.words[-1] + d.text)
                     cur.colors[-1] = cur.colors[-1] | word_colors_
                     continue
                 cur.words.append(d.text)
@@ -375,15 +442,30 @@ def yeh_pattern(word: str) -> str:
     return "".join(c for c in word if c in YEH)
 
 
+#: what the spelling key leaves out: signs the hands differ on (waqf, dagger alef, madda,
+#: the small letters), so that «عَلَى» and «عَلَىٰۖ» are one spelling and «إِلَيَّ» another
+_KEY_DROPS = WAQF | set("\u0670\u0653\u06e5\u06e6\u06e7\u08cc")
+
+
+def yeh_key(word: str) -> str:
+    """The word as it is vocalised, with every ى/ي read as ي and the signs the hands
+    differ on removed: the finer of the two keys the lexicon is looked up by."""
+    from .normalize import fold_notation
+    return "=" + "".join("\u064a" if c == "\u0649" else c for c in fold_notation(word) if c not in _KEY_DROPS)
+
+
 def yeh_lexicon(words) -> dict[str, str]:
-    """``rasm -> the ى/ي letters in order`` for every rasm the given texts spell one way.
+    """``key -> the ى/ي letters in order`` for every key the given texts spell one way.
 
     The documents' dotless final yāʾ is one glyph for two letters, ى and ي,
     which the KFGQPC releases distinguish by the word (تَجۡرِي, عَلَى). The
     releases are the only witness to that choice, so the lexicon is built from
-    the tier-1 texts: a rasm whose every occurrence in them carries the same
-    ى/ي letters, in the same order, maps to those letters; a rasm the texts
-    spell two ways is left out and the glyph keeps the table's reading."""
+    the tier-1 texts, under two keys.  The vocalised word (:func:`yeh_key`,
+    stored with a leading ``=``) tells «إِلَى» from «إِلَيَّ», which share a rasm; the
+    rasm alone covers a word whose vowels no tier-1 riwāyah reads.  A key whose
+    every occurrence carries the same ى/ي letters, in the same order, maps to
+    those letters; a key the texts spell two ways is left out and the glyph
+    keeps the table's reading."""
     from collections import defaultdict
     from .normalize import fold_notation, rasm
     seen: dict[str, set[str]] = defaultdict(set)
@@ -392,21 +474,26 @@ def yeh_lexicon(words) -> dict[str, str]:
         pat = yeh_pattern(f)
         if pat:
             seen[rasm(f)].add(pat)
+            seen[yeh_key(w)].add(pat)
     return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
 
 
 def resolve_yeh(word: str, lexicon: dict[str, str]) -> str | None:
-    """``word`` with its ى/ي letters as the lexicon spells that rasm, or None when
-    the lexicon has nothing to say (unknown rasm, or a different count of yāʾs)."""
+    """``word`` with its ى/ي letters as the lexicon spells it, or None when the
+    lexicon has nothing to say (unknown word, or a different count of yāʾs).
+    The vocalised key is asked first, the rasm second."""
     from .normalize import rasm
     pat = yeh_pattern(word)
     if not pat:
         return None
-    want = lexicon.get(rasm(word))
-    if want is None or len(want) != len(pat) or want == pat:
-        return None
-    it = iter(want)
-    return "".join(next(it) if c in YEH else c for c in word)
+    for key in (yeh_key(word), rasm(word)):
+        want = lexicon.get(key)
+        if want is not None and len(want) == len(pat):
+            if want == pat:
+                return None
+            it = iter(want)
+            return "".join(next(it) if c in YEH else c for c in word)
+    return None
 
 
 def apply_yeh(surahs: list[Surah], lexicon: dict[str, str]) -> int:

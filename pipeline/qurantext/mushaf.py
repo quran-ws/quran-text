@@ -480,7 +480,9 @@ def _provenance_tier2(r: Riwayah) -> dict:
             "sha256": _sha256(table_path),
             "learned_from": sorted(calibration["calibration"]),
             "calibration": {k: {"rasm_agreement": v["rasm_agreement"],
-                                "exact_agreement": v["exact_light_agreement"]}
+                                "exact_agreement": v["exact_light_agreement"],
+                                "conventions_agreement": v["conventions_agreement"],
+                                "residual_words": v["residual_words"]}
                             for k, v in calibration["calibration"].items()},
             "unknown_glyphs": sum(r.decoded["unknown"].values()),
         },

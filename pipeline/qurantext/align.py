@@ -77,6 +77,10 @@ class Column:
         return self.tokens[key] if key in self.tokens else self.covers[key]
 
 
+#: what a piece of a split word does not inherit unless it is the last piece
+_NO_TRAILING = {"waqf": "", "sajdah": False, "editorial": "", "trailing": ""}
+
+
 def _retoken(tok: Token, text: str, position: int) -> Token:
     """A new token carrying part of ``tok``'s text."""
     f = forms(text)
@@ -288,7 +292,15 @@ def _pair_replace(cols: list[Column], toks: list[Token], key: str,
             tok = group_toks[0]
             pieces = split_by_rasm(tok.rasm_uthmani, [len(c.rasm) for c in group_cols])
             for offset, (col, piece) in enumerate(zip(group_cols, pieces)):
-                col.tokens[key] = _retoken(tok, piece, tok.position + offset)
+                part = _retoken(tok, piece, tok.position + offset)
+                # the signs that trailed the printed word trail its last piece, and a ۞
+                # before it precedes its first: copied to every piece, a waqf sign after
+                # «وَلَآأَذࣰى» was published after «وَلَآ» as well
+                if offset < len(pieces) - 1:
+                    part = replace(part, **_NO_TRAILING)
+                if offset:
+                    part = replace(part, division=False)
+                col.tokens[key] = part
                 col.boundary[key] = "joined_in_source"
                 out.append(col)
         elif len(group_cols) == 1 and len(group_toks) > 1:

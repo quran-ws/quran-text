@@ -5,46 +5,19 @@
    "font": "HQPB2",
    "gid": 123,
    "kind": "base",
-   "text": "ي",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "alhareth p210, p277, p321: ءَانَآيِ، وَإِيتَآيِ، تِلۡقَآيِ",
+   "text": "يٕ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "alhareth p210, p277, p321; shuaba p210: ءَانَآيِٕ، وَإِيتَآيِٕ، تِلْقَآيِٕ — the final yāʾ with a hamzah drawn under it (outline: the letter and a hamzah below the line); read earlier as the bare yāʾ",
    "note": "final yāʾ after alef-madda"
   },
   {
    "font": "HQPB2",
    "gid": 159,
    "kind": "base",
-   "text": "ـ",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "alhareth p9, p19: إِبۡرَٰهِـۧمَ، ٱلنَّبِيِّـۧنَ",
+   "text": "ۧ",
+   "by": "Claude (Fable 5.2), reading the glyph's outline drawn from the embedded font beside the word it is set in; no human read them",
+   "evidence": "shuaba p9, p19: ٱلنَّبِيِّۧنَ، إِبْرَٰهِۧمَ — the glyph is a kashida with the small yāʾ drawn over it (outline height 780 against the bare kashida's 184), and no other glyph in the word carries the yāʾ; read earlier as the bare kashida, which dropped the sign from every file",
    "note": "the kashida seat that carries the small high yāʾ, kept as KFGQPC keeps it"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 7,
-   "kind": "base",
-   "text": "ا",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "hesham p21, p52, p60: ءَا۬قۡرَرۡتُمۡ، ءَا۬سۡلَمۡتُمۡ، ءَا۬نتُمۡ",
-   "note": "the coloured alef of the second hamza (Hishām's idkhāl)"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 127,
-   "kind": "base",
-   "text": "لإ",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "alhareth p78: فَلِإِمِّهِ",
-   "note": "coloured lām-alef-hamza-below ligature"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 129,
-   "kind": "base",
-   "text": "ء",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "khalaf p15: إِسۡرَءِيلَ",
-   "note": "coloured hamza on the line"
   },
   {
    "font": "Hamd2",
@@ -238,10 +211,10 @@
   {
    "font": "MSH-Quraan1",
    "gid": 73,
-   "kind": "marklike",
-   "text": "",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "alhareth p412: يَٰبُنَيِّ ×3 (31:13,16,17), a sign after the final letter",
+   "kind": "mark",
+   "text": "ِ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "alhareth p412, shuaba: يَٰبُنَيِّ ×3 (31:13,16,17) — the bold kasrah under the final yāʾ, where Ḥafṣ reads a fatḥah; read earlier as nothing",
    "note": "meaning not established from the crop; no text emitted — see docs/known-issues.md"
   },
   {
@@ -592,24 +565,6 @@
   },
   {
    "font": "HQPB7",
-   "gid": 83,
-   "kind": "base",
-   "text": "ص",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "jammaz p589: وَيَصْلَىٰ (92:15)",
-   "note": "coloured ṣād"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 85,
-   "kind": "base",
-   "text": "أ",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "qunbol p292: لَأَمْسَكْتُمْ (17:100)",
-   "note": "coloured alef with hamza above"
-  },
-  {
-   "font": "HQPB7",
    "gid": 95,
    "kind": "marklike",
    "text": "",
@@ -772,15 +727,6 @@
   },
   {
    "font": "MSH-Quraan1",
-   "gid": 3,
-   "kind": "marklike",
-   "text": "",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "glyph 3 of every TrueType font here is its space glyph; the Khalaf file types it inside words as a hair space (ٱلْمَوْتَىٰ, جَبْرَءِيلَ), the Abū al-Ḥārith file after a word",
-   "note": "a space glyph drawn from a body font; no text, and no word boundary"
-  },
-  {
-   "font": "Hamd2",
    "gid": 3,
    "kind": "marklike",
    "text": "",
@@ -1172,97 +1118,6 @@
    "note": "the ṣilah of mīm al-jamʿ before a hamzah, which the Warsh release writes as U+06E5 U+0653; the glyph is empty in every other file's Hamd2 and alignment had read it as a second mīm"
   },
   {
-   "font": "HQPB7",
-   "gid": 22,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    113
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p6, p13: فَتَلَقَّىٰ، مُوسَىٰ, a tooth (HQPB2 113) and a coloured tail (HQPB7 22) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter, and the dagger alef the Qālūn release writes over it is not printed"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 22,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    114
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p19, p48, p61: مُوسَىٰ، تَهۡوَىٰ and the like, a tooth (HQPB2 114) and a coloured tail (HQPB7 22) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 22,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    179
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p18, p34, p56: مُوسَىٰ، تَهۡوَىٰ and the like, a tooth (HQPB2 179) and a coloured tail (HQPB7 22) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 22,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    115
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p13, p86, p100: مُوسَىٰ، تَهۡوَىٰ and the like, a tooth (HQPB2 115) and a coloured tail (HQPB7 22) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 23,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    114
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p19, p21, p154: مُوسَىٰ، تَهۡوَىٰ and the like, a tooth (HQPB2 114) and a coloured tail (HQPB7 23) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 23,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    179
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p8, p40, p102: مُوسَىٰ، تَهۡوَىٰ and the like, a tooth (HQPB2 179) and a coloured tail (HQPB7 23) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter"
-  },
-  {
-   "font": "HQPB7",
-   "gid": 23,
-   "kind": "pair",
-   "prev": [
-    "HQPB2",
-    115
-   ],
-   "text": "ى",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "qaloon p156, p163: مُوسَىٰ، تَهۡوَىٰ and the like, a tooth (HQPB2 115) and a coloured tail (HQPB7 23) set as two glyphs",
-   "note": "the final alef maqṣūrah of a word Qālūn reads with taqlīl, coloured; the two glyphs are one letter"
-  },
-  {
    "font": "Hamd2",
    "gid": 106,
    "kind": "base",
@@ -1275,9 +1130,9 @@
    "font": "HQPB2~1",
    "gid": 159,
    "kind": "base",
-   "text": "ـ",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
-   "evidence": "eshaq p9, p19: ٱلنَّبِيِّـۧنَ، إِبۡرَٰهِـۧمَ, the kashida under the small yāʾ",
+   "text": "ۧ",
+   "by": "Claude (Fable 5.2), reading the glyph's outline drawn from the embedded font beside the word it is set in; no human read them",
+   "evidence": "shuaba p9, p19: ٱلنَّبِيِّۧنَ، إِبْرَٰهِۧمَ — the glyph is a kashida with the small yāʾ drawn over it (outline height 780 against the bare kashida's 184), and no other glyph in the word carries the yāʾ; read earlier as the bare kashida, which dropped the sign from every file",
    "note": "the Ghostscript files' design of HQPB2 159; the same stroke as in the other files"
   },
   {
@@ -1297,6 +1152,126 @@
    "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
    "evidence": "hesham p99, p119, p140: يَصَّٰلَحَا، رِسَٰلَٰتِهِ، وَجَٰعِلُ, the dagger alef",
    "note": "the Ghostscript files' design of HQPB2 165, a dagger alef as in the other files"
+  },
+  {
+   "font": "MSH-Quraan1",
+   "gid": 30,
+   "kind": "mark",
+   "text": "ٓ",
+   "by": "Claude (Fable 5.2), reading the glyph's outline drawn from the embedded font beside the word it is set in; no human read them",
+   "evidence": "shuaba p112, p213: يَدِيٓ، يِهِدِّيٓ — the bold madda set over the final yāʾ (HQPB2 115); read by alignment as a second yāʾ"
+  },
+  {
+   "font": "MSH-Quraan1",
+   "gid": 43,
+   "kind": "mark",
+   "text": "ٰ",
+   "by": "Claude (Fable 5.2), reading the glyph's outline drawn from the embedded font beside the word it is set in; no human read them",
+   "evidence": "shuaba p144: يَصَّٰعَدُ (6:125) — the bold dagger alef set on the kashida after the ṣād; read as nothing, which dropped the alef"
+  },
+  {
+   "font": "Hamd2",
+   "gid": 166,
+   "kind": "mark",
+   "text": "۪",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "khallad p51: وَأُخْرَىٰ، ٱلدُّنْيَا — a filled red dot under the letter, the same sign as Hamd2 165 and 167–172; read as nothing, which dropped the imālah dot 670 times in the Khallād file"
+  },
+  {
+   "font": "HQPB5",
+   "gid": 130,
+   "kind": "mark",
+   "text": "ۙ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "wardan p5: the «لا» sign set above the end of a word; no KFGQPC release prints it, so alignment could not name it and it was dropped"
+  },
+  {
+   "font": "HQPB5",
+   "gid": 135,
+   "kind": "mark",
+   "text": "ۙ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "alhareth p5: the «لا» sign set above the end of a word (the design of HQPB5 130 at another height)"
+  },
+  {
+   "font": "MSH-Quraan1",
+   "gid": 13,
+   "kind": "mark",
+   "text": "ۙ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "qaloon: the «لا» sign in the bold sign font, the outline of HQPB5 130"
+  },
+  {
+   "font": "HQPB5",
+   "gid": 50,
+   "kind": "mark",
+   "text": "۠",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "rawh p43: أَنَا۠، يَتَسَنَّهْ — a small ring over the alef or the hāʾ that falls in connected reading; the sign HQPB7 50 and HQPB5 55 are already read as"
+  },
+  {
+   "font": "HQPB4",
+   "gid": 7,
+   "kind": "mark",
+   "text": "ٓ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "shuaba p2, p50: الٓمٓ — the madda over the mīm"
+  },
+  {
+   "font": "HQPB7",
+   "gid": 20,
+   "kind": "mark",
+   "text": "۪",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "eshaq p298: فَعَسَىٰ — a red hollow lozenge under the alef maqṣūrah"
+  },
+  {
+   "font": "MSH-Quraan1",
+   "gid": 39,
+   "kind": "marklike",
+   "text": "",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "alhareth p3: قِيلَ — a magenta dot on the stroke after the qāf, the sign of ishmām; left unread with the other ishmām signs (docs/known-issues.md)"
+  },
+  {
+   "font": "HQPB7",
+   "gid": 7,
+   "kind": "marklike",
+   "text": "",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "hesham p21, p52: ءَانتُمْ، ءَاسْلَمْتُمْ — a small sign printed on the same spot as the MSH-Quraan1 40 dot over the alef; unread with it"
+  },
+  {
+   "font": "MSH-Quraan1",
+   "gid": 46,
+   "kind": "mark",
+   "text": "ٔ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "shuaba p241, p165, p409: دَأْبࣰا، ءَأَٰمَنتُم، أَثَرِ — the bold hamzah set over an alef that is typed without one; read by alignment as a second alef"
+  },
+  {
+   "font": "HQPB4",
+   "gid": 31,
+   "kind": "mark",
+   "text": "ࣲ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "wardan p135, p413; hesham p428; khallad p249: حَدِيثࣲ، عَذَابࣲ، أَلِيمࣲ، صِنْوَانࣲ — the staggered kasratān under the final letter, the design of HQPB4 29 and 30 at another offset"
+  },
+  {
+   "font": "HQPB5",
+   "gid": 37,
+   "kind": "mark",
+   "text": "ُّۢ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "qunbol p279: مُطْمَئِنُّۢ — the shaddah, ḍammah and small mīm over the final nūn, the sign HQPB5 37 is read as in its other release"
+  },
+  {
+   "font": "HQPB2",
+   "gid": 197,
+   "kind": "mark",
+   "text": "ٰ",
+   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed and the glyph's outline drawn from the embedded font; no human read them",
+   "evidence": "khalaf p163: ٱلْقُرَىٰ; wardan: إِلَىٰ، مُوسَىٰ، عَلَىٰ — the dagger alef drawn in the letter font after a final yāʾ (outline: the upright stroke of HQPB5 22), typed three times over in the Khalaf file"
   }
  ]
 }
