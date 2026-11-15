@@ -45,25 +45,27 @@ def describe(spec: SourceSpec) -> dict:
 
     A tier-2 text was set in KFGQPC's 2005 symbol fonts, which are embedded in
     the islamweb PDFs as subsets and are not redistributable as fonts.  Its
-    block names the Shuʿbah v3.0 font instead and says so with
+    block names the Sūsī v3.0 font instead and says so with
     ``guaranteed: false``.  Which font was measured, not assumed: every
     distinct word of the nine decoded texts was shaped with each of the seven
-    KFGQPC fonts.  The Ḥafṣ, Shuʿbah, Sūsī and Bazzī fonts have a glyph for
-    every one; the Ḥafṣ and Bazzī fonts carry the imālah dot (U+06EA) but
-    anchor it to almost no letter — Ḥafṣ prints it once — and leave it at the
-    origin in some 880 words, where the Shuʿbah font places it.  No font has
-    to be altered, which KFGQPC's licence forbids in any case.
+    KFGQPC fonts and the glyphs it came out in were looked at.  A character in
+    a font's cmap is not a glyph that draws it: the Ḥafṣ and Shuʿbah fonts map
+    the imālah dot (U+06EA), which neither text uses, to their placeholder — a
+    dotted disc — and would print it under some 880 words.  The Sūsī font
+    draws every character the nine texts use and anchors every sign but a
+    handful.
     """
     if spec.primary_kind == "hqpb":
         from .sources import REGISTRY
-        stand_in = next(s for s in REGISTRY if s.key == "shubah")
+        stand_in = next(s for s in REGISTRY if s.key == "susi")
         block = describe(stand_in)
         block["guaranteed"] = False
         block["note"] = ("Not the font the document was set in: the islamweb PDFs embed subsets of "
                          "KFGQPC's 2005 HQPB symbol fonts, which cannot be shipped. The decoded text is "
                          "in the notation of the 2022 KFGQPC releases (U+0671 alef wasla, U+0652 sukun, "
-                         "the Unicode 9 open tanwīn). This font has a glyph for every word of the text "
-                         "and places the imālah dot (U+06EA), which the Ḥafṣ font leaves unplaced.")
+                         "the Unicode 9 open tanwīn). This font draws every character of the text, "
+                         "the imālah dot (U+06EA) included, which the Ḥafṣ and Shuʿbah fonts map to a "
+                         "placeholder.")
         return block
     with zipfile.ZipFile(PACKAGES / f"{spec.primary_zip}.zip") as z:
         data = z.read(spec.font_member)

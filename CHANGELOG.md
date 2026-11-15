@@ -46,7 +46,8 @@ This project has not had a tagged release yet; everything below is unreleased.
   `calibration.json` gains the declared differences of hand between the
   documents and the releases, the list of every word outside them, and for
   every file the glyphs read as nothing. The stand-in font of a tier-2 file is
-  the Shuʿbah v3.0 font, the one KFGQPC font measured to place every sign the
+  the Sūsī v3.0 font: the Ḥafṣ and Shuʿbah fonts map the imālah dot (U+06EA)
+  to a placeholder glyph, and the Sūsī font draws every character the nine
   texts use.
 
 - **The two counting questions are spelled the same way in both repositories,

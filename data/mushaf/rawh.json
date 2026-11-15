@@ -132,14 +132,14 @@
   "policy": "a tier-2 text is never preferred over a tier-1 text for the same riwāyah; its differences from Ḥafṣ are reported with the decoder's score beside them"
  },
  "font": {
-  "family": "KFGQPC Shuba Uthmanic Script",
-  "file": "UthmanicShubah-v-3.0.ttf",
-  "package": "UthmanicShubah-v-3.0.zip",
-  "member": "UthmanicShubah-v-3.0.ttf",
-  "sha256": "634a7252b619b934f2e507480d517b8f339503bbf08dded35315a9c1f2be495d",
+  "family": "KFGQPC Sousi Uthmanic Script",
+  "file": "UthmanicSousi-v-3.0.ttf",
+  "package": "UthmanicSousi-v-3.0.zip",
+  "member": "UthmanicSousi-v-3.0.ttf",
+  "sha256": "3b003447bcd36306d76997f07472efef582773f2de6f8615b81c2c46ea4d5d78",
   "publisher": "https://fonts.qurancomplex.gov.sa/",
   "guaranteed": false,
-  "note": "Not the font the document was set in: the islamweb PDFs embed subsets of KFGQPC's 2005 HQPB symbol fonts, which cannot be shipped. The decoded text is in the notation of the 2022 KFGQPC releases (U+0671 alef wasla, U+0652 sukun, the Unicode 9 open tanwīn). This font has a glyph for every word of the text and places the imālah dot (U+06EA), which the Ḥafṣ font leaves unplaced."
+  "note": "Not the font the document was set in: the islamweb PDFs embed subsets of KFGQPC's 2005 HQPB symbol fonts, which cannot be shipped. The decoded text is in the notation of the 2022 KFGQPC releases (U+0671 alef wasla, U+0652 sukun, the Unicode 9 open tanwīn). This font draws every character of the text, the imālah dot (U+06EA) included, which the Ḥafṣ and Shuʿbah fonts map to a placeholder."
  },
  "colors": [
   [
