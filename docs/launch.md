@@ -25,13 +25,16 @@ conversation, so the list survives.
 - [x] the divisions of six muṣḥafs recorded with their evidence in
       `sources/divisions/`, read from the printed muṣḥafs, and published as
       `hizb_starts` with `rubu_al_hizb_starts` or `thumn_starts` (#61)
+- [x] **KFGQPC's terms are stated, not inferred.** The packages carry no terms
+      in their `read.me`, but the Complex publishes its usage rights: free for
+      personal, commercial, governmental, print, digital, media, web and
+      software use, inside the Kingdom and outside it. The one restriction is
+      printing muṣḥafs inside the Kingdom outside the Complex, and importing
+      them for commercial sale. `LICENSE` reproduces the statement in full in
+      Arabic and English, and `NOTICE.md` summarises it.
 
 ## Blocking
 
-- [ ] **Confirm KFGQPC's redistribution terms.** `NOTICE.md` tells others to
-      satisfy themselves; going public distributes 17 packages and 7 fonts, so
-      that advice should rest on something confirmed rather than inferred. The
-      packages state no terms in their `read.me`.
 - [ ] **Set `GUIDELINES_TOKEN`** in repository secrets. `quran-ws/guidelines` is
       private, so without it the terminology job warns and passes — the audit is
       not actually enforced until the secret exists.
