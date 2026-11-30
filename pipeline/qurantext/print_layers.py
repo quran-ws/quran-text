@@ -11,7 +11,11 @@ The evidence is ``sources/prints/<key>/``: ``print.json`` says which scans were
 read, how, and what was used as a starting point; ``ayahs.csv``, ``lines.csv``
 and ``waqf.csv`` give every āyah start, every line start and every sign with
 the way it was proved.  Each of the three is optional, and a layer is published
-only if its file is there.  An unproved waqf sign is not published: it is
+only if its file is there; a file with no rows stops the build.  ``lines.csv``
+carries two layers, the pages and the lines, and a document has both or
+neither.  ``print.json`` may carry ``provisional``, the reason the edition is
+not yet normative; the document repeats it and the manifest lists the file
+apart.  An unproved waqf sign is not published: it is
 listed in the document under ``unproved``.  An unproved āyah start or line
 start stops the build, because the starts after it cannot be numbered.
 """
@@ -39,6 +43,10 @@ UNPROVED = "unproved"
 #: The waqf signs looked for.  The saktah seen is not one of them.
 WAQF = "ۖۗۘۙۚۛ"
 PAGES = 604
+#: A table of what was counted on each page of the print.  It carries no layer:
+#: it is the record behind a proof that rests on a page-by-page comparison, and
+#: its SHA-256 is published with the other evidence.
+PAGE_CHECK = "page-check.csv"
 #: The evidence files, and the layers each one carries.
 EVIDENCE = {"ayahs.csv": ("ayahs",), "lines.csv": ("pages", "lines"), "waqf.csv": ("waqf",)}
 
@@ -60,6 +68,11 @@ def word_keys(doc: dict) -> list[str]:
         if a + 1 < len(starts) and starts[a + 1] == position:
             a += 1
         surah = bisect_right(doc["surah_starts"], position)
+        if a < 0:
+            # The words before the first numbered āyah: al-Fātiḥah's basmalah
+            # in an edition that does not count it.  Āyah 0, by word.
+            out.append(f"{surah}:0:{position + 1}")
+            continue
         ayah = a - doc["surahs"][surah - 1]["first_ayah"] + 1
         out.append(f"{surah}:{ayah}:{position - starts[a] + 1}")
     return out
@@ -72,11 +85,14 @@ def _rows(raw: bytes) -> list[dict]:
 def document(key: str, base: dict) -> dict:
     """The layer document of one printed edition over ``base``."""
     folder = PRINTS / key
-    raw = {n: (folder / n).read_bytes() for n in ("print.json", "ayahs.csv", "lines.csv", "waqf.csv")
+    raw = {n: (folder / n).read_bytes() for n in ("print.json", "ayahs.csv", "lines.csv", "waqf.csv", PAGE_CHECK)
            if (folder / n).exists()}
     present = [layer for n, layers in EVIDENCE.items() if n in raw for layer in layers]
     if not present:
         raise PrintError(f"{key}: no layer was read")
+    for n in EVIDENCE:
+        if n in raw and not _rows(raw[n]):
+            raise PrintError(f"{key}: {n} has no rows; a layer that was not read has no file")
     info = json.loads(raw["print.json"])
     words, refs = base["words"], word_keys(base)
     digest = words_sha256(words)
@@ -154,16 +170,19 @@ def document(key: str, base: dict) -> dict:
             "absent": info["absent"],
             "proof_vocabulary": info["proof_vocabulary"],
             "proof": {k: dict(sorted(v.items())) for k, v in proofs.items() if k in present},
-            "waqf_by_sign": dict(sorted(by_sign.items())),
         },
     }
+    if "provisional" in info:
+        doc["provisional"] = info["provisional"]
     if "ayahs" in present:
         doc["ayah_starts"], doc["surahs"] = ayah_starts, surahs
     if "lines" in present:
         doc["page_starts"], doc["line_starts"] = page_starts, line_starts
     if "waqf" in present:
+        doc["layers"]["waqf_by_sign"] = dict(sorted(by_sign.items()))
         doc["marks"], doc["mark_types"] = marks, types
-    doc["unproved"] = {"waqf": unproved_waqf}
+    # What nothing proved is listed per layer, and only for a layer that was read.
+    doc["unproved"] = {"waqf": unproved_waqf} if "waqf" in present else {}
     return doc
 
 
@@ -172,11 +191,15 @@ def _ayahs(key: str, rows: list[dict], base: dict, at: dict[str, int]):
 
     A row names an āyah in the print's own count and the word it starts at in
     the base's.  The print may end an āyah where the base does not, and the
-    reverse; it may not move a sūrah, so each sūrah starts where the base's does.
+    reverse.  It may not move the first numbered āyah of a sūrah: that one
+    starts at the word the base's starts at.  So a print that numbers
+    al-Fātiḥah's basmalah cannot be laid over a base that does not, nor the
+    reverse, and is refused here.
     """
     if not rows:
         return None, None, Counter()
     starts, counts, proof = [], Counter(), Counter()
+    firsts = [base["ayah_starts"][s["first_ayah"]] for s in base["surahs"]]
     for r in rows:
         surah, ayah = map(int, r["ayah"].split(":"))
         position = at[r["word"]]
@@ -184,14 +207,15 @@ def _ayahs(key: str, rows: list[dict], base: dict, at: dict[str, int]):
             raise PrintError(f"{key}: ayahs.csv is out of order at {r['ayah']}")
         if ayah != counts[surah] + 1 or bisect_right(base["surah_starts"], position) != surah:
             raise PrintError(f"{key}: āyah {r['ayah']} is not the next āyah of its sūrah at {r['word']}")
+        if ayah == 1 and position != firsts[surah - 1]:
+            raise PrintError(f"{key}: sūrah {surah} does not start its first āyah where the base does")
         if r["proof"] == UNPROVED:
             raise PrintError(f"{key}: āyah start {r['ayah']} is unproved")
         counts[surah] += 1
         proof[r["proof"]] += 1
         starts.append(position)
-    firsts = [base["ayah_starts"][s["first_ayah"]] for s in base["surahs"]]
-    if not set(firsts) <= set(starts) or len(counts) != len(firsts):
-        raise PrintError(f"{key}: a sūrah does not start where the base's does")
+    if len(counts) != len(firsts):
+        raise PrintError(f"{key}: {len(firsts) - len(counts)} sūrahs have no āyah")
     surahs, first = [], 0
     for s in base["surahs"]:
         surahs.append({"number": s["number"], "ayah_count": counts[s["number"]], "first_ayah": first})
@@ -217,12 +241,14 @@ def differences(doc: dict, base: dict) -> dict:
         ours, theirs = set(doc["ayah_starts"]), set(base["ayah_starts"])
         out.update(ayahs_shared=len(ours & theirs), ayahs_only_print=sorted(ours - theirs),
                    ayahs_only_base=sorted(theirs - ours))
-    if "lines" in present:
-        ours, theirs = set(doc["line_starts"]), set(base["line_starts"])
+    if "pages" in present:
         out.update(
             pages=[(i, a, b) for i, (a, b) in enumerate(zip(units(base["page_starts"]), units(doc["page_starts"])))
                    if a != b],
-            page_starts_shared=len(set(doc["page_starts"]) & set(base["page_starts"])),
+            page_starts_shared=len(set(doc["page_starts"]) & set(base["page_starts"])))
+    if "lines" in present:
+        ours, theirs = set(doc["line_starts"]), set(base["line_starts"])
+        out.update(
             lines_shared=len(ours & theirs),
             lines_only_print=sorted(ours - theirs), lines_only_base=sorted(theirs - ours))
     if "waqf" in present:
@@ -242,7 +268,7 @@ def differences(doc: dict, base: dict) -> dict:
     return out
 
 
-def ayah_keys(doc: dict, base: dict) -> dict[int, str]:
+def ayah_keys(doc: dict) -> dict[int, str]:
     """``surah:ayah`` in the print's own count, for each position an āyah of it starts at."""
     out = {}
     for s in doc["surahs"]:
@@ -258,6 +284,7 @@ def write_differences(doc: dict, base: dict, info: dict) -> dict:
     words, refs = base["words"], d["refs"]
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
+    # word_key is surah:ayah:word in the base's āyah count, in every row.
     w.writerow(["layer", "position", "word_key", "word", "base", "print"])
     for i in d["ayahs_only_base"]:
         w.writerow(["ayah_start", i, refs[i], words[i], "start", ""])
@@ -285,12 +312,13 @@ def write_differences(doc: dict, base: dict, info: dict) -> dict:
         out += [f"| āyah starts | {d['ayahs_shared']:,} of {len(doc['ayah_starts']):,} in the print | "
                 f"{len(d['ayahs_only_print']):,} only in the print, {len(d['ayahs_only_base']):,} only in "
                 f"the current {name} |"]
-    if "lines" in present:
-        total = len(doc["line_starts"])
+    if "pages" in present:
         out += [f"| word on the same page | {len(words) - len(d['pages']):,} | {len(d['pages']):,} |",
                 f"| page starts | {d['page_starts_shared']:,} of {len(doc['page_starts']):,} | "
-                f"{len(doc['page_starts']) - d['page_starts_shared']:,} |",
-                f"| line starts | {d['lines_shared']:,} of {total:,} | {len(d['lines_only_print']):,} |"]
+                f"{len(doc['page_starts']) - d['page_starts_shared']:,} |"]
+    if "lines" in present:
+        total = len(doc["line_starts"])
+        out += [f"| line starts | {d['lines_shared']:,} of {total:,} | {len(d['lines_only_print']):,} |"]
     if "waqf" in present:
         out += [f"| waqf signs | {d['waqf_shared']:,} of {len(doc['marks']):,} in the print | {len(d['waqf']):,} words |"]
     absent = [layer for layer in ("ayahs", "pages", "lines", "waqf") if layer not in present]
@@ -300,7 +328,7 @@ def write_differences(doc: dict, base: dict, info: dict) -> dict:
     if "ayahs" in present:
         theirs = {base["ayah_starts"][s["first_ayah"] + k]: f"{s['number']}:{k + 1}"
                   for s in base["surahs"] for k in range(s["ayah_count"])}
-        ours = ayah_keys(doc, base)
+        ours = ayah_keys(doc)
         out += ["", "## Āyāt", "",
                 f"The print has {len(doc['ayah_starts']):,} āyāt and the current {name} "
                 f"{len(base['ayah_starts']):,}. An āyah is named in the count of the edition that starts it.", "",
@@ -310,8 +338,9 @@ def write_differences(doc: dict, base: dict, info: dict) -> dict:
                 for i in sorted(d["ayahs_only_print"] + d["ayahs_only_base"])]
         moved = [(s["number"], b["ayah_count"], s["ayah_count"]) for s, b in zip(doc["surahs"], base["surahs"])
                  if s["ayah_count"] != b["ayah_count"]]
-        out += ["", f"| sūrah | current {name} | this print |", "|---|---|---|"]
-        out += [f"| {n} | {x} | {y} |" for n, x, y in moved]
+        if moved:
+            out += ["", f"| sūrah | current {name} | this print |", "|---|---|---|"]
+            out += [f"| {n} | {x} | {y} |" for n, x, y in moved]
     if "waqf" in present:
         kinds = Counter((x or "none", y or "none") for _, x, y in d["waqf"])
         out += ["", "## Waqf", "",
@@ -321,7 +350,7 @@ def write_differences(doc: dict, base: dict, info: dict) -> dict:
         out += [f"| {x} | {y} | {c} |" for (x, y), c in sorted(kinds.items(), key=lambda z: (-z[1], z[0]))]
         out += ["", f"| word | | current {name} | this print |", "|---|---|---|---|"]
         out += [f"| {refs[i]} | {words[i]} | {x or 'none'} | {y or 'none'} |" for i, x, y in d["waqf"]]
-    if "lines" in present:
+    if "pages" in present:
         runs: list[list] = []
         for i, x, y in d["pages"]:
             if runs and runs[-1][1] == i - 1 and runs[-1][2:] == [x, y]:
@@ -362,10 +391,14 @@ def summary(doc: dict) -> str:
     parts = []
     if "ayahs" in doc["layers"]["present"]:
         parts.append(f"{len(doc['ayah_starts']):,} āyāt")
+    if "pages" in doc["layers"]["present"]:
+        parts.append(f"{len(doc['page_starts'])} pages")
     if "lines" in doc["layers"]["present"]:
-        parts.append(f"{len(doc['page_starts'])} pages, {len(doc['line_starts']):,} lines")
+        parts.append(f"{len(doc['line_starts']):,} lines")
     if "waqf" in doc["layers"]["present"]:
         parts.append(f"{len(doc['marks']):,} waqf signs, {len(doc['unproved']['waqf'])} unproved")
+    if "provisional" in doc:
+        parts.append("provisional")
     return ", ".join(parts)
 
 
@@ -376,37 +409,60 @@ LAYER_KEYS = {"ayahs": ("ayah_starts", "surahs"), "pages": ("page_starts",), "li
 
 
 def check_prints(prints: dict[str, dict], docs: dict[str, dict]) -> list[dict]:
-    """The layer documents fit their words, and their schema."""
+    """The layer documents fit their words, and their schema.
+
+    The schema is compared by field name only (``check_schema_fields``), so the
+    rules a validator would enforce from it are enforced here as well: which
+    layers may be named, and that a document has a layer's keys if and only if
+    it names the layer.
+    """
     from .validate import check_schema_fields
     problems = list(check_schema_fields(prints, SCHEMA))
+
+    def finding(check, key, detail):
+        problems.append({"check": check, "riwayah": key, "detail": detail})
+
     for key, doc in prints.items():
         base = docs[doc["base"]["mushaf"]]
         n = len(base["words"])
         present = doc["layers"]["present"]
+        if not present or len(set(present)) != len(present) or not set(present) <= set(LAYER_KEYS):
+            finding("print_layers", key, f"layers.present is {present}: one or more of {sorted(LAYER_KEYS)}, each once")
+        if ("pages" in present) != ("lines" in present):
+            finding("print_layers", key, "pages and lines are read together: a document has both or neither")
+        wrong = False
         for layer, keys in LAYER_KEYS.items():
-            if any((k in doc) != (layer in present) for k in keys):
-                problems.append({"check": "print_layers", "riwayah": key,
-                                 "detail": f"{layer}: the keys and layers.present disagree"})
+            for k in keys:
+                if (k in doc) != (layer in present) or (k in doc and not doc[k] and layer != "waqf"):
+                    finding("print_layers", key, f"{layer}: {k} and layers.present disagree, or {k} is empty")
+                    wrong = True
+        if ("waqf" in doc["unproved"]) != ("waqf" in present) or \
+                ("waqf_by_sign" in doc["layers"]) != ("waqf" in present):
+            finding("print_layers", key, "waqf: unproved.waqf and layers.waqf_by_sign go with the waqf layer")
+        if doc["base"]["words_sha256"] != words_sha256(base["words"]):
+            finding("print_words", key, "words_sha256 does not match")
+        if wrong:
+            continue
         for layer in ("ayah_starts", "page_starts", "line_starts"):
             s = doc.get(layer)
             if s is None:
                 continue
-            first = base["ayah_starts"][0] if layer == "ayah_starts" else 0
-            if s != sorted(set(s)) or s[0] != first or s[-1] >= n:
-                problems.append({"check": "print_positions", "riwayah": key, "detail": f"{layer} is not increasing"})
-        if "lines" in present and not set(doc["page_starts"]) <= set(doc["line_starts"]):
-            problems.append({"check": "print_pages", "riwayah": key, "detail": "a page does not start a line"})
-        if "ayahs" in present and "ayah_starts" in doc and "surahs" in doc:
+            if s != sorted(set(s)) or s[0] < 0 or s[-1] >= n:
+                finding("print_positions", key, f"{layer} is not increasing, or is out of range")
+            elif layer != "ayah_starts" and s[0] != 0:
+                finding("print_positions", key, f"{layer} does not start at the first word")
+        if "lines" in present and "pages" in present and not set(doc["page_starts"]) <= set(doc["line_starts"]):
+            finding("print_pages", key, "a page does not start a line")
+        if "ayahs" in present:
             counts = [s["ayah_count"] for s in doc["surahs"]]
-            firsts = [doc["ayah_starts"][s["first_ayah"]] for s in doc["surahs"]]
-            if sum(counts) != len(doc["ayah_starts"]) or firsts != [
+            firsts = [s["first_ayah"] for s in doc["surahs"]]
+            if sum(counts) != len(doc["ayah_starts"]) or firsts != [sum(counts[:i]) for i in range(len(counts))]:
+                finding("print_ayahs", key, "surahs does not add up to ayah_starts")
+            elif [doc["ayah_starts"][f] for f in firsts] != [
                     base["ayah_starts"][s["first_ayah"]] for s in base["surahs"]]:
-                problems.append({"check": "print_ayahs", "riwayah": key,
-                                 "detail": "the sūrahs do not start where the base's do"})
+                finding("print_ayahs", key, "a sūrah does not start its first āyah where the base does")
         for p, t in doc.get("marks", []):
             if not (0 <= p < n and 0 <= t < len(doc["mark_types"])):
-                problems.append({"check": "print_marks", "riwayah": key, "detail": f"mark [{p}, {t}] out of range"})
+                finding("print_marks", key, f"mark [{p}, {t}] out of range")
                 break
-        if doc["base"]["words_sha256"] != words_sha256(base["words"]):
-            problems.append({"check": "print_words", "riwayah": key, "detail": "words_sha256 does not match"})
     return problems

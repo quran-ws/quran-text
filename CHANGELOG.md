@@ -18,14 +18,20 @@ This project has not had a tagged release yet; everything below is unreleased.
   the current Ḥafṣ are in `data/reports/hafs-1405-differences.md`. The format
   also has an āyah layer, `ayah_starts` with `surahs`, for a print that ends
   its āyāt at other words than its base, and every layer is optional: a
-  document carries a layer's keys only if `layers.present` names it. Additive: no
-  existing key changes.
-- **Two printings of the Dūrī muṣḥaf are published as āyah layers.** New
-  `data/print/duri-1436.json` (6,217 āyāt) and `data/print/duri-1443.json`
-  (6,218), over the unchanged Dūrī words. They differ at one word: the 1443
-  artwork ends an āyah at «نذير» in 67:9 and the 1436 printing does not. Page
-  starts, line starts and waqf signs were not read and are absent. The method
-  and its limits are in `docs/print-duri.md`; the evidence is
+  document carries a layer's keys only if `layers.present` names it. An
+  edition whose proof is not yet strong enough carries `provisional`, and
+  `manifest.json` lists it under `provisional` and not under `normative`.
+  Additive to the dataset: no key of an existing file changes.
+- **Two printings of the Dūrī muṣḥaf are published as āyah layers, as
+  provisional files.** New `data/print/duri-1436.json` (6,217 āyāt) and
+  `data/print/duri-1443.json` (6,218), over the unchanged Dūrī words. They
+  differ at one word: the printing of 1443H ends an āyah at «نذير» in 67:9
+  and the printing of 1436H does not. Each was held against the package page
+  by page and read at the six points where the count is disputed; most āyah
+  ends rest on the package, and no person has read the pages, so both carry
+  `provisional` and are not in the manifest's normative list. Page starts,
+  line starts and waqf signs were not read and are absent. The method and
+  its limits are in `docs/print-duri.md`; the evidence is
   `sources/prints/duri-1436/` and `sources/prints/duri-1443/`. `duri.json`
   does not change (#70).
 - **What the font draws beyond the codepoints is published, and normalisation

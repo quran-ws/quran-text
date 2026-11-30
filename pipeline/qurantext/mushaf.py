@@ -564,9 +564,12 @@ def write_manifest(docs: dict[str, dict], prints: dict[str, dict]) -> dict:
         "generated": stamp.generated(),
         "normative": [f"data/mushaf/{k}.json" for k in docs]
                      + ["data/word-index.json", "data/word-index.csv"]
-                     + [f"data/print/{k}.json" for k in prints],
+                     + [f"data/print/{k}.json" for k, doc in prints.items() if "provisional" not in doc],
+        "provisional": [f"data/print/{k}.json" for k, doc in prints.items() if "provisional" in doc],
         "note": "Only the files listed under `normative` define the format. "
-                "Everything else is a generated view of them.",
+                "A file under `provisional` is in the format and is not a generated "
+                "view, but its own `provisional` field says why it is not yet to be "
+                "relied on. Everything else is a generated view of the normative files.",
         "sources": {
             **{k: {n: {kk: vv for kk, vv in part.items() if kk != "used_for"}
                    for n, part in doc["provenance"].items()

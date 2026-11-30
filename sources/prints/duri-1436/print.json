@@ -1,6 +1,7 @@
 {
- "_description": "What was read for data/print/duri-1436.json, and how. The rows are in ayahs.csv: one per āyah of the print, with its number in the print's own count, the word it starts at, and how the āyah was proved. A word is named surah:ayah:word in the āyah count of the base muṣḥaf. This print's count is the base's, so the two numbers agree in every row.",
+ "_description": "What was read for data/print/duri-1436.json, and how. ayahs.csv has one row per āyah of the print: its number in the print's own count, the word it starts at, and how the āyah was proved. page-check.csv has one row per page: how many āyāt the base ends there, and how many markers were matched or seen in the scan. A word is named surah:ayah:word in the āyah count of the base muṣḥaf. This print's count is the base's, so the two numbers agree in every row.",
  "doc": "docs/print-duri.md",
+ "provisional": "Not yet normative. Most āyah starts are the base's, held against the print page by page and not read at the word; every reading «by eye» was by a vision model and none by a person. To be promoted when a person has confirmed the six disputed points and the colophon in the print, and the page check has been run on the print's own pages.",
  "edition": {
   "key": "duri-1436",
   "name_en": "KFGQPC Dūrī muṣḥaf, the 1436H printing",
@@ -8,7 +9,7 @@
   "riwayah": "duri",
   "approved": "1434-02-25",
   "printed": "1436",
-  "note": "Named by the year under which the scan is cited in qiraat-ayah-map#10. No page that was read prints a year of printing. The closing pages give the review committee's decision as 25/2/1434 and are dated 26/5/1434."
+  "note": "Named by the year the book prints. The closing medallion of the scan (PDF page 621) reads «تم طبع هذا المصحف الشريف في مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة … عام ١٤٣٦هـ وقد كتبه الخطاط عثمان طه». The review committee's decision is dated 25/2/1434, the same as the 1443 printing's."
  },
  "base": {
   "mushaf": "duri",
@@ -25,19 +26,21 @@
    "pdf_pages": 621,
    "page_offset": 1,
    "resolution": "about 1,600 × 2,290 px per page, 300 dpi, one bit per pixel; pages 1 and 2 in colour",
-   "colophon": "The count stated in the introduction was not read for this file. qiraat-ayah-map#10 shows it as «(٦٢١٧) سَبْعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ». The pages carry 6,217.",
+   "colophon": "Year of printing, PDF page 621: «عام ١٤٣٦هـ». The count stated in the introduction was read by a second run of the vision model as (٦٢١٧); qiraat-ayah-map#10 shows the page. The pages carry 6,217.",
    "committed": false
   }
  ],
  "method": {
   "order": "The āyah starts of the base were taken as the candidate list. The print was then held against it page by page, and read at every point where the count the print follows is disputed inside itself.",
-  "count-on-page": "The āyah markers on each of pages 3 to 604 were counted in the scan. The top and the bottom ornament of one marker, cut from page 531, were matched separately by normalised cross-correlation at three scales, and a marker is a place where both score at least 0.5 with the bottom one 57 pixels under the top. On 598 pages the count is the number of āyāt the base ends on its page of that number. On pages 50, 62, 63 and 305 it is one fewer.",
-  "eye": "Pages 50, 62, 63 and 305 were looked at with the found markers boxed: on each, one marker is printed and was missed, and the count is the base's. Pages 1 and 2 were looked at: 7 and 4. Pages 531 and 562 were read whole. The six points where Abū Jaʿfar and Shayba differ inside First Madani were read: «تحبون» 3:92 in the Kūfī count, «مقام إبراهيم» 3:97, «ليقولون» 37:167, «نذير» 67:9, «طعامه» 80:24, «تذهبون» 81:26. «Read» and «looked at» mean by a vision model shown the scan, not by a person.",
-  "what_this_does_not_prove": "count-on-page fixes how many āyāt end on a page. It does not read their numbers and it does not fix the word each one ends at. Two prints that end the same number of āyāt on every page could still end one a few words apart inside a page. The six points read by eye are the places where that is known to happen in this count; the others rest on the base."
+  "count-on-page": "The āyah markers on each of pages 3 to 604 were counted in the scan. The top and the bottom ornament of one marker, cut from page 531, were matched separately by normalised cross-correlation at three scales, and a marker is a place where both score at least 0.5 with the bottom one 57 pixels under the top. On 598 pages the count is the number of āyāt the base ends on its page of that number. On pages 50, 62, 63 and 305 it is one fewer. page-check.csv has every page. The script and the scan are not committed, so the counts cannot be rebuilt from this repository.",
+  "count-by-eye": "Pages 50, 62, 63 and 305 were looked at with the found markers boxed: on each, one marker is printed and was missed, and the count is the base's. Pages 1 and 2 were looked at: 7 and 4. This is a count by a vision model. It is not a reading of each marker.",
+  "eye": "The six points where Abū Jaʿfar and Shayba differ were read: «تحبون» 3:92 in the Kūfī count, «مقام إبراهيم» 3:97, «ليقولون» 37:167, «نذير» 67:9, «طعامه» 80:24, «تذهبون» 81:26. So were pages 531 and 562 whole. The six points were read twice, by two separate runs of a vision model, which agree. A row is marked eye when the marker that closes its āyah, or the one before its first word, is one of those read. No person has read them.",
+  "what_this_does_not_prove": "The count on a page fixes how many āyāt end there. It does not read their numbers. The page check does not fix the word an āyah ends at. Two prints that end the same āyāt on every page could still end one a few words apart inside a page. The six points read by eye are the places where that is known to happen in this count; every other āyah end rests on the base."
  },
  "proof_vocabulary": {
-  "count-on-page": "the scan has as many āyah markers on the page where the base ends this āyah as the base ends āyāt there; the number and the word are the base's",
-  "eye": "read on the scan by a vision model, not by a person",
+  "count-on-page": "the scan has as many āyah markers, matched by template, on the page where the base ends this āyah as the base ends āyāt there; the number and the word are the base's",
+  "count-by-eye": "the same, with the markers of the page counted by a vision model and not by template",
+  "eye": "the marker was read on the page of the scan by a vision model, not by a person",
   "unproved": "nothing proves it; not published"
  },
  "checked_against": [
@@ -51,7 +54,7 @@
  "absent": {
   "words": "the words are the base muṣḥaf's; the letters and vowels of the print were not read as text",
   "pages": "not read. Every page of the print ends the same āyāt as the base's page of that number, which fixes a page start only where a page opens on a new āyah. Where an āyah runs over the turn, the word the page starts at was not read",
-  "lines": "not read. On page 562 the print breaks its lines where the base does. On page 531 it does not: it ends line 3 at «المتقين», four words before the base",
+  "lines": "not read. This printing is another line setting than the base and than the 1443H artwork. Of the pages read, 452, 531 and 585 break lines at other words than the base: 452 has fourteen lines of text with the heading of sūrah 38 at its foot, and 585 opens on the basmalah with its heading on the page before. Page 562 breaks where the base does",
   "waqf": "not read from the print",
   "sajdah": "not read from the print",
   "division": "the ۞ and the margin labels were not read for this file",
@@ -60,9 +63,9 @@
   "juz": "not read for this file"
  },
  "open_questions": [
-  "No person has read these pages.",
-  "The year 1436 is not from the book. No page read prints a year of printing.",
-  "The word each of 6,132 āyāt ends at, and its number, are the base's and were not read from the print.",
-  "Page starts, line starts and waqf signs are not read. On pages 531 and 562 the print's lines were read: 562 breaks where the base does, 531 does not."
+  "No person has read these pages. The six disputed points, pages 531 and 562 and the colophon were read by a vision model.",
+  "The word each of 6,173 āyāt ends at, and its number, are the base's and were not read from the print.",
+  "The marker counts cannot be rebuilt from this repository: the scan and the matching script are not committed.",
+  "Page starts, line starts and waqf signs are not read."
  ]
 }
