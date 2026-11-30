@@ -22,6 +22,18 @@ This project has not had a tagged release yet; everything below is unreleased.
   edition whose proof is not yet strong enough carries `provisional`, and
   `manifest.json` lists it under `provisional` and not under `normative`.
   Additive to the dataset: no key of an existing file changes.
+- **Two printings of the Dūrī muṣḥaf are published as āyah layers, as
+  provisional files.** New `data/print/duri-1436.json` (6,217 āyāt) and
+  `data/print/duri-1443.json` (6,218), over the unchanged Dūrī words. They
+  differ at one word: the printing of 1443H ends an āyah at «نذير» in 67:9
+  and the printing of 1436H does not. Each was held against the package page
+  by page and read at the six points where the count is disputed; most āyah
+  ends rest on the package, and no person has read the pages, so both carry
+  `provisional` and are not in the manifest's normative list. Page starts,
+  line starts and waqf signs were not read and are absent. The method and
+  its limits are in `docs/print-duri.md`; the evidence is
+  `sources/prints/duri-1436/` and `sources/prints/duri-1443/`. `duri.json`
+  does not change (#70).
 - **What the font draws beyond the codepoints is published, and normalisation
   is measured.** New `data/font-glyphs/<key>.json`, one per muṣḥaf
   (`quran-font-glyphs 1.0`, `schema/font-glyphs-1.0.json`). It lists every

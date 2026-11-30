@@ -249,5 +249,63 @@ class TestAyahLayer(unittest.TestCase):
         self.assertEqual(self._build(extra={"provisional": "why"})["provisional"], "why")
 
 
+class TestDuriPrintings(unittest.TestCase):
+    """The two Dūrī printings: one āyah layer each, and one word between them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.base = json.loads((ROOT / "data" / "mushaf" / "duri.json").read_text(encoding="utf-8"))
+        cls.refs = pl.word_keys(cls.base)
+        cls.docs = {k: json.loads((ROOT / "data" / "print" / f"{k}.json").read_text(encoding="utf-8"))
+                    for k in ("duri-1436", "duri-1443")}
+
+    def test_committed_files_are_what_the_evidence_builds(self):
+        for key, doc in self.docs.items():
+            self.assertEqual(pl.document(key, self.base), doc)
+        self.assertEqual(pl.check_prints(self.docs, {"duri": self.base}), [])
+
+    def test_they_publish_the_ayah_layer_and_nothing_else(self):
+        for doc in self.docs.values():
+            self.assertEqual(doc["layers"]["present"], ["ayahs"])
+            self.assertFalse({"words", "page_starts", "line_starts", "marks"} & set(doc))
+            self.assertTrue({"pages", "lines", "waqf"} <= set(doc["layers"]["absent"]))
+
+    def test_the_1436_printing_counts_as_the_package_does(self):
+        self.assertEqual(self.docs["duri-1436"]["ayah_starts"], self.base["ayah_starts"])
+
+    def test_the_1443_artwork_adds_one_ayah_end_at_67_9(self):
+        doc = self.docs["duri-1443"]
+        extra = sorted(set(doc["ayah_starts"]) - set(self.base["ayah_starts"]))
+        self.assertEqual([self.refs[i] for i in extra], ["67:9:6"])
+        self.assertTrue(set(self.base["ayah_starts"]) <= set(doc["ayah_starts"]))
+        self.assertEqual(pl.ayah_keys(doc)[extra[0]], "67:10")
+        counts = {s["number"]: s["ayah_count"] for s in doc["surahs"]}
+        self.assertEqual((counts[67], sum(counts.values())), (31, 6218))
+
+    def test_they_are_provisional_and_the_manifest_says_so(self):
+        manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))
+        for key, doc in self.docs.items():
+            self.assertTrue(doc["provisional"])
+            self.assertIn(f"data/print/{key}.json", manifest["provisional"])
+            self.assertNotIn(f"data/print/{key}.json", manifest["normative"])
+        self.assertIn("data/print/hafs-1405.json", manifest["normative"])
+
+    def test_the_page_check_adds_up_to_the_ayahs(self):
+        for key, column in (("duri-1436", "base_ayahs"), ("duri-1443", "print_ayahs")):
+            with (pl.PRINTS / key / pl.PAGE_CHECK).open(encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual([int(r["page"]) for r in rows], list(range(1, 605)))
+            self.assertEqual(sum(int(r[column]) for r in rows), len(self.docs[key]["ayah_starts"]))
+            paths = [e["path"] for e in self.docs[key]["provenance"]["evidence"]]
+            self.assertIn(f"sources/prints/{key}/{pl.PAGE_CHECK}", paths)
+
+    def test_every_ayah_names_its_proof(self):
+        for key, doc in self.docs.items():
+            with (pl.PRINTS / key / "ayahs.csv").open(encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), len(doc["ayah_starts"]))
+            self.assertTrue({r["proof"] for r in rows} <= set(doc["layers"]["proof_vocabulary"]) - {pl.UNPROVED})
+
+
 if __name__ == "__main__":
     unittest.main()

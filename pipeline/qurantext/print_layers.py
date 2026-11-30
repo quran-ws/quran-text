@@ -43,6 +43,10 @@ UNPROVED = "unproved"
 #: The waqf signs looked for.  The saktah seen is not one of them.
 WAQF = "ۖۗۘۙۚۛ"
 PAGES = 604
+#: A table of what was counted on each page of the print.  It carries no layer:
+#: it is the record behind a proof that rests on a page-by-page comparison, and
+#: its SHA-256 is published with the other evidence.
+PAGE_CHECK = "page-check.csv"
 #: The evidence files, and the layers each one carries.
 EVIDENCE = {"ayahs.csv": ("ayahs",), "lines.csv": ("pages", "lines"), "waqf.csv": ("waqf",)}
 
@@ -81,7 +85,7 @@ def _rows(raw: bytes) -> list[dict]:
 def document(key: str, base: dict) -> dict:
     """The layer document of one printed edition over ``base``."""
     folder = PRINTS / key
-    raw = {n: (folder / n).read_bytes() for n in ("print.json", "ayahs.csv", "lines.csv", "waqf.csv")
+    raw = {n: (folder / n).read_bytes() for n in ("print.json", "ayahs.csv", "lines.csv", "waqf.csv", PAGE_CHECK)
            if (folder / n).exists()}
     present = [layer for n, layers in EVIDENCE.items() if n in raw for layer in layers]
     if not present:
