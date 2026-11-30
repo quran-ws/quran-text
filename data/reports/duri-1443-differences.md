@@ -23,4 +23,4 @@ The print has 6,218 āyāt and the current Dūrī 6,217. An āyah is named in th
 
 ## How the print was read
 
-Āyah starts: 44 eye, 6,174 number-on-page. See `docs/print-duri.md`.
+Āyah starts: 45 eye, 6,173 number-on-page. See `docs/print-duri.md`.

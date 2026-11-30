@@ -12,11 +12,12 @@
   "data/mushaf/bazzi.json",
   "data/word-index.json",
   "data/word-index.csv",
-  "data/print/duri-1436.json",
-  "data/print/duri-1443.json",
   "data/print/hafs-1405.json"
  ],
- "provisional": [],
+ "provisional": [
+  "data/print/duri-1436.json",
+  "data/print/duri-1443.json"
+ ],
  "note": "Only the files listed under `normative` define the format. A file under `provisional` is in the format and is not a generated view, but its own `provisional` field says why it is not yet to be relied on. Everything else is a generated view of the normative files.",
  "sources": {
   "hafs": {
@@ -266,11 +267,15 @@
    "evidence": [
     {
      "path": "sources/prints/duri-1436/print.json",
-     "sha256": "fb085be0b5bed359a750b18cfe84cdea5584f94ff0d6a53c8c1710fd787723ec"
+     "sha256": "73d84e4d4e5dc39bd6fde0142efc8badc6f1d9fe3424e74709ec1c305e343694"
     },
     {
      "path": "sources/prints/duri-1436/ayahs.csv",
-     "sha256": "0a3a5d7c23a3c73d04ca8d081849e4ebc1d19c2cd86fa845143ffa909bb3305f"
+     "sha256": "f3b4c235a5dc14ce9e6fb6ad9c3098059ad4f3455f0da26f2f34d1ea4aad0a64"
+    },
+    {
+     "path": "sources/prints/duri-1436/page-check.csv",
+     "sha256": "5f85f4d7ea71eb44061e444c45436b058e127fbc35528521fbba119c192b6949"
     }
    ],
    "prints": [
@@ -282,7 +287,7 @@
      "pdf_pages": 621,
      "page_offset": 1,
      "resolution": "about 1,600 × 2,290 px per page, 300 dpi, one bit per pixel; pages 1 and 2 in colour",
-     "colophon": "The count stated in the introduction was not read for this file. qiraat-ayah-map#10 shows it as «(٦٢١٧) سَبْعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ». The pages carry 6,217.",
+     "colophon": "Year of printing, PDF page 621: «عام ١٤٣٦هـ». The count stated in the introduction was read by a second run of the vision model as (٦٢١٧); qiraat-ayah-map#10 shows the page. The pages carry 6,217.",
      "committed": false
     }
    ]
@@ -291,11 +296,15 @@
    "evidence": [
     {
      "path": "sources/prints/duri-1443/print.json",
-     "sha256": "1b0787f312ae846d8db37008fded842bf2cda1ba2c816847d3f7d8e0d4e7dd6a"
+     "sha256": "87f4c5d0327ec01219d78ab0d9ac7e7174c67aaba450438a0ba8a6ee09bffe87"
     },
     {
      "path": "sources/prints/duri-1443/ayahs.csv",
-     "sha256": "fe59a423be97f3ebec7d8c7cc4dbb70ddc58c741e51a19e6fb82407dcd4c8493"
+     "sha256": "9ab29e57a9c1bb4e4e8190c30e6e2b890eb2feaa2d5a6f177aefb87e18463854"
+    },
+    {
+     "path": "sources/prints/duri-1443/page-check.csv",
+     "sha256": "b8ef6f6c8e0e1b64321051bef5e30b03f5ad818813aead5ea80fc1cb92b693ac"
     }
    ],
    "prints": [
@@ -305,7 +314,7 @@
      "sha256": "f43a49555fd8c63774725e670a16c002a6024e40ad5601c8adc72846ca581c85",
      "from": "https://cdn.quran.ws/KFGQPC/resources/dm/douri-1443/Douri-1443.zip",
      "read_through": "quran-svg v1.1.1 (https://github.com/quran-ws/quran-svg, commit 3ff27b46cecb0c0519d77531d9c868a579d1f623), mushafs/douri/kfqc: svg/NNN.svg traced from the bundle's 604 pages, and json/NNN.json, its list of the āyah markers on each page. The bundle itself was not opened for this file; quran-svg records that it compared pages 50 and 300 with the bundle.",
-     "colophon": "none in the artwork: the bundle holds the 604 pages of text only",
+     "colophon": "none in the artwork: the bundle holds the 604 pages of text only. That it is the printing whose colophon says 1443 rests on its name and on the pages compared with douri-1.pdf.",
      "committed": false
     },
     {
@@ -315,8 +324,8 @@
      "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/douri-1/douri-1.pdf",
      "pdf_pages": 640,
      "page_offset": 3,
-     "colophon": "«وَعَدَدُ آيِ القُرْآنِ عَلَىٰ طَرِيقَتِهِمْ (٦٢١٤) أَرْبَعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ», after naming the count «العدد الأول لأهل المدينة». No exception clause follows. The pages carry 6,218.",
-     "used_for": "pages 531 and 562 were compared with the artwork and are the same setting; the introduction and closing pages were read for the count stated and the dates",
+     "colophon": "Year of printing, PDF page 639: «عام ١٤٤٣هـ». Count stated in the introduction, PDF page 611: «وَعَدَدُ آيِ القُرْآنِ عَلَىٰ طَرِيقَتِهِمْ (٦٢١٤) أَرْبَعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ», after naming the count «العدد الأول لأهل المدينة». No exception clause follows. The pages carry 6,218.",
+     "used_for": "The six disputed points and pages 531 and 562 were read in it, and are the same setting as the artwork. The introduction and the closing pages were read for the count stated, the dates and the year.",
      "committed": false
     }
    ]
@@ -569,13 +578,13 @@
   },
   {
    "path": "data/print/duri-1436.json",
-   "bytes": 68788,
-   "sha256": "903c5595df79a209f8082ed0f2c5c88071ad2d5eb000ebad44772402b29d60aa"
+   "bytes": 70166,
+   "sha256": "7df11e65108f3220ae191a8dcdab89c4ec41fc6333a94c80b6c1eb6a21a298f8"
   },
   {
    "path": "data/print/duri-1443.json",
-   "bytes": 69716,
-   "sha256": "d8fba601f761d7c6739664f9c9155822421f643e6ac135ae959e7514775309cd"
+   "bytes": 71257,
+   "sha256": "04dec492c209ac1a8dea97a1d32ad6d5016045c904836bd270227a710327b419"
   },
   {
    "path": "data/print/hafs-1405.json",
@@ -609,8 +618,8 @@
   },
   {
    "path": "data/reports/duri-1436-differences.md",
-   "bytes": 900,
-   "sha256": "d842f9f4d6457b15b62fbd5eb76bdf036c7982a5bc3a588cfed3853482866b31"
+   "bytes": 861,
+   "sha256": "411e812c7a65339740529a26cb381f7fd17b54bcffd0d3e56a606adc707142b8"
   },
   {
    "path": "data/reports/duri-1443-differences.csv",
@@ -620,7 +629,7 @@
   {
    "path": "data/reports/duri-1443-differences.md",
    "bytes": 981,
-   "sha256": "d6e651feb838409e6d074cda25275e35e8beb5f24881ed9d39dc8408722c0b96"
+   "sha256": "ed77461f7a4be35188759c66c48ae56727949cf777b1c491cf39cf509961ecbf"
   },
   {
    "path": "data/reports/hafs-1405-differences.csv",

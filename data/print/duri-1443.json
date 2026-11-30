@@ -9,7 +9,7 @@
   "riwayah": "duri",
   "approved": "1434-02-25",
   "printed": "1443",
-  "note": "Named by the year in the name of the publisher's bundle, Douri-1443.zip. No page that was read prints a year of printing. The closing pages give the review committee's decision as 25/2/1434 and are dated 26/5/1434, the same as the 1436 printing's, and carry a stamp of the review committee that appears to read 1439."
+  "note": "Named by the year the book prints. The closing medallion of douri-1.pdf (PDF page 639) reads «تم طبع هذا المصحف الشريف في مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة … عام ١٤٤٣هـ وقد كتبه الخطاط عثمان طه», and the publisher's bundle of the artwork is named Douri-1443.zip. The review committee's decision is dated 25/2/1434, the same as the 1436 printing's, and the closing page carries a stamp of the review committee dated 1439."
  },
  "base": {
   "mushaf": "duri",
@@ -22,11 +22,15 @@
   "evidence": [
    {
     "path": "sources/prints/duri-1443/print.json",
-    "sha256": "1b0787f312ae846d8db37008fded842bf2cda1ba2c816847d3f7d8e0d4e7dd6a"
+    "sha256": "87f4c5d0327ec01219d78ab0d9ac7e7174c67aaba450438a0ba8a6ee09bffe87"
    },
    {
     "path": "sources/prints/duri-1443/ayahs.csv",
-    "sha256": "fe59a423be97f3ebec7d8c7cc4dbb70ddc58c741e51a19e6fb82407dcd4c8493"
+    "sha256": "9ab29e57a9c1bb4e4e8190c30e6e2b890eb2feaa2d5a6f177aefb87e18463854"
+   },
+   {
+    "path": "sources/prints/duri-1443/page-check.csv",
+    "sha256": "b8ef6f6c8e0e1b64321051bef5e30b03f5ad818813aead5ea80fc1cb92b693ac"
    }
   ],
   "prints": [
@@ -36,7 +40,7 @@
     "sha256": "f43a49555fd8c63774725e670a16c002a6024e40ad5601c8adc72846ca581c85",
     "from": "https://cdn.quran.ws/KFGQPC/resources/dm/douri-1443/Douri-1443.zip",
     "read_through": "quran-svg v1.1.1 (https://github.com/quran-ws/quran-svg, commit 3ff27b46cecb0c0519d77531d9c868a579d1f623), mushafs/douri/kfqc: svg/NNN.svg traced from the bundle's 604 pages, and json/NNN.json, its list of the āyah markers on each page. The bundle itself was not opened for this file; quran-svg records that it compared pages 50 and 300 with the bundle.",
-    "colophon": "none in the artwork: the bundle holds the 604 pages of text only",
+    "colophon": "none in the artwork: the bundle holds the 604 pages of text only. That it is the printing whose colophon says 1443 rests on its name and on the pages compared with douri-1.pdf.",
     "committed": false
    },
    {
@@ -46,16 +50,16 @@
     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/douri-1/douri-1.pdf",
     "pdf_pages": 640,
     "page_offset": 3,
-    "colophon": "«وَعَدَدُ آيِ القُرْآنِ عَلَىٰ طَرِيقَتِهِمْ (٦٢١٤) أَرْبَعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ», after naming the count «العدد الأول لأهل المدينة». No exception clause follows. The pages carry 6,218.",
-    "used_for": "pages 531 and 562 were compared with the artwork and are the same setting; the introduction and closing pages were read for the count stated and the dates",
+    "colophon": "Year of printing, PDF page 639: «عام ١٤٤٣هـ». Count stated in the introduction, PDF page 611: «وَعَدَدُ آيِ القُرْآنِ عَلَىٰ طَرِيقَتِهِمْ (٦٢١٤) أَرْبَعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ», after naming the count «العدد الأول لأهل المدينة». No exception clause follows. The pages carry 6,218.",
+    "used_for": "The six disputed points and pages 531 and 562 were read in it, and are the same setting as the artwork. The introduction and the closing pages were read for the count stated, the dates and the year.",
     "committed": false
    }
   ],
   "method": {
    "order": "The āyah starts of the base were taken as the candidate list. The print was then held against it page by page, and read at every point where the count the print follows is disputed inside itself.",
-   "number-on-page": "For each of the 604 pages, the āyah numbers quran-svg lists as ending on the page were compared with the āyāt the base ends on its page of that number. 6,218 markers are listed. On 603 pages the two lists are the same, sūrah and number. On page 562 the print has one more, and from there to the end of sūrah 67 its numbers are one higher.",
-   "eye": "Pages 531 and 562 were rendered whole from the artwork and read. The six points where Abū Jaʿfar and Shayba differ inside First Madani were rendered and read: «تحبون» 3:92 in the Kūfī count, «مقام إبراهيم» 3:97, «ليقولون» 37:167, «نذير» 67:9, «طعامه» 80:24, «تذهبون» 81:26. «Read» means by a vision model shown the rendering, not by a person.",
-   "what_this_does_not_prove": "number-on-page fixes how many āyāt end on a page and their numbers. It does not fix the word each one ends at. Two prints that end the same numbers on every page could still end one āyah a few words apart inside a page. The six points read by eye are the places where that is known to happen in this count; the others rest on the base."
+   "number-on-page": "For each of the 604 pages, the āyāt quran-svg lists with a marker on the page were compared with the āyāt the base ends on its page of that number. quran-svg's lists hold 6,223 entries: 6,218 with a marker, and 5 without one (2:218, 4:44, 14:27, 24:36, 24:42), each an āyah that runs over a page turn and is listed again on the page it starts on. On 601 pages the two lists are the same, sūrah and number. On page 562 the print has one more. On pages 563 and 564 the count is the same and the numbers of sūrah 67 are one higher. page-check.csv has every page.",
+   "eye": "The six points where Abū Jaʿfar and Shayba differ were read: «تحبون» 3:92 in the Kūfī count, «مقام إبراهيم» 3:97, «ليقولون» 37:167, «نذير» 67:9, «طعامه» 80:24, «تذهبون» 81:26. So were pages 531 and 562 whole. Each was read twice, by two separate runs of a vision model: once on the artwork as quran-svg renders it, whose markers that project redraws, and once in douri-1.pdf, which is the publisher's own drawing. The two agree. A row is marked eye when the marker that closes its āyah, or the one before its first word, is one of those read. No person has read them.",
+   "what_this_does_not_prove": "The page check does not fix the word an āyah ends at. Two prints that end the same āyāt on every page could still end one a few words apart inside a page. The six points read by eye are the places where that is known to happen in this count; every other āyah end rests on the base."
   },
   "checked_against": [
    {
@@ -72,9 +76,9 @@
    }
   ],
   "open_questions": [
-   "No person has read these pages. The six disputed points and pages 531 and 562 were read by a vision model.",
-   "The year 1443 is the bundle's name. No page read prints it, and a stamp on the closing page appears to read 1439.",
-   "The word each of 6,174 āyāt ends at is the base's and was not read from the print.",
+   "No person has read these pages. The six disputed points, pages 531 and 562 and the colophon were read by a vision model, twice.",
+   "The word each of 6,173 āyāt ends at is the base's and was not read from the print.",
+   "The page check rests on quran-svg's marker list, which is that project's reading of the artwork. Douri-1443.zip was not opened, and the check was not run on the pages of douri-1.pdf.",
    "Page starts, line starts and waqf signs are not read."
   ]
  },
@@ -94,18 +98,18 @@
    "juz": "not read for this file"
   },
   "proof_vocabulary": {
-   "number-on-page": "the artwork's marker list ends an āyah of this number on the page where the base ends it; the word is the base's",
-   "eye": "read on the rendered artwork by a vision model, not by a person",
+   "number-on-page": "quran-svg's marker list for the artwork ends an āyah of this number on the page where the base ends it (one higher in sūrah 67 after the extra āyah); the word is the base's",
+   "eye": "the marker was read on the page, in the artwork and in douri-1.pdf, by a vision model and not by a person",
    "unproved": "nothing proves it; not published"
   },
   "proof": {
    "ayahs": {
-    "eye": 44,
-    "number-on-page": 6174
+    "eye": 45,
+    "number-on-page": 6173
    }
-  },
-  "waqf_by_sign": {}
+  }
  },
+ "provisional": "Not yet normative. Most āyah starts are the base's, held against the print page by page and not read at the word; every reading «by eye» was by a vision model and none by a person. To be promoted when a person has confirmed the six disputed points and the colophon in the print, and the page check has been run on the print's own pages.",
  "ayah_starts": [
   4,
   8,
@@ -6898,7 +6902,5 @@
    "first_ayah": 6212
   }
  ],
- "unproved": {
-  "waqf": []
- }
+ "unproved": {}
 }
