@@ -108,6 +108,40 @@ What is settled is where 6,218 is attested in `sources/`: in Sūsī's 2026 relea
 and nowhere else. What the forum write-up was itself describing is not settled,
 and no figure has been adjusted on either side to make them agree.
 
+**The Dūrī package and the 1443 artwork are two different divisions (#70).**
+[quran-svg](https://github.com/quranpedia/quran-svg)'s `douri/kfqc` pages are
+traced from `Douri-1443.zip`, and they differ from `data/mushaf/duri.json` on
+page 562. That is the 67:9 split again, seen from the page:
+
+| page 562 | «قد جاءنا نذير» | page ends | line 10 opens |
+|---|---|---|---|
+| `UthmanicDouri V20.docx`, `DouriData_v2-0.csv` | not counted | ۝12 | قالوا بلى |
+| 1436 AH printing | not counted | ۝12 | قالوا بلى |
+| `Douri-1443.zip`, `douri-1.pdf` | counted, ۝9 | ۝13 | بلى |
+
+The package agrees with the 1436 printing word for word on that page, lines 8
+to 10 included, and the 1443 artwork starts lines 9 and 10 one word later. So the
+two are not one edition, though both are dated 2022, and neither is wrong.
+**`douri-1.pdf` is on the 1443 side**: the print read for Dūrī's thumns (§7)
+counts 67:9, and the text it is laid over does not. The only division it marks
+in sūrah 67 is at 67:1, before the split, so no thumn moves.
+
+At the other five Abū Jaʿfar/Shayba points the package, the 1436 printing and
+the 1443 artwork agree: 3:92, 37:167, 80:24 and 81:26 counted, 3:97 not. So the
+1443 artwork follows Shayba at all six, as Sūsī's 2026 release does, and holds
+**6,218** āyāt; the 6,214 in the table above is what its colophon states, not
+what its pages carry. The 1429 scan counts 67:9 too, but it is another setting
+altogether — al-Mulk opens on its page 477, not 562 — so it is the page source
+of neither.
+
+Page 531 is not the same case. The package ends line 3 at «ونهر في» (54:55,
+word 1), and so does its CSV, which puts 54:54 wholly on line 3. The 1436
+printing ends that line at «المتقين» and the 1443 artwork at «المتقين في».
+There the package's line follows no Dūrī printing that was checked; Sūsī's
+package breaks at the same word. `line_disagreements` does not list either
+page, and cannot: it scores the document against the package's own CSV, and
+the two agree. It says nothing about a print.
+
 ### 1b. ~~Bazzī counts 78:40 ﴿قريبًا﴾, and no source yet says the Makkī count does~~ — cited
 
 **This is now closed.** The entry recorded that the Bazzī edition counts an āyah
