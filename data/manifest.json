@@ -14,7 +14,8 @@
   "data/word-index.csv",
   "data/print/hafs-1405.json"
  ],
- "note": "Only the files listed under `normative` define the format. Everything else is a generated view of them.",
+ "provisional": [],
+ "note": "Only the files listed under `normative` define the format. A file under `provisional` is in the format and is not a generated view, but its own `provisional` field says why it is not yet to be relied on. Everything else is a generated view of the normative files.",
  "sources": {
   "hafs": {
    "text": {
@@ -312,8 +313,8 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 45552,
-   "sha256": "4fdcb9f38f76284fa736f2e10e259e5c1d37d32ff449ecead416a16e695d4929"
+   "bytes": 45656,
+   "sha256": "c8edc2ba1db1c958a4d250a73e850f2d27b981538688a55df1c7c65590e4f81a"
   },
   {
    "path": "data/counting.json",
@@ -537,8 +538,8 @@
   },
   {
    "path": "data/reports/hafs-1405-differences.md",
-   "bytes": 18276,
-   "sha256": "4c390075925b1fcbd412fd767559e450b3291c3aa1c8e45d1f032c17d172aa6b"
+   "bytes": 18381,
+   "sha256": "972de3ba0cc8fc067d85dbe3bf499d48a9999fa7903a65f468439c427be15655"
   },
   {
    "path": "data/reports/rasm-variants.md",

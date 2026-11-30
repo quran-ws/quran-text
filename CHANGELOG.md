@@ -15,8 +15,13 @@ This project has not had a tagged release yet; everything below is unreleased.
   of the Madinah muṣḥaf approved in 1405H, read from two scans, as positions
   into the unchanged Ḥafṣ words. The evidence is `sources/prints/hafs-1405/`,
   the method and limits are in `docs/print-1405.md`, and the differences from
-  the current Ḥafṣ are in `data/reports/hafs-1405-differences.md`. Additive: no
-  existing key changes.
+  the current Ḥafṣ are in `data/reports/hafs-1405-differences.md`. The format
+  also has an āyah layer, `ayah_starts` with `surahs`, for a print that ends
+  its āyāt at other words than its base, and every layer is optional: a
+  document carries a layer's keys only if `layers.present` names it. An
+  edition whose proof is not yet strong enough carries `provisional`, and
+  `manifest.json` lists it under `provisional` and not under `normative`.
+  Additive to the dataset: no key of an existing file changes.
 - **What the font draws beyond the codepoints is published, and normalisation
   is measured.** New `data/font-glyphs/<key>.json`, one per muṣḥaf
   (`quran-font-glyphs 1.0`, `schema/font-glyphs-1.0.json`). It lists every
