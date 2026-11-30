@@ -12,6 +12,8 @@
   "data/mushaf/bazzi.json",
   "data/word-index.json",
   "data/word-index.csv",
+  "data/print/duri-1436.json",
+  "data/print/duri-1443.json",
   "data/print/hafs-1405.json"
  ],
  "note": "Only the files listed under `normative` define the format. Everything else is a generated view of them.",
@@ -258,6 +260,65 @@
     "open-findings.json": "2727a65263c329a5dd76b9199c4fe03e651a9655f1a28c49f38cd946f176740f",
     "declared.json": "feba23ee612ddd2008797432cdaa3c73f3e5ddc2de4ca880c6b6f76c07b22980"
    }
+  },
+  "print-duri-1436": {
+   "evidence": [
+    {
+     "path": "sources/prints/duri-1436/print.json",
+     "sha256": "fb085be0b5bed359a750b18cfe84cdea5584f94ff0d6a53c8c1710fd787723ec"
+    },
+    {
+     "path": "sources/prints/duri-1436/ayahs.csv",
+     "sha256": "0a3a5d7c23a3c73d04ca8d081849e4ebc1d19c2cd86fa845143ffa909bb3305f"
+    }
+   ],
+   "prints": [
+    {
+     "id": "scan",
+     "file": "ar_Mushaf_Almadina_Aldouri.pdf",
+     "sha256": "73e87b3719db73aff75b8f226e4bafebe5fa3ba78e01b571889f7c222c8a8de3",
+     "from": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Mushaf_Almadina_Aldouri.pdf",
+     "pdf_pages": 621,
+     "page_offset": 1,
+     "resolution": "about 1,600 × 2,290 px per page, 300 dpi, one bit per pixel; pages 1 and 2 in colour",
+     "colophon": "The count stated in the introduction was not read for this file. qiraat-ayah-map#10 shows it as «(٦٢١٧) سَبْعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ». The pages carry 6,217.",
+     "committed": false
+    }
+   ]
+  },
+  "print-duri-1443": {
+   "evidence": [
+    {
+     "path": "sources/prints/duri-1443/print.json",
+     "sha256": "1b0787f312ae846d8db37008fded842bf2cda1ba2c816847d3f7d8e0d4e7dd6a"
+    },
+    {
+     "path": "sources/prints/duri-1443/ayahs.csv",
+     "sha256": "fe59a423be97f3ebec7d8c7cc4dbb70ddc58c741e51a19e6fb82407dcd4c8493"
+    }
+   ],
+   "prints": [
+    {
+     "id": "artwork",
+     "file": "Douri-1443.zip",
+     "sha256": "f43a49555fd8c63774725e670a16c002a6024e40ad5601c8adc72846ca581c85",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/dm/douri-1443/Douri-1443.zip",
+     "read_through": "quran-svg v1.1.1 (https://github.com/quran-ws/quran-svg, commit 3ff27b46cecb0c0519d77531d9c868a579d1f623), mushafs/douri/kfqc: svg/NNN.svg traced from the bundle's 604 pages, and json/NNN.json, its list of the āyah markers on each page. The bundle itself was not opened for this file; quran-svg records that it compared pages 50 and 300 with the bundle.",
+     "colophon": "none in the artwork: the bundle holds the 604 pages of text only",
+     "committed": false
+    },
+    {
+     "id": "pdf",
+     "file": "douri-1.pdf",
+     "sha256": "918f24f92104407712224ebb0f3172f8c18f33dbddd1db85d16c3705e4644ea0",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/douri-1/douri-1.pdf",
+     "pdf_pages": 640,
+     "page_offset": 3,
+     "colophon": "«وَعَدَدُ آيِ القُرْآنِ عَلَىٰ طَرِيقَتِهِمْ (٦٢١٤) أَرْبَعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ», after naming the count «العدد الأول لأهل المدينة». No exception clause follows. The pages carry 6,218.",
+     "used_for": "pages 531 and 562 were compared with the artwork and are the same setting; the introduction and closing pages were read for the count stated and the dates",
+     "committed": false
+    }
+   ]
   },
   "print-hafs-1405": {
    "evidence": [
@@ -506,6 +567,16 @@
    "sha256": "5ebd64a0acddf22e4715b72152b3bc69058a5727ce6a0b53e01e91d98a1fa744"
   },
   {
+   "path": "data/print/duri-1436.json",
+   "bytes": 68788,
+   "sha256": "903c5595df79a209f8082ed0f2c5c88071ad2d5eb000ebad44772402b29d60aa"
+  },
+  {
+   "path": "data/print/duri-1443.json",
+   "bytes": 69716,
+   "sha256": "d8fba601f761d7c6739664f9c9155822421f643e6ac135ae959e7514775309cd"
+  },
+  {
    "path": "data/print/hafs-1405.json",
    "bytes": 195890,
    "sha256": "25c4c3c176827ae646154e64585a0fd044354a8893328d04b8596bb619206d42"
@@ -529,6 +600,26 @@
    "path": "data/reports/compare.html",
    "bytes": 2070889,
    "sha256": "efcd99376e6d9ae239d6c54b060321f5f768e974eb5d05f4325f36d76959f541"
+  },
+  {
+   "path": "data/reports/duri-1436-differences.csv",
+   "bytes": 40,
+   "sha256": "aea9b4e10ddf8f90d0e23ca97e27a268bd3302cd326c1922eafa07ed43ad7846"
+  },
+  {
+   "path": "data/reports/duri-1436-differences.md",
+   "bytes": 900,
+   "sha256": "d842f9f4d6457b15b62fbd5eb76bdf036c7982a5bc3a588cfed3853482866b31"
+  },
+  {
+   "path": "data/reports/duri-1443-differences.csv",
+   "bytes": 96,
+   "sha256": "2aeff8015b48b5344b3be59a0fad507f695ecca636eabd9810d941f495831115"
+  },
+  {
+   "path": "data/reports/duri-1443-differences.md",
+   "bytes": 981,
+   "sha256": "d6e651feb838409e6d074cda25275e35e8beb5f24881ed9d39dc8408722c0b96"
   },
   {
    "path": "data/reports/hafs-1405-differences.csv",

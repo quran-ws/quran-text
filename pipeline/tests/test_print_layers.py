@@ -159,5 +159,46 @@ class TestAyahLayer(unittest.TestCase):
         self.assertIn("print_layers", checks)
 
 
+class TestDuriPrintings(unittest.TestCase):
+    """The two Dūrī printings: one āyah layer each, and one word between them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.base = json.loads((ROOT / "data" / "mushaf" / "duri.json").read_text(encoding="utf-8"))
+        cls.refs = pl.word_keys(cls.base)
+        cls.docs = {k: json.loads((ROOT / "data" / "print" / f"{k}.json").read_text(encoding="utf-8"))
+                    for k in ("duri-1436", "duri-1443")}
+
+    def test_committed_files_are_what_the_evidence_builds(self):
+        for key, doc in self.docs.items():
+            self.assertEqual(pl.document(key, self.base), doc)
+        self.assertEqual(pl.check_prints(self.docs, {"duri": self.base}), [])
+
+    def test_they_publish_the_ayah_layer_and_nothing_else(self):
+        for doc in self.docs.values():
+            self.assertEqual(doc["layers"]["present"], ["ayahs"])
+            self.assertFalse({"words", "page_starts", "line_starts", "marks"} & set(doc))
+            self.assertTrue({"pages", "lines", "waqf"} <= set(doc["layers"]["absent"]))
+
+    def test_the_1436_printing_counts_as_the_package_does(self):
+        self.assertEqual(self.docs["duri-1436"]["ayah_starts"], self.base["ayah_starts"])
+
+    def test_the_1443_artwork_adds_one_ayah_end_at_67_9(self):
+        doc = self.docs["duri-1443"]
+        extra = sorted(set(doc["ayah_starts"]) - set(self.base["ayah_starts"]))
+        self.assertEqual([self.refs[i] for i in extra], ["67:9:6"])
+        self.assertTrue(set(self.base["ayah_starts"]) <= set(doc["ayah_starts"]))
+        self.assertEqual(pl.ayah_keys(doc, self.base)[extra[0]], "67:10")
+        counts = {s["number"]: s["ayah_count"] for s in doc["surahs"]}
+        self.assertEqual((counts[67], sum(counts.values())), (31, 6218))
+
+    def test_every_ayah_names_its_proof(self):
+        for key, doc in self.docs.items():
+            with (pl.PRINTS / key / "ayahs.csv").open(encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), len(doc["ayah_starts"]))
+            self.assertTrue({r["proof"] for r in rows} <= set(doc["layers"]["proof_vocabulary"]) - {pl.UNPROVED})
+
+
 if __name__ == "__main__":
     unittest.main()

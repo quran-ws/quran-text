@@ -21,6 +21,7 @@ from them.
 | query in SQL | `quran.sqlite.gz` |
 | count signs from the text, or draw it with another font | `font-glyphs/<key>.json` |
 | set the Ḥafṣ words on the pages and lines of the 1405H print, or read its waqf signs | `print/hafs-1405.json` |
+| number the Dūrī āyāt as the 1436H printing or the 1443H artwork does | `print/duri-1436.json`, `print/duri-1443.json` |
 | verify what you downloaded | `manifest.json` |
 | read the findings and how this was built | `reports/` |
 
@@ -67,7 +68,8 @@ Layers of another printed edition over the words of one muṣḥaf: āyah starts
 page starts, line starts and waqf signs, each only if it was read, and no
 words. Schema
 `schema/print-layers-1.0.json`; specified in `format.md`, *Print layers*; the
-one edition published is described in [`print-1405.md`](print-1405.md).
+editions published are described in [`print-1405.md`](print-1405.md) and
+[`print-duri.md`](print-duri.md).
 `reports/<key>-differences.md` and `.csv` list where it differs from its base.
 
 ## `data/fonts/`

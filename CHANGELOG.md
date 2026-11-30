@@ -20,6 +20,14 @@ This project has not had a tagged release yet; everything below is unreleased.
   its āyāt at other words than its base, and every layer is optional: a
   document carries a layer's keys only if `layers.present` names it. Additive: no
   existing key changes.
+- **Two printings of the Dūrī muṣḥaf are published as āyah layers.** New
+  `data/print/duri-1436.json` (6,217 āyāt) and `data/print/duri-1443.json`
+  (6,218), over the unchanged Dūrī words. They differ at one word: the 1443
+  artwork ends an āyah at «نذير» in 67:9 and the 1436 printing does not. Page
+  starts, line starts and waqf signs were not read and are absent. The method
+  and its limits are in `docs/print-duri.md`; the evidence is
+  `sources/prints/duri-1436/` and `sources/prints/duri-1443/`. `duri.json`
+  does not change (#70).
 - **What the font draws beyond the codepoints is published, and normalisation
   is measured.** New `data/font-glyphs/<key>.json`, one per muṣḥaf
   (`quran-font-glyphs 1.0`, `schema/font-glyphs-1.0.json`). It lists every

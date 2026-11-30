@@ -1,0 +1,68 @@
+{
+ "_description": "What was read for data/print/duri-1436.json, and how. The rows are in ayahs.csv: one per āyah of the print, with its number in the print's own count, the word it starts at, and how the āyah was proved. A word is named surah:ayah:word in the āyah count of the base muṣḥaf. This print's count is the base's, so the two numbers agree in every row.",
+ "doc": "docs/print-duri.md",
+ "edition": {
+  "key": "duri-1436",
+  "name_en": "KFGQPC Dūrī muṣḥaf, the 1436H printing",
+  "name_ar": "مصحف الدوري، مجمع الملك فهد، طبعة ١٤٣٦هـ",
+  "riwayah": "duri",
+  "approved": "1434-02-25",
+  "printed": "1436",
+  "note": "Named by the year under which the scan is cited in qiraat-ayah-map#10. No page that was read prints a year of printing. The closing pages give the review committee's decision as 25/2/1434 and are dated 26/5/1434."
+ },
+ "base": {
+  "mushaf": "duri",
+  "word_count": 77431,
+  "ayah_count": 6217,
+  "words_sha256": "8c5a6c8abcfaf9bab68b21046b702c9205cd57a41028262b20829459ac20da77"
+ },
+ "prints": [
+  {
+   "id": "scan",
+   "file": "ar_Mushaf_Almadina_Aldouri.pdf",
+   "sha256": "73e87b3719db73aff75b8f226e4bafebe5fa3ba78e01b571889f7c222c8a8de3",
+   "from": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Mushaf_Almadina_Aldouri.pdf",
+   "pdf_pages": 621,
+   "page_offset": 1,
+   "resolution": "about 1,600 × 2,290 px per page, 300 dpi, one bit per pixel; pages 1 and 2 in colour",
+   "colophon": "The count stated in the introduction was not read for this file. qiraat-ayah-map#10 shows it as «(٦٢١٧) سَبْعَ عَشْرَةَ وَمِائَتَانِ وَسِتَّةُ آلَافِ آيَةٍ». The pages carry 6,217.",
+   "committed": false
+  }
+ ],
+ "method": {
+  "order": "The āyah starts of the base were taken as the candidate list. The print was then held against it page by page, and read at every point where the count the print follows is disputed inside itself.",
+  "count-on-page": "The āyah markers on each of pages 3 to 604 were counted in the scan. The top and the bottom ornament of one marker, cut from page 531, were matched separately by normalised cross-correlation at three scales, and a marker is a place where both score at least 0.5 with the bottom one 57 pixels under the top. On 598 pages the count is the number of āyāt the base ends on its page of that number. On pages 50, 62, 63 and 305 it is one fewer.",
+  "eye": "Pages 50, 62, 63 and 305 were looked at with the found markers boxed: on each, one marker is printed and was missed, and the count is the base's. Pages 1 and 2 were looked at: 7 and 4. Pages 531 and 562 were read whole. The six points where Abū Jaʿfar and Shayba differ inside First Madani were read: «تحبون» 3:92 in the Kūfī count, «مقام إبراهيم» 3:97, «ليقولون» 37:167, «نذير» 67:9, «طعامه» 80:24, «تذهبون» 81:26. «Read» and «looked at» mean by a vision model shown the scan, not by a person.",
+  "what_this_does_not_prove": "count-on-page fixes how many āyāt end on a page. It does not read their numbers and it does not fix the word each one ends at. Two prints that end the same number of āyāt on every page could still end one a few words apart inside a page. The six points read by eye are the places where that is known to happen in this count; the others rest on the base."
+ },
+ "proof_vocabulary": {
+  "count-on-page": "the scan has as many āyah markers on the page where the base ends this āyah as the base ends āyāt there; the number and the word are the base's",
+  "eye": "read on the scan by a vision model, not by a person",
+  "unproved": "nothing proves it; not published"
+ },
+ "checked_against": [
+  {
+   "name": "qiraat-ayah-map",
+   "publisher": "Quranpedia",
+   "url": "https://github.com/quranpedia/qiraat-ayah-map/pull/10",
+   "used_for": "Named the printings of this muṣḥaf, linked this scan, and named the six points to read."
+  }
+ ],
+ "absent": {
+  "words": "the words are the base muṣḥaf's; the letters and vowels of the print were not read as text",
+  "pages": "not read. Every page of the print ends the same āyāt as the base's page of that number, which fixes a page start only where a page opens on a new āyah. Where an āyah runs over the turn, the word the page starts at was not read",
+  "lines": "not read. On page 562 the print breaks its lines where the base does. On page 531 it does not: it ends line 3 at «المتقين», four words before the base",
+  "waqf": "not read from the print",
+  "sajdah": "not read from the print",
+  "division": "the ۞ and the margin labels were not read for this file",
+  "hizb": "not read for this file",
+  "thumn": "not read for this file",
+  "juz": "not read for this file"
+ },
+ "open_questions": [
+  "No person has read these pages.",
+  "The year 1436 is not from the book. No page read prints a year of printing.",
+  "The word each of 6,132 āyāt ends at, and its number, are the base's and were not read from the print.",
+  "Page starts, line starts and waqf signs are not read. On pages 531 and 562 the print's lines were read: 562 breaks where the base does, 531 does not."
+ ]
+}
