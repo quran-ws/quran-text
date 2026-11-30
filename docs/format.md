@@ -7,7 +7,8 @@ words of one muṣḥaf; see *Print layers*.
 
 This document is the specification. **Only `data/mushaf/<key>.json` and
 `data/word-index.json` (with `data/word-index.csv`) are normative,** and
-`data/print/<key>.json` for its own format, `quran-print-layers`. The nested,
+`data/print/<key>.json` for its own format, `quran-print-layers`, unless the
+file carries `provisional`. The nested,
 CSV and SQLite forms are generated from them and are labelled views; a consumer
 may read them, but a claim about "the format" refers to the files above.
 [`files.md`](files.md) lists every file under `data/`, the views of these two
@@ -431,16 +432,24 @@ need a second copy of the words. `data/print/<key>.json` (`quran-print-layers
 | `layers.present`, `layers.absent` | what was read and what was not. **An absent layer is unknown, not the base's** |
 | `layers.proof` | how many readings were proved in which way |
 | `provenance` | the evidence files with their SHA-256, the scans, the method, the lists it was checked against, the open questions |
-| `unproved` | candidates no reading proved. They are in no layer |
+| `unproved` | candidates no reading proved, by layer. They are in no layer. A layer that was not read has no entry here, and `layers.waqf_by_sign` is there only with the waqf layer |
+| `provisional` | only on an edition that is not yet normative: the reason. `manifest.json` lists such a file under `provisional` and not under `normative` |
 
 `words_sha256` is of the words joined with one line feed. A reader checks it
 before using a position, and the build fails if the words change.
 
 **Every layer is optional.** `layers.present` names the layers a document has,
 from `ayahs`, `pages`, `lines` and `waqf`, and a document carries a layer's
-keys if and only if the layer is named there. A print whose lines were not
-read has no `line_starts`: the key is missing, it is not `null` and it is not
-the base's.
+keys if and only if the layer is named there. `pages` and `lines` are read
+together, so a document has both or neither. A print whose lines were not
+read has no `line_starts`: the key is missing, as `rubu_al_hizb_starts` is
+missing from a muṣḥaf that has no quarters, and it is not the base's.
+
+**Do not spread a print over its base.** The layer keys have the names the
+muṣḥaf file uses, so `{...base, ...print}` silently keeps the base's value for
+every layer the print does not have, which is the one thing an absent layer
+must not mean. Take from the print the keys `layers.present` names, and treat
+the others as unknown for that print.
 
 **The āyah layer is for a print that counts differently from its base.** Two
 printings of one riwāyah can set the same words and end an āyah at different
@@ -448,9 +457,18 @@ words (`docs/known-issues.md` §1). `ayah_starts` then has one entry per
 numbered āyah of the print, and `surah:ayah` in that print is read from
 `surahs` and `ayah_starts` exactly as in a muṣḥaf file. A print may start an
 āyah where the base does not, and the reverse. It may not move a sūrah: each
-sūrah starts at the word the base's starts at, and the build checks that. A
-`surah:ayah:word` in the evidence files stays in the base's count, so that a
-row means the same word whichever printing it is in.
+sūrah starts its first numbered āyah at the word the base's does, and the
+build checks that. The limit this sets: a print that numbers al-Fātiḥah's
+basmalah cannot be laid over a base that does not, nor the reverse.
+
+**Two counts are in play, and they are kept apart.** A `surah:ayah:word` in
+the evidence files, and `word_key` in the differences CSV, is in the **base's**
+count, so that a row means the same word whichever printing it is in. The
+words before the first numbered āyah, al-Fātiḥah's basmalah where it is not
+counted, are āyah 0: `1:0:1` to `1:0:4`. `ayah_starts` and `surahs` are in the
+**print's** count. The base's `counting` block describes the base and does not
+carry over: its `ayah_count`, its `khilaf` and anything else keyed by the
+base's `surah:ayah` say nothing about the print.
 
 ## The text is the release's, codepoint for codepoint
 

@@ -14,7 +14,8 @@
   "data/word-index.csv",
   "data/print/hafs-1405.json"
  ],
- "note": "Only the files listed under `normative` define the format. Everything else is a generated view of them.",
+ "provisional": [],
+ "note": "Only the files listed under `normative` define the format. A file under `provisional` is in the format and is not a generated view, but its own `provisional` field says why it is not yet to be relied on. Everything else is a generated view of the normative files.",
  "sources": {
   "hafs": {
    "text": {
@@ -312,8 +313,8 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 45604,
-   "sha256": "8eed4c525a9d40ae817e02a0113885cb6259c7e4ab3213419e9037872c242bd3"
+   "bytes": 45656,
+   "sha256": "c8edc2ba1db1c958a4d250a73e850f2d27b981538688a55df1c7c65590e4f81a"
   },
   {
    "path": "data/counting.json",

@@ -67,7 +67,7 @@ Layers of another printed edition over the words of one muṣḥaf: āyah starts
 page starts, line starts and waqf signs, each only if it was read, and no
 words. Schema
 `schema/print-layers-1.0.json`; specified in `format.md`, *Print layers*; the
-one edition published is described in [`print-1405.md`](print-1405.md).
+edition published is described in [`print-1405.md`](print-1405.md).
 `reports/<key>-differences.md` and `.csv` list where it differs from its base.
 
 ## `data/fonts/`
