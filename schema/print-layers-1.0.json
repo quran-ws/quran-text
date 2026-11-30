@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/quran-ws/quran-text/main/schema/print-layers-1.0.json",
   "title": "quran-print-layers 1.0",
-  "description": "Where one printed edition breaks its pages and lines, and which waqf signs it prints, as positions into the words of a muṣḥaf file. It holds no words.",
+  "description": "Where one printed edition ends its āyāt, where it breaks its pages and lines, and which waqf signs it prints, as positions into the words of a muṣḥaf file. It holds no words. Each layer is optional: a document has a layer's keys if and only if layers.present names the layer.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "format_version", "generated", "edition", "base", "provenance", "layers", "page_starts", "line_starts", "marks", "mark_types", "unproved"],
+  "required": ["format", "format_version", "generated", "edition", "base", "provenance", "layers", "unproved"],
   "properties": {
     "format": { "const": "quran-print-layers" },
     "format_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
@@ -13,13 +13,14 @@
     "edition": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "name_en", "name_ar", "riwayah", "approved", "note"],
+      "required": ["key", "name_en", "name_ar", "riwayah", "note"],
       "properties": {
         "key": { "type": "string" },
         "name_en": { "type": "string" },
         "name_ar": { "type": "string" },
         "riwayah": { "type": "string" },
         "approved": { "type": "string", "description": "The date of the review committee's decision, as the print states it." },
+        "printed": { "type": "string", "description": "The year of printing, as the print or its publisher states it." },
         "note": { "type": "string" }
       }
     },
@@ -60,7 +61,9 @@
         "waqf_by_sign": { "type": "object", "additionalProperties": { "type": "integer" } }
       }
     },
-    "page_starts": { "type": "array", "items": { "type": "integer" }, "minItems": 604, "maxItems": 604 },
+    "ayah_starts": { "type": "array", "items": { "type": "integer" }, "description": "The position each āyah of the print starts at, one per numbered āyah, as in a muṣḥaf file. Present with the ayahs layer." },
+    "surahs": { "type": "array", "minItems": 114, "maxItems": 114, "description": "The print's own āyah count of each sūrah, and the index into ayah_starts of its first āyah. Present with the ayahs layer.", "items": { "type": "object", "additionalProperties": false, "required": ["number", "ayah_count", "first_ayah"], "properties": { "number": { "type": "integer" }, "ayah_count": { "type": "integer" }, "first_ayah": { "type": "integer" } } } },
+    "page_starts": { "type": "array", "items": { "type": "integer" }, "minItems": 1, "description": "Present with the pages layer. Its length is the print's page count, which is not 604 in every setting." },
     "line_starts": { "type": "array", "items": { "type": "integer" } },
     "marks": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }], "minItems": 2, "maxItems": 2 } },
     "mark_types": { "type": "array", "items": { "type": "object", "required": ["kind", "side", "sign"] } },

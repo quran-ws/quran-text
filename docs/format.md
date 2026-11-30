@@ -425,7 +425,8 @@ need a second copy of the words. `data/print/<key>.json` (`quran-print-layers
 |---|---|
 | `edition` | which printed edition |
 | `base` | the muṣḥaf file whose `words` every position indexes, with their count and SHA-256 |
-| `page_starts`, `line_starts` | positions, as in a muṣḥaf file |
+| `ayah_starts`, `surahs` | where each āyah of the print starts, as in a muṣḥaf file, and the print's own āyah count of each sūrah with the index of its first āyah. They replace the base's `ayah_starts` and the `ayah_count` and `first_ayah` of its `surahs` |
+| `page_starts`, `line_starts` | positions, as in a muṣḥaf file. `page_starts.length` is the print's page count, which is not 604 in every setting |
 | `marks`, `mark_types` | the waqf signs of the print, as in a muṣḥaf file. They replace the base's waqf marks and no other kind |
 | `layers.present`, `layers.absent` | what was read and what was not. **An absent layer is unknown, not the base's** |
 | `layers.proof` | how many readings were proved in which way |
@@ -434,6 +435,22 @@ need a second copy of the words. `data/print/<key>.json` (`quran-print-layers
 
 `words_sha256` is of the words joined with one line feed. A reader checks it
 before using a position, and the build fails if the words change.
+
+**Every layer is optional.** `layers.present` names the layers a document has,
+from `ayahs`, `pages`, `lines` and `waqf`, and a document carries a layer's
+keys if and only if the layer is named there. A print whose lines were not
+read has no `line_starts`: the key is missing, it is not `null` and it is not
+the base's.
+
+**The āyah layer is for a print that counts differently from its base.** Two
+printings of one riwāyah can set the same words and end an āyah at different
+words (`docs/known-issues.md` §1). `ayah_starts` then has one entry per
+numbered āyah of the print, and `surah:ayah` in that print is read from
+`surahs` and `ayah_starts` exactly as in a muṣḥaf file. A print may start an
+āyah where the base does not, and the reverse. It may not move a sūrah: each
+sūrah starts at the word the base's starts at, and the build checks that. A
+`surah:ayah:word` in the evidence files stays in the base's count, so that a
+row means the same word whichever printing it is in.
 
 ## The text is the release's, codepoint for codepoint
 

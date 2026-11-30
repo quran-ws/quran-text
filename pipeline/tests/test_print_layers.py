@@ -8,6 +8,7 @@ import csv
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -74,6 +75,88 @@ class TestPrintLayers(unittest.TestCase):
 
     def test_the_schema_names_every_field(self):
         self.assertEqual(pl.check_prints({KEY: self.doc}, {"hafs": self.base}), [])
+
+
+class TestAyahLayer(unittest.TestCase):
+    """A print that ends its āyāt elsewhere, and whose lines were not read."""
+
+    KEY = "made-up"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.base = json.loads((ROOT / "data" / "mushaf" / "hafs.json").read_text(encoding="utf-8"))
+        cls.refs = pl.word_keys(cls.base)
+
+    def _build(self, change=lambda rows: rows, base=None):
+        """The document of a print that splits 2:2 after its first word and joins 2:3 to 2:2."""
+        base = base or self.base
+        starts = base["ayah_starts"]
+        rows = [[self.refs[p], "read"] for p in starts]
+        at = base["surahs"][1]["first_ayah"] + 1
+        rows.insert(at + 1, [self.refs[starts[at] + 1], "read"])
+        rows = [r for r in rows if r[0] != "2:3:1"]
+        count, out = {}, []
+        for word, proof in change(rows):
+            surah = int(word.split(":")[0])
+            count[surah] = count.get(surah, 0) + 1
+            out.append(f"{surah}:{count[surah]},{word},{proof},")
+        info = {"edition": {"key": self.KEY, "name_en": "Made up", "name_ar": "", "riwayah": "hafs", "note": ""},
+                "base": {"mushaf": "hafs", "word_count": len(base["words"]),
+                         "ayah_count": base["counting"]["ayah_count"],
+                         "words_sha256": pl.words_sha256(self.base["words"])},
+                "prints": [], "method": {}, "checked_against": [], "open_questions": [],
+                "absent": {"lines": "not read"}, "proof_vocabulary": {"read": "read", "unproved": "not proved"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / self.KEY
+            folder.mkdir()
+            (folder / "print.json").write_text(json.dumps(info), encoding="utf-8")
+            (folder / "ayahs.csv").write_text("\n".join(["ayah,word,proof,note"] + out) + "\n", encoding="utf-8")
+            prints, pl.PRINTS = pl.PRINTS, Path(tmp)
+            try:
+                return pl.document(self.KEY, base)
+            finally:
+                pl.PRINTS = prints
+
+    def test_only_the_layer_that_was_read_is_published(self):
+        doc = self._build()
+        self.assertEqual(doc["layers"]["present"], ["ayahs"])
+        for key in ("page_starts", "line_starts", "marks", "mark_types"):
+            self.assertNotIn(key, doc)
+        self.assertEqual(pl.check_prints({self.KEY: doc}, {"hafs": self.base}), [])
+
+    def test_the_surahs_carry_the_prints_own_count(self):
+        doc = self._build()
+        self.assertEqual(len(doc["ayah_starts"]), self.base["counting"]["ayah_count"])
+        self.assertEqual([s["ayah_count"] for s in doc["surahs"]],
+                         [s["ayah_count"] for s in self.base["surahs"]])
+        second = doc["surahs"][1]
+        self.assertEqual(doc["ayah_starts"][second["first_ayah"] + 2] - doc["ayah_starts"][second["first_ayah"] + 1], 1)
+
+    def test_the_differences_name_both_sides(self):
+        doc = self._build()
+        d = pl.differences(doc, self.base)
+        self.assertEqual([self.refs[i] for i in d["ayahs_only_print"]], ["2:2:2"])
+        self.assertEqual([self.refs[i] for i in d["ayahs_only_base"]], ["2:3:1"])
+        self.assertEqual(d["pages"], [])
+        self.assertEqual(pl.ayah_keys(doc, self.base)[d["ayahs_only_print"][0]], "2:3")
+
+    def test_a_surah_may_not_move(self):
+        with self.assertRaises(pl.PrintError):
+            self._build(lambda rows: [r for r in rows if r[0] != "3:1:1"])
+
+    def test_an_ayah_start_out_of_order_is_refused(self):
+        with self.assertRaises(pl.PrintError):
+            self._build(lambda rows: rows[:5] + [rows[6], rows[5]] + rows[7:])
+
+    def test_an_unproved_ayah_start_stops_the_build(self):
+        with self.assertRaises(pl.PrintError):
+            self._build(lambda rows: rows[:9] + [[rows[9][0], pl.UNPROVED]] + rows[10:])
+
+    def test_a_layer_whose_keys_are_missing_is_a_finding(self):
+        doc = self._build()
+        del doc["surahs"]
+        checks = {p["check"] for p in pl.check_prints({self.KEY: doc}, {"hafs": self.base})}
+        self.assertIn("print_layers", checks)
 
 
 if __name__ == "__main__":
