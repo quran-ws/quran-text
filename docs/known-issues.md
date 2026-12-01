@@ -40,8 +40,8 @@ output:
 Four of the seven packages count 67:9. Sūsī is counted here as its **2026**
 release has it; its 2022 release does not count the position, and that change is
 taken up at the end of this entry. Al-Dānī records this exact position —
-«قد جاءنا نذير» — as **مختلف فيها**: *عدها المدني الأخير والمكي ولم يعدها
-الباقون، وعدها شيبة ولم يعدها أبو جعفر*. The Madanī (Warsh, Qālūn) and Makkī
+«قد جاءنا نذير» — as **مختلف فيها** (*al-Bayān*, p. 251): *عدها المدني الأخير والمكي ولم يعدها
+الباقون، وعدها شيبة ولم يعدها أبو جعفر*. The Last Madani (Warsh, Qālūn) and Makkī
 (Bazzī) packages counting it is precisely what that says should happen.
 
 **The riwāyah does not determine the count.** KFGQPC's own printings of the
@@ -74,8 +74,13 @@ label" was itself wrong for two of the seven: Dūrī and Sūsī were labelled
 `basri`, and Baṣrī is 6,204 — no printed Abū ʿAmr muṣḥaf follows it. Comparing
 each edition's āyah ends against the six systems' boundaries from
 [qiraat-ayah-map](https://github.com/quranpedia/qiraat-ayah-map) puts both on
-**First Madani** at distance zero once al-Dānī's six Abū Jaʿfar/Shayba points
-are set aside, differing from each other only at 67:9. So `mushaf.counting` is
+**First Madani** at distance zero once the six points where Abū Jaʿfar and
+Shayba differ are set aside, differing from each other only at 67:9. Al-Dānī
+lists those six in their own chapter (*al-Bayān*, p. 124) and reports the
+difference in the Last Madani chain, where Ismāʿīl takes Shayba's side (p. 68);
+his First Madani takes one position at each, and does not count 67:9 (pp. 122,
+251). Treating the six as khilāf inside First Madani follows his statement that
+Nāfiʿ transmitted First Madani from Abū Jaʿfar and Shayba (p. 67). So `mushaf.counting` is
 now a block that names the *derived* system and what the edition does at every
 point of khilāf inside it (`docs/format.md`, *Counting*), and
 `data/counting.json` is keyed by system with the editions under each.
@@ -149,7 +154,7 @@ end after ﴿قريبًا﴾ at 78:40 and totals 6,220 where the classical Makk�
 6,219, that upstream gave the point to Baṣrī alone, and that no source was known
 to place it inside the Makkī count. One does.
 
-**al-Dānī, *al-Bayān*, sūrah 78 (Naba)** puts it in Baṣrī and nowhere else:
+**al-Dānī, *al-Bayān*, sūrah 78 (Naba), p. 262** puts it in Baṣrī and nowhere else:
 
 > وهي إحدى وأربعون آية في البصري، وأربعون في عدد الباقين.
 > اختلافها آية: ﴿عذابًا قريبًا﴾ [٤٠] **عدها البصري ولم يعدها الباقون**.
