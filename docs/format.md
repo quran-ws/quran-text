@@ -283,7 +283,11 @@ The boundaries come from
 a pinned commit under `sources/counting/` with its SHA-256 in the manifest and in
 `counting.checked_against`. The disagreements *inside* a system, which that
 repository does not yet model, are this repository's overlay
-`sources/counting/khilaf.json`, cited point by point from al-Dānī's *al-Bayān*.
+`sources/counting/khilaf.json`, cited point by point from al-Dānī's *al-Bayān*
+(Ghānim Qaddūrī's edition, by page). Al-Dānī reports the six Abū Jaʿfar/Shayba
+points in the Last Madani chain and gives his First Madani one position at each,
+with 67:9 not counted; they are khilāf inside First Madani on its description as
+Nāfiʿ's count from those two. The file's `_description` gives the pages.
 Where an anchor word occurs twice in its Kūfī āyah (three of the 246 points),
 the occurrence the editions actually end at is taken and listed under
 `resolved_anchors` in `data/counting.json`.
