@@ -160,8 +160,10 @@ ATTACHED_ALEF_DECOMP = {
 
 NOTATION_FOLD = {
     # The v2 (V20) set writes the open tanwīn al-fatḥ with U+0657 and al-ḍamm with U+065E, not the
-    # other way round: against the other six riwāyāt's spelling of the same word, Dūrī's U+0657 sits
-    # where they have U+08F0 2,894 times (U+08F1: 0), and U+065E where they have U+08F1 1,796 times.
+    # other way round. Where the other six riwāyāt agree on a word, Dūrī's U+0657 sits where they have
+    # U+08F0 2,894 times and never where they have U+08F1; U+065E sits where they have U+08F1 1,796 times.
+    # Where they disagree, Dūrī follows Abū ʿAmr's reading: at 2:240 it has وَصِيَّةٗ (al-fatḥ, as Ḥafṣ
+    # and Sūsī), where Shuʿbah, Bazzī, Qālūn and Warsh have al-ḍamm. The fold keeps that difference.
     "ٗ": "ࣰ",  # inverted dammah       -> open tanwīn al-fatḥ
     "ٞ": "ࣱ",  # fathah with two dots  -> open tanwīn al-ḍamm
     "ٖ": "ࣲ",  # subscript alef       -> open tanwīn al-kasr
