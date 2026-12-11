@@ -46,18 +46,29 @@ taken up at the end of this entry. Al-Dānī records this exact position —
 
 **The riwāyah does not determine the count.** KFGQPC's own printings of the
 Dūrī muṣḥaf settle it — all three state they follow **المدني الأول**, and all
-three disagree:
+three disagree. What a printing states and what its pages carry are two
+figures, and they are not always the same:
 
-| printing | āyāt |
-|---|---|
-| 1429 AH | 6,218 |
-| 1436 AH | 6,217 |
-| 1443 AH | 6,214 |
+| printing | states | its pages carry | 67:9 «نذير» |
+|---|---|---|---|
+| 1429 AH | 6,214, with an exception clause | 6,218 as reported; not counted here | counted |
+| 1436 AH | 6,217 | 6,217 | not counted |
+| 1443 AH | 6,214, with no clause | 6,218 | counted |
 
-The 1429 colophon states 6,214 *«مَا عَدَا الآيَاتِ المُخْتَلَفَ فِيهَا بَيْنَ أَبِي
-جَعْفَرٍ وَشَيْبَةَ»* without saying where those positions are or how many; there
-are four, which is how that printing reaches 6,218. None of the three explains
-the editorial choices behind its division.
+Each book prints its year in the medallion on its last page. The 1429 colophon
+states 6,214 *«مَا عَدَا الآيَاتِ المُخْتَلَفَ فِيهَا بَيْنَ أَبِي
+جَعْفَرٍ وَشَيْبَةَ»* without saying where those positions are or how many; the
+write-up that first reported it finds four, which is how that printing would
+reach 6,218. The 1443 introduction keeps the 6,214 and drops the clause. None
+of the three explains the editorial choices behind its division.
+
+**By al-Dānī's sentence above, the 1436 division is First Madani as he gives
+it**: «ولم يعدها الباقون» leaves 67:9 uncounted outside Last Madani and Makkī,
+and his First Madani total is 6,217. The 6,218 of the 1429 and 1443 pages is
+no total he gives. Those printings describe their count as the one from Nāfiʿ
+«عن شيخيه» Abū Jaʿfar and Shayba, and at 67:9 they take Shayba's side. So
+"neither is wrong" below holds on the printings' own description of their
+count, not on al-Dānī's total.
 
 *(Evidence assembled by @quranpedia in
 [qiraat-ayah-map#10](https://github.com/quranpedia/qiraat-ayah-map/pull/10),
@@ -123,8 +134,10 @@ The package agrees with the 1436 printing word for word on that page, lines 8
 to 10 included, and the 1443 artwork starts lines 9 and 10 one word later. So the
 two are not one edition, though both are dated 2022, and neither is wrong.
 **`douri-1.pdf` is on the 1443 side**: the print read for Dūrī's thumns (§7)
-counts 67:9, and the text it is laid over does not. The only division it marks
-in sūrah 67 is at 67:1, before the split, so no thumn moves.
+counts 67:9, and the text it is laid over does not. No thumn moves. The only
+division taken from the print's margin in sūrah 67 is at 67:1, before the
+split. The print marks one more, «ثمن ٢» at «ءامنتم», after it; that one is
+placed by the ۞ the docx prints at the word, not by an āyah number.
 
 At the other five Abū Jaʿfar/Shayba points the package, the 1436 printing and
 the 1443 artwork agree: 3:92, 37:167, 80:24 and 81:26 counted, 3:97 not. So the
