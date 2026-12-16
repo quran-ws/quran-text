@@ -289,6 +289,13 @@ def test_page_and_docs():
     assert all(p["description"] for p in paths["/download"]["get"]["parameters"])
 
 
+def test_analytics_tag_on_html_pages():
+    for path in ("/", "/docs"):
+        head = get(path).text.split("</head>")[0]
+        assert "googletagmanager.com/gtag/js?id=G-TP57T88PFY" in head, path
+        assert "gtag('config','G-TP57T88PFY')" in head, path
+
+
 def test_editions():
     e = {x["key"]: x for x in get("/editions").json()}
     assert e["bazzi"]["has"]["juz"] is False and e["hafs"]["has"]["rasm_imlai"] is True

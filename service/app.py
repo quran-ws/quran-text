@@ -19,6 +19,7 @@ from typing import Annotated
 from urllib.parse import quote
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from dataset import EDITIONS, Dataset
@@ -37,7 +38,7 @@ app = FastAPI(
         "Bazzī — from the King Fahd Complex's own releases, in the format your app wants. "
         "Every option is a query parameter, so the URL you build here is the file forever.\n\n"
         "The common case is one URL: `/download?edition=hafs&format=txt`."),
-    docs_url="/docs", redoc_url=None,
+    docs_url=None, redoc_url=None,
 )
 data = Dataset.load()
 
@@ -81,6 +82,20 @@ async def bad_request(_: Request, e: BadRequest):
 @app.get("/", include_in_schema=False)
 def page() -> HTMLResponse:
     return HTMLResponse((HERE / "page.html").read_text(encoding="utf-8"))
+
+
+#: The Google Analytics 4 tag, as page.html carries it in its <head>.
+GA_TAG = (
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=G-TP57T88PFY"></script>\n'
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    "gtag('js',new Date());gtag('config','G-TP57T88PFY');</script>\n")
+
+
+@app.get("/docs", include_in_schema=False)
+def docs() -> HTMLResponse:
+    """FastAPI's own Swagger UI page, with the analytics tag that page.html has."""
+    html = get_swagger_ui_html(openapi_url=app.openapi_url, title=app.title + " - Swagger UI")
+    return HTMLResponse(html.body.decode("utf-8").replace("<head>", "<head>\n" + GA_TAG, 1))
 
 
 Edition = Annotated[str, Query(description="Riwāyah: " + ", ".join(EDITIONS), pattern="^[a-z]+$")]
