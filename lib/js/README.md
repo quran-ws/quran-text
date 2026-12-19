@@ -1,5 +1,11 @@
 # quran-text for JavaScript
 
+The Qurʾān (Quran) text in seven riwāyāt, including Ḥafṣ ʿan ʿĀṣim, as a JavaScript library: pages, lines, āyāt (ayahs), waqf marks and one shared word numbering.
+
+```sh
+npm install @quran.ws/text
+```
+
 ESM, no dependencies, TypeScript declarations included, Ḥafṣ bundled. Works
 in Node, the browser and React Native.
 
