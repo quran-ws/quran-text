@@ -415,3 +415,47 @@ def test_a_font_is_served_as_a_font_without_a_mime_database(monkeypatch):
     assert r.headers["content-type"] == "font/ttf"
     assert get("/files/catalog.json").headers["content-type"].startswith("application/json")
     assert get("/files/ayah-map.csv").headers["content-type"].startswith("text/csv")
+
+
+# --- every response is readable from a browser on another site ---------------
+#
+# The service is a public data API: a reader app on any origin fetches it
+# directly. Each route used to set Access-Control-Allow-Origin by hand, and
+# /editions and /compare never did, so a browser refused to hand their JSON to
+# the page. Error bodies were unreadable too, so an app saw "failed to fetch"
+# instead of the message that says what to fix.
+
+CORS_URLS = [
+    ("/editions", 200),
+    ("/compare?ayah=1:1", 200),
+    ("/compare?ayah=2:999", 400),
+    ("/download?edition=hafs&format=txt&surah=1", 200),
+    ("/download?edition=nobody", 400),
+    ("/map?from=hafs&surah=1&limit=2", 200),
+    ("/version", 200),
+    ("/files", 200),
+    ("/files/catalog.json", 200),
+    ("/files/nothing.json", 404),
+    ("/openapi.json", 200),
+]
+
+
+@pytest.mark.parametrize("url,status", CORS_URLS)
+def test_every_response_allows_any_origin_once(url, status):
+    for headers in ({"Origin": "https://example.org"}, {}):   # a CDN may cache either
+        r = client.get(url, headers=headers)
+        assert r.status_code == status, r.text[:200]
+        assert r.headers.get_list("access-control-allow-origin") == ["*"]
+
+
+def test_checksum_and_filename_headers_are_exposed_to_scripts():
+    r = client.get("/download?edition=hafs&format=txt&surah=1", headers={"Origin": "https://example.org"})
+    exposed = {h.strip().lower() for h in r.headers["access-control-expose-headers"].split(",")}
+    assert {"x-checksum-sha256", "content-disposition"} <= exposed
+
+
+def test_preflight_is_answered():
+    r = client.options("/compare?ayah=1:1", headers={
+        "Origin": "https://example.org", "Access-Control-Request-Method": "GET"})
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == "*"

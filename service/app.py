@@ -42,6 +42,33 @@ app = FastAPI(
 )
 data = Dataset.load()
 
+# A public data API: any site may read it from the browser. One middleware so
+# every response carries the header — errors and /openapi.json included — and a
+# route cannot forget it. The header is sent whether or not the request has an
+# Origin: a CDN that caches a response fetched without one (curl, a crawler)
+# must not then serve it to browsers without the header. The checksum and
+# filename are exposed because a page that downloads a file wants to verify and
+# name it.
+CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Disposition, X-Checksum-SHA256, Content-Length",
+}
+PREFLIGHT_HEADERS = {
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+    "Access-Control-Allow-Headers": "*",
+    "Access-Control-Max-Age": "86400",
+}
+
+
+@app.middleware("http")
+async def cors(request: Request, call_next):
+    if request.method == "OPTIONS" and "access-control-request-method" in request.headers:
+        response = Response(status_code=200, headers=PREFLIGHT_HEADERS)
+    else:
+        response = await call_next(request)
+    response.headers.update(CORS_HEADERS)
+    return response
+
 #: Media types by extension, for every kind of file under data/.  Not guessed
 #: from the host: the deploy image has no /etc/mime.types, and the guess then
 #: fell back to text/plain, so the fonts went out as text.
@@ -171,7 +198,6 @@ def download(
         headers={
             "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file.filename)}",
             "X-Checksum-SHA256": file.sha256,
-            "Access-Control-Allow-Origin": "*",
         })
 
 
@@ -214,7 +240,6 @@ def map_dataset(
         headers={
             "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file.filename)}",
             "X-Checksum-SHA256": file.sha256,
-            "Access-Control-Allow-Origin": "*",
         })
 
 
@@ -270,13 +295,11 @@ def version(response: Response) -> dict:
     is stale.  Cached hard: a library polling this daily should almost always
     get a 304 or a CDN hit rather than touching the application."""
     response.headers["Cache-Control"] = "public, max-age=3600"
-    response.headers["Access-Control-Allow-Origin"] = "*"
     return data.versions()
 
 
 @app.get("/files", summary="Every dataset file with size, SHA-256 and what it answers")
-def files(request: Request, response: Response) -> list[dict]:
-    response.headers["Access-Control-Allow-Origin"] = "*"
+def files(request: Request) -> list[dict]:
     base = str(request.url.replace(query=None, path="/files/"))
     return [dict(f, url=base + f["path"]) for f in data.files()]
 
@@ -289,8 +312,7 @@ def file(path: str) -> FileResponse:
     # A browser reads these directly: a player fetches mushaf/hafs.json to show
     # the words it highlights.
     return FileResponse(target, filename=target.name,
-                        media_type=MEDIA_TYPES.get(target.suffix, "application/octet-stream"),
-                        headers={"Access-Control-Allow-Origin": "*"})
+                        media_type=MEDIA_TYPES.get(target.suffix, "application/octet-stream"))
 
 
 # HEAD on every read endpoint.
