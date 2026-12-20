@@ -23,7 +23,7 @@ This project has not had a tagged release yet; everything below is unreleased.
   (قَد جَّآءَكُم typed as one word had lost it).
 - **Every text is checked against a scanned print.** All twenty riwāyāt were
   read against a scanned muṣḥaf of the same riwāyah (KFGQPC, Dār al-Muhājir,
-  Rājiḥ's margin muṣḥaf) — every page of all eleven prints, 6,541 pages in all; the record is in `sources/scan-audit/`.
+  Rājiḥ's margin muṣḥaf) — every page of all twelve prints, 7,145 pages in all; the record is in `sources/scan-audit/`.
   It found four more slips and one decoder pattern in more documents, now
   corrected. Four sweeps over every word (consistency within a rāwī, between the
   two rāwīs of a reader, and across the Kūfī readers) found 58 more, each settled

@@ -1044,6 +1044,7 @@ text and four through its margin notes:
 | KFGQPC, HD scans of its own prints | Qālūn, Warsh, Dūrī, Sūsī, Shuʿbah | — |
 | Dār al-Muhājir (Ḍamra) | Bazzī, Hishām, Abū al-Ḥārith, Khalaf, Rawḥ | Qunbul, Ibn Dhakwān, Dūrī ʿan al-Kisāʾī, Khallād, Ruways |
 | Rājiḥ's muṣḥaf with the ten in the margin | Ḥafṣ | Ibn Wardān, Ibn Jammāz, Isḥāq, Idrīs |
+| A Ḥafṣ muṣḥaf with Khalaf al-ʿĀshir in the margin (archive.org, 2015) | Ḥafṣ | Isḥāq, Idrīs |
 
 Pages are matched to words by OCR (Waraqa) and voting on runs of four words;
 each page is audited with its neighbours, so a page boundary that is off by a
@@ -1086,8 +1087,9 @@ Every page of the six prints that check the fourteen decoded texts was then
 read in full: the five Dār al-Muhājir muṣḥafs and Rājiḥ's, 3,571 pages and
 499,091 words of main text, with some 4,000 margin notes held against the
 margin rāwī. The five KFGQPC prints, which check KFGQPC's own releases, were
-then read in full as well — every page of all eleven prints, 6,541 pages and
-893,636 words in all. The full read found 38 more slips: Khalaf's and Khallād's texts had each
+then read in full as well, and a twelfth print given to Khalaf al-ʿĀshir alone
+checks Isḥāq and Idrīs a second time — every page of all twelve prints,
+7,145 pages and 974,751 words in all. The full read found 38 more slips: Khalaf's and Khallād's texts had each
 other's reading of وَإِذ زَيَّنَ at 8:48; وَعَلَيۡهُمۡ lost its wāw at 42:16
 (Khalaf); Ruways read فَسَنُؤۡتِيهِ where he reads with yāʾ at 48:10; the imāla
 of بِٱلۡحُسۡنَىٰ at 53:31 was missing from all six Kūfī texts. Most of what the
