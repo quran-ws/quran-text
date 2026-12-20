@@ -19,7 +19,7 @@ Use it when your application needs Quran text, supports multiple riwayat, or nee
 | | |
 |---|---|
 | **Package** | `@quran.ws/text` · `0.1.0` |
-| **Riwayat** | 16: 7 from KFGQPC data releases (tier 1) + 9 decoded from islamweb documents (tier 2, see `docs/sources.md`) |
+| **Riwayat** | 20: 7 from KFGQPC data releases (tier 1) + 13 decoded from islamweb documents (tier 2), each read page by page against a scanned print (see `docs/how-the-texts-were-made.md`) |
 | **Words** | 77,434 numbered |
 | **Licence** | CC BY 4.0 (the work), attribution waived for use inside a product · KFGQPC terms (the text) |
 
