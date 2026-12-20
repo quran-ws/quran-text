@@ -268,6 +268,13 @@ class SourceSpec:
     authority: str = "KFGQPC"
     #: Tier 2 only: the islamweb slug under ``sources/islamweb/``.
     slug: str = ""
+    #: The rāwī this text is a muṣḥaf of, where the key is not his id: a tier-2
+    #: document of a riwāyah KFGQPC also publishes is keyed ``<rāwī>-islamweb``.
+    rawi: str = ""
+
+    @property
+    def rawi_id(self) -> str:
+        return self.rawi or self.key
 
 
 #: **The one place this pipeline assumes anything about the sources.**
@@ -300,8 +307,10 @@ RELEASE_POLICY = ("within one riwāyah the later release is a correction; "
 #: file names its document, its checksum, the decoder table and the table's
 #: measured accuracy, so a reader can weigh it.  See ``docs/sources.md``.
 TIER_POLICY = ("a tier-2 text is never preferred over a tier-1 text for the same "
-               "riwāyah; its differences from Ḥafṣ are reported with the decoder's "
-               "score beside them")
+               "riwāyah, and never takes its key: where a riwāyah has both, the decoded "
+               "document is a muṣḥaf of its own, keyed <rāwī>-islamweb, and mushaf.rawi "
+               "names the rāwī the two share; a tier-2 text's differences from Ḥafṣ are "
+               "reported with the decoder's score beside them")
 
 #: islamweb hosts one PDF per riwāyah at this URL.  Recorded because, unlike the
 #: KFGQPC host, it is fetchable from anywhere.
@@ -395,18 +404,31 @@ REGISTRY: list[SourceSpec] = [
 ]
 
 
-def _tier2(key, name_en, name_ar, qiraah_en, qiraah_ar, slug):
+def _tier2(key, name_en, name_ar, qiraah_en, qiraah_ar, slug, rawi=""):
     return SourceSpec(key, name_en, name_ar, qiraah_en, qiraah_ar,
                       "", f"islamweb/{slug}/glyphs.json.gz", "hqpb",
-                      primary_year=0, tier=2, authority="islamweb.net", slug=slug)
+                      primary_year=0, tier=2, authority="islamweb.net", slug=slug, rawi=rawi)
 
 
-#: The riwāyāt KFGQPC does not publish, decoded from the islamweb documents.
-#: Keys are the rāwī ids of ``sources/counting/qiraat.json``.  Ibn Dhakwān and
-#: al-Dūrī ʿan al-Kisāʾī are absent: islamweb has them only as page scans.
-#: Qunbul, Qālūn, Shuʿbah and Warsh exist on islamweb too; KFGQPC publishes
-#: them, so their documents are used for calibration only (``TIER_POLICY``).
+def _also(rawi, slug):
+    """The islamweb document of a riwāyah KFGQPC publishes: a second muṣḥaf of that
+    rāwī, under its own key, with the KFGQPC entry's names and a label saying which it is."""
+    t1 = next(s for s in REGISTRY if s.key == rawi)
+    return _tier2(f"{rawi}-islamweb", f"{t1.name_en} (islamweb document)", f"{t1.name_ar} (وثيقة إسلام ويب)",
+                  t1.qiraah_en, t1.qiraah_ar, slug, rawi=rawi)
+
+
+#: The islamweb documents, decoded: one for each of the twenty riwāyāt.  For the
+#: thirteen KFGQPC has no package for in ``sources/``, the key is the rāwī id of
+#: ``sources/counting/qiraat.json``.  For the seven it does publish, the document
+#: is a second muṣḥaf of the same rāwī under ``<rāwī>-islamweb`` (``TIER_POLICY``);
+#: three of those (Qālūn, Shuʿbah, Warsh) are also what the decoder was learned on.
+#: Six documents (Ḥafṣ, Bazzī, both Dūrīs, Sūsī, Ibn Dhakwān) are no longer served
+#: as text by islamweb and come from archive.org: ``sources/islamweb/ARCHIVE.json``.
 REGISTRY += [
+    _tier2("qunbul", "Qunbul", "قنبل", "Ibn Kathīr al-Makkī", "ابن كثير المكي", "qunbol"),
+    _tier2("ibn-dhakwan", "Ibn Dhakwān", "ابن ذكوان", "Ibn ʿĀmir al-Shāmī", "ابن عامر الشامي", "thakwaan"),
+    _tier2("duri-kisai", "al-Dūrī ʿan al-Kisāʾī", "الدوري عن الكسائي", "al-Kisāʾī al-Kūfī", "الكسائي الكوفي", "dori2"),
     _tier2("hisham", "Hishām", "هشام", "Ibn ʿĀmir al-Shāmī", "ابن عامر الشامي", "hesham"),
     _tier2("khalaf", "Khalaf", "خلف", "Ḥamzah al-Kūfī", "حمزة الكوفي", "khalaf"),
     _tier2("khallad", "Khallād", "خلاد", "Ḥamzah al-Kūfī", "حمزة الكوفي", "khallad"),
@@ -416,9 +438,19 @@ REGISTRY += [
     _tier2("ruways", "Ruways", "رويس", "Yaʿqūb al-Ḥaḍramī", "يعقوب الحضرمي", "ruwis"),
     _tier2("rawh", "Rawḥ", "روح", "Yaʿqūb al-Ḥaḍramī", "يعقوب الحضرمي", "rawh"),
     _tier2("ishaq", "Isḥāq", "إسحاق", "Khalaf al-ʿĀshir", "خلف العاشر", "eshaq"),
-    # islamweb's ``edris`` document is glyph-for-glyph identical to ``eshaq`` —
-    # 84,059 tokens, colours included — so it is not a witness to Idrīs and is
-    # not published.  See docs/known-issues.md §17.
+    # islamweb's ``edris`` document is glyph-for-glyph identical to ``eshaq``.  On the
+    # Durra's ṭarīq the two rāwīs of Khalaf al-ʿĀshir read alike: Quranpedia's table gives
+    # them the same reading at every disputed word, and nquran.com never lists them apart.
+    # So the identical document is Idrīs's text, published under its own key.  See
+    # docs/known-issues.md §17.
+    _tier2("idris", "Idrīs", "إدريس", "Khalaf al-ʿĀshir", "خلف العاشر", "edris"),
+    _also("hafs", "hafs"),
+    _also("shubah", "shuaba"),
+    _also("bazzi", "bazzi"),
+    _also("qalun", "qaloon"),
+    _also("warsh", "warsh"),
+    _also("duri", "dori"),
+    _also("susi", "alsosi"),
 ]
 
 TIER1 = [spec.key for spec in REGISTRY if spec.tier == 1]
@@ -437,13 +469,15 @@ def _extract(zip_name: str, member: str) -> Path:
     return dest
 
 
-def load_hqpb(spec: SourceSpec, yeh_lexicon: dict | None = None) -> Riwayah:
+def load_hqpb(spec: SourceSpec, yeh_lexicon: dict | None = None, known_spellings: set | None = None) -> Riwayah:
     """A tier-2 riwāyah: decode its glyph stream with the shared table.
 
     ``yeh_lexicon`` (see :func:`hqpb.yeh_lexicon`) is built from the tier-1
     texts and settles ى against ي for the dotless final yāʾ; the words it
     changed are counted in ``decoded["yeh_resolved"]`` and declared under
-    ``layers.derived.text``."""
+    ``layers.derived.text``.  ``known_spellings`` (the tier-1 words under
+    :func:`hqpb.spelling_key`) settles a vowel typed on the letter beside its
+    own; those words are listed in ``decoded["vowels_moved"]``."""
     import json
     from . import hqpb
     from .layout import Place
@@ -456,6 +490,10 @@ def load_hqpb(spec: SourceSpec, yeh_lexicon: dict | None = None) -> Riwayah:
     if len(surahs) != 114:
         raise ValueError(f"{spec.slug}: the stream decodes into {len(surahs)} sūrahs, expected 114")
     yeh_resolved = hqpb.apply_yeh(surahs, yeh_lexicon) if yeh_lexicon else 0
+    vowels_moved = hqpb.apply_misplaced_vowels(surahs, known_spellings) if known_spellings else []
+    corrections_file = ISLAMWEB / "corrections.json"
+    corrections = (hqpb.apply_corrections(surahs, json.loads(corrections_file.read_text(encoding="utf-8"))["riwayahs"].get(spec.key, []))
+                   if corrections_file.exists() else [])
     source_record = json.loads((d / "SOURCE.json").read_text(encoding="utf-8"))
     ayahs = paragraphs_to_ayahs(hqpb.paragraphs(surahs), spec.slug)
     r = Riwayah(spec.key, spec.name_en, spec.name_ar, spec.qiraah_en, spec.qiraah_ar,
@@ -478,8 +516,12 @@ def load_hqpb(spec: SourceSpec, yeh_lexicon: dict | None = None) -> Riwayah:
         "unknown": sum((s.unknown for s in surahs), start=__import__("collections").Counter()),
         "printed_number_slips": hqpb.printed_number_slips(surahs),
         "yeh_resolved": yeh_resolved,
+        "vowels_moved": vowels_moved,
+        "corrections": corrections,
+        "known_spellings": known_spellings or set(),
         "yeh_lexicon": yeh_lexicon or {},
         "colors": hqpb.word_colors(surahs),
+        "letters": hqpb.letter_colors(surahs),
         "words": {s.index: [w for w in s.words if w != hqpb.AYAH_SIGN] for s in surahs},
         "surahs_without_basmalah": [s.index for s in surahs if not s.basmalah],
     }
@@ -497,7 +539,8 @@ def load_all() -> list[Riwayah]:
                 if not tier1:
                     raise RuntimeError("tier-2 riwāyāt are loaded after the tier-1 texts they borrow the ى/ي lexicon from")
                 yeh_lexicon = hqpb.yeh_lexicon(w for r in tier1 for a in r.ayahs for w in a.text.split())
-            riwayahs.append(load_hqpb(spec, yeh_lexicon))
+                known_spellings = {hqpb.spelling_key(w) for r in tier1 for a in r.ayahs for w in a.text.split()}
+            riwayahs.append(load_hqpb(spec, yeh_lexicon, known_spellings))
             continue
         path = _extract(spec.primary_zip, spec.primary_member)
         if spec.primary_kind == "docx":

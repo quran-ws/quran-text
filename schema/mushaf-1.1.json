@@ -53,7 +53,12 @@
         "key": {
           "type": "string",
           "pattern": "^[a-z]+(-[a-z]+)*$",
-          "description": "The muṣḥaf key: the rāwī id of qiraat.json (e.g. hafs, ibn-jammaz), lower-case words joined by hyphens."
+          "description": "The muṣḥaf key, lower-case words joined by hyphens: the rāwī id of qiraat.json (e.g. hafs, ibn-jammaz), or <rāwī>-islamweb for the decoded document of a riwāyah that also has a KFGQPC text."
+        },
+        "rawi": {
+          "type": "string",
+          "pattern": "^[a-z]+(-[a-z]+)*$",
+          "description": "The rāwī this is a muṣḥaf of. Equal to `key` except for a second muṣḥaf of the same rāwī (key hafs-islamweb, rawi hafs)."
         },
         "name_en": {
           "type": "string"
@@ -746,6 +751,30 @@
         "maxItems": 2
       }
     },
+    "color_runs": {
+      "type": "array",
+      "description": "Tier 2 only: the characters the document prints in colour, as [position, start, end, colour]: `words[position]` from code point `start` up to, not including, `end` is drawn in `colour`. Every word in `colors` has at least one run unless its only coloured glyph is a sign of the mark layer.",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          }
+        ],
+        "minItems": 4,
+        "maxItems": 4
+      }
+    },
     "color_types": {
       "type": "array",
       "description": "Tier 2 only: each distinct set of colours and what the documents' printed legends say it means.",
@@ -769,6 +798,78 @@
             }
           }
         }
+      }
+    },
+    "corrections": {
+      "description": "Every word this build corrected from what the document prints, or from what the decoder first read, as decided in sources/islamweb/corrections.json by a panel of qirāʾāt specialists. The published word is `corrected`; `printed` keeps the document's own form. Only the Qurʾānic text is corrected (and decoder errors in the document's own ḍabṭ); waqf, ḍabṭ conventions, counting and wujūh al-adāʾ are left as printed.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "number",
+          "printed",
+          "corrected",
+          "kind",
+          "layer"
+        ],
+        "properties": {
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "number": {
+            "type": "integer"
+          },
+          "ref_hafs": {
+            "type": "string"
+          },
+          "printed": {
+            "type": "string"
+          },
+          "corrected": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "document_slip",
+              "decoder_error"
+            ]
+          },
+          "layer": {
+            "enum": [
+              "text",
+              "waqf",
+              "dabt",
+              "counting",
+              "adaa"
+            ]
+          },
+          "decided_by": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "kfgqpc_check": {
+            "type": "string"
+          },
+          "reading": {
+            "type": "string"
+          },
+          "matched_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "corrections_unapplied": {
+      "description": "Corrections decided for this muṣḥaf that matched no unique word; never guessed. A build with any is a finding.",
+      "type": "array",
+      "items": {
+        "type": "object"
       }
     }
   },

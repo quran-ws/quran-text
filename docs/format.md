@@ -453,6 +453,41 @@ words joined. The list is present even when empty, so silence is never
 ambiguous. In the current sources: **Dūrī 5, Bazzī 3, Qālūn 1**, and none for
 Ḥafṣ, Shuʿbah, Warsh or Sūsī.
 
+## Corrections (tier 2)
+
+A decoded document can print a word wrong — a vowel dropped, a letter missing —
+and the decoder can read a glyph wrong. Where the evidence settles it, the
+published word is corrected and the file says so in `corrections`, addressed by
+position:
+
+```json
+"corrections": [
+  { "position": 2210, "number": 2210, "ref_hafs": "2:211:5",
+    "printed": "…", "corrected": "…",
+    "kind": "document_slip", "layer": "text",
+    "decided_by": "…", "confidence": "high",
+    "kfgqpc_check": "…", "reading": "…", "matched_by": "word and both neighbours" }
+]
+```
+
+`printed` is the document's own form and `corrected` the published word.
+`kind` is `document_slip` (the page prints it wrong) or `decoder_error` (the
+page is right and the decoder read it wrong). The decisions are kept in
+`sources/islamweb/corrections.json`, one list per document, each with its
+evidence: a panel of specialists in each qirāʾah weighed the qirāʾāt tables
+(Quranpedia, nquran.com), the books of the riwāyah, the KFGQPC release where
+there is one and the printed page. Only the text is corrected — and decoder
+errors in the document's ḍabṭ; a place where the document follows its own ḍabṭ
+convention, waqf, counting or wajh of adāʾ is left as printed, since prints of
+one riwāyah legitimately differ there.
+
+A correction is applied only to a unique word: the word with both neighbours,
+else with one, else alone, else its skeleton with both neighbours; identical
+places corrected alike are applied together. A decision that matches no unique
+word is listed in `corrections_unapplied` and fails the build. The printed-text
+check compares a corrected word as the document prints it, so everything else
+in the file still matches the document character for character.
+
 ## Imlāʾī
 
 Published for **Ḥafṣ only**, because the Ḥafṣ v2 release is the only package with
@@ -505,8 +540,10 @@ the riwāyāt it was learned from and the accuracy measured on each. Its
 names a stand-in with `guaranteed: false`, and `layers.derived.text` states the
 notation, the unknown-glyph count (always zero in a published file), every
 place the document's printed āyah number disagrees with the āyah's position,
-and `yeh_resolved`, the number of words whose dotless final yāʾ was written ى
-or ي as the tier-1 texts write that rasm (`docs/method.md`, *Decoding*).
+`yeh_resolved`, the number of words whose dotless final yāʾ was written ى
+or ي as the tier-1 texts write that rasm, and `vowels_moved`, the words in
+which a vowel the document types on the letter beside its own was moved to
+that letter, each as typed and as read (`docs/method.md`, *Decoding*).
 Format 1.1 adds these fields; a 1.0 reader that ignores unknown fields reads a
 tier-1 file unchanged.
 
@@ -515,10 +552,16 @@ tier-1 file unchanged.
 The islamweb documents print the letter that differs from Ḥafṣ, and the uṣūl of
 the riwāyah, in colour. A tier-2 file carries them as `colors`, a list of
 `[position, type]` pairs, and `color_types`, each distinct set of colours with
-the meaning the documents' printed legends give it (the Warsh and Hishām files
-print one; the others use the same palette unlabelled). Colour is a property of
+the meaning that document's own printed legend gives it. The legends differ
+from document to document, so each is read from its own pages; a colour the
+document's legend does not name is labelled "not in this document's printed
+legend" and is never given a meaning borrowed from another document. Colour is a property of
 the glyph in the document, so a word whose hamza alone is coloured is listed
-with that one colour. The layer is the document's annotation, published as
+with that one colour. `color_runs` says which characters: each
+`[position, start, end, colour]` is the run `words[position][start:end]`, in
+code points, that the document draws in `colour`. A run follows the glyphs: the
+letter and its vowel when both are coloured, the vowel alone when only it is.
+The layer is the document's annotation, published as
 such, and checked once: a word coloured as differing from Ḥafṣ must differ
 from Ḥafṣ (`check_colors`).
 

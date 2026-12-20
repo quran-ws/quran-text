@@ -67,6 +67,7 @@ def write_catalog(words: list[Word], riwayahs: list[Riwayah],
             "qiraah_ar": r.qiraah_ar,
             # Provenance tier: 1 = a KFGQPC data release, 2 = decoded from an islamweb
             # document.  See provenance in the muṣḥaf file and docs/sources.md.
+            "rawi": r.spec.rawi_id,
             "tier": docs[r.key]["provenance"]["tier"],
             "authority": docs[r.key]["provenance"]["authority"],
             "counting_system": docs[r.key]["counting"]["system"],

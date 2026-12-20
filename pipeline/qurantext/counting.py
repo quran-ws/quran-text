@@ -212,7 +212,10 @@ def association() -> dict[str, dict]:
         system = attributed_system_id(qari, q)
         for rawi in q["rawis"]:
             by_rawi[rawi] = {"qari": qari, "system": system}
-    return by_rawi | {key: by_rawi[rawi] for key, rawi in RAWI_KEYS.items()}
+    by_key = by_rawi | {key: by_rawi[rawi] for key, rawi in RAWI_KEYS.items()}
+    # a second muṣḥaf of a rāwī (``<rāwī>-islamweb``) is his as much as the first
+    from .sources import REGISTRY
+    return by_key | {s.key: by_key[s.rawi] for s in REGISTRY if s.rawi}
 
 
 def associated_system(key: str) -> dict:

@@ -108,7 +108,7 @@ jobs:
       # hold, so the flag is part of the command the library documents.
       - name: PHP
         working-directory: lib/php
-        run: php -d memory_limit=1G tests/run.php
+        run: php -d memory_limit=2G tests/run.php
 
       # pubspec.yaml declares sdk ^3.0.0, so that is where it is tested.
       # pubspec.lock is not committed, so this resolves from the manifest the

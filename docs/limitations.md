@@ -59,18 +59,22 @@ reasonably make differently:
 
 ## Coverage
 
-**Sixteen riwāyāt in two tiers, not twenty in one.** KFGQPC's data releases
+**Nineteen riwāyāt in two tiers, not twenty in one.** KFGQPC's data releases
 provide Ḥafṣ and Shuʿbah (ʿĀṣim), Warsh and Qālūn (Nāfiʿ), Dūrī and Sūsī (Abū
-ʿAmr), and Bazzī (Ibn Kathīr): tier 1, read as published. Nine more — Hishām
-(Ibn ʿĀmir), Khalaf and Khallād (Ḥamzah), Abū al-Ḥārith (al-Kisāʾī), Ibn Wardān
-and Ibn Jammāz (Abū Jaʿfar), Ruways and Rawḥ (Yaʿqūb), Isḥāq (Khalaf
-al-ʿĀshir) — are tier 2: decoded from documents of unnamed authorship hosted by
-islamweb, with the weaker provenance that implies stated in every file
-(`docs/sources.md`, *Tier 2*). **Four riwāyāt are absent**: Qunbul, which
-KFGQPC released in 2021 and which will be added from that package once it is
-archived with a recorded origin; Ibn Dhakwān and al-Dūrī ʿan al-Kisāʾī, which
-islamweb has only as page scans; and Idrīs, whose islamweb file is the Isḥāq
-file under another name (`docs/known-issues.md` §17). Nothing here is a qirāʾāt comparison on
+ʿAmr), and Bazzī (Ibn Kathīr): tier 1, read as published. Twelve more — Qunbul (Ibn
+Kathīr), Hishām and Ibn Dhakwān (Ibn ʿĀmir), Khalaf and Khallād (Ḥamzah), Abū
+al-Ḥārith and al-Dūrī (al-Kisāʾī), Ibn Wardān and Ibn Jammāz (Abū Jaʿfar),
+Ruways and Rawḥ (Yaʿqūb), Isḥāq (Khalaf al-ʿĀshir) — are tier 2: decoded from
+documents of unnamed authorship that islamweb published, six of them now
+obtainable only from a third party's upload to archive.org, with the weaker
+provenance that implies stated in every file (`docs/sources.md`, *Tier 2*). The
+same documents exist for the seven tier-1 riwāyāt and are published beside them
+under `<rāwī>-islamweb`: a second, decoded muṣḥaf of the same rāwī, never a
+replacement for the first. **One riwāyah is absent**: Idrīs, whose document is
+the Isḥāq document under another name (`docs/known-issues.md` §17). Qunbul's
+KFGQPC release of 2021 will replace nothing: it will be added as tier 1 once it
+is archived with a recorded origin, and the decoded text will move to
+`qunbul-islamweb`. Nothing here is a qirāʾāt comparison on
 one footing: the tier-2 texts are decoded, not read, and a difference between a
 tier-2 word and Ḥafṣ should be weighed against the decoder's measured accuracy
 in `provenance.decoder` before it is cited.

@@ -21,13 +21,19 @@ read it and the accuracy that table was measured at. See `docs/sources.md`,
 its measured accuracy. Both are written by `pipeline/tools/hqpb_calibrate.py`;
 the streams by `pipeline/tools/hqpb_extract.py` (needs PyMuPDF in `.venv`).
 The build (`pipeline/build.py`) reads only the committed stream and table.
+`decoder/audit.json` lists what `pipeline/tools/hqpb_audit.py` flags in the
+published texts, and `decoder/audit-accepted.json` what of that was looked at on
+the page and found to be as the document prints it (`docs/known-issues.md` §20).
 
 ## Which documents
 
 | slug | riwāyah | used as |
 |---|---|---|
-| `qaloon`, `shuaba`, `warsh` | Qālūn, Shuʿbah, Warsh | **calibration only**: KFGQPC publishes these, so their documents teach and score the decoder and are never published from here |
-| `qunbol` | Qunbul | calibration reserve: KFGQPC released a Qunbul package in 2021; not published from here |
+| `qaloon`, `shuaba`, `warsh` | Qālūn, Shuʿbah, Warsh | what the decoder is learned on, and tier-2 muṣḥafs `qalun-islamweb`, `shubah-islamweb`, `warsh-islamweb` beside the KFGQPC ones |
+| `hafs`, `bazzi`, `dori`, `alsosi` | Ḥafṣ, Bazzī, Dūrī and Sūsī ʿan Abī ʿAmr | from archive.org (see below); `hafs-islamweb`, `bazzi-islamweb`, `duri-islamweb`, `susi-islamweb`; never learned from, so `calibration.json` → `compared` measures the decoder on them |
+| `qunbol` | Qunbul | tier-2 muṣḥaf `qunbul` |
+| `thakwaan` | Ibn Dhakwān | from archive.org; `ibn-dhakwan` |
+| `dori2` | al-Dūrī ʿan al-Kisāʾī | from archive.org; `duri-kisai` |
 | `hesham` | Hishām | tier-2 muṣḥaf `hisham` |
 | `khalaf`, `khallad` | Khalaf, Khallād ʿan Ḥamzah | `khalaf`, `khallad` |
 | `alhareth` | Abū al-Ḥārith ʿan al-Kisāʾī | `abu-al-harith` |
@@ -36,6 +42,11 @@ The build (`pipeline/build.py`) reads only the committed stream and table.
 | `eshaq` | Isḥāq ʿan Khalaf al-ʿĀshir | `ishaq` |
 | `edris` | labelled Idrīs; glyph-for-glyph identical to `eshaq` | **not published** (`docs/known-issues.md` §17) |
 
-Not here: islamweb's `hafs`, `dori`, `alsosi`, `thakwaan` and `dori2` files are
-page scans (img2pdf, April 2026) with no text layer, so **Ibn Dhakwān and
-al-Dūrī ʿan al-Kisāʾī cannot be decoded**, and there is no file for al-Bazzī.
+**From archive.org, not from islamweb's host.** islamweb's `hafs`, `dori`,
+`alsosi`, `thakwaan` and `dori2` files are now page scans (img2pdf, 2025–2026)
+with no text layer, and it has no file for al-Bazzī. The text documents those
+scans replaced were uploaded to archive.org by a third party in May 2023 as
+«… من مرفوعات الشبكة الإسلامية»; `ARCHIVE.json` lists the six items, and their
+`SOURCE.json` records the archive.org URL in place of islamweb's. The
+archive.org copy of Hishām is byte for byte the file islamweb serves; that is
+the evidence the uploads are islamweb's documents.

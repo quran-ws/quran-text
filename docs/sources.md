@@ -163,13 +163,18 @@ disagreement and `juz_starts` still follows the CSV.
 ## Tier 2: riwāyāt decoded from the islamweb documents
 
 **Everything above this heading is tier 1**: a data release by the muṣḥaf's
-publisher, read as published. The ten riwāyāt KFGQPC does not publish —
-Hishām; Khalaf and Khallād ʿan Ḥamzah; Abū al-Ḥārith ʿan al-Kisāʾī; Ibn
-Wardān and Ibn Jammāz ʿan Abī Jaʿfar; Ruways and Rawḥ ʿan Yaʿqūb; Isḥāq ʿan
-Khalaf al-ʿĀshir — come from somewhere else, and that somewhere is
-weaker. (The ten riwāyāt KFGQPC lacks are these nine plus Idrīs, whose
-islamweb file is the Isḥāq file under another name; see `docs/known-issues.md`
-§17.) Every file derived from it says so: `provenance.tier` is `2`,
+publisher, read as published. The riwāyāt this repository has no KFGQPC package
+for — Qunbul; Hishām and Ibn Dhakwān ʿan Ibn ʿĀmir; Khalaf and Khallād ʿan
+Ḥamzah; Abū al-Ḥārith and al-Dūrī ʿan al-Kisāʾī; Ibn Wardān and Ibn Jammāz ʿan
+Abī Jaʿfar; Ruways and Rawḥ ʿan Yaʿqūb; Isḥāq ʿan Khalaf al-ʿĀshir — come from
+somewhere else, and that somewhere is weaker. (The thirteenth, Idrīs, has a
+document that is the Isḥāq document under another name; see
+`docs/known-issues.md` §17.) The same source has a document for each of the
+seven riwāyāt KFGQPC does publish, and those are decoded too, as muṣḥafs of
+their own beside the KFGQPC ones: `hafs-islamweb`, `shubah-islamweb`,
+`bazzi-islamweb`, `qalun-islamweb`, `warsh-islamweb`, `duri-islamweb`,
+`susi-islamweb`, each naming its rāwī in `mushaf.rawi`. Every file derived from
+this source says so: `provenance.tier` is `2`,
 `provenance.authority` is `islamweb.net`, and the file carries what follows.
 
 **What the documents are.** islamweb hosts one PDF per riwāyah at
@@ -183,6 +188,18 @@ files print a legend for them, the others use the same palette unlabelled.
 `sources/islamweb/<slug>/SOURCE.json` records each document's URL, SHA-256,
 size, the PDF's own metadata and the date it was fetched. The PDFs themselves
 are not committed; see `sources/islamweb/README.md`.
+
+**Six documents come from archive.org.** islamweb's host no longer serves the
+Ḥafṣ, Dūrī, Sūsī, Ibn Dhakwān and al-Dūrī ʿan al-Kisāʾī documents as text — it
+replaced them with page scans in 2025–2026 — and has no file for al-Bazzī. All
+six exist on archive.org as items a third party uploaded in May 2023 under the
+title «… من مرفوعات الشبكة الإسلامية» ("from the uploads of islamweb"): Word
+documents by the same author field (`res_hezzat`), in the same fonts, distilled
+in 2005–2015. That they are islamweb's documents rests on the uploader's title
+and on one check: the archive.org copy of Hishām is byte for byte the file
+islamweb still serves. The six themselves cannot be checked that way.
+`sources/islamweb/ARCHIVE.json` lists the items, and each file derived from one
+carries `provenance.text.origin.host: "archive.org"` with the item id.
 
 **Why the documents are decoded and not read.** Their text layer is not text.
 The HQPB fonts are symbol fonts: a glyph is a letter form, a mark or a sign,
@@ -220,14 +237,19 @@ tier-1 one, only the tier-1 editions vote when a counting anchor is ambiguous,
 the plene/defective ā warrant is tested on tier 1 alone, and a tier-2 file's
 unexplained āyah ends are listed but do not fail the build. The notation is the
 2022 KFGQPC one, documented in the table file and in `layers.derived.text`.
-The islamweb copies of Qālūn, Shuʿbah, Warsh and Qunbul are calibration
-material only and are never published from here.
+A document of a riwāyah that has a KFGQPC text never takes that text's key or
+its place: it is published under `<rāwī>-islamweb`, and `check_tier_precedence`
+fails the build otherwise. Three of those seven (Qālūn, Shuʿbah, Warsh) are the
+documents the table was learned on, so their agreement with the KFGQPC text is
+in-sample; the other four (Ḥafṣ, Bazzī, Dūrī, Sūsī) were never paired with a
+text while learning, and `calibration.json` gives their agreement under
+`compared`.
 
-**What this route cannot reach.** islamweb's Ḥafṣ, Dūrī, Sūsī, Ibn Dhakwān and
-al-Dūrī ʿan al-Kisāʾī files are page scans with no text layer, there is no
-file for al-Bazzī, and the Idrīs file is the Isḥāq file. **Ibn Dhakwān,
-al-Dūrī ʿan al-Kisāʾī and Idrīs are therefore absent**, Qunbul awaits its
-KFGQPC package, and the dataset covers sixteen of the twenty riwāyāt.
+**What this route cannot reach.** The Idrīs document is the Isḥāq document:
+islamweb's two files of 2017 are glyph for glyph the same, and so are the two
+of 2015 on archive.org. **Idrīs is therefore absent**, and the dataset covers
+nineteen of the twenty riwāyāt. Qunbul is published from the islamweb document
+until the KFGQPC package of 2021 is archived with a recorded origin.
 
 ## Counting-system boundaries
 

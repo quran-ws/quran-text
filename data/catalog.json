@@ -2,7 +2,7 @@
  "format": "quran-catalog",
  "format_version": "1.0",
  "generated": "2026-09-08",
- "word_count": 77440,
+ "word_count": 77434,
  "surah_count": 114,
  "riwayahs": [
   {
@@ -11,6 +11,7 @@
    "name_ar": "حفص",
    "qiraah_en": "ʿĀṣim al-Kūfī",
    "qiraah_ar": "عاصم الكوفي",
+   "rawi": "hafs",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "kufi",
@@ -37,6 +38,7 @@
    "name_ar": "شعبة",
    "qiraah_en": "ʿĀṣim al-Kūfī",
    "qiraah_ar": "عاصم الكوفي",
+   "rawi": "shubah",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "kufi",
@@ -63,6 +65,7 @@
    "name_ar": "ورش",
    "qiraah_en": "Nāfiʿ al-Madanī",
    "qiraah_ar": "نافع المدني",
+   "rawi": "warsh",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "madani-last",
@@ -89,6 +92,7 @@
    "name_ar": "قالون",
    "qiraah_en": "Nāfiʿ al-Madanī",
    "qiraah_ar": "نافع المدني",
+   "rawi": "qalun",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "madani-last",
@@ -115,6 +119,7 @@
    "name_ar": "الدوري",
    "qiraah_en": "Abū ʿAmr al-Baṣrī",
    "qiraah_ar": "أبو عمرو البصري",
+   "rawi": "duri",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "madani-first",
@@ -141,6 +146,7 @@
    "name_ar": "السوسي",
    "qiraah_en": "Abū ʿAmr al-Baṣrī",
    "qiraah_ar": "أبو عمرو البصري",
+   "rawi": "susi",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "madani-first",
@@ -167,6 +173,7 @@
    "name_ar": "البزي",
    "qiraah_en": "Ibn Kathīr al-Makkī",
    "qiraah_ar": "ابن كثير المكي",
+   "rawi": "bazzi",
    "tier": 1,
    "authority": "KFGQPC",
    "counting_system": "makki",
@@ -188,11 +195,93 @@
    }
   },
   {
+   "key": "qunbul",
+   "name_en": "Qunbul",
+   "name_ar": "قنبل",
+   "qiraah_en": "Ibn Kathīr al-Makkī",
+   "qiraah_ar": "ابن كثير المكي",
+   "rawi": "qunbul",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "makki",
+   "counting_system_printed": "makki",
+   "counting_system_associated_with_qari": "makki",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2007
+   },
+   "ayah_count": 6222,
+   "word_count": 77432,
+   "source": "islamweb/qunbol/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/qunbul.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "ibn-dhakwan",
+   "name_en": "Ibn Dhakwān",
+   "name_ar": "ابن ذكوان",
+   "qiraah_en": "Ibn ʿĀmir al-Shāmī",
+   "qiraah_ar": "ابن عامر الشامي",
+   "rawi": "ibn-dhakwan",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "dimashqi",
+   "counting_system_printed": "dimashqi",
+   "counting_system_associated_with_qari": "dimashqi",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2006
+   },
+   "ayah_count": 6226,
+   "word_count": 77430,
+   "source": "islamweb/thakwaan/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/ibn-dhakwan.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "duri-kisai",
+   "name_en": "al-Dūrī ʿan al-Kisāʾī",
+   "name_ar": "الدوري عن الكسائي",
+   "qiraah_en": "al-Kisāʾī al-Kūfī",
+   "qiraah_ar": "الكسائي الكوفي",
+   "rawi": "duri-kisai",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "kufi",
+   "counting_system_printed": "kufi",
+   "counting_system_associated_with_qari": "kufi",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2005
+   },
+   "ayah_count": 6236,
+   "word_count": 77432,
+   "source": "islamweb/dori2/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/duri-kisai.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
    "key": "hisham",
    "name_en": "Hishām",
    "name_ar": "هشام",
    "qiraah_en": "Ibn ʿĀmir al-Shāmī",
    "qiraah_ar": "ابن عامر الشامي",
+   "rawi": "hisham",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "dimashqi",
@@ -204,7 +293,7 @@
     "release_year": 2005
    },
    "ayah_count": 6226,
-   "word_count": 77433,
+   "word_count": 77430,
    "source": "islamweb/hesham/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/hisham.json",
@@ -219,6 +308,7 @@
    "name_ar": "خلف",
    "qiraah_en": "Ḥamzah al-Kūfī",
    "qiraah_ar": "حمزة الكوفي",
+   "rawi": "khalaf",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "kufi",
@@ -230,7 +320,7 @@
     "release_year": 2007
    },
    "ayah_count": 6236,
-   "word_count": 77434,
+   "word_count": 77432,
    "source": "islamweb/khalaf/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/khalaf.json",
@@ -245,6 +335,7 @@
    "name_ar": "خلاد",
    "qiraah_en": "Ḥamzah al-Kūfī",
    "qiraah_ar": "حمزة الكوفي",
+   "rawi": "khallad",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "kufi",
@@ -256,7 +347,7 @@
     "release_year": 2007
    },
    "ayah_count": 6236,
-   "word_count": 77433,
+   "word_count": 77432,
    "source": "islamweb/khallad/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/khallad.json",
@@ -271,6 +362,7 @@
    "name_ar": "أبو الحارث",
    "qiraah_en": "al-Kisāʾī al-Kūfī",
    "qiraah_ar": "الكسائي الكوفي",
+   "rawi": "abu-al-harith",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "kufi",
@@ -282,7 +374,7 @@
     "release_year": 2007
    },
    "ayah_count": 6236,
-   "word_count": 77435,
+   "word_count": 77432,
    "source": "islamweb/alhareth/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/abu-al-harith.json",
@@ -297,6 +389,7 @@
    "name_ar": "ابن وردان",
    "qiraah_en": "Abū Jaʿfar al-Madanī",
    "qiraah_ar": "أبو جعفر المدني",
+   "rawi": "ibn-wardan",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "madani-first",
@@ -323,6 +416,7 @@
    "name_ar": "ابن جماز",
    "qiraah_en": "Abū Jaʿfar al-Madanī",
    "qiraah_ar": "أبو جعفر المدني",
+   "rawi": "ibn-jammaz",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "madani-first",
@@ -349,6 +443,7 @@
    "name_ar": "رويس",
    "qiraah_en": "Yaʿqūb al-Ḥaḍramī",
    "qiraah_ar": "يعقوب الحضرمي",
+   "rawi": "ruways",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "basri",
@@ -360,7 +455,7 @@
     "release_year": 2017
    },
    "ayah_count": 6204,
-   "word_count": 77388,
+   "word_count": 77432,
    "source": "islamweb/ruwis/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/ruways.json",
@@ -375,6 +470,7 @@
    "name_ar": "روح",
    "qiraah_en": "Yaʿqūb al-Ḥaḍramī",
    "qiraah_ar": "يعقوب الحضرمي",
+   "rawi": "rawh",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "basri",
@@ -386,7 +482,7 @@
     "release_year": 2017
    },
    "ayah_count": 6206,
-   "word_count": 77425,
+   "word_count": 77432,
    "source": "islamweb/rawh/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/rawh.json",
@@ -401,6 +497,7 @@
    "name_ar": "إسحاق",
    "qiraah_en": "Khalaf al-ʿĀshir",
    "qiraah_ar": "خلف العاشر",
+   "rawi": "ishaq",
    "tier": 2,
    "authority": "islamweb.net",
    "counting_system": "kufi",
@@ -412,10 +509,226 @@
     "release_year": 2017
    },
    "ayah_count": 6236,
-   "word_count": 77434,
+   "word_count": 77432,
    "source": "islamweb/eshaq/quran.pdf :: glyphs.json.gz",
    "crosscheck_source": "",
    "file": "data/mushaf/ishaq.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "idris",
+   "name_en": "Idrīs",
+   "name_ar": "إدريس",
+   "qiraah_en": "Khalaf al-ʿĀshir",
+   "qiraah_ar": "خلف العاشر",
+   "rawi": "idris",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "kufi",
+   "counting_system_printed": "kufi",
+   "counting_system_associated_with_qari": "kufi",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2017
+   },
+   "ayah_count": 6236,
+   "word_count": 77432,
+   "source": "islamweb/edris/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/idris.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "hafs-islamweb",
+   "name_en": "Ḥafṣ (islamweb document)",
+   "name_ar": "حفص (وثيقة إسلام ويب)",
+   "qiraah_en": "ʿĀṣim al-Kūfī",
+   "qiraah_ar": "عاصم الكوفي",
+   "rawi": "hafs",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "kufi",
+   "counting_system_printed": "kufi",
+   "counting_system_associated_with_qari": "kufi",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2015
+   },
+   "ayah_count": 6236,
+   "word_count": 77432,
+   "source": "islamweb/hafs/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/hafs-islamweb.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "shubah-islamweb",
+   "name_en": "Shuʿbah (islamweb document)",
+   "name_ar": "شعبة (وثيقة إسلام ويب)",
+   "qiraah_en": "ʿĀṣim al-Kūfī",
+   "qiraah_ar": "عاصم الكوفي",
+   "rawi": "shubah",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "kufi",
+   "counting_system_printed": "kufi",
+   "counting_system_associated_with_qari": "kufi",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2007
+   },
+   "ayah_count": 6236,
+   "word_count": 77432,
+   "source": "islamweb/shuaba/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/shubah-islamweb.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "bazzi-islamweb",
+   "name_en": "Bazzī (islamweb document)",
+   "name_ar": "البزي (وثيقة إسلام ويب)",
+   "qiraah_en": "Ibn Kathīr al-Makkī",
+   "qiraah_ar": "ابن كثير المكي",
+   "rawi": "bazzi",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "makki",
+   "counting_system_printed": "makki",
+   "counting_system_associated_with_qari": "makki",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2007
+   },
+   "ayah_count": 6220,
+   "word_count": 77432,
+   "source": "islamweb/bazzi/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/bazzi-islamweb.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "qalun-islamweb",
+   "name_en": "Qālūn (islamweb document)",
+   "name_ar": "قالون (وثيقة إسلام ويب)",
+   "qiraah_en": "Nāfiʿ al-Madanī",
+   "qiraah_ar": "نافع المدني",
+   "rawi": "qalun",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "madani-first",
+   "counting_system_printed": "madani-first",
+   "counting_system_associated_with_qari": "madani-last",
+   "counting_differs_from_association": true,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2018
+   },
+   "ayah_count": 6214,
+   "word_count": 77430,
+   "source": "islamweb/qaloon/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/qalun-islamweb.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "warsh-islamweb",
+   "name_en": "Warsh (islamweb document)",
+   "name_ar": "ورش (وثيقة إسلام ويب)",
+   "qiraah_en": "Nāfiʿ al-Madanī",
+   "qiraah_ar": "نافع المدني",
+   "rawi": "warsh",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "madani-last",
+   "counting_system_printed": "madani-last",
+   "counting_system_associated_with_qari": "madani-last",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2018
+   },
+   "ayah_count": 6213,
+   "word_count": 77430,
+   "source": "islamweb/warsh/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/warsh-islamweb.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "duri-islamweb",
+   "name_en": "Dūrī (islamweb document)",
+   "name_ar": "الدوري (وثيقة إسلام ويب)",
+   "qiraah_en": "Abū ʿAmr al-Baṣrī",
+   "qiraah_ar": "أبو عمرو البصري",
+   "rawi": "duri",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "basri",
+   "counting_system_printed": "basri",
+   "counting_system_associated_with_qari": "basri",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2006
+   },
+   "ayah_count": 6204,
+   "word_count": 77432,
+   "source": "islamweb/dori/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/duri-islamweb.json",
+   "font": {
+    "family": "KFGQPC Sousi Uthmanic Script",
+    "file": "UthmanicSousi-v-3.0.ttf"
+   }
+  },
+  {
+   "key": "susi-islamweb",
+   "name_en": "Sūsī (islamweb document)",
+   "name_ar": "السوسي (وثيقة إسلام ويب)",
+   "qiraah_en": "Abū ʿAmr al-Baṣrī",
+   "qiraah_ar": "أبو عمرو البصري",
+   "rawi": "susi",
+   "tier": 2,
+   "authority": "islamweb.net",
+   "counting_system": "basri",
+   "counting_system_printed": "basri",
+   "counting_system_associated_with_qari": "basri",
+   "counting_differs_from_association": false,
+   "counting_measured_from": {
+    "package": "quran.pdf",
+    "release_year": 2007
+   },
+   "ayah_count": 6204,
+   "word_count": 77432,
+   "source": "islamweb/alsosi/quran.pdf :: glyphs.json.gz",
+   "crosscheck_source": "",
+   "file": "data/mushaf/susi-islamweb.json",
    "font": {
     "family": "KFGQPC Sousi Uthmanic Script",
     "file": "UthmanicSousi-v-3.0.ttf"
@@ -439,6 +752,9 @@
     "duri": 7,
     "susi": 7,
     "bazzi": 7,
+    "qunbul": 7,
+    "ibn-dhakwan": 7,
+    "duri-kisai": 7,
     "hisham": 7,
     "khalaf": 7,
     "khallad": 7,
@@ -447,7 +763,15 @@
     "ibn-jammaz": 7,
     "ruways": 7,
     "rawh": 7,
-    "ishaq": 7
+    "ishaq": 7,
+    "idris": 7,
+    "hafs-islamweb": 7,
+    "shubah-islamweb": 7,
+    "bazzi-islamweb": 7,
+    "qalun-islamweb": 7,
+    "warsh-islamweb": 7,
+    "duri-islamweb": 7,
+    "susi-islamweb": 7
    }
   },
   {
@@ -455,9 +779,9 @@
    "name_ar": "البَقَرَة",
    "name_en": "Al-Baqarah",
    "revelation": "madani",
-   "word_count": 6118,
+   "word_count": 6117,
    "first_number": 30,
-   "last_number": 6147,
+   "last_number": 6146,
    "ayah_count": {
     "hafs": 286,
     "shubah": 286,
@@ -466,6 +790,9 @@
     "duri": 285,
     "susi": 285,
     "bazzi": 285,
+    "qunbul": 285,
+    "ibn-dhakwan": 285,
+    "duri-kisai": 286,
     "hisham": 285,
     "khalaf": 286,
     "khallad": 286,
@@ -474,7 +801,15 @@
     "ibn-jammaz": 285,
     "ruways": 287,
     "rawh": 287,
-    "ishaq": 286
+    "ishaq": 286,
+    "idris": 286,
+    "hafs-islamweb": 286,
+    "shubah-islamweb": 286,
+    "bazzi-islamweb": 285,
+    "qalun-islamweb": 285,
+    "warsh-islamweb": 285,
+    "duri-islamweb": 287,
+    "susi-islamweb": 287
    }
   },
   {
@@ -483,8 +818,8 @@
    "name_en": "Āl-‘Imrān",
    "revelation": "madani",
    "word_count": 3481,
-   "first_number": 6148,
-   "last_number": 9628,
+   "first_number": 6147,
+   "last_number": 9627,
    "ayah_count": {
     "hafs": 200,
     "shubah": 200,
@@ -493,6 +828,9 @@
     "duri": 200,
     "susi": 200,
     "bazzi": 200,
+    "qunbul": 200,
+    "ibn-dhakwan": 200,
+    "duri-kisai": 200,
     "hisham": 200,
     "khalaf": 200,
     "khallad": 200,
@@ -501,7 +839,15 @@
     "ibn-jammaz": 200,
     "ruways": 200,
     "rawh": 200,
-    "ishaq": 200
+    "ishaq": 200,
+    "idris": 200,
+    "hafs-islamweb": 200,
+    "shubah-islamweb": 200,
+    "bazzi-islamweb": 200,
+    "qalun-islamweb": 200,
+    "warsh-islamweb": 200,
+    "duri-islamweb": 200,
+    "susi-islamweb": 200
    }
   },
   {
@@ -510,8 +856,8 @@
    "name_en": "An-Nisā’",
    "revelation": "madani",
    "word_count": 3747,
-   "first_number": 9629,
-   "last_number": 13375,
+   "first_number": 9628,
+   "last_number": 13374,
    "ayah_count": {
     "hafs": 176,
     "shubah": 176,
@@ -520,6 +866,9 @@
     "duri": 175,
     "susi": 175,
     "bazzi": 175,
+    "qunbul": 175,
+    "ibn-dhakwan": 177,
+    "duri-kisai": 176,
     "hisham": 177,
     "khalaf": 176,
     "khallad": 176,
@@ -528,7 +877,15 @@
     "ibn-jammaz": 175,
     "ruways": 175,
     "rawh": 175,
-    "ishaq": 176
+    "ishaq": 176,
+    "idris": 176,
+    "hafs-islamweb": 176,
+    "shubah-islamweb": 176,
+    "bazzi-islamweb": 175,
+    "qalun-islamweb": 175,
+    "warsh-islamweb": 175,
+    "duri-islamweb": 175,
+    "susi-islamweb": 175
    }
   },
   {
@@ -537,8 +894,8 @@
    "name_en": "Al-Mā’idah",
    "revelation": "madani",
    "word_count": 2804,
-   "first_number": 13376,
-   "last_number": 16179,
+   "first_number": 13375,
+   "last_number": 16178,
    "ayah_count": {
     "hafs": 120,
     "shubah": 120,
@@ -547,6 +904,9 @@
     "duri": 122,
     "susi": 122,
     "bazzi": 122,
+    "qunbul": 122,
+    "ibn-dhakwan": 122,
+    "duri-kisai": 120,
     "hisham": 122,
     "khalaf": 120,
     "khallad": 120,
@@ -555,7 +915,15 @@
     "ibn-jammaz": 122,
     "ruways": 123,
     "rawh": 123,
-    "ishaq": 120
+    "ishaq": 120,
+    "idris": 120,
+    "hafs-islamweb": 120,
+    "shubah-islamweb": 120,
+    "bazzi-islamweb": 122,
+    "qalun-islamweb": 122,
+    "warsh-islamweb": 122,
+    "duri-islamweb": 123,
+    "susi-islamweb": 123
    }
   },
   {
@@ -564,8 +932,8 @@
    "name_en": "Al-An‘ām",
    "revelation": "makki",
    "word_count": 3050,
-   "first_number": 16180,
-   "last_number": 19229,
+   "first_number": 16179,
+   "last_number": 19228,
    "ayah_count": {
     "hafs": 165,
     "shubah": 165,
@@ -574,6 +942,9 @@
     "duri": 167,
     "susi": 167,
     "bazzi": 167,
+    "qunbul": 167,
+    "ibn-dhakwan": 166,
+    "duri-kisai": 165,
     "hisham": 166,
     "khalaf": 165,
     "khallad": 165,
@@ -582,7 +953,15 @@
     "ibn-jammaz": 167,
     "ruways": 166,
     "rawh": 166,
-    "ishaq": 165
+    "ishaq": 165,
+    "idris": 165,
+    "hafs-islamweb": 165,
+    "shubah-islamweb": 165,
+    "bazzi-islamweb": 167,
+    "qalun-islamweb": 167,
+    "warsh-islamweb": 167,
+    "duri-islamweb": 166,
+    "susi-islamweb": 166
    }
   },
   {
@@ -590,9 +969,9 @@
    "name_ar": "الأعرَاف",
    "name_en": "Al-A‘rāf",
    "revelation": "makki",
-   "word_count": 3321,
-   "first_number": 19230,
-   "last_number": 22550,
+   "word_count": 3320,
+   "first_number": 19229,
+   "last_number": 22548,
    "ayah_count": {
     "hafs": 206,
     "shubah": 206,
@@ -601,6 +980,9 @@
     "duri": 206,
     "susi": 206,
     "bazzi": 206,
+    "qunbul": 206,
+    "ibn-dhakwan": 205,
+    "duri-kisai": 206,
     "hisham": 205,
     "khalaf": 206,
     "khallad": 206,
@@ -609,7 +991,15 @@
     "ibn-jammaz": 206,
     "ruways": 205,
     "rawh": 205,
-    "ishaq": 206
+    "ishaq": 206,
+    "idris": 206,
+    "hafs-islamweb": 206,
+    "shubah-islamweb": 206,
+    "bazzi-islamweb": 206,
+    "qalun-islamweb": 206,
+    "warsh-islamweb": 206,
+    "duri-islamweb": 205,
+    "susi-islamweb": 205
    }
   },
   {
@@ -618,8 +1008,8 @@
    "name_en": "Al-Anfāl",
    "revelation": "madani",
    "word_count": 1234,
-   "first_number": 22551,
-   "last_number": 23784,
+   "first_number": 22549,
+   "last_number": 23782,
    "ayah_count": {
     "hafs": 75,
     "shubah": 75,
@@ -628,6 +1018,9 @@
     "duri": 76,
     "susi": 76,
     "bazzi": 76,
+    "qunbul": 76,
+    "ibn-dhakwan": 77,
+    "duri-kisai": 75,
     "hisham": 77,
     "khalaf": 75,
     "khallad": 75,
@@ -636,7 +1029,15 @@
     "ibn-jammaz": 76,
     "ruways": 76,
     "rawh": 76,
-    "ishaq": 75
+    "ishaq": 75,
+    "idris": 75,
+    "hafs-islamweb": 75,
+    "shubah-islamweb": 75,
+    "bazzi-islamweb": 76,
+    "qalun-islamweb": 76,
+    "warsh-islamweb": 76,
+    "duri-islamweb": 76,
+    "susi-islamweb": 76
    }
   },
   {
@@ -645,8 +1046,8 @@
    "name_en": "At-Taubah",
    "revelation": "madani",
    "word_count": 2499,
-   "first_number": 23785,
-   "last_number": 26283,
+   "first_number": 23783,
+   "last_number": 26281,
    "ayah_count": {
     "hafs": 129,
     "shubah": 129,
@@ -655,6 +1056,9 @@
     "duri": 130,
     "susi": 130,
     "bazzi": 130,
+    "qunbul": 130,
+    "ibn-dhakwan": 130,
+    "duri-kisai": 129,
     "hisham": 130,
     "khalaf": 129,
     "khallad": 129,
@@ -663,7 +1067,15 @@
     "ibn-jammaz": 130,
     "ruways": 130,
     "rawh": 130,
-    "ishaq": 129
+    "ishaq": 129,
+    "idris": 129,
+    "hafs-islamweb": 129,
+    "shubah-islamweb": 129,
+    "bazzi-islamweb": 130,
+    "qalun-islamweb": 130,
+    "warsh-islamweb": 130,
+    "duri-islamweb": 130,
+    "susi-islamweb": 130
    }
   },
   {
@@ -671,9 +1083,9 @@
    "name_ar": "يُونس",
    "name_en": "Yūnus",
    "revelation": "makki",
-   "word_count": 1834,
-   "first_number": 26284,
-   "last_number": 28117,
+   "word_count": 1833,
+   "first_number": 26282,
+   "last_number": 28114,
    "ayah_count": {
     "hafs": 109,
     "shubah": 109,
@@ -682,6 +1094,9 @@
     "duri": 109,
     "susi": 109,
     "bazzi": 109,
+    "qunbul": 109,
+    "ibn-dhakwan": 110,
+    "duri-kisai": 109,
     "hisham": 110,
     "khalaf": 109,
     "khallad": 109,
@@ -690,7 +1105,15 @@
     "ibn-jammaz": 109,
     "ruways": 109,
     "rawh": 109,
-    "ishaq": 109
+    "ishaq": 109,
+    "idris": 109,
+    "hafs-islamweb": 109,
+    "shubah-islamweb": 109,
+    "bazzi-islamweb": 109,
+    "qalun-islamweb": 109,
+    "warsh-islamweb": 109,
+    "duri-islamweb": 109,
+    "susi-islamweb": 109
    }
   },
   {
@@ -699,8 +1122,8 @@
    "name_en": "Hūd",
    "revelation": "makki",
    "word_count": 1917,
-   "first_number": 28118,
-   "last_number": 30034,
+   "first_number": 28115,
+   "last_number": 30031,
    "ayah_count": {
     "hafs": 123,
     "shubah": 123,
@@ -709,6 +1132,9 @@
     "duri": 122,
     "susi": 122,
     "bazzi": 121,
+    "qunbul": 121,
+    "ibn-dhakwan": 122,
+    "duri-kisai": 123,
     "hisham": 122,
     "khalaf": 123,
     "khallad": 123,
@@ -717,7 +1143,15 @@
     "ibn-jammaz": 122,
     "ruways": 121,
     "rawh": 121,
-    "ishaq": 123
+    "ishaq": 123,
+    "idris": 123,
+    "hafs-islamweb": 123,
+    "shubah-islamweb": 123,
+    "bazzi-islamweb": 121,
+    "qalun-islamweb": 122,
+    "warsh-islamweb": 121,
+    "duri-islamweb": 121,
+    "susi-islamweb": 121
    }
   },
   {
@@ -726,8 +1160,8 @@
    "name_en": "Yūsuf",
    "revelation": "makki",
    "word_count": 1777,
-   "first_number": 30035,
-   "last_number": 31811,
+   "first_number": 30032,
+   "last_number": 31808,
    "ayah_count": {
     "hafs": 111,
     "shubah": 111,
@@ -736,6 +1170,9 @@
     "duri": 111,
     "susi": 111,
     "bazzi": 111,
+    "qunbul": 111,
+    "ibn-dhakwan": 111,
+    "duri-kisai": 111,
     "hisham": 111,
     "khalaf": 111,
     "khallad": 111,
@@ -744,7 +1181,15 @@
     "ibn-jammaz": 111,
     "ruways": 111,
     "rawh": 111,
-    "ishaq": 111
+    "ishaq": 111,
+    "idris": 111,
+    "hafs-islamweb": 111,
+    "shubah-islamweb": 111,
+    "bazzi-islamweb": 111,
+    "qalun-islamweb": 111,
+    "warsh-islamweb": 111,
+    "duri-islamweb": 111,
+    "susi-islamweb": 111
    }
   },
   {
@@ -753,8 +1198,8 @@
    "name_en": "Ar-Ra‘d",
    "revelation": "madani",
    "word_count": 854,
-   "first_number": 31812,
-   "last_number": 32665,
+   "first_number": 31809,
+   "last_number": 32662,
    "ayah_count": {
     "hafs": 43,
     "shubah": 43,
@@ -763,6 +1208,9 @@
     "duri": 44,
     "susi": 44,
     "bazzi": 44,
+    "qunbul": 44,
+    "ibn-dhakwan": 47,
+    "duri-kisai": 43,
     "hisham": 47,
     "khalaf": 43,
     "khallad": 43,
@@ -771,7 +1219,15 @@
     "ibn-jammaz": 44,
     "ruways": 45,
     "rawh": 45,
-    "ishaq": 43
+    "ishaq": 43,
+    "idris": 43,
+    "hafs-islamweb": 43,
+    "shubah-islamweb": 43,
+    "bazzi-islamweb": 44,
+    "qalun-islamweb": 44,
+    "warsh-islamweb": 44,
+    "duri-islamweb": 45,
+    "susi-islamweb": 45
    }
   },
   {
@@ -780,8 +1236,8 @@
    "name_en": "Ibrāhīm",
    "revelation": "makki",
    "word_count": 830,
-   "first_number": 32666,
-   "last_number": 33495,
+   "first_number": 32663,
+   "last_number": 33492,
    "ayah_count": {
     "hafs": 52,
     "shubah": 52,
@@ -790,6 +1246,9 @@
     "duri": 54,
     "susi": 54,
     "bazzi": 54,
+    "qunbul": 54,
+    "ibn-dhakwan": 55,
+    "duri-kisai": 52,
     "hisham": 55,
     "khalaf": 52,
     "khallad": 52,
@@ -798,7 +1257,15 @@
     "ibn-jammaz": 54,
     "ruways": 51,
     "rawh": 51,
-    "ishaq": 52
+    "ishaq": 52,
+    "idris": 52,
+    "hafs-islamweb": 52,
+    "shubah-islamweb": 52,
+    "bazzi-islamweb": 54,
+    "qalun-islamweb": 54,
+    "warsh-islamweb": 54,
+    "duri-islamweb": 50,
+    "susi-islamweb": 51
    }
   },
   {
@@ -806,9 +1273,9 @@
    "name_ar": "الحِجر",
    "name_en": "Al-Ḥijr",
    "revelation": "makki",
-   "word_count": 655,
-   "first_number": 33496,
-   "last_number": 34150,
+   "word_count": 654,
+   "first_number": 33493,
+   "last_number": 34146,
    "ayah_count": {
     "hafs": 99,
     "shubah": 99,
@@ -817,6 +1284,9 @@
     "duri": 99,
     "susi": 99,
     "bazzi": 99,
+    "qunbul": 99,
+    "ibn-dhakwan": 99,
+    "duri-kisai": 99,
     "hisham": 99,
     "khalaf": 99,
     "khallad": 99,
@@ -825,7 +1295,15 @@
     "ibn-jammaz": 99,
     "ruways": 99,
     "rawh": 99,
-    "ishaq": 99
+    "ishaq": 99,
+    "idris": 99,
+    "hafs-islamweb": 99,
+    "shubah-islamweb": 99,
+    "bazzi-islamweb": 99,
+    "qalun-islamweb": 99,
+    "warsh-islamweb": 99,
+    "duri-islamweb": 99,
+    "susi-islamweb": 99
    }
   },
   {
@@ -834,8 +1312,8 @@
    "name_en": "An-Naḥl",
    "revelation": "makki",
    "word_count": 1844,
-   "first_number": 34151,
-   "last_number": 35994,
+   "first_number": 34147,
+   "last_number": 35990,
    "ayah_count": {
     "hafs": 128,
     "shubah": 128,
@@ -844,6 +1322,9 @@
     "duri": 128,
     "susi": 128,
     "bazzi": 128,
+    "qunbul": 128,
+    "ibn-dhakwan": 128,
+    "duri-kisai": 128,
     "hisham": 128,
     "khalaf": 128,
     "khallad": 128,
@@ -852,7 +1333,15 @@
     "ibn-jammaz": 128,
     "ruways": 128,
     "rawh": 128,
-    "ishaq": 128
+    "ishaq": 128,
+    "idris": 128,
+    "hafs-islamweb": 128,
+    "shubah-islamweb": 128,
+    "bazzi-islamweb": 128,
+    "qalun-islamweb": 128,
+    "warsh-islamweb": 128,
+    "duri-islamweb": 128,
+    "susi-islamweb": 128
    }
   },
   {
@@ -861,8 +1350,8 @@
    "name_en": "Al-Isrā’",
    "revelation": "makki",
    "word_count": 1556,
-   "first_number": 35995,
-   "last_number": 37550,
+   "first_number": 35991,
+   "last_number": 37546,
    "ayah_count": {
     "hafs": 111,
     "shubah": 111,
@@ -871,6 +1360,9 @@
     "duri": 110,
     "susi": 110,
     "bazzi": 110,
+    "qunbul": 110,
+    "ibn-dhakwan": 110,
+    "duri-kisai": 111,
     "hisham": 110,
     "khalaf": 111,
     "khallad": 111,
@@ -879,7 +1371,15 @@
     "ibn-jammaz": 110,
     "ruways": 110,
     "rawh": 110,
-    "ishaq": 111
+    "ishaq": 111,
+    "idris": 111,
+    "hafs-islamweb": 111,
+    "shubah-islamweb": 111,
+    "bazzi-islamweb": 110,
+    "qalun-islamweb": 110,
+    "warsh-islamweb": 110,
+    "duri-islamweb": 110,
+    "susi-islamweb": 110
    }
   },
   {
@@ -888,8 +1388,8 @@
    "name_en": "Al-Kahf",
    "revelation": "makki",
    "word_count": 1579,
-   "first_number": 37551,
-   "last_number": 39129,
+   "first_number": 37547,
+   "last_number": 39125,
    "ayah_count": {
     "hafs": 110,
     "shubah": 110,
@@ -898,6 +1398,9 @@
     "duri": 105,
     "susi": 105,
     "bazzi": 105,
+    "qunbul": 105,
+    "ibn-dhakwan": 106,
+    "duri-kisai": 110,
     "hisham": 106,
     "khalaf": 110,
     "khallad": 110,
@@ -906,7 +1409,15 @@
     "ibn-jammaz": 105,
     "ruways": 111,
     "rawh": 111,
-    "ishaq": 110
+    "ishaq": 110,
+    "idris": 110,
+    "hafs-islamweb": 110,
+    "shubah-islamweb": 110,
+    "bazzi-islamweb": 105,
+    "qalun-islamweb": 105,
+    "warsh-islamweb": 105,
+    "duri-islamweb": 111,
+    "susi-islamweb": 111
    }
   },
   {
@@ -915,8 +1426,8 @@
    "name_en": "Maryam",
    "revelation": "makki",
    "word_count": 961,
-   "first_number": 39130,
-   "last_number": 40090,
+   "first_number": 39126,
+   "last_number": 40086,
    "ayah_count": {
     "hafs": 98,
     "shubah": 98,
@@ -925,6 +1436,9 @@
     "duri": 98,
     "susi": 98,
     "bazzi": 99,
+    "qunbul": 99,
+    "ibn-dhakwan": 98,
+    "duri-kisai": 98,
     "hisham": 98,
     "khalaf": 98,
     "khallad": 98,
@@ -933,7 +1447,15 @@
     "ibn-jammaz": 98,
     "ruways": 98,
     "rawh": 98,
-    "ishaq": 98
+    "ishaq": 98,
+    "idris": 98,
+    "hafs-islamweb": 98,
+    "shubah-islamweb": 98,
+    "bazzi-islamweb": 99,
+    "qalun-islamweb": 98,
+    "warsh-islamweb": 99,
+    "duri-islamweb": 98,
+    "susi-islamweb": 98
    }
   },
   {
@@ -942,8 +1464,8 @@
    "name_en": "Ṭā-Hā",
    "revelation": "makki",
    "word_count": 1335,
-   "first_number": 40091,
-   "last_number": 41425,
+   "first_number": 40087,
+   "last_number": 41421,
    "ayah_count": {
     "hafs": 135,
     "shubah": 135,
@@ -952,6 +1474,9 @@
     "duri": 134,
     "susi": 134,
     "bazzi": 134,
+    "qunbul": 134,
+    "ibn-dhakwan": 140,
+    "duri-kisai": 135,
     "hisham": 140,
     "khalaf": 135,
     "khallad": 135,
@@ -960,7 +1485,15 @@
     "ibn-jammaz": 134,
     "ruways": 132,
     "rawh": 132,
-    "ishaq": 135
+    "ishaq": 135,
+    "idris": 135,
+    "hafs-islamweb": 135,
+    "shubah-islamweb": 135,
+    "bazzi-islamweb": 134,
+    "qalun-islamweb": 134,
+    "warsh-islamweb": 134,
+    "duri-islamweb": 132,
+    "susi-islamweb": 132
    }
   },
   {
@@ -969,8 +1502,8 @@
    "name_en": "Al-Anbiyā’",
    "revelation": "makki",
    "word_count": 1169,
-   "first_number": 41426,
-   "last_number": 42594,
+   "first_number": 41422,
+   "last_number": 42590,
    "ayah_count": {
     "hafs": 112,
     "shubah": 112,
@@ -979,6 +1512,9 @@
     "duri": 111,
     "susi": 111,
     "bazzi": 111,
+    "qunbul": 111,
+    "ibn-dhakwan": 111,
+    "duri-kisai": 112,
     "hisham": 111,
     "khalaf": 112,
     "khallad": 112,
@@ -987,7 +1523,15 @@
     "ibn-jammaz": 111,
     "ruways": 111,
     "rawh": 111,
-    "ishaq": 112
+    "ishaq": 112,
+    "idris": 112,
+    "hafs-islamweb": 112,
+    "shubah-islamweb": 112,
+    "bazzi-islamweb": 111,
+    "qalun-islamweb": 111,
+    "warsh-islamweb": 111,
+    "duri-islamweb": 111,
+    "susi-islamweb": 111
    }
   },
   {
@@ -996,8 +1540,8 @@
    "name_en": "Al-Ḥajj",
    "revelation": "makki",
    "word_count": 1274,
-   "first_number": 42595,
-   "last_number": 43868,
+   "first_number": 42591,
+   "last_number": 43864,
    "ayah_count": {
     "hafs": 78,
     "shubah": 78,
@@ -1006,6 +1550,9 @@
     "duri": 76,
     "susi": 76,
     "bazzi": 77,
+    "qunbul": 77,
+    "ibn-dhakwan": 74,
+    "duri-kisai": 78,
     "hisham": 74,
     "khalaf": 78,
     "khallad": 78,
@@ -1014,7 +1561,15 @@
     "ibn-jammaz": 76,
     "ruways": 75,
     "rawh": 75,
-    "ishaq": 78
+    "ishaq": 78,
+    "idris": 78,
+    "hafs-islamweb": 78,
+    "shubah-islamweb": 78,
+    "bazzi-islamweb": 77,
+    "qalun-islamweb": 76,
+    "warsh-islamweb": 76,
+    "duri-islamweb": 75,
+    "susi-islamweb": 75
    }
   },
   {
@@ -1023,8 +1578,8 @@
    "name_en": "Al-Mu’minūn",
    "revelation": "makki",
    "word_count": 1050,
-   "first_number": 43869,
-   "last_number": 44918,
+   "first_number": 43865,
+   "last_number": 44914,
    "ayah_count": {
     "hafs": 118,
     "shubah": 118,
@@ -1033,6 +1588,9 @@
     "duri": 119,
     "susi": 119,
     "bazzi": 119,
+    "qunbul": 119,
+    "ibn-dhakwan": 119,
+    "duri-kisai": 118,
     "hisham": 119,
     "khalaf": 118,
     "khallad": 118,
@@ -1041,7 +1599,15 @@
     "ibn-jammaz": 119,
     "ruways": 119,
     "rawh": 119,
-    "ishaq": 118
+    "ishaq": 118,
+    "idris": 118,
+    "hafs-islamweb": 118,
+    "shubah-islamweb": 118,
+    "bazzi-islamweb": 119,
+    "qalun-islamweb": 119,
+    "warsh-islamweb": 119,
+    "duri-islamweb": 119,
+    "susi-islamweb": 119
    }
   },
   {
@@ -1050,8 +1616,8 @@
    "name_en": "An-Nūr",
    "revelation": "madani",
    "word_count": 1316,
-   "first_number": 44919,
-   "last_number": 46234,
+   "first_number": 44915,
+   "last_number": 46230,
    "ayah_count": {
     "hafs": 64,
     "shubah": 64,
@@ -1060,6 +1626,9 @@
     "duri": 62,
     "susi": 62,
     "bazzi": 62,
+    "qunbul": 62,
+    "ibn-dhakwan": 64,
+    "duri-kisai": 64,
     "hisham": 64,
     "khalaf": 64,
     "khallad": 64,
@@ -1068,7 +1637,15 @@
     "ibn-jammaz": 62,
     "ruways": 64,
     "rawh": 64,
-    "ishaq": 64
+    "ishaq": 64,
+    "idris": 64,
+    "hafs-islamweb": 64,
+    "shubah-islamweb": 64,
+    "bazzi-islamweb": 62,
+    "qalun-islamweb": 62,
+    "warsh-islamweb": 62,
+    "duri-islamweb": 64,
+    "susi-islamweb": 64
    }
   },
   {
@@ -1077,8 +1654,8 @@
    "name_en": "Al-Furqān",
    "revelation": "makki",
    "word_count": 893,
-   "first_number": 46235,
-   "last_number": 47127,
+   "first_number": 46231,
+   "last_number": 47123,
    "ayah_count": {
     "hafs": 77,
     "shubah": 77,
@@ -1087,6 +1664,9 @@
     "duri": 77,
     "susi": 77,
     "bazzi": 77,
+    "qunbul": 77,
+    "ibn-dhakwan": 77,
+    "duri-kisai": 77,
     "hisham": 77,
     "khalaf": 77,
     "khallad": 77,
@@ -1095,7 +1675,15 @@
     "ibn-jammaz": 77,
     "ruways": 77,
     "rawh": 77,
-    "ishaq": 77
+    "ishaq": 77,
+    "idris": 77,
+    "hafs-islamweb": 77,
+    "shubah-islamweb": 77,
+    "bazzi-islamweb": 77,
+    "qalun-islamweb": 77,
+    "warsh-islamweb": 77,
+    "duri-islamweb": 77,
+    "susi-islamweb": 77
    }
   },
   {
@@ -1104,8 +1692,8 @@
    "name_en": "Ash-Shu‘arā’",
    "revelation": "makki",
    "word_count": 1318,
-   "first_number": 47128,
-   "last_number": 48445,
+   "first_number": 47124,
+   "last_number": 48441,
    "ayah_count": {
     "hafs": 227,
     "shubah": 227,
@@ -1114,6 +1702,9 @@
     "duri": 227,
     "susi": 227,
     "bazzi": 226,
+    "qunbul": 226,
+    "ibn-dhakwan": 227,
+    "duri-kisai": 227,
     "hisham": 227,
     "khalaf": 227,
     "khallad": 227,
@@ -1122,7 +1713,15 @@
     "ibn-jammaz": 227,
     "ruways": 226,
     "rawh": 226,
-    "ishaq": 227
+    "ishaq": 227,
+    "idris": 227,
+    "hafs-islamweb": 227,
+    "shubah-islamweb": 227,
+    "bazzi-islamweb": 226,
+    "qalun-islamweb": 227,
+    "warsh-islamweb": 226,
+    "duri-islamweb": 226,
+    "susi-islamweb": 226
    }
   },
   {
@@ -1131,8 +1730,8 @@
    "name_en": "An-Naml",
    "revelation": "makki",
    "word_count": 1151,
-   "first_number": 48446,
-   "last_number": 49596,
+   "first_number": 48442,
+   "last_number": 49592,
    "ayah_count": {
     "hafs": 93,
     "shubah": 93,
@@ -1141,6 +1740,9 @@
     "duri": 95,
     "susi": 95,
     "bazzi": 95,
+    "qunbul": 95,
+    "ibn-dhakwan": 94,
+    "duri-kisai": 93,
     "hisham": 94,
     "khalaf": 93,
     "khallad": 93,
@@ -1149,7 +1751,15 @@
     "ibn-jammaz": 95,
     "ruways": 94,
     "rawh": 94,
-    "ishaq": 93
+    "ishaq": 93,
+    "idris": 93,
+    "hafs-islamweb": 93,
+    "shubah-islamweb": 93,
+    "bazzi-islamweb": 95,
+    "qalun-islamweb": 95,
+    "warsh-islamweb": 95,
+    "duri-islamweb": 94,
+    "susi-islamweb": 94
    }
   },
   {
@@ -1158,8 +1768,8 @@
    "name_en": "Al-Qaṣaṣ",
    "revelation": "makki",
    "word_count": 1430,
-   "first_number": 49597,
-   "last_number": 51026,
+   "first_number": 49593,
+   "last_number": 51022,
    "ayah_count": {
     "hafs": 88,
     "shubah": 88,
@@ -1168,6 +1778,9 @@
     "duri": 88,
     "susi": 88,
     "bazzi": 88,
+    "qunbul": 88,
+    "ibn-dhakwan": 88,
+    "duri-kisai": 88,
     "hisham": 88,
     "khalaf": 88,
     "khallad": 88,
@@ -1176,7 +1789,15 @@
     "ibn-jammaz": 88,
     "ruways": 88,
     "rawh": 88,
-    "ishaq": 88
+    "ishaq": 88,
+    "idris": 88,
+    "hafs-islamweb": 88,
+    "shubah-islamweb": 88,
+    "bazzi-islamweb": 88,
+    "qalun-islamweb": 88,
+    "warsh-islamweb": 88,
+    "duri-islamweb": 88,
+    "susi-islamweb": 88
    }
   },
   {
@@ -1185,8 +1806,8 @@
    "name_en": "Al-‘Ankabūt",
    "revelation": "makki",
    "word_count": 976,
-   "first_number": 51027,
-   "last_number": 52002,
+   "first_number": 51023,
+   "last_number": 51998,
    "ayah_count": {
     "hafs": 69,
     "shubah": 69,
@@ -1195,6 +1816,9 @@
     "duri": 69,
     "susi": 69,
     "bazzi": 69,
+    "qunbul": 69,
+    "ibn-dhakwan": 69,
+    "duri-kisai": 69,
     "hisham": 69,
     "khalaf": 69,
     "khallad": 69,
@@ -1203,7 +1827,15 @@
     "ibn-jammaz": 69,
     "ruways": 69,
     "rawh": 69,
-    "ishaq": 69
+    "ishaq": 69,
+    "idris": 69,
+    "hafs-islamweb": 69,
+    "shubah-islamweb": 69,
+    "bazzi-islamweb": 69,
+    "qalun-islamweb": 69,
+    "warsh-islamweb": 69,
+    "duri-islamweb": 69,
+    "susi-islamweb": 69
    }
   },
   {
@@ -1212,8 +1844,8 @@
    "name_en": "Ar-Rūm",
    "revelation": "makki",
    "word_count": 817,
-   "first_number": 52003,
-   "last_number": 52819,
+   "first_number": 51999,
+   "last_number": 52815,
    "ayah_count": {
     "hafs": 60,
     "shubah": 60,
@@ -1222,6 +1854,9 @@
     "duri": 60,
     "susi": 60,
     "bazzi": 59,
+    "qunbul": 59,
+    "ibn-dhakwan": 60,
+    "duri-kisai": 60,
     "hisham": 60,
     "khalaf": 60,
     "khallad": 60,
@@ -1230,7 +1865,15 @@
     "ibn-jammaz": 60,
     "ruways": 60,
     "rawh": 60,
-    "ishaq": 60
+    "ishaq": 60,
+    "idris": 60,
+    "hafs-islamweb": 60,
+    "shubah-islamweb": 60,
+    "bazzi-islamweb": 59,
+    "qalun-islamweb": 60,
+    "warsh-islamweb": 59,
+    "duri-islamweb": 60,
+    "susi-islamweb": 60
    }
   },
   {
@@ -1239,8 +1882,8 @@
    "name_en": "Luqmān",
    "revelation": "makki",
    "word_count": 546,
-   "first_number": 52820,
-   "last_number": 53365,
+   "first_number": 52816,
+   "last_number": 53361,
    "ayah_count": {
     "hafs": 34,
     "shubah": 34,
@@ -1249,6 +1892,9 @@
     "duri": 33,
     "susi": 33,
     "bazzi": 33,
+    "qunbul": 33,
+    "ibn-dhakwan": 34,
+    "duri-kisai": 34,
     "hisham": 34,
     "khalaf": 34,
     "khallad": 34,
@@ -1257,7 +1903,15 @@
     "ibn-jammaz": 33,
     "ruways": 34,
     "rawh": 34,
-    "ishaq": 34
+    "ishaq": 34,
+    "idris": 34,
+    "hafs-islamweb": 34,
+    "shubah-islamweb": 34,
+    "bazzi-islamweb": 33,
+    "qalun-islamweb": 33,
+    "warsh-islamweb": 33,
+    "duri-islamweb": 34,
+    "susi-islamweb": 34
    }
   },
   {
@@ -1266,8 +1920,8 @@
    "name_en": "As-Sajdah",
    "revelation": "makki",
    "word_count": 372,
-   "first_number": 53366,
-   "last_number": 53737,
+   "first_number": 53362,
+   "last_number": 53733,
    "ayah_count": {
     "hafs": 30,
     "shubah": 30,
@@ -1276,6 +1930,9 @@
     "duri": 30,
     "susi": 30,
     "bazzi": 30,
+    "qunbul": 30,
+    "ibn-dhakwan": 30,
+    "duri-kisai": 30,
     "hisham": 30,
     "khalaf": 30,
     "khallad": 30,
@@ -1284,7 +1941,15 @@
     "ibn-jammaz": 30,
     "ruways": 29,
     "rawh": 29,
-    "ishaq": 30
+    "ishaq": 30,
+    "idris": 30,
+    "hafs-islamweb": 30,
+    "shubah-islamweb": 30,
+    "bazzi-islamweb": 30,
+    "qalun-islamweb": 30,
+    "warsh-islamweb": 30,
+    "duri-islamweb": 29,
+    "susi-islamweb": 29
    }
   },
   {
@@ -1293,8 +1958,8 @@
    "name_en": "Al-Aḥzāb",
    "revelation": "madani",
    "word_count": 1287,
-   "first_number": 53738,
-   "last_number": 55024,
+   "first_number": 53734,
+   "last_number": 55020,
    "ayah_count": {
     "hafs": 73,
     "shubah": 73,
@@ -1303,6 +1968,9 @@
     "duri": 73,
     "susi": 73,
     "bazzi": 73,
+    "qunbul": 73,
+    "ibn-dhakwan": 73,
+    "duri-kisai": 73,
     "hisham": 73,
     "khalaf": 73,
     "khallad": 73,
@@ -1311,7 +1979,15 @@
     "ibn-jammaz": 73,
     "ruways": 73,
     "rawh": 73,
-    "ishaq": 73
+    "ishaq": 73,
+    "idris": 73,
+    "hafs-islamweb": 73,
+    "shubah-islamweb": 73,
+    "bazzi-islamweb": 73,
+    "qalun-islamweb": 73,
+    "warsh-islamweb": 73,
+    "duri-islamweb": 73,
+    "susi-islamweb": 73
    }
   },
   {
@@ -1320,8 +1996,8 @@
    "name_en": "Saba’",
    "revelation": "makki",
    "word_count": 883,
-   "first_number": 55025,
-   "last_number": 55907,
+   "first_number": 55021,
+   "last_number": 55903,
    "ayah_count": {
     "hafs": 54,
     "shubah": 54,
@@ -1330,6 +2006,9 @@
     "duri": 54,
     "susi": 54,
     "bazzi": 54,
+    "qunbul": 54,
+    "ibn-dhakwan": 55,
+    "duri-kisai": 54,
     "hisham": 55,
     "khalaf": 54,
     "khallad": 54,
@@ -1338,7 +2017,15 @@
     "ibn-jammaz": 54,
     "ruways": 54,
     "rawh": 54,
-    "ishaq": 54
+    "ishaq": 54,
+    "idris": 54,
+    "hafs-islamweb": 54,
+    "shubah-islamweb": 54,
+    "bazzi-islamweb": 54,
+    "qalun-islamweb": 54,
+    "warsh-islamweb": 54,
+    "duri-islamweb": 54,
+    "susi-islamweb": 54
    }
   },
   {
@@ -1347,8 +2034,8 @@
    "name_en": "Fāṭir",
    "revelation": "makki",
    "word_count": 775,
-   "first_number": 55908,
-   "last_number": 56682,
+   "first_number": 55904,
+   "last_number": 56678,
    "ayah_count": {
     "hafs": 45,
     "shubah": 45,
@@ -1357,6 +2044,9 @@
     "duri": 45,
     "susi": 45,
     "bazzi": 45,
+    "qunbul": 45,
+    "ibn-dhakwan": 46,
+    "duri-kisai": 45,
     "hisham": 46,
     "khalaf": 45,
     "khallad": 45,
@@ -1365,7 +2055,15 @@
     "ibn-jammaz": 45,
     "ruways": 45,
     "rawh": 45,
-    "ishaq": 45
+    "ishaq": 45,
+    "idris": 45,
+    "hafs-islamweb": 45,
+    "shubah-islamweb": 45,
+    "bazzi-islamweb": 45,
+    "qalun-islamweb": 45,
+    "warsh-islamweb": 46,
+    "duri-islamweb": 45,
+    "susi-islamweb": 45
    }
   },
   {
@@ -1374,8 +2072,8 @@
    "name_en": "Yā-Sīn",
    "revelation": "makki",
    "word_count": 725,
-   "first_number": 56683,
-   "last_number": 57407,
+   "first_number": 56679,
+   "last_number": 57403,
    "ayah_count": {
     "hafs": 83,
     "shubah": 83,
@@ -1384,6 +2082,9 @@
     "duri": 82,
     "susi": 82,
     "bazzi": 82,
+    "qunbul": 82,
+    "ibn-dhakwan": 82,
+    "duri-kisai": 83,
     "hisham": 82,
     "khalaf": 83,
     "khallad": 83,
@@ -1392,7 +2093,15 @@
     "ibn-jammaz": 82,
     "ruways": 82,
     "rawh": 82,
-    "ishaq": 83
+    "ishaq": 83,
+    "idris": 83,
+    "hafs-islamweb": 83,
+    "shubah-islamweb": 83,
+    "bazzi-islamweb": 82,
+    "qalun-islamweb": 82,
+    "warsh-islamweb": 82,
+    "duri-islamweb": 82,
+    "susi-islamweb": 82
    }
   },
   {
@@ -1400,9 +2109,9 @@
    "name_ar": "الصَّافَات",
    "name_en": "Aṣ-Ṣāffāt",
    "revelation": "makki",
-   "word_count": 862,
-   "first_number": 57408,
-   "last_number": 58269,
+   "word_count": 861,
+   "first_number": 57404,
+   "last_number": 58264,
    "ayah_count": {
     "hafs": 182,
     "shubah": 182,
@@ -1411,6 +2120,9 @@
     "duri": 182,
     "susi": 182,
     "bazzi": 182,
+    "qunbul": 182,
+    "ibn-dhakwan": 182,
+    "duri-kisai": 182,
     "hisham": 182,
     "khalaf": 182,
     "khallad": 182,
@@ -1419,7 +2131,15 @@
     "ibn-jammaz": 181,
     "ruways": 181,
     "rawh": 181,
-    "ishaq": 182
+    "ishaq": 182,
+    "idris": 182,
+    "hafs-islamweb": 182,
+    "shubah-islamweb": 182,
+    "bazzi-islamweb": 182,
+    "qalun-islamweb": 181,
+    "warsh-islamweb": 182,
+    "duri-islamweb": 181,
+    "susi-islamweb": 181
    }
   },
   {
@@ -1428,8 +2148,8 @@
    "name_en": "Ṣād",
    "revelation": "makki",
    "word_count": 733,
-   "first_number": 58270,
-   "last_number": 59002,
+   "first_number": 58265,
+   "last_number": 58997,
    "ayah_count": {
     "hafs": 88,
     "shubah": 88,
@@ -1438,6 +2158,9 @@
     "duri": 86,
     "susi": 86,
     "bazzi": 86,
+    "qunbul": 86,
+    "ibn-dhakwan": 86,
+    "duri-kisai": 88,
     "hisham": 86,
     "khalaf": 88,
     "khallad": 88,
@@ -1446,7 +2169,15 @@
     "ibn-jammaz": 86,
     "ruways": 85,
     "rawh": 85,
-    "ishaq": 88
+    "ishaq": 88,
+    "idris": 88,
+    "hafs-islamweb": 88,
+    "shubah-islamweb": 88,
+    "bazzi-islamweb": 86,
+    "qalun-islamweb": 86,
+    "warsh-islamweb": 86,
+    "duri-islamweb": 86,
+    "susi-islamweb": 85
    }
   },
   {
@@ -1455,8 +2186,8 @@
    "name_en": "Az-Zumar",
    "revelation": "makki",
    "word_count": 1172,
-   "first_number": 59003,
-   "last_number": 60174,
+   "first_number": 58998,
+   "last_number": 60169,
    "ayah_count": {
     "hafs": 75,
     "shubah": 75,
@@ -1465,6 +2196,9 @@
     "duri": 72,
     "susi": 72,
     "bazzi": 72,
+    "qunbul": 72,
+    "ibn-dhakwan": 73,
+    "duri-kisai": 75,
     "hisham": 73,
     "khalaf": 75,
     "khallad": 75,
@@ -1473,7 +2207,15 @@
     "ibn-jammaz": 72,
     "ruways": 72,
     "rawh": 72,
-    "ishaq": 75
+    "ishaq": 75,
+    "idris": 75,
+    "hafs-islamweb": 75,
+    "shubah-islamweb": 75,
+    "bazzi-islamweb": 72,
+    "qalun-islamweb": 72,
+    "warsh-islamweb": 72,
+    "duri-islamweb": 72,
+    "susi-islamweb": 72
    }
   },
   {
@@ -1482,8 +2224,8 @@
    "name_en": "Ghāfir",
    "revelation": "makki",
    "word_count": 1219,
-   "first_number": 60175,
-   "last_number": 61393,
+   "first_number": 60170,
+   "last_number": 61388,
    "ayah_count": {
     "hafs": 85,
     "shubah": 85,
@@ -1492,6 +2234,9 @@
     "duri": 84,
     "susi": 84,
     "bazzi": 84,
+    "qunbul": 84,
+    "ibn-dhakwan": 86,
+    "duri-kisai": 85,
     "hisham": 86,
     "khalaf": 85,
     "khallad": 85,
@@ -1500,7 +2245,15 @@
     "ibn-jammaz": 84,
     "ruways": 82,
     "rawh": 82,
-    "ishaq": 85
+    "ishaq": 85,
+    "idris": 85,
+    "hafs-islamweb": 85,
+    "shubah-islamweb": 85,
+    "bazzi-islamweb": 84,
+    "qalun-islamweb": 84,
+    "warsh-islamweb": 84,
+    "duri-islamweb": 82,
+    "susi-islamweb": 82
    }
   },
   {
@@ -1509,8 +2262,8 @@
    "name_en": "Fuṣṣilat",
    "revelation": "makki",
    "word_count": 794,
-   "first_number": 61394,
-   "last_number": 62187,
+   "first_number": 61389,
+   "last_number": 62182,
    "ayah_count": {
     "hafs": 54,
     "shubah": 54,
@@ -1519,6 +2272,9 @@
     "duri": 53,
     "susi": 53,
     "bazzi": 53,
+    "qunbul": 53,
+    "ibn-dhakwan": 52,
+    "duri-kisai": 54,
     "hisham": 52,
     "khalaf": 54,
     "khallad": 54,
@@ -1527,7 +2283,15 @@
     "ibn-jammaz": 53,
     "ruways": 52,
     "rawh": 52,
-    "ishaq": 54
+    "ishaq": 54,
+    "idris": 54,
+    "hafs-islamweb": 54,
+    "shubah-islamweb": 54,
+    "bazzi-islamweb": 53,
+    "qalun-islamweb": 53,
+    "warsh-islamweb": 53,
+    "duri-islamweb": 52,
+    "susi-islamweb": 52
    }
   },
   {
@@ -1536,8 +2300,8 @@
    "name_en": "Ash-Shūra",
    "revelation": "makki",
    "word_count": 860,
-   "first_number": 62188,
-   "last_number": 63047,
+   "first_number": 62183,
+   "last_number": 63042,
    "ayah_count": {
     "hafs": 53,
     "shubah": 53,
@@ -1546,6 +2310,9 @@
     "duri": 50,
     "susi": 50,
     "bazzi": 50,
+    "qunbul": 50,
+    "ibn-dhakwan": 50,
+    "duri-kisai": 53,
     "hisham": 50,
     "khalaf": 53,
     "khallad": 53,
@@ -1554,7 +2321,15 @@
     "ibn-jammaz": 50,
     "ruways": 50,
     "rawh": 50,
-    "ishaq": 53
+    "ishaq": 53,
+    "idris": 53,
+    "hafs-islamweb": 53,
+    "shubah-islamweb": 53,
+    "bazzi-islamweb": 50,
+    "qalun-islamweb": 50,
+    "warsh-islamweb": 50,
+    "duri-islamweb": 50,
+    "susi-islamweb": 50
    }
   },
   {
@@ -1563,8 +2338,8 @@
    "name_en": "Az-Zukhruf",
    "revelation": "makki",
    "word_count": 830,
-   "first_number": 63048,
-   "last_number": 63877,
+   "first_number": 63043,
+   "last_number": 63872,
    "ayah_count": {
     "hafs": 89,
     "shubah": 89,
@@ -1573,6 +2348,9 @@
     "duri": 89,
     "susi": 89,
     "bazzi": 89,
+    "qunbul": 89,
+    "ibn-dhakwan": 88,
+    "duri-kisai": 89,
     "hisham": 88,
     "khalaf": 89,
     "khallad": 89,
@@ -1581,7 +2359,15 @@
     "ibn-jammaz": 89,
     "ruways": 89,
     "rawh": 89,
-    "ishaq": 89
+    "ishaq": 89,
+    "idris": 89,
+    "hafs-islamweb": 89,
+    "shubah-islamweb": 89,
+    "bazzi-islamweb": 89,
+    "qalun-islamweb": 89,
+    "warsh-islamweb": 89,
+    "duri-islamweb": 89,
+    "susi-islamweb": 89
    }
   },
   {
@@ -1590,8 +2376,8 @@
    "name_en": "Ad-Dukhān",
    "revelation": "makki",
    "word_count": 346,
-   "first_number": 63878,
-   "last_number": 64223,
+   "first_number": 63873,
+   "last_number": 64218,
    "ayah_count": {
     "hafs": 59,
     "shubah": 59,
@@ -1600,6 +2386,9 @@
     "duri": 56,
     "susi": 56,
     "bazzi": 56,
+    "qunbul": 56,
+    "ibn-dhakwan": 56,
+    "duri-kisai": 59,
     "hisham": 56,
     "khalaf": 59,
     "khallad": 59,
@@ -1608,7 +2397,15 @@
     "ibn-jammaz": 56,
     "ruways": 57,
     "rawh": 57,
-    "ishaq": 59
+    "ishaq": 59,
+    "idris": 59,
+    "hafs-islamweb": 59,
+    "shubah-islamweb": 59,
+    "bazzi-islamweb": 56,
+    "qalun-islamweb": 56,
+    "warsh-islamweb": 56,
+    "duri-islamweb": 57,
+    "susi-islamweb": 57
    }
   },
   {
@@ -1617,8 +2414,8 @@
    "name_en": "Al-Jāthiyah",
    "revelation": "makki",
    "word_count": 488,
-   "first_number": 64224,
-   "last_number": 64711,
+   "first_number": 64219,
+   "last_number": 64706,
    "ayah_count": {
     "hafs": 37,
     "shubah": 37,
@@ -1627,6 +2424,9 @@
     "duri": 36,
     "susi": 36,
     "bazzi": 36,
+    "qunbul": 36,
+    "ibn-dhakwan": 36,
+    "duri-kisai": 37,
     "hisham": 36,
     "khalaf": 37,
     "khallad": 37,
@@ -1635,7 +2435,15 @@
     "ibn-jammaz": 36,
     "ruways": 36,
     "rawh": 36,
-    "ishaq": 37
+    "ishaq": 37,
+    "idris": 37,
+    "hafs-islamweb": 37,
+    "shubah-islamweb": 37,
+    "bazzi-islamweb": 36,
+    "qalun-islamweb": 36,
+    "warsh-islamweb": 36,
+    "duri-islamweb": 36,
+    "susi-islamweb": 36
    }
   },
   {
@@ -1644,8 +2452,8 @@
    "name_en": "Al-Aḥqāf",
    "revelation": "makki",
    "word_count": 643,
-   "first_number": 64712,
-   "last_number": 65354,
+   "first_number": 64707,
+   "last_number": 65349,
    "ayah_count": {
     "hafs": 35,
     "shubah": 35,
@@ -1654,6 +2462,9 @@
     "duri": 34,
     "susi": 34,
     "bazzi": 34,
+    "qunbul": 34,
+    "ibn-dhakwan": 34,
+    "duri-kisai": 35,
     "hisham": 34,
     "khalaf": 35,
     "khallad": 35,
@@ -1662,7 +2473,15 @@
     "ibn-jammaz": 34,
     "ruways": 34,
     "rawh": 34,
-    "ishaq": 35
+    "ishaq": 35,
+    "idris": 35,
+    "hafs-islamweb": 35,
+    "shubah-islamweb": 35,
+    "bazzi-islamweb": 34,
+    "qalun-islamweb": 34,
+    "warsh-islamweb": 34,
+    "duri-islamweb": 34,
+    "susi-islamweb": 34
    }
   },
   {
@@ -1671,8 +2490,8 @@
    "name_en": "Muḥammad",
    "revelation": "madani",
    "word_count": 539,
-   "first_number": 65355,
-   "last_number": 65893,
+   "first_number": 65350,
+   "last_number": 65888,
    "ayah_count": {
     "hafs": 38,
     "shubah": 38,
@@ -1681,6 +2500,9 @@
     "duri": 39,
     "susi": 39,
     "bazzi": 39,
+    "qunbul": 39,
+    "ibn-dhakwan": 39,
+    "duri-kisai": 38,
     "hisham": 39,
     "khalaf": 38,
     "khallad": 38,
@@ -1689,7 +2511,15 @@
     "ibn-jammaz": 39,
     "ruways": 40,
     "rawh": 40,
-    "ishaq": 38
+    "ishaq": 38,
+    "idris": 38,
+    "hafs-islamweb": 38,
+    "shubah-islamweb": 38,
+    "bazzi-islamweb": 39,
+    "qalun-islamweb": 39,
+    "warsh-islamweb": 39,
+    "duri-islamweb": 40,
+    "susi-islamweb": 40
    }
   },
   {
@@ -1698,8 +2528,8 @@
    "name_en": "Al-Fatḥ",
    "revelation": "madani",
    "word_count": 560,
-   "first_number": 65894,
-   "last_number": 66453,
+   "first_number": 65889,
+   "last_number": 66448,
    "ayah_count": {
     "hafs": 29,
     "shubah": 29,
@@ -1708,6 +2538,9 @@
     "duri": 29,
     "susi": 29,
     "bazzi": 29,
+    "qunbul": 29,
+    "ibn-dhakwan": 29,
+    "duri-kisai": 29,
     "hisham": 29,
     "khalaf": 29,
     "khallad": 29,
@@ -1716,7 +2549,15 @@
     "ibn-jammaz": 29,
     "ruways": 29,
     "rawh": 29,
-    "ishaq": 29
+    "ishaq": 29,
+    "idris": 29,
+    "hafs-islamweb": 29,
+    "shubah-islamweb": 29,
+    "bazzi-islamweb": 29,
+    "qalun-islamweb": 29,
+    "warsh-islamweb": 29,
+    "duri-islamweb": 29,
+    "susi-islamweb": 29
    }
   },
   {
@@ -1725,8 +2566,8 @@
    "name_en": "Al-Ḥujurāt",
    "revelation": "madani",
    "word_count": 347,
-   "first_number": 66454,
-   "last_number": 66800,
+   "first_number": 66449,
+   "last_number": 66795,
    "ayah_count": {
     "hafs": 18,
     "shubah": 18,
@@ -1735,6 +2576,9 @@
     "duri": 18,
     "susi": 18,
     "bazzi": 18,
+    "qunbul": 18,
+    "ibn-dhakwan": 18,
+    "duri-kisai": 18,
     "hisham": 18,
     "khalaf": 18,
     "khallad": 18,
@@ -1743,7 +2587,15 @@
     "ibn-jammaz": 18,
     "ruways": 18,
     "rawh": 18,
-    "ishaq": 18
+    "ishaq": 18,
+    "idris": 18,
+    "hafs-islamweb": 18,
+    "shubah-islamweb": 18,
+    "bazzi-islamweb": 18,
+    "qalun-islamweb": 18,
+    "warsh-islamweb": 18,
+    "duri-islamweb": 18,
+    "susi-islamweb": 18
    }
   },
   {
@@ -1752,8 +2604,8 @@
    "name_en": "Qāf",
    "revelation": "makki",
    "word_count": 373,
-   "first_number": 66801,
-   "last_number": 67173,
+   "first_number": 66796,
+   "last_number": 67168,
    "ayah_count": {
     "hafs": 45,
     "shubah": 45,
@@ -1762,6 +2614,9 @@
     "duri": 45,
     "susi": 45,
     "bazzi": 45,
+    "qunbul": 45,
+    "ibn-dhakwan": 45,
+    "duri-kisai": 45,
     "hisham": 45,
     "khalaf": 45,
     "khallad": 45,
@@ -1770,7 +2625,15 @@
     "ibn-jammaz": 45,
     "ruways": 45,
     "rawh": 45,
-    "ishaq": 45
+    "ishaq": 45,
+    "idris": 45,
+    "hafs-islamweb": 45,
+    "shubah-islamweb": 45,
+    "bazzi-islamweb": 45,
+    "qalun-islamweb": 45,
+    "warsh-islamweb": 45,
+    "duri-islamweb": 45,
+    "susi-islamweb": 45
    }
   },
   {
@@ -1779,8 +2642,8 @@
    "name_en": "Adh-Dhāriyāt",
    "revelation": "makki",
    "word_count": 360,
-   "first_number": 67174,
-   "last_number": 67533,
+   "first_number": 67169,
+   "last_number": 67528,
    "ayah_count": {
     "hafs": 60,
     "shubah": 60,
@@ -1789,6 +2652,9 @@
     "duri": 60,
     "susi": 60,
     "bazzi": 60,
+    "qunbul": 60,
+    "ibn-dhakwan": 60,
+    "duri-kisai": 60,
     "hisham": 60,
     "khalaf": 60,
     "khallad": 60,
@@ -1797,7 +2663,15 @@
     "ibn-jammaz": 60,
     "ruways": 60,
     "rawh": 60,
-    "ishaq": 60
+    "ishaq": 60,
+    "idris": 60,
+    "hafs-islamweb": 60,
+    "shubah-islamweb": 60,
+    "bazzi-islamweb": 60,
+    "qalun-islamweb": 60,
+    "warsh-islamweb": 60,
+    "duri-islamweb": 60,
+    "susi-islamweb": 60
    }
   },
   {
@@ -1806,8 +2680,8 @@
    "name_en": "Aṭ-Ṭūr",
    "revelation": "makki",
    "word_count": 312,
-   "first_number": 67534,
-   "last_number": 67845,
+   "first_number": 67529,
+   "last_number": 67840,
    "ayah_count": {
     "hafs": 49,
     "shubah": 49,
@@ -1816,6 +2690,9 @@
     "duri": 47,
     "susi": 47,
     "bazzi": 47,
+    "qunbul": 47,
+    "ibn-dhakwan": 49,
+    "duri-kisai": 49,
     "hisham": 49,
     "khalaf": 49,
     "khallad": 49,
@@ -1824,7 +2701,15 @@
     "ibn-jammaz": 47,
     "ruways": 48,
     "rawh": 48,
-    "ishaq": 49
+    "ishaq": 49,
+    "idris": 49,
+    "hafs-islamweb": 49,
+    "shubah-islamweb": 49,
+    "bazzi-islamweb": 47,
+    "qalun-islamweb": 47,
+    "warsh-islamweb": 47,
+    "duri-islamweb": 48,
+    "susi-islamweb": 48
    }
   },
   {
@@ -1833,8 +2718,8 @@
    "name_en": "An-Najm",
    "revelation": "makki",
    "word_count": 360,
-   "first_number": 67846,
-   "last_number": 68205,
+   "first_number": 67841,
+   "last_number": 68200,
    "ayah_count": {
     "hafs": 62,
     "shubah": 62,
@@ -1843,6 +2728,9 @@
     "duri": 61,
     "susi": 61,
     "bazzi": 61,
+    "qunbul": 61,
+    "ibn-dhakwan": 61,
+    "duri-kisai": 62,
     "hisham": 61,
     "khalaf": 62,
     "khallad": 62,
@@ -1851,7 +2739,15 @@
     "ibn-jammaz": 61,
     "ruways": 61,
     "rawh": 61,
-    "ishaq": 62
+    "ishaq": 62,
+    "idris": 62,
+    "hafs-islamweb": 62,
+    "shubah-islamweb": 62,
+    "bazzi-islamweb": 61,
+    "qalun-islamweb": 61,
+    "warsh-islamweb": 61,
+    "duri-islamweb": 61,
+    "susi-islamweb": 61
    }
   },
   {
@@ -1860,8 +2756,8 @@
    "name_en": "Al-Qamar",
    "revelation": "makki",
    "word_count": 342,
-   "first_number": 68206,
-   "last_number": 68547,
+   "first_number": 68201,
+   "last_number": 68542,
    "ayah_count": {
     "hafs": 55,
     "shubah": 55,
@@ -1870,6 +2766,9 @@
     "duri": 55,
     "susi": 55,
     "bazzi": 55,
+    "qunbul": 55,
+    "ibn-dhakwan": 55,
+    "duri-kisai": 55,
     "hisham": 55,
     "khalaf": 55,
     "khallad": 55,
@@ -1878,7 +2777,15 @@
     "ibn-jammaz": 55,
     "ruways": 55,
     "rawh": 55,
-    "ishaq": 55
+    "ishaq": 55,
+    "idris": 55,
+    "hafs-islamweb": 55,
+    "shubah-islamweb": 55,
+    "bazzi-islamweb": 55,
+    "qalun-islamweb": 55,
+    "warsh-islamweb": 55,
+    "duri-islamweb": 55,
+    "susi-islamweb": 55
    }
   },
   {
@@ -1887,8 +2794,8 @@
    "name_en": "Ar-Raḥmān",
    "revelation": "makki",
    "word_count": 351,
-   "first_number": 68548,
-   "last_number": 68898,
+   "first_number": 68543,
+   "last_number": 68893,
    "ayah_count": {
     "hafs": 78,
     "shubah": 78,
@@ -1897,6 +2804,9 @@
     "duri": 77,
     "susi": 77,
     "bazzi": 77,
+    "qunbul": 77,
+    "ibn-dhakwan": 78,
+    "duri-kisai": 78,
     "hisham": 78,
     "khalaf": 78,
     "khallad": 78,
@@ -1905,7 +2815,15 @@
     "ibn-jammaz": 77,
     "ruways": 76,
     "rawh": 76,
-    "ishaq": 78
+    "ishaq": 78,
+    "idris": 78,
+    "hafs-islamweb": 78,
+    "shubah-islamweb": 78,
+    "bazzi-islamweb": 77,
+    "qalun-islamweb": 77,
+    "warsh-islamweb": 77,
+    "duri-islamweb": 76,
+    "susi-islamweb": 76
    }
   },
   {
@@ -1913,9 +2831,9 @@
    "name_ar": "الوَاقِعة",
    "name_en": "Al-Wāqi‘ah",
    "revelation": "makki",
-   "word_count": 380,
-   "first_number": 68899,
-   "last_number": 69278,
+   "word_count": 379,
+   "first_number": 68894,
+   "last_number": 69272,
    "ayah_count": {
     "hafs": 96,
     "shubah": 96,
@@ -1924,6 +2842,9 @@
     "duri": 99,
     "susi": 99,
     "bazzi": 99,
+    "qunbul": 100,
+    "ibn-dhakwan": 99,
+    "duri-kisai": 96,
     "hisham": 99,
     "khalaf": 96,
     "khallad": 96,
@@ -1932,7 +2853,15 @@
     "ibn-jammaz": 99,
     "ruways": 97,
     "rawh": 97,
-    "ishaq": 96
+    "ishaq": 96,
+    "idris": 96,
+    "hafs-islamweb": 96,
+    "shubah-islamweb": 96,
+    "bazzi-islamweb": 99,
+    "qalun-islamweb": 99,
+    "warsh-islamweb": 99,
+    "duri-islamweb": 97,
+    "susi-islamweb": 97
    }
   },
   {
@@ -1941,8 +2870,8 @@
    "name_en": "Al-Ḥadīd",
    "revelation": "madani",
    "word_count": 574,
-   "first_number": 69279,
-   "last_number": 69852,
+   "first_number": 69273,
+   "last_number": 69846,
    "ayah_count": {
     "hafs": 29,
     "shubah": 29,
@@ -1951,6 +2880,9 @@
     "duri": 28,
     "susi": 28,
     "bazzi": 28,
+    "qunbul": 28,
+    "ibn-dhakwan": 28,
+    "duri-kisai": 29,
     "hisham": 28,
     "khalaf": 29,
     "khallad": 29,
@@ -1959,7 +2891,15 @@
     "ibn-jammaz": 28,
     "ruways": 29,
     "rawh": 29,
-    "ishaq": 29
+    "ishaq": 29,
+    "idris": 29,
+    "hafs-islamweb": 29,
+    "shubah-islamweb": 29,
+    "bazzi-islamweb": 28,
+    "qalun-islamweb": 28,
+    "warsh-islamweb": 28,
+    "duri-islamweb": 29,
+    "susi-islamweb": 29
    }
   },
   {
@@ -1968,8 +2908,8 @@
    "name_en": "Al-Mujādilah",
    "revelation": "madani",
    "word_count": 472,
-   "first_number": 69853,
-   "last_number": 70324,
+   "first_number": 69847,
+   "last_number": 70318,
    "ayah_count": {
     "hafs": 22,
     "shubah": 22,
@@ -1978,6 +2918,9 @@
     "duri": 22,
     "susi": 22,
     "bazzi": 21,
+    "qunbul": 21,
+    "ibn-dhakwan": 22,
+    "duri-kisai": 22,
     "hisham": 22,
     "khalaf": 22,
     "khallad": 22,
@@ -1986,7 +2929,15 @@
     "ibn-jammaz": 22,
     "ruways": 22,
     "rawh": 22,
-    "ishaq": 22
+    "ishaq": 22,
+    "idris": 22,
+    "hafs-islamweb": 22,
+    "shubah-islamweb": 22,
+    "bazzi-islamweb": 21,
+    "qalun-islamweb": 22,
+    "warsh-islamweb": 21,
+    "duri-islamweb": 22,
+    "susi-islamweb": 22
    }
   },
   {
@@ -1995,8 +2946,8 @@
    "name_en": "Al-Ḥashr",
    "revelation": "madani",
    "word_count": 445,
-   "first_number": 70325,
-   "last_number": 70769,
+   "first_number": 70319,
+   "last_number": 70763,
    "ayah_count": {
     "hafs": 24,
     "shubah": 24,
@@ -2005,6 +2956,9 @@
     "duri": 24,
     "susi": 24,
     "bazzi": 24,
+    "qunbul": 24,
+    "ibn-dhakwan": 24,
+    "duri-kisai": 24,
     "hisham": 24,
     "khalaf": 24,
     "khallad": 24,
@@ -2013,7 +2967,15 @@
     "ibn-jammaz": 24,
     "ruways": 24,
     "rawh": 24,
-    "ishaq": 24
+    "ishaq": 24,
+    "idris": 24,
+    "hafs-islamweb": 24,
+    "shubah-islamweb": 24,
+    "bazzi-islamweb": 24,
+    "qalun-islamweb": 24,
+    "warsh-islamweb": 24,
+    "duri-islamweb": 24,
+    "susi-islamweb": 24
    }
   },
   {
@@ -2022,8 +2984,8 @@
    "name_en": "Al-Mumtaḥanah",
    "revelation": "madani",
    "word_count": 348,
-   "first_number": 70770,
-   "last_number": 71117,
+   "first_number": 70764,
+   "last_number": 71111,
    "ayah_count": {
     "hafs": 13,
     "shubah": 13,
@@ -2032,6 +2994,9 @@
     "duri": 13,
     "susi": 13,
     "bazzi": 13,
+    "qunbul": 13,
+    "ibn-dhakwan": 13,
+    "duri-kisai": 13,
     "hisham": 13,
     "khalaf": 13,
     "khallad": 13,
@@ -2040,7 +3005,15 @@
     "ibn-jammaz": 13,
     "ruways": 13,
     "rawh": 13,
-    "ishaq": 13
+    "ishaq": 13,
+    "idris": 13,
+    "hafs-islamweb": 13,
+    "shubah-islamweb": 13,
+    "bazzi-islamweb": 13,
+    "qalun-islamweb": 13,
+    "warsh-islamweb": 13,
+    "duri-islamweb": 13,
+    "susi-islamweb": 13
    }
   },
   {
@@ -2049,8 +3022,8 @@
    "name_en": "Aṣ-Ṣaff",
    "revelation": "madani",
    "word_count": 221,
-   "first_number": 71118,
-   "last_number": 71338,
+   "first_number": 71112,
+   "last_number": 71332,
    "ayah_count": {
     "hafs": 14,
     "shubah": 14,
@@ -2059,6 +3032,9 @@
     "duri": 14,
     "susi": 14,
     "bazzi": 14,
+    "qunbul": 14,
+    "ibn-dhakwan": 14,
+    "duri-kisai": 14,
     "hisham": 14,
     "khalaf": 14,
     "khallad": 14,
@@ -2067,7 +3043,15 @@
     "ibn-jammaz": 14,
     "ruways": 14,
     "rawh": 14,
-    "ishaq": 14
+    "ishaq": 14,
+    "idris": 14,
+    "hafs-islamweb": 14,
+    "shubah-islamweb": 14,
+    "bazzi-islamweb": 14,
+    "qalun-islamweb": 14,
+    "warsh-islamweb": 14,
+    "duri-islamweb": 14,
+    "susi-islamweb": 14
    }
   },
   {
@@ -2076,8 +3060,8 @@
    "name_en": "Al-Jumu‘ah",
    "revelation": "madani",
    "word_count": 175,
-   "first_number": 71339,
-   "last_number": 71513,
+   "first_number": 71333,
+   "last_number": 71507,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -2086,6 +3070,9 @@
     "duri": 11,
     "susi": 11,
     "bazzi": 11,
+    "qunbul": 11,
+    "ibn-dhakwan": 11,
+    "duri-kisai": 11,
     "hisham": 11,
     "khalaf": 11,
     "khallad": 11,
@@ -2094,7 +3081,15 @@
     "ibn-jammaz": 11,
     "ruways": 11,
     "rawh": 11,
-    "ishaq": 11
+    "ishaq": 11,
+    "idris": 11,
+    "hafs-islamweb": 11,
+    "shubah-islamweb": 11,
+    "bazzi-islamweb": 11,
+    "qalun-islamweb": 11,
+    "warsh-islamweb": 11,
+    "duri-islamweb": 11,
+    "susi-islamweb": 11
    }
   },
   {
@@ -2103,8 +3098,8 @@
    "name_en": "Al-Munāfiqūn",
    "revelation": "madani",
    "word_count": 180,
-   "first_number": 71514,
-   "last_number": 71693,
+   "first_number": 71508,
+   "last_number": 71687,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -2113,6 +3108,9 @@
     "duri": 11,
     "susi": 11,
     "bazzi": 11,
+    "qunbul": 11,
+    "ibn-dhakwan": 11,
+    "duri-kisai": 11,
     "hisham": 11,
     "khalaf": 11,
     "khallad": 11,
@@ -2121,7 +3119,15 @@
     "ibn-jammaz": 11,
     "ruways": 11,
     "rawh": 11,
-    "ishaq": 11
+    "ishaq": 11,
+    "idris": 11,
+    "hafs-islamweb": 11,
+    "shubah-islamweb": 11,
+    "bazzi-islamweb": 11,
+    "qalun-islamweb": 11,
+    "warsh-islamweb": 11,
+    "duri-islamweb": 11,
+    "susi-islamweb": 11
    }
   },
   {
@@ -2130,8 +3136,8 @@
    "name_en": "At-Taghābun",
    "revelation": "madani",
    "word_count": 241,
-   "first_number": 71694,
-   "last_number": 71934,
+   "first_number": 71688,
+   "last_number": 71928,
    "ayah_count": {
     "hafs": 18,
     "shubah": 18,
@@ -2140,6 +3146,9 @@
     "duri": 18,
     "susi": 18,
     "bazzi": 18,
+    "qunbul": 18,
+    "ibn-dhakwan": 18,
+    "duri-kisai": 18,
     "hisham": 18,
     "khalaf": 18,
     "khallad": 18,
@@ -2148,7 +3157,15 @@
     "ibn-jammaz": 18,
     "ruways": 18,
     "rawh": 18,
-    "ishaq": 18
+    "ishaq": 18,
+    "idris": 18,
+    "hafs-islamweb": 18,
+    "shubah-islamweb": 18,
+    "bazzi-islamweb": 18,
+    "qalun-islamweb": 18,
+    "warsh-islamweb": 18,
+    "duri-islamweb": 18,
+    "susi-islamweb": 18
    }
   },
   {
@@ -2157,8 +3174,8 @@
    "name_en": "Aṭ-Ṭalāq",
    "revelation": "madani",
    "word_count": 287,
-   "first_number": 71935,
-   "last_number": 72221,
+   "first_number": 71929,
+   "last_number": 72215,
    "ayah_count": {
     "hafs": 12,
     "shubah": 12,
@@ -2167,6 +3184,9 @@
     "duri": 12,
     "susi": 12,
     "bazzi": 12,
+    "qunbul": 13,
+    "ibn-dhakwan": 12,
+    "duri-kisai": 12,
     "hisham": 12,
     "khalaf": 12,
     "khallad": 12,
@@ -2175,7 +3195,15 @@
     "ibn-jammaz": 12,
     "ruways": 11,
     "rawh": 11,
-    "ishaq": 12
+    "ishaq": 12,
+    "idris": 12,
+    "hafs-islamweb": 12,
+    "shubah-islamweb": 12,
+    "bazzi-islamweb": 12,
+    "qalun-islamweb": 12,
+    "warsh-islamweb": 12,
+    "duri-islamweb": 11,
+    "susi-islamweb": 11
    }
   },
   {
@@ -2184,8 +3212,8 @@
    "name_en": "At-Taḥrīm",
    "revelation": "madani",
    "word_count": 249,
-   "first_number": 72222,
-   "last_number": 72470,
+   "first_number": 72216,
+   "last_number": 72464,
    "ayah_count": {
     "hafs": 12,
     "shubah": 12,
@@ -2194,6 +3222,9 @@
     "duri": 12,
     "susi": 12,
     "bazzi": 12,
+    "qunbul": 12,
+    "ibn-dhakwan": 12,
+    "duri-kisai": 12,
     "hisham": 12,
     "khalaf": 12,
     "khallad": 12,
@@ -2202,7 +3233,15 @@
     "ibn-jammaz": 12,
     "ruways": 12,
     "rawh": 12,
-    "ishaq": 12
+    "ishaq": 12,
+    "idris": 12,
+    "hafs-islamweb": 12,
+    "shubah-islamweb": 12,
+    "bazzi-islamweb": 12,
+    "qalun-islamweb": 12,
+    "warsh-islamweb": 12,
+    "duri-islamweb": 12,
+    "susi-islamweb": 12
    }
   },
   {
@@ -2211,8 +3250,8 @@
    "name_en": "Al-Mulk",
    "revelation": "makki",
    "word_count": 333,
-   "first_number": 72471,
-   "last_number": 72803,
+   "first_number": 72465,
+   "last_number": 72797,
    "ayah_count": {
     "hafs": 30,
     "shubah": 30,
@@ -2221,6 +3260,9 @@
     "duri": 30,
     "susi": 31,
     "bazzi": 31,
+    "qunbul": 31,
+    "ibn-dhakwan": 30,
+    "duri-kisai": 30,
     "hisham": 30,
     "khalaf": 30,
     "khallad": 30,
@@ -2229,7 +3271,15 @@
     "ibn-jammaz": 30,
     "ruways": 30,
     "rawh": 30,
-    "ishaq": 30
+    "ishaq": 30,
+    "idris": 30,
+    "hafs-islamweb": 30,
+    "shubah-islamweb": 30,
+    "bazzi-islamweb": 31,
+    "qalun-islamweb": 30,
+    "warsh-islamweb": 30,
+    "duri-islamweb": 30,
+    "susi-islamweb": 30
    }
   },
   {
@@ -2238,8 +3288,8 @@
    "name_en": "Al-Qalam",
    "revelation": "makki",
    "word_count": 300,
-   "first_number": 72804,
-   "last_number": 73103,
+   "first_number": 72798,
+   "last_number": 73097,
    "ayah_count": {
     "hafs": 52,
     "shubah": 52,
@@ -2248,6 +3298,9 @@
     "duri": 52,
     "susi": 52,
     "bazzi": 52,
+    "qunbul": 52,
+    "ibn-dhakwan": 52,
+    "duri-kisai": 52,
     "hisham": 52,
     "khalaf": 52,
     "khallad": 52,
@@ -2256,7 +3309,15 @@
     "ibn-jammaz": 52,
     "ruways": 52,
     "rawh": 52,
-    "ishaq": 52
+    "ishaq": 52,
+    "idris": 52,
+    "hafs-islamweb": 52,
+    "shubah-islamweb": 52,
+    "bazzi-islamweb": 52,
+    "qalun-islamweb": 52,
+    "warsh-islamweb": 52,
+    "duri-islamweb": 52,
+    "susi-islamweb": 52
    }
   },
   {
@@ -2265,8 +3326,8 @@
    "name_en": "Al-Ḥāqqah",
    "revelation": "makki",
    "word_count": 258,
-   "first_number": 73104,
-   "last_number": 73361,
+   "first_number": 73098,
+   "last_number": 73355,
    "ayah_count": {
     "hafs": 52,
     "shubah": 52,
@@ -2275,6 +3336,9 @@
     "duri": 52,
     "susi": 52,
     "bazzi": 52,
+    "qunbul": 52,
+    "ibn-dhakwan": 51,
+    "duri-kisai": 52,
     "hisham": 51,
     "khalaf": 52,
     "khallad": 52,
@@ -2283,7 +3347,15 @@
     "ibn-jammaz": 52,
     "ruways": 51,
     "rawh": 51,
-    "ishaq": 52
+    "ishaq": 52,
+    "idris": 52,
+    "hafs-islamweb": 52,
+    "shubah-islamweb": 52,
+    "bazzi-islamweb": 52,
+    "qalun-islamweb": 52,
+    "warsh-islamweb": 52,
+    "duri-islamweb": 51,
+    "susi-islamweb": 51
    }
   },
   {
@@ -2292,8 +3364,8 @@
    "name_en": "Al-Ma‘ārij",
    "revelation": "makki",
    "word_count": 217,
-   "first_number": 73362,
-   "last_number": 73578,
+   "first_number": 73356,
+   "last_number": 73572,
    "ayah_count": {
     "hafs": 44,
     "shubah": 44,
@@ -2302,6 +3374,9 @@
     "duri": 44,
     "susi": 44,
     "bazzi": 44,
+    "qunbul": 44,
+    "ibn-dhakwan": 43,
+    "duri-kisai": 44,
     "hisham": 43,
     "khalaf": 44,
     "khallad": 44,
@@ -2310,7 +3385,15 @@
     "ibn-jammaz": 44,
     "ruways": 44,
     "rawh": 44,
-    "ishaq": 44
+    "ishaq": 44,
+    "idris": 44,
+    "hafs-islamweb": 44,
+    "shubah-islamweb": 44,
+    "bazzi-islamweb": 44,
+    "qalun-islamweb": 44,
+    "warsh-islamweb": 44,
+    "duri-islamweb": 44,
+    "susi-islamweb": 44
    }
   },
   {
@@ -2319,8 +3402,8 @@
    "name_en": "Nūḥ",
    "revelation": "makki",
    "word_count": 226,
-   "first_number": 73579,
-   "last_number": 73804,
+   "first_number": 73573,
+   "last_number": 73798,
    "ayah_count": {
     "hafs": 28,
     "shubah": 28,
@@ -2329,6 +3412,9 @@
     "duri": 30,
     "susi": 30,
     "bazzi": 30,
+    "qunbul": 30,
+    "ibn-dhakwan": 29,
+    "duri-kisai": 28,
     "hisham": 29,
     "khalaf": 28,
     "khallad": 28,
@@ -2337,7 +3423,15 @@
     "ibn-jammaz": 30,
     "ruways": 29,
     "rawh": 29,
-    "ishaq": 28
+    "ishaq": 28,
+    "idris": 28,
+    "hafs-islamweb": 28,
+    "shubah-islamweb": 28,
+    "bazzi-islamweb": 30,
+    "qalun-islamweb": 30,
+    "warsh-islamweb": 30,
+    "duri-islamweb": 29,
+    "susi-islamweb": 29
    }
   },
   {
@@ -2346,8 +3440,8 @@
    "name_en": "Al-Jinn",
    "revelation": "makki",
    "word_count": 286,
-   "first_number": 73805,
-   "last_number": 74090,
+   "first_number": 73799,
+   "last_number": 74084,
    "ayah_count": {
     "hafs": 28,
     "shubah": 28,
@@ -2356,6 +3450,9 @@
     "duri": 28,
     "susi": 28,
     "bazzi": 28,
+    "qunbul": 28,
+    "ibn-dhakwan": 28,
+    "duri-kisai": 28,
     "hisham": 28,
     "khalaf": 28,
     "khallad": 28,
@@ -2364,7 +3461,15 @@
     "ibn-jammaz": 28,
     "ruways": 28,
     "rawh": 28,
-    "ishaq": 28
+    "ishaq": 28,
+    "idris": 28,
+    "hafs-islamweb": 28,
+    "shubah-islamweb": 28,
+    "bazzi-islamweb": 28,
+    "qalun-islamweb": 28,
+    "warsh-islamweb": 28,
+    "duri-islamweb": 28,
+    "susi-islamweb": 28
    }
   },
   {
@@ -2373,8 +3478,8 @@
    "name_en": "Al-Muzzammil",
    "revelation": "makki",
    "word_count": 199,
-   "first_number": 74091,
-   "last_number": 74289,
+   "first_number": 74085,
+   "last_number": 74283,
    "ayah_count": {
     "hafs": 20,
     "shubah": 20,
@@ -2383,6 +3488,9 @@
     "duri": 20,
     "susi": 20,
     "bazzi": 20,
+    "qunbul": 20,
+    "ibn-dhakwan": 20,
+    "duri-kisai": 20,
     "hisham": 20,
     "khalaf": 20,
     "khallad": 20,
@@ -2391,7 +3499,15 @@
     "ibn-jammaz": 20,
     "ruways": 19,
     "rawh": 19,
-    "ishaq": 20
+    "ishaq": 20,
+    "idris": 20,
+    "hafs-islamweb": 20,
+    "shubah-islamweb": 20,
+    "bazzi-islamweb": 20,
+    "qalun-islamweb": 20,
+    "warsh-islamweb": 18,
+    "duri-islamweb": 19,
+    "susi-islamweb": 19
    }
   },
   {
@@ -2400,8 +3516,8 @@
    "name_en": "Al-Muddaththir",
    "revelation": "makki",
    "word_count": 255,
-   "first_number": 74290,
-   "last_number": 74544,
+   "first_number": 74284,
+   "last_number": 74538,
    "ayah_count": {
     "hafs": 56,
     "shubah": 56,
@@ -2410,6 +3526,9 @@
     "duri": 56,
     "susi": 56,
     "bazzi": 55,
+    "qunbul": 55,
+    "ibn-dhakwan": 55,
+    "duri-kisai": 56,
     "hisham": 55,
     "khalaf": 56,
     "khallad": 56,
@@ -2418,7 +3537,15 @@
     "ibn-jammaz": 56,
     "ruways": 56,
     "rawh": 56,
-    "ishaq": 56
+    "ishaq": 56,
+    "idris": 56,
+    "hafs-islamweb": 56,
+    "shubah-islamweb": 56,
+    "bazzi-islamweb": 55,
+    "qalun-islamweb": 56,
+    "warsh-islamweb": 55,
+    "duri-islamweb": 56,
+    "susi-islamweb": 56
    }
   },
   {
@@ -2427,8 +3554,8 @@
    "name_en": "Al-Qiyāmah",
    "revelation": "makki",
    "word_count": 164,
-   "first_number": 74545,
-   "last_number": 74708,
+   "first_number": 74539,
+   "last_number": 74702,
    "ayah_count": {
     "hafs": 40,
     "shubah": 40,
@@ -2437,6 +3564,9 @@
     "duri": 39,
     "susi": 39,
     "bazzi": 39,
+    "qunbul": 39,
+    "ibn-dhakwan": 39,
+    "duri-kisai": 40,
     "hisham": 39,
     "khalaf": 40,
     "khallad": 40,
@@ -2445,7 +3575,15 @@
     "ibn-jammaz": 39,
     "ruways": 39,
     "rawh": 39,
-    "ishaq": 40
+    "ishaq": 40,
+    "idris": 40,
+    "hafs-islamweb": 40,
+    "shubah-islamweb": 40,
+    "bazzi-islamweb": 39,
+    "qalun-islamweb": 39,
+    "warsh-islamweb": 39,
+    "duri-islamweb": 39,
+    "susi-islamweb": 39
    }
   },
   {
@@ -2454,8 +3592,8 @@
    "name_en": "Al-Insān",
    "revelation": "makki",
    "word_count": 243,
-   "first_number": 74709,
-   "last_number": 74951,
+   "first_number": 74703,
+   "last_number": 74945,
    "ayah_count": {
     "hafs": 31,
     "shubah": 31,
@@ -2464,6 +3602,9 @@
     "duri": 31,
     "susi": 31,
     "bazzi": 31,
+    "qunbul": 31,
+    "ibn-dhakwan": 31,
+    "duri-kisai": 31,
     "hisham": 31,
     "khalaf": 31,
     "khallad": 31,
@@ -2472,7 +3613,15 @@
     "ibn-jammaz": 31,
     "ruways": 31,
     "rawh": 31,
-    "ishaq": 31
+    "ishaq": 31,
+    "idris": 31,
+    "hafs-islamweb": 31,
+    "shubah-islamweb": 31,
+    "bazzi-islamweb": 31,
+    "qalun-islamweb": 31,
+    "warsh-islamweb": 31,
+    "duri-islamweb": 31,
+    "susi-islamweb": 31
    }
   },
   {
@@ -2481,8 +3630,8 @@
    "name_en": "Al-Mursalāt",
    "revelation": "makki",
    "word_count": 181,
-   "first_number": 74952,
-   "last_number": 75132,
+   "first_number": 74946,
+   "last_number": 75126,
    "ayah_count": {
     "hafs": 50,
     "shubah": 50,
@@ -2491,6 +3640,9 @@
     "duri": 50,
     "susi": 50,
     "bazzi": 50,
+    "qunbul": 50,
+    "ibn-dhakwan": 50,
+    "duri-kisai": 50,
     "hisham": 50,
     "khalaf": 50,
     "khallad": 50,
@@ -2499,7 +3651,15 @@
     "ibn-jammaz": 50,
     "ruways": 50,
     "rawh": 50,
-    "ishaq": 50
+    "ishaq": 50,
+    "idris": 50,
+    "hafs-islamweb": 50,
+    "shubah-islamweb": 50,
+    "bazzi-islamweb": 50,
+    "qalun-islamweb": 50,
+    "warsh-islamweb": 50,
+    "duri-islamweb": 50,
+    "susi-islamweb": 50
    }
   },
   {
@@ -2508,8 +3668,8 @@
    "name_en": "An-Naba’",
    "revelation": "makki",
    "word_count": 173,
-   "first_number": 75133,
-   "last_number": 75305,
+   "first_number": 75127,
+   "last_number": 75299,
    "ayah_count": {
     "hafs": 40,
     "shubah": 40,
@@ -2518,6 +3678,9 @@
     "duri": 40,
     "susi": 40,
     "bazzi": 41,
+    "qunbul": 41,
+    "ibn-dhakwan": 40,
+    "duri-kisai": 40,
     "hisham": 40,
     "khalaf": 40,
     "khallad": 40,
@@ -2526,7 +3689,15 @@
     "ibn-jammaz": 40,
     "ruways": 41,
     "rawh": 41,
-    "ishaq": 40
+    "ishaq": 40,
+    "idris": 40,
+    "hafs-islamweb": 40,
+    "shubah-islamweb": 40,
+    "bazzi-islamweb": 41,
+    "qalun-islamweb": 40,
+    "warsh-islamweb": 40,
+    "duri-islamweb": 41,
+    "susi-islamweb": 41
    }
   },
   {
@@ -2535,8 +3706,8 @@
    "name_en": "An-Nāzi‘āt",
    "revelation": "makki",
    "word_count": 179,
-   "first_number": 75306,
-   "last_number": 75484,
+   "first_number": 75300,
+   "last_number": 75478,
    "ayah_count": {
     "hafs": 46,
     "shubah": 46,
@@ -2545,6 +3716,9 @@
     "duri": 45,
     "susi": 45,
     "bazzi": 45,
+    "qunbul": 45,
+    "ibn-dhakwan": 45,
+    "duri-kisai": 46,
     "hisham": 45,
     "khalaf": 46,
     "khallad": 46,
@@ -2553,7 +3727,15 @@
     "ibn-jammaz": 45,
     "ruways": 45,
     "rawh": 45,
-    "ishaq": 46
+    "ishaq": 46,
+    "idris": 46,
+    "hafs-islamweb": 46,
+    "shubah-islamweb": 46,
+    "bazzi-islamweb": 45,
+    "qalun-islamweb": 45,
+    "warsh-islamweb": 45,
+    "duri-islamweb": 45,
+    "susi-islamweb": 45
    }
   },
   {
@@ -2562,8 +3744,8 @@
    "name_en": "‘Abasa",
    "revelation": "makki",
    "word_count": 133,
-   "first_number": 75485,
-   "last_number": 75617,
+   "first_number": 75479,
+   "last_number": 75611,
    "ayah_count": {
     "hafs": 42,
     "shubah": 42,
@@ -2572,6 +3754,9 @@
     "duri": 42,
     "susi": 42,
     "bazzi": 42,
+    "qunbul": 42,
+    "ibn-dhakwan": 40,
+    "duri-kisai": 42,
     "hisham": 40,
     "khalaf": 42,
     "khallad": 42,
@@ -2580,7 +3765,15 @@
     "ibn-jammaz": 41,
     "ruways": 41,
     "rawh": 41,
-    "ishaq": 42
+    "ishaq": 42,
+    "idris": 42,
+    "hafs-islamweb": 42,
+    "shubah-islamweb": 42,
+    "bazzi-islamweb": 42,
+    "qalun-islamweb": 41,
+    "warsh-islamweb": 42,
+    "duri-islamweb": 41,
+    "susi-islamweb": 41
    }
   },
   {
@@ -2589,8 +3782,8 @@
    "name_en": "At-Takwīr",
    "revelation": "makki",
    "word_count": 104,
-   "first_number": 75618,
-   "last_number": 75721,
+   "first_number": 75612,
+   "last_number": 75715,
    "ayah_count": {
     "hafs": 29,
     "shubah": 29,
@@ -2599,6 +3792,9 @@
     "duri": 29,
     "susi": 29,
     "bazzi": 29,
+    "qunbul": 29,
+    "ibn-dhakwan": 29,
+    "duri-kisai": 29,
     "hisham": 29,
     "khalaf": 29,
     "khallad": 29,
@@ -2607,7 +3803,15 @@
     "ibn-jammaz": 28,
     "ruways": 29,
     "rawh": 29,
-    "ishaq": 29
+    "ishaq": 29,
+    "idris": 29,
+    "hafs-islamweb": 29,
+    "shubah-islamweb": 29,
+    "bazzi-islamweb": 29,
+    "qalun-islamweb": 28,
+    "warsh-islamweb": 29,
+    "duri-islamweb": 29,
+    "susi-islamweb": 29
    }
   },
   {
@@ -2616,8 +3820,8 @@
    "name_en": "Al-Infiṭār",
    "revelation": "makki",
    "word_count": 80,
-   "first_number": 75722,
-   "last_number": 75801,
+   "first_number": 75716,
+   "last_number": 75795,
    "ayah_count": {
     "hafs": 19,
     "shubah": 19,
@@ -2626,6 +3830,9 @@
     "duri": 19,
     "susi": 19,
     "bazzi": 19,
+    "qunbul": 19,
+    "ibn-dhakwan": 19,
+    "duri-kisai": 19,
     "hisham": 19,
     "khalaf": 19,
     "khallad": 19,
@@ -2634,7 +3841,15 @@
     "ibn-jammaz": 19,
     "ruways": 19,
     "rawh": 19,
-    "ishaq": 19
+    "ishaq": 19,
+    "idris": 19,
+    "hafs-islamweb": 19,
+    "shubah-islamweb": 19,
+    "bazzi-islamweb": 19,
+    "qalun-islamweb": 19,
+    "warsh-islamweb": 19,
+    "duri-islamweb": 19,
+    "susi-islamweb": 19
    }
   },
   {
@@ -2643,8 +3858,8 @@
    "name_en": "Al-Muṭaffifīn",
    "revelation": "makki",
    "word_count": 169,
-   "first_number": 75802,
-   "last_number": 75970,
+   "first_number": 75796,
+   "last_number": 75964,
    "ayah_count": {
     "hafs": 36,
     "shubah": 36,
@@ -2653,6 +3868,9 @@
     "duri": 36,
     "susi": 36,
     "bazzi": 36,
+    "qunbul": 36,
+    "ibn-dhakwan": 36,
+    "duri-kisai": 36,
     "hisham": 36,
     "khalaf": 36,
     "khallad": 36,
@@ -2661,7 +3879,15 @@
     "ibn-jammaz": 36,
     "ruways": 36,
     "rawh": 36,
-    "ishaq": 36
+    "ishaq": 36,
+    "idris": 36,
+    "hafs-islamweb": 36,
+    "shubah-islamweb": 36,
+    "bazzi-islamweb": 36,
+    "qalun-islamweb": 36,
+    "warsh-islamweb": 36,
+    "duri-islamweb": 36,
+    "susi-islamweb": 36
    }
   },
   {
@@ -2670,8 +3896,8 @@
    "name_en": "Al-Inshiqāq",
    "revelation": "makki",
    "word_count": 107,
-   "first_number": 75971,
-   "last_number": 76077,
+   "first_number": 75965,
+   "last_number": 76071,
    "ayah_count": {
     "hafs": 25,
     "shubah": 25,
@@ -2680,6 +3906,9 @@
     "duri": 25,
     "susi": 25,
     "bazzi": 25,
+    "qunbul": 25,
+    "ibn-dhakwan": 23,
+    "duri-kisai": 25,
     "hisham": 23,
     "khalaf": 25,
     "khallad": 25,
@@ -2688,7 +3917,15 @@
     "ibn-jammaz": 25,
     "ruways": 23,
     "rawh": 25,
-    "ishaq": 25
+    "ishaq": 25,
+    "idris": 25,
+    "hafs-islamweb": 25,
+    "shubah-islamweb": 25,
+    "bazzi-islamweb": 25,
+    "qalun-islamweb": 25,
+    "warsh-islamweb": 25,
+    "duri-islamweb": 23,
+    "susi-islamweb": 23
    }
   },
   {
@@ -2697,8 +3934,8 @@
    "name_en": "Al-Burūj",
    "revelation": "makki",
    "word_count": 109,
-   "first_number": 76078,
-   "last_number": 76186,
+   "first_number": 76072,
+   "last_number": 76180,
    "ayah_count": {
     "hafs": 22,
     "shubah": 22,
@@ -2707,6 +3944,9 @@
     "duri": 22,
     "susi": 22,
     "bazzi": 22,
+    "qunbul": 22,
+    "ibn-dhakwan": 22,
+    "duri-kisai": 22,
     "hisham": 22,
     "khalaf": 22,
     "khallad": 22,
@@ -2715,7 +3955,15 @@
     "ibn-jammaz": 22,
     "ruways": 22,
     "rawh": 22,
-    "ishaq": 22
+    "ishaq": 22,
+    "idris": 22,
+    "hafs-islamweb": 22,
+    "shubah-islamweb": 22,
+    "bazzi-islamweb": 22,
+    "qalun-islamweb": 22,
+    "warsh-islamweb": 22,
+    "duri-islamweb": 22,
+    "susi-islamweb": 22
    }
   },
   {
@@ -2724,8 +3972,8 @@
    "name_en": "Aṭ-Ṭāriq",
    "revelation": "makki",
    "word_count": 61,
-   "first_number": 76187,
-   "last_number": 76247,
+   "first_number": 76181,
+   "last_number": 76241,
    "ayah_count": {
     "hafs": 17,
     "shubah": 17,
@@ -2734,6 +3982,9 @@
     "duri": 16,
     "susi": 16,
     "bazzi": 17,
+    "qunbul": 16,
+    "ibn-dhakwan": 17,
+    "duri-kisai": 17,
     "hisham": 17,
     "khalaf": 17,
     "khallad": 17,
@@ -2742,7 +3993,15 @@
     "ibn-jammaz": 16,
     "ruways": 17,
     "rawh": 17,
-    "ishaq": 17
+    "ishaq": 17,
+    "idris": 17,
+    "hafs-islamweb": 17,
+    "shubah-islamweb": 17,
+    "bazzi-islamweb": 16,
+    "qalun-islamweb": 16,
+    "warsh-islamweb": 17,
+    "duri-islamweb": 17,
+    "susi-islamweb": 17
    }
   },
   {
@@ -2751,8 +4010,8 @@
    "name_en": "Al-A‘lā",
    "revelation": "makki",
    "word_count": 72,
-   "first_number": 76248,
-   "last_number": 76319,
+   "first_number": 76242,
+   "last_number": 76313,
    "ayah_count": {
     "hafs": 19,
     "shubah": 19,
@@ -2761,6 +4020,9 @@
     "duri": 19,
     "susi": 19,
     "bazzi": 19,
+    "qunbul": 19,
+    "ibn-dhakwan": 19,
+    "duri-kisai": 19,
     "hisham": 19,
     "khalaf": 19,
     "khallad": 19,
@@ -2769,7 +4031,15 @@
     "ibn-jammaz": 19,
     "ruways": 19,
     "rawh": 19,
-    "ishaq": 19
+    "ishaq": 19,
+    "idris": 19,
+    "hafs-islamweb": 19,
+    "shubah-islamweb": 19,
+    "bazzi-islamweb": 19,
+    "qalun-islamweb": 19,
+    "warsh-islamweb": 19,
+    "duri-islamweb": 19,
+    "susi-islamweb": 19
    }
   },
   {
@@ -2778,8 +4048,8 @@
    "name_en": "Al-Ghāshiyah",
    "revelation": "makki",
    "word_count": 92,
-   "first_number": 76320,
-   "last_number": 76411,
+   "first_number": 76314,
+   "last_number": 76405,
    "ayah_count": {
     "hafs": 26,
     "shubah": 26,
@@ -2788,6 +4058,9 @@
     "duri": 26,
     "susi": 26,
     "bazzi": 26,
+    "qunbul": 26,
+    "ibn-dhakwan": 26,
+    "duri-kisai": 26,
     "hisham": 26,
     "khalaf": 26,
     "khallad": 26,
@@ -2796,7 +4069,15 @@
     "ibn-jammaz": 26,
     "ruways": 26,
     "rawh": 26,
-    "ishaq": 26
+    "ishaq": 26,
+    "idris": 26,
+    "hafs-islamweb": 26,
+    "shubah-islamweb": 26,
+    "bazzi-islamweb": 26,
+    "qalun-islamweb": 26,
+    "warsh-islamweb": 26,
+    "duri-islamweb": 26,
+    "susi-islamweb": 26
    }
   },
   {
@@ -2805,8 +4086,8 @@
    "name_en": "Al-Fajr",
    "revelation": "makki",
    "word_count": 137,
-   "first_number": 76412,
-   "last_number": 76548,
+   "first_number": 76406,
+   "last_number": 76542,
    "ayah_count": {
     "hafs": 30,
     "shubah": 30,
@@ -2815,6 +4096,9 @@
     "duri": 32,
     "susi": 32,
     "bazzi": 32,
+    "qunbul": 32,
+    "ibn-dhakwan": 30,
+    "duri-kisai": 30,
     "hisham": 30,
     "khalaf": 30,
     "khallad": 30,
@@ -2823,7 +4107,15 @@
     "ibn-jammaz": 32,
     "ruways": 29,
     "rawh": 29,
-    "ishaq": 30
+    "ishaq": 30,
+    "idris": 30,
+    "hafs-islamweb": 30,
+    "shubah-islamweb": 30,
+    "bazzi-islamweb": 32,
+    "qalun-islamweb": 32,
+    "warsh-islamweb": 32,
+    "duri-islamweb": 29,
+    "susi-islamweb": 29
    }
   },
   {
@@ -2832,8 +4124,8 @@
    "name_en": "Al-Balad",
    "revelation": "makki",
    "word_count": 82,
-   "first_number": 76549,
-   "last_number": 76630,
+   "first_number": 76543,
+   "last_number": 76624,
    "ayah_count": {
     "hafs": 20,
     "shubah": 20,
@@ -2842,6 +4134,9 @@
     "duri": 20,
     "susi": 20,
     "bazzi": 20,
+    "qunbul": 20,
+    "ibn-dhakwan": 20,
+    "duri-kisai": 20,
     "hisham": 20,
     "khalaf": 20,
     "khallad": 20,
@@ -2850,7 +4145,15 @@
     "ibn-jammaz": 20,
     "ruways": 20,
     "rawh": 20,
-    "ishaq": 20
+    "ishaq": 20,
+    "idris": 20,
+    "hafs-islamweb": 20,
+    "shubah-islamweb": 20,
+    "bazzi-islamweb": 20,
+    "qalun-islamweb": 20,
+    "warsh-islamweb": 20,
+    "duri-islamweb": 20,
+    "susi-islamweb": 20
    }
   },
   {
@@ -2859,8 +4162,8 @@
    "name_en": "Ash-Shams",
    "revelation": "makki",
    "word_count": 54,
-   "first_number": 76631,
-   "last_number": 76684,
+   "first_number": 76625,
+   "last_number": 76678,
    "ayah_count": {
     "hafs": 15,
     "shubah": 15,
@@ -2869,6 +4172,9 @@
     "duri": 16,
     "susi": 16,
     "bazzi": 15,
+    "qunbul": 16,
+    "ibn-dhakwan": 15,
+    "duri-kisai": 15,
     "hisham": 15,
     "khalaf": 15,
     "khallad": 15,
@@ -2877,7 +4183,15 @@
     "ibn-jammaz": 16,
     "ruways": 15,
     "rawh": 15,
-    "ishaq": 15
+    "ishaq": 15,
+    "idris": 15,
+    "hafs-islamweb": 15,
+    "shubah-islamweb": 15,
+    "bazzi-islamweb": 16,
+    "qalun-islamweb": 16,
+    "warsh-islamweb": 15,
+    "duri-islamweb": 15,
+    "susi-islamweb": 15
    }
   },
   {
@@ -2886,8 +4200,8 @@
    "name_en": "Al-Lail",
    "revelation": "makki",
    "word_count": 71,
-   "first_number": 76685,
-   "last_number": 76755,
+   "first_number": 76679,
+   "last_number": 76749,
    "ayah_count": {
     "hafs": 21,
     "shubah": 21,
@@ -2896,6 +4210,9 @@
     "duri": 21,
     "susi": 21,
     "bazzi": 21,
+    "qunbul": 21,
+    "ibn-dhakwan": 21,
+    "duri-kisai": 21,
     "hisham": 21,
     "khalaf": 21,
     "khallad": 21,
@@ -2904,7 +4221,15 @@
     "ibn-jammaz": 21,
     "ruways": 21,
     "rawh": 21,
-    "ishaq": 21
+    "ishaq": 21,
+    "idris": 21,
+    "hafs-islamweb": 21,
+    "shubah-islamweb": 21,
+    "bazzi-islamweb": 21,
+    "qalun-islamweb": 21,
+    "warsh-islamweb": 21,
+    "duri-islamweb": 21,
+    "susi-islamweb": 21
    }
   },
   {
@@ -2913,8 +4238,8 @@
    "name_en": "Aḍ-Ḍuḥā",
    "revelation": "makki",
    "word_count": 40,
-   "first_number": 76756,
-   "last_number": 76795,
+   "first_number": 76750,
+   "last_number": 76789,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -2923,6 +4248,9 @@
     "duri": 11,
     "susi": 11,
     "bazzi": 11,
+    "qunbul": 11,
+    "ibn-dhakwan": 11,
+    "duri-kisai": 11,
     "hisham": 11,
     "khalaf": 11,
     "khallad": 11,
@@ -2931,7 +4259,15 @@
     "ibn-jammaz": 11,
     "ruways": 11,
     "rawh": 11,
-    "ishaq": 11
+    "ishaq": 11,
+    "idris": 11,
+    "hafs-islamweb": 11,
+    "shubah-islamweb": 11,
+    "bazzi-islamweb": 11,
+    "qalun-islamweb": 11,
+    "warsh-islamweb": 11,
+    "duri-islamweb": 11,
+    "susi-islamweb": 11
    }
   },
   {
@@ -2940,8 +4276,8 @@
    "name_en": "Ash-Sharḥ",
    "revelation": "makki",
    "word_count": 27,
-   "first_number": 76796,
-   "last_number": 76822,
+   "first_number": 76790,
+   "last_number": 76816,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -2950,6 +4286,9 @@
     "duri": 8,
     "susi": 8,
     "bazzi": 8,
+    "qunbul": 8,
+    "ibn-dhakwan": 8,
+    "duri-kisai": 8,
     "hisham": 8,
     "khalaf": 8,
     "khallad": 8,
@@ -2958,7 +4297,15 @@
     "ibn-jammaz": 8,
     "ruways": 8,
     "rawh": 8,
-    "ishaq": 8
+    "ishaq": 8,
+    "idris": 8,
+    "hafs-islamweb": 8,
+    "shubah-islamweb": 8,
+    "bazzi-islamweb": 8,
+    "qalun-islamweb": 8,
+    "warsh-islamweb": 8,
+    "duri-islamweb": 8,
+    "susi-islamweb": 8
    }
   },
   {
@@ -2967,8 +4314,8 @@
    "name_en": "At-Tīn",
    "revelation": "makki",
    "word_count": 34,
-   "first_number": 76823,
-   "last_number": 76856,
+   "first_number": 76817,
+   "last_number": 76850,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -2977,6 +4324,9 @@
     "duri": 8,
     "susi": 8,
     "bazzi": 8,
+    "qunbul": 8,
+    "ibn-dhakwan": 8,
+    "duri-kisai": 8,
     "hisham": 8,
     "khalaf": 8,
     "khallad": 8,
@@ -2985,7 +4335,15 @@
     "ibn-jammaz": 8,
     "ruways": 8,
     "rawh": 8,
-    "ishaq": 8
+    "ishaq": 8,
+    "idris": 8,
+    "hafs-islamweb": 8,
+    "shubah-islamweb": 8,
+    "bazzi-islamweb": 8,
+    "qalun-islamweb": 8,
+    "warsh-islamweb": 8,
+    "duri-islamweb": 8,
+    "susi-islamweb": 8
    }
   },
   {
@@ -2994,8 +4352,8 @@
    "name_en": "Al-‘Alaq",
    "revelation": "makki",
    "word_count": 72,
-   "first_number": 76857,
-   "last_number": 76928,
+   "first_number": 76851,
+   "last_number": 76922,
    "ayah_count": {
     "hafs": 19,
     "shubah": 19,
@@ -3004,6 +4362,9 @@
     "duri": 20,
     "susi": 20,
     "bazzi": 20,
+    "qunbul": 20,
+    "ibn-dhakwan": 18,
+    "duri-kisai": 19,
     "hisham": 18,
     "khalaf": 19,
     "khallad": 19,
@@ -3012,7 +4373,15 @@
     "ibn-jammaz": 20,
     "ruways": 19,
     "rawh": 19,
-    "ishaq": 19
+    "ishaq": 19,
+    "idris": 19,
+    "hafs-islamweb": 19,
+    "shubah-islamweb": 19,
+    "bazzi-islamweb": 20,
+    "qalun-islamweb": 20,
+    "warsh-islamweb": 20,
+    "duri-islamweb": 19,
+    "susi-islamweb": 19
    }
   },
   {
@@ -3021,8 +4390,8 @@
    "name_en": "Al-Qadr",
    "revelation": "makki",
    "word_count": 30,
-   "first_number": 76929,
-   "last_number": 76958,
+   "first_number": 76923,
+   "last_number": 76952,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3031,6 +4400,9 @@
     "duri": 5,
     "susi": 5,
     "bazzi": 6,
+    "qunbul": 6,
+    "ibn-dhakwan": 6,
+    "duri-kisai": 5,
     "hisham": 6,
     "khalaf": 5,
     "khallad": 5,
@@ -3039,7 +4411,15 @@
     "ibn-jammaz": 5,
     "ruways": 5,
     "rawh": 5,
-    "ishaq": 5
+    "ishaq": 5,
+    "idris": 5,
+    "hafs-islamweb": 5,
+    "shubah-islamweb": 5,
+    "bazzi-islamweb": 6,
+    "qalun-islamweb": 5,
+    "warsh-islamweb": 5,
+    "duri-islamweb": 5,
+    "susi-islamweb": 5
    }
   },
   {
@@ -3048,8 +4428,8 @@
    "name_en": "Al-Bayyinah",
    "revelation": "madani",
    "word_count": 94,
-   "first_number": 76959,
-   "last_number": 77052,
+   "first_number": 76953,
+   "last_number": 77046,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -3058,6 +4438,9 @@
     "duri": 8,
     "susi": 8,
     "bazzi": 8,
+    "qunbul": 8,
+    "ibn-dhakwan": 9,
+    "duri-kisai": 8,
     "hisham": 9,
     "khalaf": 8,
     "khallad": 8,
@@ -3066,7 +4449,15 @@
     "ibn-jammaz": 8,
     "ruways": 9,
     "rawh": 9,
-    "ishaq": 8
+    "ishaq": 8,
+    "idris": 8,
+    "hafs-islamweb": 8,
+    "shubah-islamweb": 8,
+    "bazzi-islamweb": 8,
+    "qalun-islamweb": 8,
+    "warsh-islamweb": 8,
+    "duri-islamweb": 9,
+    "susi-islamweb": 9
    }
   },
   {
@@ -3075,8 +4466,8 @@
    "name_en": "Az-Zalzalah",
    "revelation": "madani",
    "word_count": 36,
-   "first_number": 77053,
-   "last_number": 77088,
+   "first_number": 77047,
+   "last_number": 77082,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -3085,6 +4476,9 @@
     "duri": 8,
     "susi": 8,
     "bazzi": 9,
+    "qunbul": 9,
+    "ibn-dhakwan": 9,
+    "duri-kisai": 8,
     "hisham": 9,
     "khalaf": 8,
     "khallad": 8,
@@ -3093,7 +4487,15 @@
     "ibn-jammaz": 8,
     "ruways": 9,
     "rawh": 9,
-    "ishaq": 8
+    "ishaq": 8,
+    "idris": 8,
+    "hafs-islamweb": 8,
+    "shubah-islamweb": 8,
+    "bazzi-islamweb": 9,
+    "qalun-islamweb": 8,
+    "warsh-islamweb": 9,
+    "duri-islamweb": 9,
+    "susi-islamweb": 9
    }
   },
   {
@@ -3102,8 +4504,8 @@
    "name_en": "Al-‘Ādiyāt",
    "revelation": "makki",
    "word_count": 40,
-   "first_number": 77089,
-   "last_number": 77128,
+   "first_number": 77083,
+   "last_number": 77122,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -3112,6 +4514,9 @@
     "duri": 11,
     "susi": 11,
     "bazzi": 11,
+    "qunbul": 11,
+    "ibn-dhakwan": 11,
+    "duri-kisai": 11,
     "hisham": 11,
     "khalaf": 11,
     "khallad": 11,
@@ -3120,7 +4525,15 @@
     "ibn-jammaz": 11,
     "ruways": 11,
     "rawh": 11,
-    "ishaq": 11
+    "ishaq": 11,
+    "idris": 11,
+    "hafs-islamweb": 11,
+    "shubah-islamweb": 11,
+    "bazzi-islamweb": 11,
+    "qalun-islamweb": 11,
+    "warsh-islamweb": 11,
+    "duri-islamweb": 11,
+    "susi-islamweb": 11
    }
   },
   {
@@ -3129,8 +4542,8 @@
    "name_en": "Al-Qāri‘ah",
    "revelation": "makki",
    "word_count": 36,
-   "first_number": 77129,
-   "last_number": 77164,
+   "first_number": 77123,
+   "last_number": 77158,
    "ayah_count": {
     "hafs": 11,
     "shubah": 11,
@@ -3139,6 +4552,9 @@
     "duri": 10,
     "susi": 10,
     "bazzi": 10,
+    "qunbul": 10,
+    "ibn-dhakwan": 8,
+    "duri-kisai": 11,
     "hisham": 8,
     "khalaf": 11,
     "khallad": 11,
@@ -3147,7 +4563,15 @@
     "ibn-jammaz": 10,
     "ruways": 8,
     "rawh": 8,
-    "ishaq": 11
+    "ishaq": 11,
+    "idris": 11,
+    "hafs-islamweb": 11,
+    "shubah-islamweb": 11,
+    "bazzi-islamweb": 10,
+    "qalun-islamweb": 10,
+    "warsh-islamweb": 10,
+    "duri-islamweb": 8,
+    "susi-islamweb": 8
    }
   },
   {
@@ -3156,8 +4580,8 @@
    "name_en": "At-Takāthur",
    "revelation": "makki",
    "word_count": 28,
-   "first_number": 77165,
-   "last_number": 77192,
+   "first_number": 77159,
+   "last_number": 77186,
    "ayah_count": {
     "hafs": 8,
     "shubah": 8,
@@ -3166,6 +4590,9 @@
     "duri": 8,
     "susi": 8,
     "bazzi": 8,
+    "qunbul": 8,
+    "ibn-dhakwan": 8,
+    "duri-kisai": 8,
     "hisham": 8,
     "khalaf": 8,
     "khallad": 8,
@@ -3174,7 +4601,15 @@
     "ibn-jammaz": 8,
     "ruways": 8,
     "rawh": 8,
-    "ishaq": 8
+    "ishaq": 8,
+    "idris": 8,
+    "hafs-islamweb": 8,
+    "shubah-islamweb": 8,
+    "bazzi-islamweb": 8,
+    "qalun-islamweb": 8,
+    "warsh-islamweb": 8,
+    "duri-islamweb": 8,
+    "susi-islamweb": 8
    }
   },
   {
@@ -3183,8 +4618,8 @@
    "name_en": "Al-‘Aṣr",
    "revelation": "makki",
    "word_count": 14,
-   "first_number": 77193,
-   "last_number": 77206,
+   "first_number": 77187,
+   "last_number": 77200,
    "ayah_count": {
     "hafs": 3,
     "shubah": 3,
@@ -3193,6 +4628,9 @@
     "duri": 3,
     "susi": 3,
     "bazzi": 3,
+    "qunbul": 3,
+    "ibn-dhakwan": 3,
+    "duri-kisai": 3,
     "hisham": 3,
     "khalaf": 3,
     "khallad": 3,
@@ -3201,7 +4639,15 @@
     "ibn-jammaz": 3,
     "ruways": 3,
     "rawh": 3,
-    "ishaq": 3
+    "ishaq": 3,
+    "idris": 3,
+    "hafs-islamweb": 3,
+    "shubah-islamweb": 3,
+    "bazzi-islamweb": 3,
+    "qalun-islamweb": 3,
+    "warsh-islamweb": 3,
+    "duri-islamweb": 3,
+    "susi-islamweb": 3
    }
   },
   {
@@ -3210,8 +4656,8 @@
    "name_en": "Al-Humazah",
    "revelation": "makki",
    "word_count": 33,
-   "first_number": 77207,
-   "last_number": 77239,
+   "first_number": 77201,
+   "last_number": 77233,
    "ayah_count": {
     "hafs": 9,
     "shubah": 9,
@@ -3220,6 +4666,9 @@
     "duri": 9,
     "susi": 9,
     "bazzi": 9,
+    "qunbul": 9,
+    "ibn-dhakwan": 9,
+    "duri-kisai": 9,
     "hisham": 9,
     "khalaf": 9,
     "khallad": 9,
@@ -3228,7 +4677,15 @@
     "ibn-jammaz": 9,
     "ruways": 9,
     "rawh": 9,
-    "ishaq": 9
+    "ishaq": 9,
+    "idris": 9,
+    "hafs-islamweb": 9,
+    "shubah-islamweb": 9,
+    "bazzi-islamweb": 9,
+    "qalun-islamweb": 9,
+    "warsh-islamweb": 9,
+    "duri-islamweb": 9,
+    "susi-islamweb": 9
    }
   },
   {
@@ -3237,8 +4694,8 @@
    "name_en": "Al-Fīl",
    "revelation": "makki",
    "word_count": 23,
-   "first_number": 77240,
-   "last_number": 77262,
+   "first_number": 77234,
+   "last_number": 77256,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3247,6 +4704,9 @@
     "duri": 5,
     "susi": 5,
     "bazzi": 5,
+    "qunbul": 5,
+    "ibn-dhakwan": 5,
+    "duri-kisai": 5,
     "hisham": 5,
     "khalaf": 5,
     "khallad": 5,
@@ -3255,7 +4715,15 @@
     "ibn-jammaz": 5,
     "ruways": 5,
     "rawh": 5,
-    "ishaq": 5
+    "ishaq": 5,
+    "idris": 5,
+    "hafs-islamweb": 5,
+    "shubah-islamweb": 5,
+    "bazzi-islamweb": 5,
+    "qalun-islamweb": 5,
+    "warsh-islamweb": 5,
+    "duri-islamweb": 5,
+    "susi-islamweb": 5
    }
   },
   {
@@ -3264,8 +4732,8 @@
    "name_en": "Quraish",
    "revelation": "makki",
    "word_count": 17,
-   "first_number": 77263,
-   "last_number": 77279,
+   "first_number": 77257,
+   "last_number": 77273,
    "ayah_count": {
     "hafs": 4,
     "shubah": 4,
@@ -3274,6 +4742,9 @@
     "duri": 5,
     "susi": 5,
     "bazzi": 5,
+    "qunbul": 5,
+    "ibn-dhakwan": 4,
+    "duri-kisai": 4,
     "hisham": 4,
     "khalaf": 4,
     "khallad": 4,
@@ -3282,7 +4753,15 @@
     "ibn-jammaz": 5,
     "ruways": 4,
     "rawh": 4,
-    "ishaq": 4
+    "ishaq": 4,
+    "idris": 4,
+    "hafs-islamweb": 4,
+    "shubah-islamweb": 4,
+    "bazzi-islamweb": 5,
+    "qalun-islamweb": 5,
+    "warsh-islamweb": 5,
+    "duri-islamweb": 4,
+    "susi-islamweb": 4
    }
   },
   {
@@ -3291,8 +4770,8 @@
    "name_en": "Al-Mā‘ūn",
    "revelation": "makki",
    "word_count": 25,
-   "first_number": 77280,
-   "last_number": 77304,
+   "first_number": 77274,
+   "last_number": 77298,
    "ayah_count": {
     "hafs": 7,
     "shubah": 7,
@@ -3301,6 +4780,9 @@
     "duri": 6,
     "susi": 6,
     "bazzi": 6,
+    "qunbul": 6,
+    "ibn-dhakwan": 6,
+    "duri-kisai": 7,
     "hisham": 6,
     "khalaf": 7,
     "khallad": 7,
@@ -3309,7 +4791,15 @@
     "ibn-jammaz": 6,
     "ruways": 7,
     "rawh": 7,
-    "ishaq": 7
+    "ishaq": 7,
+    "idris": 7,
+    "hafs-islamweb": 7,
+    "shubah-islamweb": 7,
+    "bazzi-islamweb": 6,
+    "qalun-islamweb": 6,
+    "warsh-islamweb": 6,
+    "duri-islamweb": 7,
+    "susi-islamweb": 7
    }
   },
   {
@@ -3318,8 +4808,8 @@
    "name_en": "Al-Kauthar",
    "revelation": "makki",
    "word_count": 10,
-   "first_number": 77305,
-   "last_number": 77314,
+   "first_number": 77299,
+   "last_number": 77308,
    "ayah_count": {
     "hafs": 3,
     "shubah": 3,
@@ -3328,6 +4818,9 @@
     "duri": 3,
     "susi": 3,
     "bazzi": 3,
+    "qunbul": 3,
+    "ibn-dhakwan": 3,
+    "duri-kisai": 3,
     "hisham": 3,
     "khalaf": 3,
     "khallad": 3,
@@ -3336,7 +4829,15 @@
     "ibn-jammaz": 3,
     "ruways": 3,
     "rawh": 3,
-    "ishaq": 3
+    "ishaq": 3,
+    "idris": 3,
+    "hafs-islamweb": 3,
+    "shubah-islamweb": 3,
+    "bazzi-islamweb": 3,
+    "qalun-islamweb": 3,
+    "warsh-islamweb": 3,
+    "duri-islamweb": 3,
+    "susi-islamweb": 3
    }
   },
   {
@@ -3345,8 +4846,8 @@
    "name_en": "Al-Kāfirūn",
    "revelation": "makki",
    "word_count": 26,
-   "first_number": 77315,
-   "last_number": 77340,
+   "first_number": 77309,
+   "last_number": 77334,
    "ayah_count": {
     "hafs": 6,
     "shubah": 6,
@@ -3355,6 +4856,9 @@
     "duri": 6,
     "susi": 6,
     "bazzi": 6,
+    "qunbul": 6,
+    "ibn-dhakwan": 6,
+    "duri-kisai": 6,
     "hisham": 6,
     "khalaf": 6,
     "khallad": 6,
@@ -3363,7 +4867,15 @@
     "ibn-jammaz": 6,
     "ruways": 6,
     "rawh": 6,
-    "ishaq": 6
+    "ishaq": 6,
+    "idris": 6,
+    "hafs-islamweb": 6,
+    "shubah-islamweb": 6,
+    "bazzi-islamweb": 6,
+    "qalun-islamweb": 6,
+    "warsh-islamweb": 6,
+    "duri-islamweb": 6,
+    "susi-islamweb": 6
    }
   },
   {
@@ -3372,8 +4884,8 @@
    "name_en": "An-Naṣr",
    "revelation": "madani",
    "word_count": 19,
-   "first_number": 77341,
-   "last_number": 77359,
+   "first_number": 77335,
+   "last_number": 77353,
    "ayah_count": {
     "hafs": 3,
     "shubah": 3,
@@ -3382,6 +4894,9 @@
     "duri": 3,
     "susi": 3,
     "bazzi": 3,
+    "qunbul": 3,
+    "ibn-dhakwan": 3,
+    "duri-kisai": 3,
     "hisham": 3,
     "khalaf": 3,
     "khallad": 3,
@@ -3390,7 +4905,15 @@
     "ibn-jammaz": 3,
     "ruways": 3,
     "rawh": 3,
-    "ishaq": 3
+    "ishaq": 3,
+    "idris": 3,
+    "hafs-islamweb": 3,
+    "shubah-islamweb": 3,
+    "bazzi-islamweb": 3,
+    "qalun-islamweb": 3,
+    "warsh-islamweb": 3,
+    "duri-islamweb": 3,
+    "susi-islamweb": 3
    }
   },
   {
@@ -3399,8 +4922,8 @@
    "name_en": "Al-Masad",
    "revelation": "makki",
    "word_count": 23,
-   "first_number": 77360,
-   "last_number": 77382,
+   "first_number": 77354,
+   "last_number": 77376,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3409,6 +4932,9 @@
     "duri": 5,
     "susi": 5,
     "bazzi": 5,
+    "qunbul": 5,
+    "ibn-dhakwan": 5,
+    "duri-kisai": 5,
     "hisham": 5,
     "khalaf": 5,
     "khallad": 5,
@@ -3417,7 +4943,15 @@
     "ibn-jammaz": 5,
     "ruways": 5,
     "rawh": 5,
-    "ishaq": 5
+    "ishaq": 5,
+    "idris": 5,
+    "hafs-islamweb": 5,
+    "shubah-islamweb": 5,
+    "bazzi-islamweb": 5,
+    "qalun-islamweb": 5,
+    "warsh-islamweb": 5,
+    "duri-islamweb": 5,
+    "susi-islamweb": 5
    }
   },
   {
@@ -3426,8 +4960,8 @@
    "name_en": "Al-Ikhlāṣ",
    "revelation": "makki",
    "word_count": 15,
-   "first_number": 77383,
-   "last_number": 77397,
+   "first_number": 77377,
+   "last_number": 77391,
    "ayah_count": {
     "hafs": 4,
     "shubah": 4,
@@ -3436,6 +4970,9 @@
     "duri": 4,
     "susi": 4,
     "bazzi": 5,
+    "qunbul": 5,
+    "ibn-dhakwan": 5,
+    "duri-kisai": 4,
     "hisham": 5,
     "khalaf": 4,
     "khallad": 4,
@@ -3444,7 +4981,15 @@
     "ibn-jammaz": 4,
     "ruways": 4,
     "rawh": 4,
-    "ishaq": 4
+    "ishaq": 4,
+    "idris": 4,
+    "hafs-islamweb": 4,
+    "shubah-islamweb": 4,
+    "bazzi-islamweb": 5,
+    "qalun-islamweb": 4,
+    "warsh-islamweb": 4,
+    "duri-islamweb": 4,
+    "susi-islamweb": 4
    }
   },
   {
@@ -3453,8 +4998,8 @@
    "name_en": "Al-Falaq",
    "revelation": "makki",
    "word_count": 23,
-   "first_number": 77398,
-   "last_number": 77420,
+   "first_number": 77392,
+   "last_number": 77414,
    "ayah_count": {
     "hafs": 5,
     "shubah": 5,
@@ -3463,6 +5008,9 @@
     "duri": 5,
     "susi": 5,
     "bazzi": 5,
+    "qunbul": 5,
+    "ibn-dhakwan": 5,
+    "duri-kisai": 5,
     "hisham": 5,
     "khalaf": 5,
     "khallad": 5,
@@ -3471,7 +5019,15 @@
     "ibn-jammaz": 5,
     "ruways": 5,
     "rawh": 5,
-    "ishaq": 5
+    "ishaq": 5,
+    "idris": 5,
+    "hafs-islamweb": 5,
+    "shubah-islamweb": 5,
+    "bazzi-islamweb": 5,
+    "qalun-islamweb": 5,
+    "warsh-islamweb": 5,
+    "duri-islamweb": 5,
+    "susi-islamweb": 5
    }
   },
   {
@@ -3480,8 +5036,8 @@
    "name_en": "An-Nās",
    "revelation": "makki",
    "word_count": 20,
-   "first_number": 77421,
-   "last_number": 77440,
+   "first_number": 77415,
+   "last_number": 77434,
    "ayah_count": {
     "hafs": 6,
     "shubah": 6,
@@ -3490,6 +5046,9 @@
     "duri": 6,
     "susi": 6,
     "bazzi": 7,
+    "qunbul": 7,
+    "ibn-dhakwan": 7,
+    "duri-kisai": 6,
     "hisham": 7,
     "khalaf": 6,
     "khallad": 6,
@@ -3498,7 +5057,15 @@
     "ibn-jammaz": 6,
     "ruways": 6,
     "rawh": 6,
-    "ishaq": 6
+    "ishaq": 6,
+    "idris": 6,
+    "hafs-islamweb": 6,
+    "shubah-islamweb": 6,
+    "bazzi-islamweb": 7,
+    "qalun-islamweb": 6,
+    "warsh-islamweb": 6,
+    "duri-islamweb": 6,
+    "susi-islamweb": 6
    }
   }
  ],

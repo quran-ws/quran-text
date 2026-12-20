@@ -90,6 +90,20 @@ def _retoken(tok: Token, text: str, position: int) -> Token:
                    position=position, notes=[*tok.notes, "resegmented"])
 
 
+def _join_split(toks: list[Token]) -> Token:
+    """One token from the pieces of a word the source printed split.
+
+    The letters are the pieces' letters with the spaces removed.  The signs
+    that trailed the printed pair trail the word, so they come from the last
+    piece; a ۞ before the pair stays before it, so it comes from the first.
+    """
+    first, last = toks[0], toks[-1]
+    joined = _retoken(first, "".join(t.rasm_uthmani for t in toks), first.position)
+    return replace(joined, waqf=last.waqf, sajdah=last.sajdah, editorial=last.editorial,
+                   trailing=last.trailing, sajdah_line=any(t.sajdah_line for t in toks),
+                   printed_as=" ".join(t.rasm_uthmani for t in toks))
+
+
 def _distribute(cols: list[Column], toks: list[Token]) -> list[tuple[list[Column], list[Token]]]:
     """Group columns and tokens that cover the same letters.
 
@@ -304,12 +318,14 @@ def _pair_replace(cols: list[Column], toks: list[Token], key: str,
                 col.boundary[key] = "joined_in_source"
                 out.append(col)
         elif len(group_cols) == 1 and len(group_toks) > 1:
-            # The source writes as two words what the columns hold as one.
-            for offset, tok in enumerate(group_toks):
-                col = group_cols[0] if offset == 0 else Column()
-                col.tokens[key] = tok
-                col.boundary[key] = "split_in_source"
-                out.append(col)
+            # The source writes as two words what the columns hold as one
+            # (لَّوۡ مَا for لَّوۡمَا).  The quran-text segmentation decides where
+            # a word ends, so the pieces are joined into the one column and the
+            # source's spacing is kept in ``printed_as`` for the record.
+            col = group_cols[0]
+            col.tokens[key] = _join_split(group_toks)
+            col.boundary[key] = "split_in_source"
+            out.append(col)
         else:
             n = min(len(group_cols), len(group_toks))
             for i in range(n):

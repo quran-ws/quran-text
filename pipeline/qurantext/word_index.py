@@ -250,7 +250,9 @@ def boundary_events(words: list[Word]) -> list[dict]:
 def _event(run: list[Word]) -> dict:
     texts: dict[str, list[str]] = defaultdict(list)
     for k in ORDER:
-        parts = [w.forms[k] for w in run if k in w.forms and k not in w.continuation]
+        # what the source printed: a word joined from a split keeps its space
+        parts = [w.printed_as.get(k) or w.forms[k] for w in run
+                 if k in w.forms and k not in w.continuation]
         if parts:
             texts[" ".join(parts)].append(k)
     kinds = {kind for w in run for kind in w.boundary.values()} - {WRITTEN_JOINED}

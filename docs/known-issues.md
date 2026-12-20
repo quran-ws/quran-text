@@ -726,15 +726,23 @@ one claim is tested — a word coloured as differing from Ḥafṣ must differ f
 Ḥafṣ. The blue of the Warsh legend (taghlīẓ al-lām) is the blue of idghām in
 the Qālūn and Hishām files, so a colour's meaning is read per file.
 
-### 17. The Isḥāq and Idrīs files are one document
+### 17. The Isḥāq and Idrīs files are one document — and one text
 
 The two documents for Khalaf al-ʿĀshir's readers differ as PDF files but their
 glyph streams are identical token for token — 84,059 tokens, colours included.
-Isḥāq and Idrīs do differ in a handful of words, so one of the two files is
-mislabelled, and nothing in either says which. The text is published once, as
-`ishaq`, from the file whose running header names Isḥāq; **Idrīs is not
-published**, and the `edris` stream is kept under `sources/islamweb/` only as
-the record of what was checked.
+The older pair on archive.org (two files distilled a day apart in October 2015)
+decodes to the same 77,433 words as well.
+
+An earlier note took this for a mislabelled file, on the belief that Isḥāq and
+Idrīs differ in a handful of words. The sources do not bear that out on the
+ṭarīq these documents follow, the Durra: Quranpedia's qirāʾāt table gives the
+two rāwīs the same reading at every one of its disputed words (rāwī 19 and 20,
+no row where they differ), and nquran.com (Shāṭibiyya/Durra) never lists them
+apart — every entry names Khalaf al-ʿĀshir, never Isḥāq or Idrīs alone, across
+all 6,236 āyāt. So the identical document is what the Durra's ṭarīq leads to,
+and Idrīs is published under its own key, `idris`, decoded from islamweb's own
+`edris` file. Any difference between the two rāwīs belongs to other ṭuruq (the
+Ṭayyibah's) and is outside this dataset.
 
 ### 18. Glyphs read by sight, and the signs left unread
 
@@ -746,9 +754,10 @@ glyph's outline drawn out of the embedded font — Qunbul's small sīn over ṣ�
 of the HQPB7 font, the iqlāb tanwīn forms, the rounded zero of أَنَا۠, the
 coloured ṣilah wāws — and each is recorded in
 `sources/islamweb/decoder/inspected.json` with the slug, page and word it was
-read from. One of them follows a KFGQPC convention rather than the glyph's own
-shape: the small ẓāʾ above ض in 81:24 is written as an inline ظ, because that
-is how the KFGQPC Bazzī, Dūrī and Sūsī releases write the same reading.
+read from. The small ẓāʾ that the Abū al-Ḥārith and Ruways files draw over the
+ض of 81:24 is written as the page draws it, the ḍād and U+08CD ARABIC SMALL
+HIGH ZAH over it (بِضَ࣍نِينࣲ), as the small sīn over a ṣād is U+06DC; the KFGQPC
+Bazzī, Dūrī and Sūsī releases write the same reading as a plain ظ.
 
 The Abū Jaʿfar files have a notation of their own for his ibdāl of a sākin
 hamzah (ٱئۡتِنَا, ٱئۡذَن, ٱؤۡتُمِنَ, تُـٔوِيٓ): Ḥafṣ's seat is kept, a green dot gives
@@ -756,41 +765,363 @@ the vowel of the alef waṣl at a start, and the letter the hamzah becomes in
 waṣl — wāw after a ḍammah, alef after a fatḥah, yāʾ after a kasrah or a yāʾ —
 is set above the seat as a small coloured letter. The decoding writes the seat
 as the yāʾ the Warsh release writes there, the small letters as U+06E5, U+0670
-and U+06E6, and drops the green dots as it drops the Warsh release's own waṣl
-cues; no KFGQPC release prints an Abū Jaʿfar text to compare with. The same
+and U+06E6, and the green dots as dots on the ٱ (below); no KFGQPC release prints an Abū Jaʿfar text to compare with. The same
 files set the ṣilah of mīm al-jamʿ as one glyph carrying the ḍammah and the
 small wāw, read as U+064F U+06E5 after the Warsh release's spelling; and the
-Ruways file marks his imālah of كَٰفِرِينَ with a red dot under the kāf, read as
-U+06EA after the Dūrī release.
+Ruways file marks his imālah of كَٰفِرِينَ with a filled red dot under the kāf,
+written U+065C.
 
 Every glyph the table reads as nothing is listed per file, with how often it
 is drawn, in `calibration.json` (`glyphs_read_as_nothing`), because nothing
 else reports a sign left out of the text: the first table read the waqf signs
 of every document, the red imālah dot of the Khallād file (670 words) and the
-small yāʾ of إِبْرَٰهِۧمَ as nothing, and every check passed. Apart from the
-fonts' space glyph and the kashida, what is on that list now is this.
+small yāʾ of إِبْرَٰهِۧمَ as nothing, and every check passed.
 
-Seventeen signs are entered as emitting nothing. Two are understood but have no
-codepoint: the **ishmām sign** (and its outline twins) that the Hishām and Abū
-al-Ḥārith files set over قِيلَ, غِيضَ, سِيءَ and the like, and the dot the
-Ruways file sets over the qāf of قِيلَ at 75:27 (p. 578) — no KFGQPC release
-prints one, Unicode has none, and the word is coloured, so the colour layer
-carries the reading. The same dot, in the bold sign font, stands on the stroke
-after the qāf of قِيلَ in the Abū al-Ḥārith and Ruways files and over the alef
-of ءَانتُمْ in the Hishām file, where a second small sign is printed on the
-same spot; both are left unread with it. Two are ornaments: an eight-pointed star between words
-(Abū al-Ḥārith, p. 553) and strokes drawn over وَلَأَدۡرَىٰكُم (Qunbul's file,
-p. 210). The rest could not be read from the crops: signs after the final
-letter of وَلِتَصۡغَىٰ (Ibn Jammāz, p. 142),
-نَّقۡضِىَ (Rawḥ, p. 320), عِظَٰمࣰا (Khallād, p. 583), طَآئِفَةࣱ (Rawḥ and Khallād, p. 197),
-ٱللَّهُ (Hishām, p. 450) and ٱلۡمُخۡلَصِينَ (Hishām, pp. 447, 452); signs before نِعۡمَةࣰ (Rawḥ, p. 413) and
-مَلَكُ (Khalaf, p. 222); a sign over the dhāl of وَأَذِّن (Khallād, p. 335); and a
-connecting stroke (Khalaf, p. 156). The words are published without them. A
-reader who can name those signs should correct `inspected.json`; the table is
-rebuilt from it.
+The glyphs entered as emitting nothing are these, and none of them is a sign
+of the text: the fonts' space glyph where a file types it inside a word; an
+eight-pointed star between words (Abū al-Ḥārith, p. 553); strokes drawn over
+وَلَأَدۡرَىٰكُم (Qunbul's file, p. 210); an empty glyph after عِظَٰمࣰا (Khallād,
+p. 583); the coloured mark inside the final kāf of مَلَكُ, which is part of the
+letter (Khalaf, p. 222); a red bar that is the kashida of تُـٔوِيٓ (Abū Jaʿfar);
+a second, smaller dot printed on the spot of the tashīl dot (Hishām); and the
+two green dots of the Abū Jaʿfar files, which are read with their alef (below).
 
-Two conventions of the decoded text follow from the same reading: the dotless
-final yāʾ glyph is ى under a dagger alef and ي otherwise, and every imālah or
-taqlīl dot of Ḥamzah's and al-Kisāʾī's readers — filled or hollow, under alef,
-yāʾ or rāʾ — is written U+06EA, the sign the KFGQPC Dūrī release uses for Abū
-ʿAmr's imālah.
+An earlier table entered seventeen, and most of them were not signs at all.
+Drawn from the embedded fonts, the "stroke under لِبَعْضٍ" is its ḍād, drawn out
+to fill the line; the "sign after نَّقۡضِيَ" is its nūn and the "sign before
+نِعۡمَةࣰ" its tāʾ marbūṭah; the "stroke inside كُلًّا" is its kāf; the signs over
+وَأَذِّن and ٱللَّهُ are their shaddahs, the sign after ٱلۡمُخۡلِصِينَ its last
+fatḥah, the sign after وَلِتَصۡغَىٰ its dagger alef, the sign after طَآئِفَةُۢ the
+small mīm of its tanwīn. Those words were published without those letters and
+marks; they are read now.
+
+**Ishmām and tashīl** are one sign in the documents, a filled dot: over the
+alef of ءَا۬نتُمۡ and over or after the qāf of قِ۬يلَ. It is written U+06EC, the
+character the KFGQPC Bazzī and Sūsī releases use for both (هَٰا۬نتُمۡ,
+تَأۡمَ۬نَّا). Where the document sets the dot on the stroke after the qāf it is
+written on the qāf: Unicode's spacing dot (U+0888) would break the join to the
+yāʾ. **The green dots of the Abū Jaʿfar files**, which give the vowel a word
+begins with after an ibdāl, are written on the ٱ: U+065C for the dot under the
+alef (a kasrah), U+06EC for the dot beside it (a ḍammah), there being no
+mid-height dot among the combining marks. A reader who reads any of these
+otherwise should correct `inspected.json`; the table is rebuilt from it.
+
+Two conventions of the decoded text follow from the same reading. The dotless
+final yāʾ glyph is ى under a dagger alef and ي otherwise. And the dot under a
+letter is written by what the glyph draws, which the outline registry records:
+a filled dot is U+065C, the character the KFGQPC Shuʿbah and Warsh releases
+use for theirs, and an open ring is U+06EA, the character of the Dūrī and Sūsī
+releases. The documents' legends name two things, imālah and taqlīl, and the
+two shapes follow them (the ring stands under ٱلتَّوْرَىٰةِ and ٱلْأَبْرَارِ in the
+Khalaf and Khallād files); an earlier table wrote both as U+06EA, which drew
+every filled dot as a ring.
+
+### 19. What the table read wrong until the text was checked against itself
+
+The calibration figures are measured on three documents whose riwāyah a KFGQPC
+release prints. They say nothing about a glyph that only the other documents
+use, and those were where the errors sat. A second check asks a different
+question of every decoded text: which of its word forms does no KFGQPC text
+have, letter for letter and then sign for sign, and which carry a sequence of
+signs no word can (two vowels on one letter, a vowel on a sukūn, a word that
+begins with a mark)? A reading of a riwāyah answers with words like
+عَلَيْهُمْ; a misread glyph answers with بِهِه. What that list held:
+
+- **A second design of the small yāʾ** (the Hishām and Isḥāq files) was read as
+  a hāʾ: بِهِۦ was published بِهِه, some 1,060 words in each file.
+- **The sukūn and the ring over a silent letter** are two glyphs in the
+  documents and were one codepoint in the text, U+0652, because the Qālūn and
+  Warsh releases have one. Each sukūn-writing entry of the table is now asked,
+  through every word that decodes to a word of the Ḥafṣ or Shuʿbah release,
+  which of the two it wrote there; the votes are unanimous, and the text
+  writes U+06E1 and U+0652 as those releases do.
+- **The hamzah on a stroke of the line** (شَيْـًٔا, بِـَٔايَٰتِنَا, شَنَـَٔانُ) was read
+  as the hamzah alone. Without the stroke, U+0640, normalisation composed it
+  with a yāʾ before it (ٱلسَّيِّـَٔاتِ became ٱلسَّئَِّاتِ) and a font draws it on the
+  letter before. The same holds for the small yāʾ of يُحْـِۧيَ.
+- **Two pause signs** of the four files set in the later fonts — the small mīm
+  and the three dots — were learned from the Qālūn release, which prints one
+  sign for every pause, as that sign.
+- **Glyphs of the fonts made for these documents** (Hamd2, MSH-Quraan1): the
+  ṣād with a small sīn over it of the Ruways file was read as the sīn alone
+  and lost the letter in 45 words; a coloured maddah as an alef, a coloured
+  fatḥah as a dāl, the waṣl sign as a sīn, the small mīm of iqlāb as a tāʾ
+  marbūṭah, the lām-alef as an alef.
+- **The ḍammah of ṣilat al-mīm** in the Abū Jaʿfar files was written after the
+  small wāw (عَلَيْهِمۥُ), which draws it over the wāw; it is the mīm's.
+- **A composite mark on a lām-alef** of the later fonts gave both its signs to
+  the alef (لأََ); each is split as the KFGQPC spelling of the same words bears
+  out, and the split is recorded with the words it was read from.
+- **The eased hamzah** that the Abū Jaʿfar and Ruways files print as a dot on
+  the line (إِسْرَآ•يلَ) was read as a hamzah; it is U+0887, as the Qālūn release
+  writes it.
+
+Three things the documents do are now read through rather than copied. A sign
+drawn twice on a letter (a coloured vowel over the black one) is written once.
+A vowel typed on one letter and drawn over its neighbour — the page shows
+مُؤْمِنَةٌ, the glyph order says مُؤْمَِنةٌ — is moved, either because its glyph
+sits off the letter's edge or because exactly one such move gives a spelling
+the KFGQPC texts have; every word so changed is listed in the file
+(`layers.derived.text.vowels_moved`). And a run of words that the glyphs alone
+get wrong — a space typed inside a word, two words set without one, a letter
+typed twice — is read off the page and recorded in `inspected.json` as a
+`word` entry with its file and page: some twenty of them.
+
+What is left as the documents print it, because the page shows it so:
+مُتَّكًا with a fatḥah typed on the upper stroke of its tanwīn and مَرَجَ with a ḍammah and shaddah
+beside its fatḥah (Abū Jaʿfar, pp. 239 and 532); يَٰصَىٰحِبَيِ, which every
+document sets with the tooth-and-dagger glyph of هَدَىٰكُمْ where the releases
+have a dagger on the line; and a black dot between the hamzah-alef and the kāf
+of four words of the Khalaf file, which is read as nothing.
+
+### 20. The audit, and what it has and has not settled
+
+`pipeline/tools/hqpb_audit.py` reads the published tier-2 files and lists every
+word that fails one of three tests, none of which knows what a riwāyah reads.
+*Uncoloured*: the documents colour what differs from Ḥafṣ, so a word with no
+colour on it should be the Ḥafṣ word. *Release*: the document of a riwāyah
+KFGQPC also publishes should be the release's word once the two hands'
+conventions are set aside. *Signs*: no word carries two vowels on a letter. A
+flagged word is reduced to what differs (`ۭ→ۢ`), and the report
+(`sources/islamweb/decoder/audit.json`) is by that pattern: one wrong table
+entry is one pattern in every file that uses the glyph, so it is looked at on
+the page once. A word that differs in two places has a two-part pattern and is
+accounted for when each part is.
+
+The release test sets aside, by name, what one release writes its own way
+(`RELEASE_HANDS` in the tool, repeated in the report): the Dūrī release's open
+tanwīn codepoints and its imālah sign, the waṣl alef written as an alef with
+its vowel, the Arabic Extended-B alefs of the 2022 releases, the small yāʾ
+written U+06D1, the iqlāb mīm under a kasrah. The vowel of an alef that stands
+for an eased hamzah is *kept* in the comparison: folding it away is what hid,
+for a while, three Warsh glyphs read without the vowel they draw.
+
+What the runs found were glyphs the alignment had read wrong, all now entered
+in `inspected.json` with the page they were read from:
+
+- the eased hamzah's dot read as a waṣl sign (اَ۬لَا had been ٱَلَا); the alef of
+  Warsh's naql, which carries its vowel joined to the stem (ࡰلِيمٌ, ࡴلَىٰ, ࡳوْلَٰٓئِكَ),
+  read as ٱ and then as a bare alef — some two thousand words. It is published as the
+  Warsh release writes it: U+0870, U+0874, U+0873;
+- the tooth with a dot under it (أَىٜمَّةَ, أَىٜنَّكُمۡ) and the dot on the line
+  (اَࢇشۡهِدُواْ) read as a hamzah; the alef with a dot under it (اٜذۡ, اِٜلَىٰ) read bare;
+- the small mīm of iqlāb under a kasrah read as the one set above (كَافِرِۭ),
+  some 860 words in ten files;
+- lām-alef glyphs that carry their signs in the outline read bare (إِلࣰّا, كُلَّۢا,
+  كَلَّا, وَلَآ, ٱلُّاولَىٰ), and signs placed after the alef that stand on the lām;
+- the ḍammah and small wāw of the hāʾ of ṣilah as one glyph (مِنۡهُۥ), read as the
+  wāw alone; the small alef and hamzah of فَٱدَّٰرَٰءۡتُمۡ as one glyph, read as the
+  hamzah alone, in seventeen files;
+- the hamzah under a yāʾ or wāw (شَٰطِيِٕ, ٱللُّؤۡلُوِٕ), the small nūn of نُـۨجِي, the
+  small sīn of وَيَبۡصُۜطُ and ٱلۡمُصَۣيۡطِرُونَ, the wāw with a dot of أَو۬نَبِّئُكُم.
+
+The tanwīn on a lām-alef is two glyphs, with the strokes one over the other or
+the upper set off; which is which was settled by measuring the strokes in the
+rendered glyphs, after two readings by eye had disagreed.
+
+The decoder also places a few signs where the page prints them and not where
+they are typed: a small alef typed after the letter that follows its stroke
+(قَٰتَلُواْ, رِسَالَٰتِهِۦ), a madd sign typed with a hamzah on the line (زَكَرِيَّآءُ), a
+vowel typed with the tooth that seats a small alef (أَنَّىٰ), a vowel typed after
+a word's last alef (أَخَذتُّهَا). One glyph is not printed at all where it is
+typed: the small alef HQPB2 165 set straight after a hamzah-alef is drawn
+inside the alef's stem (أَءِنَّكَ in the Hishām and Ibn Dhakwān files).
+
+What the audit also shows is what the documents themselves lack, which the
+text keeps. Words were retyped without a vowel (ما, إلَّا, وَلَكمُۥ, سِقَايَة), with
+the other form of the tanwīn than Ḥafṣ has, or with a slip (فَقَدۡرۡنَا, دُونَ for
+دُونِ). `audit-accepted.json` records each pattern with what was found, and says
+how it was checked: **on the page**, from a rendered crop, or **in the glyph
+stream**, where every glyph of the word is one read the same way in fifteen or
+more other word forms and the difference is therefore in what was typed. Each
+entry is accepted for a number of words (`at_most`); more than that and the
+pattern is open again. As of this build every pattern is accounted for: 209
+patterns, about 32,000 flagged words read on the page (nearly all of them the
+madd the shortening readers do not print) and 360 traced in the stream. "Read on the page" means the examples named in the entry
+were read, not every word of the pattern. Nobody but the decoder's author has
+read any of it: these are a model's readings of crops, not a muṣḥaf reader's.
+
+Two words are added to those left as printed: مِرۡفَقࣰا (18:16) with a kasrah
+under its fāʾ beside the fatḥah in the two Ibn Kathīr files, and a stray ḍammah
+after ٱلدَّارِ (13:42) in the Qunbul file.
+
+### 21. What a second decoding and the single-sūrah files showed
+
+Three further sources were set against the published tier-2 words: a second,
+independent decoding of the same PDFs; islamweb's one-file-per-sūrah PDFs of
+fifteen of the riwāyāt; and the KFGQPC texts. Every disagreement was settled
+on the page, by the glyph outline in the file's own embedded font, the place
+of the ink against the letters, and renders at 20× or more with the ink
+components counted. No reading was changed on a crop read by eye: two rounds of
+that had both readers confidently wrong in six groups. Each change was then
+measured again by a second pass that was given both readings unlabelled.
+
+What the table had read wrong:
+
+- **لِلَّهِ was published لِلهِ** in ten files (about 1,350 words, with
+  وَلِلَّهِ, لِّلَّهِ and فَلِلَّهِ). The mark over the لله glyph has a shaddah and
+  a fatḥah over the second lām in every file. The reading was learned from the
+  Qālūn and Warsh releases, which spell the word without them; the same
+  outline under its number in the later font release was read correctly.
+- **The waṣl sign on a lām-alef** (لَٱنفَضُّواْ, لَّٱتَّبَعۡنَٰكُمۡ, لِٱبۡنِهِۦ: eighteen
+  words in each file) was dropped. An inspected entry said the alef was bare
+  on the evidence of a page where the glyph is not typed.
+- **لِّأُوْلِي** lacked the shaddah of its lām in eleven files (65 words).
+- **A small alef with a madd sign** (Hamd2 78: أَرَٰٓيۡتَ, هَٰذَٰٓنِّ) was read as
+  the letter آ, 39 words, most of them in Warsh.
+- **The small alef of Hishām's أَٰءِذَا** (27 words) is typed after the second
+  hamzah and drawn before it. That it is read before the hamzah is a reading
+  of where the ink stands, not a measurement.
+- **The hamzah of ٱلنَّبِيٓـِٔـۧنَ in the Qālūn file** (24 words) stands on a
+  stroke of the line after the yāʾ and was decoded onto the yāʾ.
+- **A whole word**, وَلَأَاْدۡرَىٰكُمُۥ (10:16), is one glyph in the Bazzī and
+  Qunbul files and had been entered as an ornament.
+- The ishmām sign of تَأۡمَ۬نَّا, the dots of يَه۬دِّي, تَع۬دُّواْ and ءَا۬عۡجَمِيࣱّ,
+  the second kasrah of فَلِإِمِّهِ, the shaddah of Qunbul's ٱلصِّۜرَٰطَ, the fatḥah
+  of لِيَ۬لَّا and of the final لَا۠, and some twenty single words.
+
+`hqpb_audit.py` could not have found the first three: its notation folds
+equate the forms. The folds are the comparison's blind spot and are listed in
+the scratch notes of this check, not yet narrowed in the tool.
+
+What the page prints and the text keeps, though a reader would call it a slip
+(a file's name is its islamweb name):
+
+- **A sign left off.** A wāw or another letter with no fatḥah (ونُكَفِّرُ 2:271
+  in four files; ولَا, وأَنَّ, مَثلًا and some seventy more across the Qālūn,
+  Warsh, Bazzī and Qunbul files; طُوى 79:16 in Dūrī and Sūsī); a missing sukūn
+  (eleven words of Qunbul, قَولࣰا in Bazzī, فَٱهۡدُوهُم in Shuʿbah p446,
+  تَذكُرُونَ in Warsh p577); a missing kasrah (سَلَٰسلࣰا 76:4 in Shuʿbah, Warsh,
+  Abū al-Ḥārith and Dūrī ʿan al-Kisāʾī; ٱلرَّحۡمَٰن 1:3 in Qālūn); ٱللّهُ with no
+  fatḥah (Hishām p450); دَكࣰا with no shaddah (18:98, Ruways and Rawḥ).
+- **A sign too many.** شَٰهِدࣰًا with two tanwīn glyphs, four strokes (Qunbul
+  p574); a second shaddah in مُفَصَّلࣰّا (Warsh p142); a sukūn kept from Ḥafṣ in
+  عَسِيۡتُمۡ and ءَاتُوۡهُ (Qālūn pp. 40, 384); a madd sign on seven يَٰٓأَيُّهَا
+  of Bazzī and on ٱلَّذِيٓ (Qālūn p50); a fatḥah hidden behind the dot of
+  ءَٰاَ۬رۡبَابࣱ in six of 26 such words of Dūrī; a sukūn standing alone after
+  وَتُقۡسِطُواْ (60:8, Ruways and Rawḥ), published on the alef.
+- **A sign in the wrong place.** The ḍammah of يَقُولُ printed at the end of the
+  page before it (Sūsī pp. 593–594: ٱلذِّكۡرٜىُٰ, then يَقُول); the dagger alef of
+  لِلۡكِٰتَبِ one letter early (Warsh 21:104); the imālah dot one letter to the
+  left in 23 words of Khallād; a kasrah under the small yāʾ and not under its
+  letter in nine words (ٱتَّبَعَنۦِ).
+- **The other form of the tanwīn.** Twelve words of Bazzī set the closed or
+  the open lām-alef where the next letter calls for the other.
+- **A different word.** أَيۡدِيهِمۡ with a hamzah where Warsh has the alef of
+  naql (5:64); عَلَيۡهُۥ and مُبۡدِيهُۥ in Qunbul (12:104, 33:37) and ظَّهُورُهَا
+  in Dūrī (6:138), where the single-sūrah file and the release agree against
+  the full file.
+
+Where the text does **not** follow the page, and a decision is open: a letter
+on which the page draws two different vowels keeps one (عَلَيۡهُِمُۥ and its
+like in Warsh, Qunbul, Ibn Wardān and Ibn Jammāz, فَِنِعۡمَّا; the rule is
+`hqpb.doubled_vowel`, whose premise that the vowel is drawn once does not hold
+for these); وَ تُصۡلِحُواْ is joined across a typed space (Khalaf p35); and the
+second ـَنتُمۡ the Qālūn file prints after ءَٰا۬نتُمۡ at 56:69 and 56:72 is left
+out.
+
+The single-sūrah files are not an independent witness: they share typing
+slips with the full files and are an earlier state of the same typing. The
+older ones number one font's glyphs one lower than the full files do, which
+accounts for nearly all of the 1,676 differences the Warsh comparison first
+showed. The folder kept as al-Dūrī ʿan al-Kisāʾī holds al-Dūrī ʿan Abī ʿAmr,
+by its own page header; al-Kisāʾī's Dūrī has no single-sūrah files. The Rawḥ
+file for sūrah 29 is sūrah 28 again.
+
+None of this was read by a muṣḥaf reader. The judges and the second pass were
+models measuring glyphs; they agree with each other and with the outlines, and
+that is all that is claimed.
+
+### 22. Each text checked against a scanned print
+
+Every one of the twenty riwāyāt was read against a scanned printed muṣḥaf of
+that riwāyah, page image against published words, by vision agents that crop
+and enlarge each word they judge. Sixteen are checked against the print's main
+text and four through its margin notes:
+
+| Print (archive.org) | Main text | Margin |
+|---|---|---|
+| KFGQPC, HD scans of its own prints | Qālūn, Warsh, Dūrī, Sūsī, Shuʿbah | — |
+| Dār al-Muhājir (Ḍamra) | Bazzī, Hishām, Abū al-Ḥārith, Khalaf, Rawḥ | Qunbul, Ibn Dhakwān, Dūrī ʿan al-Kisāʾī, Khallād, Ruways |
+| Rājiḥ's muṣḥaf with the ten in the margin | Ḥafṣ | Ibn Wardān, Ibn Jammāz, Isḥāq, Idrīs |
+
+Pages are matched to words by OCR (Waraqa) and voting on runs of four words;
+each page is audited with its neighbours, so a page boundary that is off by a
+few lines loses nothing. A first pass read, on each print, the pages holding a word the specialist
+panel flagged or corrected and a spread sample of twelve to twenty more; the
+full read below then took every page. Each difference is placed in one of the five layers — text,
+waqf, ḍabṭ, counting, wujūh al-adāʾ — and only the first is an error: prints
+of one riwāyah legitimately differ in the other four.
+
+What it found in the text: the dagger alif dropped from ٱلۡكَٰفِرِينَ at 5:68
+(Abū al-Ḥārith, Isḥāq, Idrīs), the wāw dropped from وَٱلۡيَتَٰمَىٰ at 4:8 (Khalaf),
+the dagger alif misplaced in ءَأَٰمَنتُمۡ at 26:49 (five documents), and the
+extra yāʾ seat the decoder read in يَٰصَٰحِبَيِ at 12:39 and 12:41 (twelve more
+documents than the panel had seen). All are corrected. It also showed that a
+correction decided for one document had not reached the same printed word in
+another; those were carried over where the change restores a mark every reader
+has, and not where it is the riwāyah's own (a ṣilah, a yāʾ al-iḍāfah, Sūsī's
+idghām kabīr in قِيل لَّهُمۡ).
+
+Where the print and our text disagree and the text was kept, the reason is in
+`sources/scan-audit/adjudications.json`: a slip of the print (the madd of
+لَّأٓتَيۡنَٰهُم at 4:67 in one print), the sources against the print (Hishām's
+fatḥ of أَهۡلَكَنِيَ and مَعِيَ at 67:28, nquran), or a convention of the
+document (اَ۬ for a changed hamzah, the yāʾ seat of Hishām's إِبۡرَٰهَىٰمَ outside
+al-Baqarah, ishmām of the ṣād carried by the legend colour). One finding is in
+a KFGQPC release itself: the Warsh text writes جَدَلاَ at 43:58 without the iqlāb
+mīm its print has (72 of 73 such places carry it), and the Qālūn text writes
+قَالْ at 17:62 with a sukūn where its print, and the Warsh release, have قَالَ;
+the Warsh text drops the fatḥa and small alif of the rāʾ in فَادَّٰرَٰءْتُمْ at 2:72
+and the small yāʾ its print sets over the alif of لِيَهَبَ at 19:19; the Dūrī
+text omits the small wāw of Abū ʿAmr's وَأَكُونَ at 63:10 and the imāla mark of
+الٓر at 10:1, both in its print; the Sūsī text omits the same wāw at 63:10 and
+the imāla of ٱلۡكُبۡرَىٰ at 20:23.
+A tier-1 text is published as released, so these are left, and noted here.
+
+The scans, with identifier and checksum, are listed in
+`sources/scan-audit/scans.json`; every page's result is in `results.json`.
+
+Every page of the six prints that check the fourteen decoded texts was then
+read in full: the five Dār al-Muhājir muṣḥafs and Rājiḥ's, 3,571 pages and
+499,091 words of main text, with some 4,000 margin notes held against the
+margin rāwī. The five KFGQPC prints, which check KFGQPC's own releases, were
+then read in full as well — every page of all eleven prints, 6,541 pages and
+893,636 words in all. The full read found 38 more slips: Khalaf's and Khallād's texts had each
+other's reading of وَإِذ زَيَّنَ at 8:48; وَعَلَيۡهُمۡ lost its wāw at 42:16
+(Khalaf); Ruways read فَسَنُؤۡتِيهِ where he reads with yāʾ at 48:10; the imāla
+of بِٱلۡحُسۡنَىٰ at 53:31 was missing from all six Kūfī texts. Most of what the
+agents reported was not an error in the text: a margin note our text already
+follows, which the agent had assumed it did not; one of a rāwī's two wujūh; a
+slip of the print, settled against nquran (Yaʿqūb's خَلۡقَهُۥ at 32:7, Hishām's
+madd in لَأٓتَوۡهَا at 33:14); or the document's own spelling.
+
+Every word was also
+put through four sweeps over the whole text, each built on a fact the sources
+state, and each candidate was settled against nquran.com or the KFGQPC text of
+a rāwī who reads alike:
+
+- *Consistency*: a rāwī who reads a word one way in nearly all its like places
+  and another way in one or two (Rawḥ's عَلَيۡهِمۡ at 47:10 among 37 ḍamms).
+- *Pairs*: one rāwī of a reader applies a rule the uṣūl give to both, the other
+  does not (Qunbul's ṣilah of the mīm at 7:161, 22:49, 39:73; Khallād's imāla at
+  2:194, 4:170, 20:60, 79:34, and none at 48:27, where Ḥamzah has none).
+- *Groups*: one rāwī against the five others who share Ḥamzah's, al-Kisāʾī's
+  and Khalaf al-ʿĀshir's rules, the fellow rāwī siding with the five (Khallād's
+  dropped shaddahs, Khalaf's vowel on the yāʾ at 9:56, 10:31, 66:5, the imāla dot
+  set on the alif instead of the letter in twenty-two of Khallād's words).
+- *Isḥāq and Idrīs* (one document) against the Kūfī four: nothing; every
+  candidate is a place where Khalaf al-ʿĀshir follows Ḥafṣ (nquran names him
+  out of the idghām of لبثتم, هل, بل, and of the yāʾ of تكن and تأمرنا).
+
+Fifty-eight corrections came from the sweeps. A candidate the sources do not
+settle is left as printed: Khallād's وَيَتَّقِهۡ and his idghām kabīr at 77:5 are
+each one of his two wujūh, Ibn Wardān's yāʾ in ٱلتَّلَٰقِ and ٱلتَّنَادِ is in waṣl
+as KFGQPC's Warsh keeps it. The candidates and their outcome are in
+`sources/scan-audit/sweep-*.json`.
+
+In all, `corrections.json` holds 673 corrections over the twenty documents —
+505 decided by the panel, 66 carried to identical words in other documents, 44
+from the scans (6 in the first pass, 38 in the full read) and 58 from the
+sweeps; 556 slips of the documents and 117 decoder errors.
+

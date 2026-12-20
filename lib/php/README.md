@@ -41,4 +41,4 @@ about 20 MB; the word index (`WordIndex`) needs a few hundred MB, so load it in
 a CLI or a queue worker, not a web request. The full API is in
 [the repository README](https://github.com/quran-ws/quran-text/blob/main/README.md).
 
-Test: `php -d memory_limit=1G tests/run.php` in this directory.
+Test: `php -d memory_limit=2G tests/run.php` in this directory.

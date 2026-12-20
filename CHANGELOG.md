@@ -7,8 +7,67 @@ This project has not had a tagged release yet; everything below is unreleased.
 
 ## Unreleased
 
+### Decoded texts
+
+- **The audit of the decoded muṣḥafs is accounted for.** `pipeline/tools/hqpb_audit.py`
+  tests every tier-2 word against the Ḥafṣ word where the document leaves it
+  uncoloured, and against the KFGQPC release of the same rāwī where there is
+  one. It found glyphs read wrong (the alef of Warsh's naql read without its
+  vowel in some two thousand words, the eased hamzah's dot, lām-alef glyphs
+  with built-in signs, the hāʾ of ṣilah) and signs placed where they are typed
+  and not where they are printed; all are fixed, each from the page it was
+  read on (`inspected.json`). What is left is what the documents print, entered
+  pattern by pattern in `sources/islamweb/decoder/audit-accepted.json` with how
+  it was checked. See `docs/known-issues.md` §20.
+- A word the build cuts differently from the typist keeps its colour
+  (قَد جَّآءَكُم typed as one word had lost it).
+- **Every text is checked against a scanned print.** All twenty riwāyāt were
+  read against a scanned muṣḥaf of the same riwāyah (KFGQPC, Dār al-Muhājir,
+  Rājiḥ's margin muṣḥaf) — every page of all eleven prints, 6,541 pages in all; the record is in `sources/scan-audit/`.
+  It found four more slips and one decoder pattern in more documents, now
+  corrected. Four sweeps over every word (consistency within a rāwī, between the
+  two rāwīs of a reader, and across the Kūfī readers) found 58 more, each settled
+  against nquran.com, and the full read 38 more; 673 corrections in all. See `docs/known-issues.md` §22.
+- **Decided corrections are applied, and listed.** The panel's places across the
+  documents, decided by a panel
+  of qirāʾāt specialists from the tables, the books of each riwāyah, the KFGQPC
+  release and the printed page, are corrected in the published text. Each file
+  lists its own in `corrections` with the printed form kept; see
+  `docs/format.md`, *Corrections*.
+- **Idrīs is published** (`idris`), the twentieth riwāyah. islamweb's `edris`
+  document is glyph for glyph the `eshaq` one, which had been read as a
+  mislabelled file; the sources say otherwise: on the Durra's ṭarīq the two
+  rāwīs of Khalaf al-ʿĀshir read alike at every disputed word (Quranpedia's
+  table, nquran.com). See `docs/known-issues.md` §17.
+- **Each document's colours carry its own legend.** The meanings had been
+  taken from one legend for all; they are now read from each document's
+  printed legend, and a colour it does not name says so.
+- The open imālah dot under the final letter of طه۪ (Warsh, 20:1) is a mark on
+  the letter, kept on the word; it had been peeled off as a waqf sign.
+- **The quran-text segmentation decides where a word ends.** A document that
+  prints one quran-text word as two (لَّوۡ مَا at 15:7 in all nineteen
+  documents; أَوۡ أَمِنَ at 7:98; أَوۡ ءَابَآؤُنَا at 37:17 and 56:48) is
+  joined back into that word, as a word printed joined was already split.
+  Each join is listed in the file's `resegmentation` with kind
+  `split_in_source`, its `source_text` keeping the document's space. The four
+  extra numbers these splits had made are gone: the shared numbering runs
+  `1 … 77434` (was 77,438), so every number after 7:98 moves down by one to
+  four. Word keys (`surah:pointed#occurrence`) are unchanged except for the
+  occurrence counters of مَا in sūrah 15, أَمِنَ in sūrah 7 and ءَابَآؤُنَا in
+  sūrahs 37 and 56.
+
 ### Format
 
+- **Every islamweb document, nineteen riwāyāt.** Three more tier-2 muṣḥafs —
+  `qunbul`, `ibn-dhakwan`, `duri-kisai` — and the islamweb document of each
+  riwāyah KFGQPC publishes, as a second muṣḥaf of the same rāwī under its own
+  key: `hafs-islamweb`, `shubah-islamweb`, `bazzi-islamweb`, `qalun-islamweb`,
+  `warsh-islamweb`, `duri-islamweb`, `susi-islamweb`. Every muṣḥaf file gains
+  `mushaf.rawi` (equal to the key except for these seven) and the catalog
+  `rawi`. Six documents islamweb no longer serves as text are taken from
+  archive.org (`sources/islamweb/ARCHIVE.json`; `provenance.text.origin.host`).
+  `calibration.json` gains `compared`: the decoder's agreement with the KFGQPC
+  text on four documents it was not learned from.
 - **Format 1.1: a second provenance tier, and nine more riwāyāt.** Every muṣḥaf
   file now states `provenance.tier` (1: a KFGQPC data release, read as
   published; 2: a document by someone else, decoded here) and
@@ -20,7 +79,8 @@ This project has not had a tagged release yet; everything below is unreleased.
   (the table, its checksum, its measured accuracy), `normalization.applied:
   "decoded"`, a stand-in `font` with `guaranteed: false`, `layers.derived.text`
   (notation, unknown glyphs, printed-number slips), and a `colors` /
-  `color_types` layer for the documents' colouring. `mushaf.key` may now
+  `color_types` / `color_runs` layer for the documents' colouring, by word and
+  by character. `mushaf.key` may now
   contain hyphens (the rāwī ids of `qiraat.json`). `data/word-index.json`
   gains `tiers`; `data/catalog.json` gains `tier` and `authority` per riwāyah.
   Additive for tier-1 files apart from `format_version`, `provenance.tier`,
@@ -29,7 +89,7 @@ This project has not had a tagged release yet; everything below is unreleased.
   Tier 2 is never preferred over tier 1: only tier-1 editions vote on
   counting anchors, the plene/defective ā warrant is tested on tier 1 alone,
   and a tier-2 file's unexplained āyah ends are listed, not failed. The shared
-  numbering grows from 77,434 to 77,440 — six words only tier-2 files
+  numbering grows from 77,434 to 77,438 — four words only tier-2 files
   carry; tier-1 files are otherwise unchanged in content. The decoder's one
   inference — ى or ي for the dotless final yāʾ, as the tier-1 texts spell the
   word — is declared per file as `layers.derived.text.yeh_resolved`.
@@ -49,6 +109,25 @@ This project has not had a tagged release yet; everything below is unreleased.
   the Sūsī v3.0 font: the Ḥafṣ and Shuʿbah fonts map the imālah dot (U+06EA)
   to a placeholder glyph, and the Sūsī font draws every character the nine
   texts use.
+  A second pass then asked each decoded text which of its word forms no KFGQPC
+  text has, and which carry signs no word can (`docs/known-issues.md` §19).
+  It found what the calibration files could not show, because only the other
+  documents use the glyphs: a second design of the small yāʾ read as a hāʾ
+  (بِهِۦ published as بِهِه, some 1,060 words each in the Hishām and Isḥāq
+  files); the ṣād under a small sīn of the Ruways file read without its ṣād;
+  the lāzim mīm and the three dots of four files read as the ṣād-lām-yāʾ pause
+  sign; the hamzah on a stroke of the line written without the stroke, which
+  joined it to the letter before (ٱلسَّيِّـَٔاتِ); the ḍammah of ṣilat al-mīm
+  written after its small wāw; and some thirty rarer glyphs. The notation
+  changes with it: the sukūn is U+06E1 and the ring over a silent letter
+  U+0652, as the Ḥafṣ and Shuʿbah releases write the two signs the documents
+  draw (they were both U+0652); a filled dot under a letter is U+065C and an
+  open one U+06EA, by the glyph's outline (they were both U+06EA); an eased
+  hamzah printed as a dot on the line is U+0887; a small ẓāʾ over a ḍād is
+  U+08CD. Two things are new in the method and declared in the file: a vowel
+  the document types on the letter beside its own is moved to it
+  (`layers.derived.text.vowels_moved`), and a run of words the glyphs alone
+  get wrong is read off the page as a `word` entry of `inspected.json`.
 
 - **The two counting questions are spelled the same way in both repositories,
   and a printed count names the release it was measured from.** The `counting`

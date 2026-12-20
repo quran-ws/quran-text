@@ -567,9 +567,12 @@ def extract(pdf_path: Path, slug: str = "", variants: "Variants | None" = None) 
 
 def source_record(slug: str, pdf_path: Path, doc_meta: dict) -> dict:
     data = pdf_path.read_bytes()
+    # a document islamweb's host no longer serves as text is taken from archive.org
+    archived = json.loads((ISLAMWEB / "ARCHIVE.json").read_text(encoding="utf-8")).get(slug)
     return {
         "slug": slug,
-        "url": URL.format(slug=slug),
+        "url": archived["url"] if archived else URL.format(slug=slug),
+        **({"host": "archive.org", "item": archived["item"], "uploaded": archived["uploaded"]} if archived else {}),
         "file": "quran.pdf",
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),

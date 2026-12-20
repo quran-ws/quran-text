@@ -1,0 +1,26 @@
+{
+  "slug": "dori2",
+  "url": "https://archive.org/download/20230519_20230519_1710/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D8%B3%D8%A7%D8%A6%D9%8A%20.pdf",
+  "host": "archive.org",
+  "item": "20230519_20230519_1710",
+  "uploaded": "2023-05-19",
+  "file": "quran.pdf",
+  "bytes": 11026087,
+  "sha256": "5cfabbada458d5846e98e4696cb5f10408c7d3df1a5460eff5e408115c54a8a0",
+  "fetched": "2026-11-16",
+  "pdf": {
+    "format": "PDF 1.4",
+    "title": "Microsoft Word - quran.doc",
+    "author": "res_hezzat",
+    "creator": "PScript5.dll Version 5.2",
+    "producer": "Acrobat Distiller 6.0 (Windows)",
+    "creationDate": "D:20050518092920+03'00'",
+    "modDate": "D:20050518092920+03'00'"
+  },
+  "extractor": {
+    "tool": "pipeline/tools/hqpb_extract.py",
+    "version": 17,
+    "pymupdf": "2.1"
+  },
+  "pages": 604
+}

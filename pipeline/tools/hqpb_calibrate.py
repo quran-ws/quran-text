@@ -72,7 +72,11 @@ TABLE_VERSION = 1
 #: islamweb slug -> KFGQPC registry key, for the three riwāyāt both publish.
 CALIBRATION = {"qaloon": "qalun", "shuaba": "shubah", "warsh": "warsh"}
 #: The files that become tier-2 muṣḥafs.
-TARGETS = ["qunbol", "hesham", "khalaf", "khallad", "alhareth", "wardan", "jammaz", "ruwis", "rawh", "eshaq", "edris"]
+TARGETS = ["qunbol", "hesham", "thakwaan", "khalaf", "khallad", "alhareth", "dori2", "wardan", "jammaz", "ruwis",
+           "rawh", "eshaq", "edris", "hafs", "bazzi", "dori", "alsosi"]
+#: islamweb slug -> KFGQPC registry key, for the four riwāyāt both publish that the table
+#: is *not* learned from: decoded as targets, then measured against the KFGQPC text.
+COMPARED = {"hafs": "hafs", "bazzi": "bazzi", "dori": "duri", "alsosi": "susi"}
 
 KNOWN = 0.8          # share of a glyph's votes its best reading must have (letters)
 SETTLED = 0.45       # a plurality is enough when every contending reading has the same rasm (ى/ي, ا/ٱ):
@@ -99,14 +103,16 @@ LIGHT_NOTE = (
     "KFGQPC targets were folded before learning: Arabic Extended-B attached alefs and U+0671 all "
     "read as U+0671 ALEF WASLA, and the waṣl vowel cues on that alef (U+06EC, U+06EA, U+06EB, "
     "U+065C) are dropped; elsewhere U+06EA and U+065C are kept, since the Dūrī and Warsh releases "
-    "use them as the imālah and taqlīl dots. U+06E1 (KFGQPC sukun head) reads as U+0652; the v2 "
+    "use them as the imālah and taqlīl dots. U+06E1 (KFGQPC sukun head) reads as U+0652 while learning, and the two signs the documents draw are told apart afterwards "
+    "(sukun_signs): the decoded text writes U+06E1 for the sukūn and U+0652 for the ring over a silent letter, as the "
+    "Ḥafṣ and Shuʿbah releases do; the v2 "
     "open-tanwīn marks read as U+08F0–U+08F2; a tanwīn is written before the alef or alef maqṣūrah "
     "it sits on, as the documents and the 2022 releases write it; yeh barree U+06D2 reads as U+064A; "
     "alef madda U+0622 is decomposed so the madda stays a mark. Hamza seats (أ إ ؤ ئ) are kept. "
     "A yāʾ that carries a dagger alef is written U+0649, as the Ḥafṣ, Shuʿbah, Sūsī and Bazzī releases write it. "
     "In this table U+E000 stands for the waṣl sign, a glyph of its own in the documents: the decoder composes "
     "alef + U+E000 to U+0671 and never emits U+E000. Waqf signs (U+06D6–U+06DB) are written at the end of "
-    "their word. The decoded text is in this notation; compare across tiers through fold_notation."
+    "their word. The dot under a letter is written by its shape, filled U+065C and open U+06EA (dot_shapes). The decoded text is in this notation; compare across tiers through fold_notation."
 )
 _TANWIN_AFTER_SEAT = re.compile("([اى])([ًࣰٌࣱٍࣲ])")
 _CUE_ON_WASL = re.compile("ٱ[\u06ec\u06ea\u06eb\u065c]+")
@@ -224,6 +230,8 @@ class Tables:
         self.spread: dict[Key, dict] = {}
         #: glyphs whose reading was taken off the page (``inspected.json``)
         self.inspected: set[Key] = set()
+        #: runs of words read off the page (``inspected.json``, kind ``word``)
+        self.words: list[dict] = []
 
     def detached(self, mk) -> bool:
         """A mark glyph settled as a waqf sign: it belongs to the word, not to the letter."""
@@ -280,7 +288,10 @@ class Tables:
                                     marks=[list(m) for m in marks], text=self._inlined(bk, v["span"]), types=v["n"], share=round(v["share"], 3)))
         ligatures = []
         for (bk, marks), v in sorted(self.lig.items(), key=str):
-            if v["share"] >= KNOWN_MARK and v["n"] >= MIN_TYPES and self._lig_consistent(bk, v["span"]):
+            # a ligature read off the page may add a letter the stream does not carry (the
+            # alef of ٱلۡعَٰلَمِينَ typed in a text font); a learned one may only place marks
+            read = self.method.get(("ligature", bk), {}).get("method") == "inspected"
+            if v["share"] >= KNOWN_MARK and v["n"] >= MIN_TYPES and (read or self._lig_consistent(bk, v["span"])):
                 ligatures.append(dict(font=bk[0], gid=bk[1], marks=[list(m) for m in marks], text=v["span"],
                                       types=v["n"], share=round(v["share"], 3)))
         spread = [dict(font=g[0], gid=g[1], marks=list(v["span"]), types=v["n"], share=round(v["share"], 3))
@@ -289,7 +300,7 @@ class Tables:
                  for (a, b), t in sorted(self.pairs.items(), key=str)]
         return dict(format="hqpb-decoder", version=TABLE_VERSION, notation=LIGHT_NOTE,
                     entries=entries, context=context, ligatures=ligatures, spread=spread, pairs=pairs, mark_order=self.order,
-                    joins=joins)
+                    joins=joins, words=self.words)
 
     def _inlined(self, g: Key, text: str) -> str:
         """``text`` with the marks drawn into glyph ``g``; they sit on its first letter (the لّ of لّا)."""
@@ -466,14 +477,31 @@ def accepted(v, bar) -> bool:
     return v["share"] >= bar or rasm_settled(v)
 
 
-def word_edge_forms(slugs) -> dict:
+#: the letters that never join the letter after them
+_NO_JOIN_AFTER = set("\u0627\u0623\u0625\u0622\u0671\u062f\u0630\u0631\u0632\u0648\u0624\u0621\u0629\u0649")
+
+
+def _last_letter(text: str) -> str:
+    return next((c for c in reversed(text) if not is_comb(c)), "")
+
+
+def word_edge_forms(slugs, text_of: dict | None = None) -> dict:
     """Base glyphs that never end, or never begin, a word in the calibration streams.
 
     The HQPB fonts are positional: a medial form cannot end a word and a final
     form cannot begin one.  A document that types a space inside a word (the
     Hishām file writes إِسۡرَٰٓءِيلَ as «إِ» + space + «سۡرَٰٓءِيلَ») leaves such a form
-    at the edge, which is how the decoder knows to join the pieces again."""
+    at the edge, which is how the decoder knows to join the pieces again.
+
+    ``text_of`` (glyph -> its reading) keeps out the lām-alef glyphs, whose place
+    in the calibration words says nothing about their form.  A lām-alef joins
+    nothing after it, so it is no medial form however rarely it ends a word; one
+    seen after a letter that does not join (the «لَا» of ٱلَارۡضِ, after the alef)
+    is no final form, though the three files never begin a word with it.
+    Without this the «لَا» of naql glued أَنِّي لَا أُضِيعُ into one word."""
+    text_of = text_of or {}
     first, last, total = Counter(), Counter(), Counter()
+    after_no_join: set = set()
     for slug in slugs:
         _st, toks = stream_words(slug)
         for t in toks:
@@ -486,8 +514,16 @@ def word_edge_forms(slugs) -> dict:
                 total[k] += 1
             first[bases[0]] += 1
             last[bases[-1]] += 1
-    never_final = sorted([list(k) for k, n in total.items() if n >= 20 and last[k] == 0])
-    never_initial = sorted([list(k) for k, n in total.items() if n >= 20 and first[k] == 0])
+            for a, b in zip(bases, bases[1:]):
+                if _last_letter(text_of.get(a, "")) in _NO_JOIN_AFTER and text_of.get(a):
+                    after_no_join.add(b)
+    def lam_alef(k) -> bool:
+        t = [c for c in text_of.get(k, "") if not is_comb(c)]
+        return len(t) >= 2 and t[0] == "\u0644" and t[-1] in _NO_JOIN_AFTER
+
+    never_final = sorted([list(k) for k, n in total.items() if n >= 20 and last[k] == 0 and not lam_alef(k)])
+    never_initial = sorted([list(k) for k, n in total.items() if n >= 20 and first[k] == 0
+                            and not (lam_alef(k) and k in after_no_join)])
     return {"never_final": never_final, "never_initial": never_initial}
 
 
@@ -559,9 +595,9 @@ def table_from(co, marks=False, by_file=None):
                     tot = tot - grouped[""]        # the empty votes say nothing about the sign
             if best in IMALAH_DOTS:
                 # the imālah dot (Dūrī) against the taqlīl dot (Warsh): one family of
-                # phenomena under two KFGQPC signs; the tier-2 readers who carry a
-                # coloured dot (Ḥamzah, al-Kisāʾī, Khalaf) read imālah, so its sign is written
-                best = "\u06ea"; n = sum(k for sp, k in grouped.items() if sp in IMALAH_DOTS)
+                # phenomena under two KFGQPC signs.  Which of the two a glyph is, is read
+                # from its outline afterwards (``dot_shapes``): filled U+065C, open U+06EA
+                best = "\u065c"; n = sum(k for sp, k in grouped.items() if sp in IMALAH_DOTS)
             t[g] = dict(span=best, share=n / tot, n=sum(c.values()), alts=c.most_common(4))
         else:
             (best, n) = c.most_common(1)[0]
@@ -572,7 +608,7 @@ def table_from(co, marks=False, by_file=None):
             if v["span"] == "" or v["share"] < KNOWN_MARK:
                 w = witness(by_file.get(g, {}))
                 if w:
-                    w = ("\u06ea" if w[0] in IMALAH_DOTS else w[0],) + w[1:]
+                    w = ("\u065c" if w[0] in IMALAH_DOTS else w[0],) + w[1:]
                     t[g] = dict(span=w[0], share=w[1] / w[2], n=v["n"], alts=v["alts"], witness=w[3])
     return t
 
@@ -923,12 +959,27 @@ def inspected(T: Tables, log=print) -> int:
     if not INSPECTED.exists():
         return 0
     n = 0
+    T.words = []
     for e in json.loads(INSPECTED.read_text(encoding="utf-8"))["entries"]:
+        if e["kind"] == "word":
+            # a run of words as the glyphs decode on one page of one file, and what the page prints
+            T.words.append({k: e[k] for k in ("file", "page", "reads", "text", "by", "evidence") if k in e})
+            n += 1
+            continue
         g = (variant_name(e["font"], e["gid"], e.get("evidence", "")), e["gid"])
+        if e["kind"] == "spread":
+            # one mark glyph over a two-letter ligature: the signs of each letter, in order
+            T.spread[g] = dict(span=tuple(e["marks"]), share=1.0, n=MIN_TYPES, alts=[[tuple(e["marks"]), 0]])
+            T.method[("spread", g)] = {"method": "inspected", "by": e.get("by", ""), "evidence": e.get("evidence", "")}
+            n += 1
+            continue
         if e["kind"] in ("base", "mark", "marklike"):
             T.inspected.add(g)
         v = dict(span=e["text"], share=1.0, n=MIN_TYPES, alts=[[e["text"], 0]])
-        if e["kind"] == "context":
+        if e["kind"] == "ligature":
+            # a ligature glyph with these marks, as one string: the marks are placed in it
+            T.lig[(g, tuple((f, gg) for f, gg in e.get("marks", [])))] = v
+        elif e["kind"] == "context":
             marks = tuple((f, gg) for f, gg in e.get("marks", []))
             prev = tuple(e["prev"]) if e.get("prev") else None
             T.ctx[(prev, g, marks)] = v
@@ -953,6 +1004,103 @@ def inspected(T: Tables, log=print) -> int:
         n += 1
     log(f"  inspected entries applied: {n}")
     return n
+
+
+def _respan(v: dict, f) -> None:
+    span = v["span"]
+    v["span"] = tuple(f(p) for p in span) if isinstance(span, tuple) else f(span)
+
+
+def dot_shapes(T: Tables, log=print) -> None:
+    """The dot under a letter is drawn two ways: filled, and as an open ring.
+
+    The documents' legends name two phenomena, imālah and taqlīl, and the
+    glyphs differ in outline: one contour, or two (a ring).  The filled dot is
+    written U+065C, as the Shuʿbah and Warsh releases write theirs; the open
+    one U+06EA, as the Dūrī and Sūsī releases write theirs.  That a dot stands
+    under the letter comes from the alignment or from ``inspected.json``; only
+    its shape is read here, from the outline registry the extractor keeps."""
+    reg_path = ISLAMWEB / "decoder" / "glyph-variants.json"
+    reg = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else {}
+
+    def contours(g: Key):
+        family, _, k = g[0].partition("~")
+        designs = reg.get(f"{family}:{g[1]}", [])
+        k = int(k) if k else 0
+        return designs[k]["design"][0] if k < len(designs) else None
+
+    filled = ring = 0
+    for tab in (T.mark, T.base):
+        for g, v in tab.items():
+            if isinstance(v["span"], str) and v["span"] and set(v["span"]) <= IMALAH_DOTS:
+                n = contours(g)
+                v["span"] = "۪" if n == 2 else "ٜ"
+                ring += n == 2
+                filled += n != 2
+    log(f"  dots under a letter: {filled} filled glyphs (U+065C), {ring} open (U+06EA)")
+
+
+def sukun_signs(T: Tables, kf_all: dict, log=print) -> None:
+    """Tell the sukūn from the ring over a silent letter, entry by entry.
+
+    The documents draw two signs — the head of a khāʾ over a letter that is
+    not vowelled (تَعْلَمُونَ) and a ring over a letter that is not read
+    (قَالُواْ) — and the table learns both as U+0652, because the targets are
+    folded before learning (the Qālūn and Warsh releases have one codepoint for
+    their sukūn).  The Ḥafṣ and Shuʿbah releases write the two as U+06E1 and
+    U+0652.  Every word of every document that decodes to a word of those two
+    releases is asked which of the two each of its sukūn-writing entries wrote;
+    an entry writes the head when the votes say so, and stays U+0652 otherwise."""
+    forms = defaultdict(set)
+    for key in ("hafs", "shubah"):
+        for _s, _a, t in kf_all[key]:
+            for w in t.split():
+                forms[light(w)].add(tuple(c for c in w if c in "ْۡ"))
+    table = T.as_hqpb()
+    votes: dict = defaultdict(Counter)
+    seen = set()
+    for slug in list(CALIBRATION) + list(TARGETS):
+        _st, toks = stream_words(slug)
+        for t in toks:
+            if t["kind"] != "w":
+                continue
+            trace: list = []
+            d = hqpb.decode_word(t["glyphs"], table, trace).text
+            ents = [e for e, txt in trace for _ in range(txt.count("ْ"))]
+            seen.update(ents)
+            f = forms.get(light(d))
+            if not f or len(f) != 1:
+                continue
+            form = next(iter(f))
+            if len(form) != len(ents) or d.count("ْ") != len(ents):
+                continue
+            for e, c in zip(ents, form):
+                votes[e][c] += 1
+    where = {"mark": T.mark, "base": T.base, "ligature": T.lig, "context": T.ctx, "spread": T.spread}
+    heads = rings = 0
+    unvoted = []
+    for e in sorted(seen, key=str):
+        kind, key = e
+        v = where[kind].get(key)
+        if v is None:
+            continue
+        c = votes.get(e)
+        text = "".join(v["span"]) if isinstance(v["span"], tuple) else v["span"]
+        if c:
+            head = c["ۡ"] > c["ْ"]
+        else:
+            # no word of the two releases shows it: a sign drawn in one glyph with a vowel
+            # is the sukūn of a ligature's letter, as every voted one is; a lone one is listed.
+            # A reading that already writes the head beside a ring was read sign by sign
+            # (a whole word in one glyph: لَأُاْقۡسِمُ) and keeps both as read
+            head = len(text) > 1 and "ۡ" not in text
+            unvoted.append([kind, str(key)])
+        if head:
+            _respan(v, lambda s: s.replace("ْ", "ۡ"))
+            heads += 1
+        else:
+            rings += 1
+    log(f"  sukūn: {heads} entries write the head (U+06E1), {rings} the ring (U+0652); {len(unvoted)} without a vote: {unvoted[:8]}")
 
 
 # --------------------------------------------------------------------------
@@ -999,8 +1147,9 @@ CONVENTIONS = [
      "The yāʾ that seats a dagger alef. One dotless glyph in the documents, written ى here; the Warsh and Qālūn releases write ي inside a word (هَدَيٰكُمْ).",
      lambda w: w.replace("\u064a\u0670", "\u0649\u0670")),
     ("imalah-dot",
-     "The dot under a letter. One sign in the documents, written U+06EA; the Warsh and Shuʿbah releases write U+065C.",
-     lambda w: w.replace("\u065c", "\u06ea")),
+     "The dot under a letter. The documents draw two, a filled one written U+065C and an open one written U+06EA; "
+     "the Warsh and Shuʿbah releases write U+065C for theirs, the Dūrī and Sūsī releases U+06EA.",
+     lambda w: w.replace("\u06ea", "\u065c")),
     ("hamzah-below",
      "A hamzah that carries a kasrah on the line. The documents draw it above the stroke; the Warsh and Qālūn releases write U+0655, below.",
      lambda w: w.replace("\u0655", "\u0654")),
@@ -1043,6 +1192,9 @@ def score(slug: str, key: str, T: Tables, kf: list, lexicon: dict | None = None)
     surahs = hqpb.decode_stream(st, table)
     if lexicon:
         hqpb.apply_yeh(surahs, lexicon)
+    for s in surahs:
+        # the decoded text keeps the documents' two sukūn signs; the releases are compared folded
+        s.words = [w if w in (hqpb.AYAH_SIGN, hqpb.HIZB) else light(w) for w in s.words]
     ref = defaultdict(list)
     for s, a, t in kf:
         if a > 0:
@@ -1157,7 +1309,7 @@ def main(argv):
     T = Tables()
     inspected(T, log=lambda *a: None)
     T = train(pairs, T, log=log, learn_inline=True)
-    T.joins = word_edge_forms(CALIBRATION)
+    T.joins = word_edge_forms(CALIBRATION, {k: v for k, v in T.as_hqpb().base.items() if v})
     log(f"  word-edge forms: {len(T.joins['never_final'])} glyphs never end a word, {len(T.joins['never_initial'])} never begin one")
     log("== identifying target-only glyphs across the KFGQPC riwāyāt")
     T = identify(T, kf_all, log=log)
@@ -1172,13 +1324,16 @@ def main(argv):
         still.update(g for g, v in tab.items() if v["n"] < THIN)
     if still:
         twins(T, still, log=log)
+    log("== signs told apart by what the glyph draws: the dot under a letter, the sukūn")
+    dot_shapes(T, log=log)
+    sukun_signs(T, kf_all, log=log)
     DECODER.mkdir(parents=True, exist_ok=True)
     table = T.to_json()
     (DECODER / f"table-v{TABLE_VERSION}.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"table: {len(table['entries'])} entries, {len(table['context'])} context rules, {len(table['ligatures'])} ligatures")
     cal = {"table": f"table-v{TABLE_VERSION}.json",
            "conventions": [{"name": name, "what": why} for name, why, _f in CONVENTIONS],
-           "calibration": {}, "targets": {},
+           "calibration": {}, "compared": {}, "targets": {},
            # glyphs the evidence does not settle: listed with their readings so the
            # next revision of the table can be argued from data
            "contested": sorted(
@@ -1194,6 +1349,11 @@ def main(argv):
         c["glyphs_read_as_nothing"] = silent_glyphs(slug, T.as_hqpb())
         log(f"  {slug}: rasm {c['rasm_agreement']} exact {c['exact_light_agreement']} under conventions {c['conventions_agreement']} "
             f"residual {c['residual_words']} {c['words_explained_by_convention']}")
+    for slug, key in COMPARED.items():
+        # not learned from: the same measure, on a document the table never saw paired with its text
+        c = cal["compared"][slug] = score(slug, key, T, kf_all[key], held_out_lexicon(kf_all, key))
+        log(f"  {slug} (not learned from): rasm {c['rasm_agreement']} exact {c['exact_light_agreement']} under conventions "
+            f"{c['conventions_agreement']} residual {c['residual_words']} {c['words_explained_by_convention']}")
     for slug in TARGETS:
         cal["targets"][slug] = coverage(slug, T)
         cal["targets"][slug]["glyphs_read_as_nothing"] = silent_glyphs(slug, T.as_hqpb())

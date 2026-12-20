@@ -283,9 +283,11 @@ def _resegmentation(key: str, words: list[Word], at: dict[int, int]) -> list[dic
     """Every place this build changed the source's own word spacing.
 
     A shared numbering is only stable because the alignment occasionally
-    overrides a package's spacing — splitting what one source printed joined —
-    so a file claiming to *be* that muṣḥaf has to say where it did so.  The
-    list is present even when empty, so silence is never ambiguous.
+    overrides a package's spacing to follow the quran-text segmentation —
+    splitting what one source printed joined, joining what it printed split
+    (``source_text`` then keeps the source's space) — so a file claiming to
+    *be* that muṣḥaf has to say where it did so.  The list is present even
+    when empty, so silence is never ambiguous.
 
     A word a muṣḥaf *really* prints joined — ``written_joined`` in
     ``numbering`` — is not here: that is a fact about the muṣḥaf, not a
@@ -352,32 +354,79 @@ def _line_check(key: str, printed: list[Printed], r: Riwayah) -> dict:
     }
 
 
-#: What the colours in the islamweb documents mean, from the legends the Warsh
-#: and Hishām files print.  The other files use the same palette unlabelled.
-COLOR_LEGEND = {
-    "#ff00ff": "الحرف المخالف لحفص — the letter that differs from Ḥafṣ",
-    "#ff0000": "الإدغام — idghām",
-    "#00ccff": "التقليل — taqlīl",
-    "#3365ff": "مد البدل — madd al-badal",
-    "#00ff00": "الراءات المرققة — tarqīq al-rāʾ",
-    "#0000ff": "اللامات المغلظة / الإدغام — taghlīẓ al-lām (Warsh legend) or idghām (Qālūn, Hishām)",
-    "#ff6500": "صلة ميم الجمع — ṣilat mīm al-jamʿ",
-    "#9acc00": "مد اللين — madd al-līn",
-    "#33cccc": "الإمالة — imālah (Hishām legend)",
+#: What the colours mean, document by document, from the legend each document
+#: prints at the foot of its pages.  The documents do not share one palette:
+#: red is taqlīl in Warsh, ṣilat mīm al-jamʿ in Bazzī, Qunbul and Abū Jaʿfar,
+#: and imālah in the Kūfī and Shāmī documents.  Each entry was read from the
+#: printed legend and checked against the letters the colour falls on.  A colour
+#: a document uses but its legend does not print is not given a meaning here.
+_MEANINGS = {
+    "mukhalif": "الحرف المخالف لحفص — the letter that differs from Ḥafṣ",
+    "kalima": "الكلمة المخالفة لحفص — the word that differs from Ḥafṣ",
+    "idgham": "الإدغام — idghām",
+    "imala": "الإمالة — imālah",
+    "taqlil": "التقليل — taqlīl",
+    "badal": "مد البدل — madd al-badal",
+    "lin": "مد اللين — madd al-līn",
+    "raat": "الراءات المرققة — tarqīq al-rāʾ",
+    "lamat": "اللامات المغلظة — taghlīẓ al-lām",
+    "silat_mim": "صلة ميم الجمع — ṣilat mīm al-jamʿ",
+    "ha_damir": "هاء الضمير المخالفة لحفص — the pronoun hāʾ that differs from Ḥafṣ",
+    "ghunna": "الغنة مع الخاء والغين — ghunnah before khāʾ and ghayn",
+    "sakt": "السكت — sakt",
+    "ishmam": "إشمام الصاد صوت الزاي — ishmām of the ṣād toward zāy",
+    "ha_taneeth": "إمالة هاء التأنيث وقفًا — imālah of the feminine hāʾ in pause",
 }
+COLOR_LEGENDS = {
+    "warsh-islamweb": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["taqlil"],
+                       "#00ccff": _MEANINGS["badal"], "#00ff00": _MEANINGS["raat"], "#3365ff": _MEANINGS["lamat"],
+                       "#ff6500": _MEANINGS["silat_mim"], "#9acc00": _MEANINGS["lin"]},
+    "bazzi-islamweb": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["ha_damir"], "#ff0000": _MEANINGS["silat_mim"]},
+    "qunbul": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["ha_damir"], "#ff0000": _MEANINGS["silat_mim"]},
+    "duri-islamweb": {"#ff00ff": _MEANINGS["kalima"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"]},
+    "susi-islamweb": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"]},
+    "hisham": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"]},
+    "ibn-dhakwan": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"]},
+    "shubah-islamweb": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"]},
+    "khalaf": {"#ff00ff": _MEANINGS["kalima"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"],
+               "#00ccff": _MEANINGS["sakt"], "#ff6500": _MEANINGS["ishmam"]},
+    "khallad": {"#ff00ff": _MEANINGS["kalima"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"],
+                "#00ccff": _MEANINGS["sakt"], "#33cccc": _MEANINGS["sakt"], "#ff6500": _MEANINGS["ishmam"]},
+    "abu-al-harith": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"],
+                      "#ff6500": _MEANINGS["ishmam"]},
+    "duri-kisai": {"#ff00ff": _MEANINGS["kalima"], "#0000ff": _MEANINGS["idgham"], "#ff0000": _MEANINGS["imala"],
+                   "#008000": _MEANINGS["ha_taneeth"], "#ff6500": _MEANINGS["ishmam"]},
+    "ibn-wardan": {"#ff00ff": _MEANINGS["mukhalif"], "#ff0000": _MEANINGS["silat_mim"], "#00ccff": _MEANINGS["ghunna"],
+                   "#0000ff": _MEANINGS["idgham"]},
+    "ibn-jammaz": {"#ff00ff": _MEANINGS["mukhalif"], "#ff0000": _MEANINGS["silat_mim"], "#00ccff": _MEANINGS["ghunna"],
+                   "#0000ff": _MEANINGS["idgham"]},
+    "ruways": {"#ff00ff": _MEANINGS["mukhalif"], "#ff0000": _MEANINGS["imala"], "#0000ff": _MEANINGS["idgham"]},
+    "rawh": {"#ff00ff": _MEANINGS["mukhalif"], "#0000ff": _MEANINGS["idgham"]},
+    "ishaq": {"#ff00ff": _MEANINGS["mukhalif"], "#ff0000": _MEANINGS["imala"], "#0000ff": _MEANINGS["idgham"]},
+    "idris": {"#ff00ff": _MEANINGS["mukhalif"], "#ff0000": _MEANINGS["imala"], "#0000ff": _MEANINGS["idgham"]},
+    # The Qālūn document prints no legend; its magenta is read as in every other document.
+    "qalun-islamweb": {"#ff00ff": _MEANINGS["mukhalif"]},
+}
+NOT_IN_LEGEND = "not in this document's printed legend"
 
 
-def _colors(key: str, printed, r: Riwayah) -> tuple[list | None, list | None]:
-    """``[[position, type]]`` for every coloured word of a tier-2 file, and the types.
+def _colors(key: str, printed, r: Riwayah) -> tuple[list | None, list | None, list | None]:
+    """``[[position, type]]`` for every coloured word of a tier-2 file, the types, and
+    ``[[position, start, end, colour]]`` for every coloured run of characters in a word.
 
     Colour is per glyph in the document; a word's type is the set of colours on
     it.  The decoded words are aligned to the printed words sūrah by sūrah, so
-    a word the build re-segmented still carries its colour.  The legend text is
-    quoted from the two files that print one.
+    a word the build re-segmented still carries its colour.  The meaning of each
+    colour is quoted from the legend that document prints (``COLOR_LEGENDS``).  A run is ``words[position][start:end]``
+    in code points: the characters the coloured glyphs wrote, carried onto the
+    word as it is published (without its mark layer) by
+    :func:`hqpb.carry_paint`.
     """
     import difflib
+    from . import hqpb
     if not r.decoded:
-        return None, None
+        return None, None, None
+    runs: list[list] = []
     printed_by_surah: dict[int, list] = defaultdict(list)
     for p in printed:
         printed_by_surah[p.word.surah].append(p)
@@ -393,20 +442,44 @@ def _colors(key: str, printed, r: Riwayah) -> tuple[list | None, list | None]:
         plist = printed_by_surah.get(surah, [])
         pw = [p.word.forms[key] for p in plist]
         sm = difflib.SequenceMatcher(None, decoded, pw, autojunk=False)
+        letters = r.decoded["letters"][surah]
+
+        def record(pi: int, cols, paint: list[str]) -> None:
+            sig = tuple(sorted(cols))
+            if sig not in index:
+                index[sig] = len(types)
+                types.append({"colors": list(sig),
+                              "meaning": [COLOR_LEGENDS.get(key, {}).get(c, NOT_IN_LEGEND) for c in sig]})
+            out.append([plist[pi].position, index[sig]])
+            start = 0
+            for n in range(1, len(paint) + 1):
+                if n == len(paint) or paint[n] != paint[start]:
+                    if paint[start]:
+                        runs.append([plist[pi].position, start, n, paint[start]])
+                    start = n
+
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
-            pairs = zip(range(i1, i2), range(j1, j2)) if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1) else ()
-            for di, pi in pairs:
-                cols = colored[surah].get(di)
-                if not cols:
-                    continue
-                sig = tuple(sorted(cols))
-                if sig not in index:
-                    index[sig] = len(types)
-                    types.append({"colors": list(sig),
-                                  "meaning": [COLOR_LEGEND.get(c, "not in any printed legend") for c in sig]})
-                out.append([plist[pi].position, index[sig]])
+            if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
+                for di, pi in zip(range(i1, i2), range(j1, j2)):
+                    cols = colored[surah].get(di)
+                    if cols:
+                        record(pi, cols, hqpb.carry_paint(decoded[di], letters[di], pw[pi]) if letters[di] else [])
+            elif tag == "replace" and any(colored[surah].get(di) for di in range(i1, i2)):
+                # the build cut these words differently from the typist (قَد جَّآءَكُم typed as one):
+                # the colour is carried over the run of words as one string, then cut where
+                # the published words are cut
+                src = "".join(decoded[i1:i2])
+                was = [c for di in range(i1, i2) for c in (letters[di] or [""] * len(decoded[di]))]
+                paint = hqpb.carry_paint(src, was, "".join(pw[j1:j2]))
+                at = 0
+                for pi in range(j1, j2):
+                    part = paint[at:at + len(pw[pi])]
+                    at += len(pw[pi])
+                    if any(part):
+                        record(pi, {c for c in part if c}, part)
     out.sort()
-    return out, types
+    runs.sort()
+    return out, types, runs
 
 
 def _text_note(mark_count: int) -> dict:
@@ -462,10 +535,15 @@ def _provenance_tier2(r: Riwayah) -> dict:
             "sha256": src["sha256"],
             "origin": {
                 "recorded": True,
-                "url": ISLAMWEB_URL.format(slug=spec.slug),
+                "url": src["url"],
                 "fetched": src["fetched"],
                 "bytes": src["bytes"],
                 "publisher": "islamweb.net",
+                **({"host": "archive.org", "item": src["item"], "uploaded": src["uploaded"],
+                    "host_note": "islamweb's host no longer serves this document as text; this is the "
+                                 "copy a third party uploaded to archive.org as «من مرفوعات الشبكة "
+                                 "الإسلامية». See sources/islamweb/ARCHIVE.json."}
+                   if src.get("host") else {}),
                 "author": "not stated in the document",
                 "document": src.get("pdf", {}),
                 "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, "
@@ -516,18 +594,27 @@ def _layers(r: Riwayah, line_check: dict, has_juz: bool, mark_count: int) -> dic
                            "reason": "no second source states this document's lines"}
         derived["text"] = {
             "how": "decoded glyph by glyph from the document with the shared table; "
-                   "every codepoint is a table lookup, with one inference after it: the "
+                   "every codepoint is a table lookup, with two inferences after it. The "
                    "dotless final yāʾ, one glyph for ى and ي, is written as the tier-1 "
-                   "KFGQPC texts write the word of the same rasm, where they all agree",
+                   "KFGQPC texts write the word of the same rasm, where they all agree. "
+                   "And a vowel the document types on the letter beside its own, which "
+                   "leaves one letter with two vowels and its neighbour with none, is moved "
+                   "to that neighbour where exactly one such move gives a spelling the "
+                   "tier-1 KFGQPC texts have; those words are listed in `vowels_moved`",
             "table": r.decoded["table"]["file"],
             "yeh_resolved": r.decoded.get("yeh_resolved", 0),
+            "vowels_moved": [{"typed": a, "read": b, "occurrences": n} for (a, b), n in
+                             sorted(__import__("collections").Counter(r.decoded.get("vowels_moved", [])).items())],
             "unknown_glyph_occurrences": sum(r.decoded["unknown"].values()),
             "unknown_glyphs": [{"font": f, "gid": g, "occurrences": n}
                                for (f, g), n in r.decoded["unknown"].most_common()],
             "printed_ayah_number_slips": r.decoded["printed_number_slips"],
-            "notation": "the 2022 KFGQPC notation: U+0671 alef wasla, U+0652 sukun, "
-                        "U+08F0–U+08F2 open tanwīn, U+064A for the dotless final yāʾ; "
-                        "waṣl vowel cues are not carried",
+            "notation": "the notation of the Ḥafṣ and Shuʿbah releases, whose signs the documents "
+                        "draw: U+0671 alef wasla, U+06E1 for the sukūn and U+0652 for the ring over a "
+                        "silent letter, U+08F0–U+08F2 open tanwīn, U+0640 under a hamzah or a small "
+                        "yāʾ that sits on the line, U+065C for a filled dot under a letter and U+06EA "
+                        "for an open one, U+06EC for a filled dot over a letter, U+0887 for the dot "
+                        "that stands where an eased hamzah is; U+064A for the dotless final yāʾ",
         }
     return {
         "present": present,
@@ -612,12 +699,14 @@ def document(words: list[Word], r: Riwayah,
                 mark_types.append(m)
             marks.append([p.position, type_index[sig]])
 
+    colors, color_types, color_runs = _colors(key, printed, r)
     doc = {
         "format": FORMAT,
         "format_version": FORMAT_VERSION,
         "generated": stamp.generated(),
         "mushaf": {
             "key": key,
+            "rawi": r.spec.rawi_id,
             "name_en": r.name_en,
             "name_ar": r.name_ar,
             "qiraah_en": r.qiraah_en,
@@ -628,8 +717,9 @@ def document(words: list[Word], r: Riwayah,
         "normalization": {"applied": "none", "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing."},
         "provenance": _provenance(r),
         "font": fonts.describe(r.spec),
-        "colors": _colors(key, printed, r)[0],
-        "color_types": _colors(key, printed, r)[1],
+        "colors": colors,
+        "color_types": color_types,
+        "color_runs": color_runs,
         "layers": _layers(r, line_check, juz is not None, len(marks)),
         "words": [p.word.forms[key] for p in printed],
         "rasm_imlai": ([rasm_imlai.get(p.first, rasm_imlai.get(p.last)) for p in printed]
@@ -656,7 +746,19 @@ def document(words: list[Word], r: Riwayah,
                     "layers.derived.text.notation). Compare across datasets by normalising both "
                     "sides to NFC.",
         }
-    for layer in ("page_starts", "line_starts", "juz_starts", "colors", "color_types"):
+        # Every word this build corrected from what the document prints (or from what the
+        # decoder first read), as decided in sources/islamweb/corrections.json: the published
+        # word is ``corrected``; ``printed`` keeps the document's own form.
+        applied = [c for c in r.decoded.get("corrections", []) if c.get("applied")]
+        doc["corrections"] = [{
+            "position": at.get(c["number"]), "number": c["number"], "ref_hafs": c["ref"],
+            "printed": c.get("printed_raw") or c["printed"], "corrected": c["corrected"], "kind": c["kind"], "layer": c["layer"],
+            "decided_by": c["decided_by"], "confidence": c["confidence"], "kfgqpc_check": c["kfgqpc_check"],
+            "reading": c.get("reading", ""), "matched_by": c["matched_by"],
+        } for c in applied]
+        doc["corrections_unapplied"] = [{"number": c["number"], "ref_hafs": c["ref"], "printed": c["printed"], "corrected": c["corrected"]}
+                                        for c in r.decoded.get("corrections", []) if not c.get("applied")]
+    for layer in ("page_starts", "line_starts", "juz_starts", "colors", "color_types", "color_runs"):
         if doc[layer] is None:
             del doc[layer]
     return doc

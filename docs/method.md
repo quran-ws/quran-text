@@ -296,10 +296,9 @@ are what keep the method honest:
    round as well as after the last: a sign the stream counts as a letter (the
    bold imālah dot, the ṣilah wāw) otherwise takes the letter beside it in the
    first alignment, and that letter's glyph is then "read" as nothing in its
-   company. Seventeen of those are signs the crop did not
-   settle or that have no codepoint; they are entered as emitting nothing, and
-   `docs/known-issues.md` §18 lists them so that they are a known gap and not
-   a silent one. No human read any glyph.
+   company. Eight of those glyphs stand for nothing — a space, an ornament, a
+   kashida, a mark that is part of its letter — and
+   `docs/known-issues.md` §18 lists them. No human read any glyph.
 
 5. **A glyph is a design, not a name.** The files were set with more than one
    release of each HQPB font, and in a few ids the releases draw different
@@ -345,11 +344,26 @@ package prints — the sign of a line the extractor failed to split.
 **Notation.** The KFGQPC texts the table was learned from spell the same
 things differently between releases — the waṣl alef as U+0671 or as the
 Arabic Extended-B attached alefs, the sukūn as U+0652 or U+06E1 — so they were
-folded to one notation before learning, and the decoded text is in that
-notation: U+0671 for the waṣl alef with no vowel cue, U+0652 sukūn, the
-Unicode 9 open tanwīn, U+064A for the dotless final yāʾ, hamza seats kept.
-This is the 2022 KFGQPC notation; `layers.derived.text.notation` states it in
-every tier-2 file and the table file carries the full list.
+folded to one notation before learning: U+0671 for the waṣl alef, U+0652
+sukūn, the Unicode 9 open tanwīn, U+064A for the dotless final yāʾ, hamza
+seats kept. Two signs the fold makes one are told apart again afterwards,
+from what the documents draw. The sukūn and the ring over a silent letter are
+two glyphs; each entry of the table that writes one is asked, through every
+word of every document that decodes to a word of the Ḥafṣ or Shuʿbah release,
+which of the two that release has there, and the decoded text writes U+06E1
+and U+0652 as those releases do. The dot under a letter is drawn filled or as
+a ring; the outline says which, and the text writes U+065C or U+06EA.
+`layers.derived.text.notation` states the notation in every tier-2 file and
+the table file carries the full list.
+
+**A second inference, also declared.** The documents place a vowel by eye. Its
+glyph is typed after one letter and may be drawn over the next, so that read in
+typing order one letter has two vowels and its neighbour none. Where the glyph
+sits off its letter's edge, over a bare letter before it, it is that letter's.
+Otherwise each of the two vowels is tried on each bare neighbour, and the word
+is changed only when exactly one of those spellings is a word of the tier-1
+texts; a vowel that the next letter carries too is the next letter's, typed
+twice. The words changed are listed in `layers.derived.text.vowels_moved`.
 
 **Structure.** Āyah ends are the document's medallions, recognised by glyph
 id, and numbered by position within the sūrah; the medallion's printed number

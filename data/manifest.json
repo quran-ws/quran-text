@@ -10,6 +10,9 @@
   "data/mushaf/duri.json",
   "data/mushaf/susi.json",
   "data/mushaf/bazzi.json",
+  "data/mushaf/qunbul.json",
+  "data/mushaf/ibn-dhakwan.json",
+  "data/mushaf/duri-kisai.json",
   "data/mushaf/hisham.json",
   "data/mushaf/khalaf.json",
   "data/mushaf/khallad.json",
@@ -19,6 +22,14 @@
   "data/mushaf/ruways.json",
   "data/mushaf/rawh.json",
   "data/mushaf/ishaq.json",
+  "data/mushaf/idris.json",
+  "data/mushaf/hafs-islamweb.json",
+  "data/mushaf/shubah-islamweb.json",
+  "data/mushaf/bazzi-islamweb.json",
+  "data/mushaf/qalun-islamweb.json",
+  "data/mushaf/warsh-islamweb.json",
+  "data/mushaf/duri-islamweb.json",
+  "data/mushaf/susi-islamweb.json",
   "data/word-index.json",
   "data/word-index.csv"
  ],
@@ -192,6 +203,185 @@
     }
    }
   },
+  "qunbul": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/qunbol/glyphs.json.gz",
+    "release_year": 2007,
+    "sha256": "e650c127e4769e72af0f5c75571e825ec42b0dd7f6a05a5eaa77fb8ab000a2aa",
+    "origin": {
+     "recorded": true,
+     "url": "https://dl2.islamweb.net/Audio_Path/quran_list/qunbol/quran.pdf",
+     "fetched": "2026-11-15",
+     "bytes": 10942033,
+     "publisher": "islamweb.net",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.7",
+      "title": "Microsoft Word - Qran kreem قنبل.doc",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 6.0 (Windows)",
+      "creationDate": "D:20070709102837+03'00'",
+      "modDate": "D:20221226101401+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "ibn-dhakwan": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/thakwaan/glyphs.json.gz",
+    "release_year": 2006,
+    "sha256": "dad3d16cb2fb13d09d7d66d03d517a9eb3606ed0c6c6e4f0bdc65eddc9bdb1d9",
+    "origin": {
+     "recorded": true,
+     "url": "https://archive.org/download/20230515_20230515_1145/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D8%A8%D9%86%20%D8%B0%D9%83%D9%88%D8%A7%D9%86%20%D8%B9%D9%86%20%D8%A7%D8%A8%D9%86%20%D8%B9%D8%A7%D9%85%D8%B1%20.pdf",
+     "fetched": "2026-11-16",
+     "bytes": 10808157,
+     "publisher": "islamweb.net",
+     "host": "archive.org",
+     "item": "20230515_20230515_1145",
+     "uploaded": "2023-05-15",
+     "host_note": "islamweb's host no longer serves this document as text; this is the copy a third party uploaded to archive.org as «من مرفوعات الشبكة الإسلامية». See sources/islamweb/ARCHIVE.json.",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.4",
+      "title": "Microsoft Word - QURAN.doc",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 6.0 (Windows)",
+      "creationDate": "D:20061130101319+03'00'",
+      "modDate": "D:20061130101319+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "duri-kisai": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/dori2/glyphs.json.gz",
+    "release_year": 2005,
+    "sha256": "5cfabbada458d5846e98e4696cb5f10408c7d3df1a5460eff5e408115c54a8a0",
+    "origin": {
+     "recorded": true,
+     "url": "https://archive.org/download/20230519_20230519_1710/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D8%B3%D8%A7%D8%A6%D9%8A%20.pdf",
+     "fetched": "2026-11-16",
+     "bytes": 11026087,
+     "publisher": "islamweb.net",
+     "host": "archive.org",
+     "item": "20230519_20230519_1710",
+     "uploaded": "2023-05-19",
+     "host_note": "islamweb's host no longer serves this document as text; this is the copy a third party uploaded to archive.org as «من مرفوعات الشبكة الإسلامية». See sources/islamweb/ARCHIVE.json.",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.4",
+      "title": "Microsoft Word - quran.doc",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 6.0 (Windows)",
+      "creationDate": "D:20050518092920+03'00'",
+      "modDate": "D:20050518092920+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
   "hisham": {
    "text": {
     "package": "quran.pdf",
@@ -220,7 +410,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -228,22 +418,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -277,7 +467,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -285,22 +475,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -334,7 +524,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -342,22 +532,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -391,7 +581,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -399,22 +589,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -447,7 +637,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -455,22 +645,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -503,7 +693,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -511,22 +701,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -559,7 +749,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -567,22 +757,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -615,7 +805,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -623,22 +813,22 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -671,7 +861,7 @@
    "decoder": {
     "table": "table-v1.json",
     "version": 1,
-    "sha256": "75da15eb3936ff2c298a7ba8fe9d08cc828140c73cea47da63bae674441228ea",
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
     "learned_from": [
      "qaloon",
      "shuaba",
@@ -679,22 +869,492 @@
     ],
     "calibration": {
      "qaloon": {
-      "rasm_agreement": 0.9967,
-      "exact_agreement": 0.805,
-      "conventions_agreement": 0.9951,
-      "residual_words": 378
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
      },
      "shuaba": {
-      "rasm_agreement": 0.9998,
-      "exact_agreement": 0.9936,
-      "conventions_agreement": 0.9993,
-      "residual_words": 54
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
      },
      "warsh": {
-      "rasm_agreement": 0.9988,
-      "exact_agreement": 0.8477,
-      "conventions_agreement": 0.9942,
-      "residual_words": 450
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "idris": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/edris/glyphs.json.gz",
+    "release_year": 2017,
+    "sha256": "33eae11dd56cdd66ace674ca751b0c32256f58221ea0f0603aa2475a1270deb6",
+    "origin": {
+     "recorded": true,
+     "url": "https://dl2.islamweb.net/Audio_Path/quran_list/edris/quran.pdf",
+     "fetched": "2026-11-15",
+     "bytes": 8178628,
+     "publisher": "islamweb.net",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.6",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2.2",
+      "producer": "GPL Ghostscript 9.06",
+      "creationDate": "D:20170410094339+03'00'",
+      "modDate": "D:20200809130421+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "hafs-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/hafs/glyphs.json.gz",
+    "release_year": 2015,
+    "sha256": "a46ba535915481113557c4631f4c66a04eefbd21e535b235487d21d8fed3a2fd",
+    "origin": {
+     "recorded": true,
+     "url": "https://archive.org/download/20230519_20230519_1643/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%AD%D9%81%D8%B5%20%D8%B9%D9%86%20%D8%B9%D8%A7%D8%B5%D9%85%20.pdf",
+     "fetched": "2026-11-16",
+     "bytes": 3629744,
+     "publisher": "islamweb.net",
+     "host": "archive.org",
+     "item": "20230519_20230519_1643",
+     "uploaded": "2023-05-19",
+     "host_note": "islamweb's host no longer serves this document as text; this is the copy a third party uploaded to archive.org as «من مرفوعات الشبكة الإسلامية». See sources/islamweb/ARCHIVE.json.",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.5",
+      "title": "<4D6963726F736F667420576F7264202D20C7E1DED1C2E420C7E1DFD1EDE3>",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2.2",
+      "producer": "Acrobat Distiller 11.0 (Windows)",
+      "creationDate": "D:20151020100457+03'00'",
+      "modDate": "D:20151020100457+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "shubah-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/shuaba/glyphs.json.gz",
+    "release_year": 2007,
+    "sha256": "ae33d8b669d08b01d9a509ec882eb68833c14977ac561717b3b4fd79c5617fbc",
+    "origin": {
+     "recorded": true,
+     "url": "https://dl2.islamweb.net/Audio_Path/quran_list/shuaba/quran.pdf",
+     "fetched": "2026-11-15",
+     "bytes": 10576629,
+     "publisher": "islamweb.net",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.7",
+      "title": "<4D6963726F736F667420576F7264202D20C7E1DED1C2E420C7E1DFD1EDE320C8D1E6C7EDC920D4DAC8C9202E646F63>",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 6.0 (Windows)",
+      "creationDate": "D:20070716080853+03'00'",
+      "modDate": "D:20230227100239+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "bazzi-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/bazzi/glyphs.json.gz",
+    "release_year": 2007,
+    "sha256": "8bffbef940d85ac1cbd2dd5dba63586ca7f66fabf723414e1c8cc4039ea6e9bf",
+    "origin": {
+     "recorded": true,
+     "url": "https://archive.org/download/20230519_20230519_1642/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B2%D9%8A%20%D8%B9%D9%86%20%D8%A7%D8%A8%D9%86%20%D9%83%D8%AB%D9%8A%D8%B1%20.pdf",
+     "fetched": "2026-11-16",
+     "bytes": 11001127,
+     "publisher": "islamweb.net",
+     "host": "archive.org",
+     "item": "20230519_20230519_1642",
+     "uploaded": "2023-05-19",
+     "host_note": "islamweb's host no longer serves this document as text; this is the copy a third party uploaded to archive.org as «من مرفوعات الشبكة الإسلامية». See sources/islamweb/ARCHIVE.json.",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.4",
+      "title": "Microsoft Word - Quran kreem البزي.doc",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 6.0 (Windows)",
+      "creationDate": "D:20070709110924+03'00'",
+      "modDate": "D:20070709110924+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "qalun-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/qaloon/glyphs.json.gz",
+    "release_year": 2018,
+    "sha256": "39426e403d15bc0d607ba3df5b17662556989b1404001a70c5556f483c4e2952",
+    "origin": {
+     "recorded": true,
+     "url": "https://dl2.islamweb.net/Audio_Path/quran_list/qaloon/quran.pdf",
+     "fetched": "2026-11-15",
+     "bytes": 5410737,
+     "publisher": "islamweb.net",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.6",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2.2",
+      "producer": "Acrobat Distiller 15.0 (Windows)",
+      "creationDate": "D:20180313103436+03'00'",
+      "modDate": "D:20190305110437+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "warsh-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/warsh/glyphs.json.gz",
+    "release_year": 2018,
+    "sha256": "aa6c357daf4b6f9abb908dc6bcb27e4aae4b7d17e0d7aa6dea884605d0e17eb2",
+    "origin": {
+     "recorded": true,
+     "url": "https://dl2.islamweb.net/Audio_Path/quran_list/warsh/quran.pdf",
+     "fetched": "2026-11-15",
+     "bytes": 6575976,
+     "publisher": "islamweb.net",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.7",
+      "title": "Microsoft Word - S1-S57",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2.2",
+      "producer": "Acrobat Distiller 15.0 (Windows)",
+      "creationDate": "D:20180314113614+03'00'",
+      "modDate": "D:20221020105545+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "duri-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/dori/glyphs.json.gz",
+    "release_year": 2006,
+    "sha256": "fc34ec9b3c0e4236e60aa71900f1950ee147ef91a68e0278c764827651baa7a5",
+    "origin": {
+     "recorded": true,
+     "url": "https://archive.org/download/20230515_20230515_1149/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%B9%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20.pdf",
+     "fetched": "2026-11-16",
+     "bytes": 10994520,
+     "publisher": "islamweb.net",
+     "host": "archive.org",
+     "item": "20230515_20230515_1149",
+     "uploaded": "2023-05-15",
+     "host_note": "islamweb's host no longer serves this document as text; this is the copy a third party uploaded to archive.org as «من مرفوعات الشبكة الإسلامية». See sources/islamweb/ARCHIVE.json.",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.4",
+      "title": "Microsoft Word - quran.doc",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 6.0 (Windows)",
+      "creationDate": "D:20061219093416+03'00'",
+      "modDate": "D:20061219093416+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
+     }
+    },
+    "unknown_glyphs": 0
+   }
+  },
+  "susi-islamweb": {
+   "text": {
+    "package": "quran.pdf",
+    "member": "islamweb/alsosi/glyphs.json.gz",
+    "release_year": 2007,
+    "sha256": "f9a8396e807f42eb4dbac09ddf2adf46e68d496f1fc2a897fa88b04da444bd3d",
+    "origin": {
+     "recorded": true,
+     "url": "https://archive.org/download/20230515_20230515_1150/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D8%B9%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20.pdf",
+     "fetched": "2026-11-16",
+     "bytes": 5773698,
+     "publisher": "islamweb.net",
+     "host": "archive.org",
+     "item": "20230515_20230515_1150",
+     "uploaded": "2023-05-15",
+     "host_note": "islamweb's host no longer serves this document as text; this is the copy a third party uploaded to archive.org as «من مرفوعات الشبكة الإسلامية». See sources/islamweb/ARCHIVE.json.",
+     "author": "not stated in the document",
+     "document": {
+      "format": "PDF 1.4",
+      "title": "Microsoft Word - Quran Kareem السوسي.doc",
+      "author": "res_hezzat",
+      "creator": "PScript5.dll Version 5.2",
+      "producer": "Acrobat Distiller 8.0.0 (Windows)",
+      "creationDate": "D:20070502113840+03'00'",
+      "modDate": "D:20070502113840+03'00'"
+     },
+     "note": "A Word document set in KFGQPC's 2005 HQPB fonts and distilled to PDF, hosted by islamweb; not a data release by the muṣḥaf's publisher. The PDF is not committed (sources/islamweb/<slug>/SOURCE.json records it); the glyph stream extracted from it is."
+    }
+   },
+   "decoder": {
+    "table": "table-v1.json",
+    "version": 1,
+    "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+    "learned_from": [
+     "qaloon",
+     "shuaba",
+     "warsh"
+    ],
+    "calibration": {
+     "qaloon": {
+      "rasm_agreement": 0.997,
+      "exact_agreement": 0.8019,
+      "conventions_agreement": 0.994,
+      "residual_words": 462
+     },
+     "shuaba": {
+      "rasm_agreement": 0.9999,
+      "exact_agreement": 0.9948,
+      "conventions_agreement": 0.9997,
+      "residual_words": 20
+     },
+     "warsh": {
+      "rasm_agreement": 0.9997,
+      "exact_agreement": 0.8611,
+      "conventions_agreement": 0.993,
+      "residual_words": 541
      }
     },
     "unknown_glyphs": 0
@@ -718,33 +1378,33 @@
  "files": [
   {
    "path": "data/ayah-map.csv",
-   "bytes": 1125110,
-   "sha256": "8518c0a7d29857222542391fe8da44d426c40cea9ff6c8b0d8819e6294f4abbc"
+   "bytes": 1869416,
+   "sha256": "153453b9d04e3bbbcd14e23d5184addc9da7cab18879771c0802c699c82464d2"
   },
   {
    "path": "data/ayah-map.json",
-   "bytes": 5167016,
-   "sha256": "8918af4199c11bcee932dee11d0a9cd93f30c1420a1db58e11126f6262bb8327"
+   "bytes": 8977971,
+   "sha256": "fb6bbadc733ae894d92f2218a97a3a2f45db002d755bf9d131519005c3951d08"
   },
   {
    "path": "data/catalog.json",
-   "bytes": 72022,
-   "sha256": "401260a65e4c389b255463c966beb0c772e0f0a572774073d9aae5e5cf78120b"
+   "bytes": 110979,
+   "sha256": "eab76e835e25dc46b75b2046bf764480d6b36cddb0cd28bf6c52a7eb9d1b2fc9"
   },
   {
    "path": "data/counting.json",
-   "bytes": 481304,
-   "sha256": "bd9c7f92f7a5eb72364aebc9593edba4583911b3eaeca8fab3697fd9da97c2d0"
+   "bytes": 496463,
+   "sha256": "dc67ee6633387099b9974d27839c02fc32398f3da9f3e54615dfd2cbd40e55a3"
   },
   {
    "path": "data/differences.csv",
-   "bytes": 390837,
-   "sha256": "8c49c764f197511b892d11751ca3bf8b85b73c16388d36487324454ef7835f7d"
+   "bytes": 152466,
+   "sha256": "11effd71defd502cd12f0dbcd937d2116242f1e5aeb6e8a64539feea6a9d117a"
   },
   {
    "path": "data/differences.json",
-   "bytes": 2011295,
-   "sha256": "ec11774651e622c37d2f6cdcb8298ef192bc9f440f158d81fe9d831c9f0bb192"
+   "bytes": 768649,
+   "sha256": "87a48f317d63e2b85a6bc7f03ef79ef7e75d863c0c74fe9ea640e530bb7380d2"
   },
   {
    "path": "data/fonts/UthmanicBazzi-v-3.0.ttf",
@@ -783,288 +1443,453 @@
   },
   {
    "path": "data/mushaf/abu-al-harith.csv.gz",
-   "bytes": 1051402,
-   "sha256": "da1d28a2a40e10e91df4e0122bc2dd7cd8c469b04542f2dd8a771f9f80ce62ce"
+   "bytes": 1050180,
+   "sha256": "7d5eec47f6cdafbc2a46294f65f9fa6eb179eef04e5c79abab06da15150496f7"
   },
   {
    "path": "data/mushaf/abu-al-harith.json",
-   "bytes": 2056292,
-   "sha256": "9019084dc12f253025f4f9abb25722c59a3ea301eb80aec0c1d606697bddd86f"
+   "bytes": 2214455,
+   "sha256": "2859b6a4709e8721fd7a91850217efec89746aefc7c05fc17dd7cd9f36816b54"
   },
   {
    "path": "data/mushaf/abu-al-harith.nested.json.gz",
-   "bytes": 1277913,
-   "sha256": "b02bb0efef3d38e330e0459d60dea575a7624c9dc758561a3d7edb935968a339"
+   "bytes": 1279374,
+   "sha256": "378db83d714228a4d21ba6eb0cc3b4cb09b0e8b04ba32ea04a875576ed3a4c16"
+  },
+  {
+   "path": "data/mushaf/bazzi-islamweb.csv.gz",
+   "bytes": 1045114,
+   "sha256": "58710096bf1d5013c455df69fcdc40adddd7f189196a6f7a07fe0134f073e032"
+  },
+  {
+   "path": "data/mushaf/bazzi-islamweb.json",
+   "bytes": 2619177,
+   "sha256": "78be407112dd2c77527f342d9d0d9dec2480c7f201c9e700f7de0e64ce4716f8"
+  },
+  {
+   "path": "data/mushaf/bazzi-islamweb.nested.json.gz",
+   "bytes": 1272754,
+   "sha256": "cf44f2d2f6098020a1bf93643b6844d7a721b85cbc97a216c27e9d960d5ff086"
   },
   {
    "path": "data/mushaf/bazzi.csv.gz",
-   "bytes": 1042968,
-   "sha256": "c638c53cd7ea49da8bf25574fb4f510a09227c5c3bcb4002e1eb012ec11e3d0b"
+   "bytes": 1041471,
+   "sha256": "618955844932b0a5dfd403d890a0f4ff83043434058b1de16fc1db6c62198596"
   },
   {
    "path": "data/mushaf/bazzi.json",
-   "bytes": 2004228,
-   "sha256": "2fd63f19f8bbeda37f53257962cb6a6de9dd2b70caf76352206770042bce985a"
+   "bytes": 2004188,
+   "sha256": "f0364b671e60b49eb351f2e6a2894afaf4b367b4a6e5311ab43aff05aefa7a5e"
   },
   {
    "path": "data/mushaf/bazzi.nested.json.gz",
-   "bytes": 1273403,
-   "sha256": "038da5ae093eecdefa2f5256b1327750c4670b5c3cd6f39eb63a2315690e2e08"
+   "bytes": 1273821,
+   "sha256": "de863e2c026384620e45bae7a50470dea1d24bcfc131d7ef206d25212e052978"
+  },
+  {
+   "path": "data/mushaf/duri-islamweb.csv.gz",
+   "bytes": 1047735,
+   "sha256": "98d8f1ad5f68ae6f036734c9b203040a260536c6603c4eed744d954a6c40dbd8"
+  },
+  {
+   "path": "data/mushaf/duri-islamweb.json",
+   "bytes": 2225538,
+   "sha256": "7e07a0f76f817a07fca9da89744b8dbf95230e92456d077f9e7c777a4b951eca"
+  },
+  {
+   "path": "data/mushaf/duri-islamweb.nested.json.gz",
+   "bytes": 1276191,
+   "sha256": "8cac08ba698ce302ef390a03d0f5daeea2a97686747fbb506ba47f3b4c783b1f"
+  },
+  {
+   "path": "data/mushaf/duri-kisai.csv.gz",
+   "bytes": 1050726,
+   "sha256": "46a81ced7714a3747b80d4deb594d87e69e889fe6cc9124c596acc3c325ed9ba"
+  },
+  {
+   "path": "data/mushaf/duri-kisai.json",
+   "bytes": 2377628,
+   "sha256": "751437c50f54616e8fb96209d49fd3f58f74fe2ee9ac5d11af6cec315bf7ccb6"
+  },
+  {
+   "path": "data/mushaf/duri-kisai.nested.json.gz",
+   "bytes": 1280285,
+   "sha256": "361106080ccde5139a398e3e0cbdcf5f5b1502d1063209612aad91d5796d7a3a"
   },
   {
    "path": "data/mushaf/duri.csv.gz",
-   "bytes": 1061731,
-   "sha256": "7c081bb3040331507850bd51035d8180a52412606397654105550fbfd8726b53"
+   "bytes": 1060167,
+   "sha256": "402da809e6103b09b7b9100d5be84842a585421c3cfe6c8cc9f2c79239d0f8c8"
   },
   {
    "path": "data/mushaf/duri.json",
-   "bytes": 2047970,
-   "sha256": "87a228940f1d06f4d34c3058cadd9a81ad51a2b9a79f235867dfd04c4f5f51cb"
+   "bytes": 2047929,
+   "sha256": "684f0111934e36371420d39e0521f01d240a0bb70de25ae789fe88eef695a03d"
   },
   {
    "path": "data/mushaf/duri.nested.json.gz",
-   "bytes": 1321890,
-   "sha256": "8bda7f6ea6d48e65f2f6d4deb7f959a2b0f8bb9c1359e58ccd547d10c81fd237"
+   "bytes": 1322188,
+   "sha256": "71b31150172cf35670a57d72ecbe3712dbe47a3706906c686fb5cdc58144c82b"
+  },
+  {
+   "path": "data/mushaf/hafs-islamweb.csv.gz",
+   "bytes": 1047090,
+   "sha256": "a1c91f07eaddc880ffc3679146afdb25efa12b57ad57df020afbeb54e0d4b4a1"
+  },
+  {
+   "path": "data/mushaf/hafs-islamweb.json",
+   "bytes": 2005521,
+   "sha256": "f7497a4bfd0ca28c74364add3f476d5b805bb7f49b33b7a4a655d6b0f00526ab"
+  },
+  {
+   "path": "data/mushaf/hafs-islamweb.nested.json.gz",
+   "bytes": 1285263,
+   "sha256": "83d877023cf17729ca05bd6d6b89ef3e91caa409f6c9b33675d896fa01950d20"
   },
   {
    "path": "data/mushaf/hafs.csv.gz",
-   "bytes": 1298018,
-   "sha256": "7d3d65d6249f4da0c7c912690fa9c818b3b2d8923b47d33a99f2a5718369b39d"
+   "bytes": 1296459,
+   "sha256": "e1364d0869c146ac73d96fc00f552770e4907577dda514caa266d5587ba03b9d"
   },
   {
    "path": "data/mushaf/hafs.json",
-   "bytes": 3121014,
-   "sha256": "85a1961320e1b5ca11ad4730c359b580cd25435edf790b1da474316ae7eff236"
+   "bytes": 3120973,
+   "sha256": "a413678c239757684ca1d6ca45824b9f2ef3381f6404a24dda05c08b94d610c0"
   },
   {
    "path": "data/mushaf/hafs.nested.json.gz",
-   "bytes": 1753375,
-   "sha256": "f00123f5c3e145389e099634b8735711eb022e2f7a8ceda75a69008f243b555f"
+   "bytes": 1753478,
+   "sha256": "e709f63eb1cc3954a35543ab1f14d5fa543256016ce3ae6a7381d9f50fe3c910"
   },
   {
    "path": "data/mushaf/hisham.csv.gz",
-   "bytes": 1050607,
-   "sha256": "3e5347f76509febca04d4a7d329714d10d238492976a0ae3920499ff9bd4dad8"
+   "bytes": 1050169,
+   "sha256": "87c81d20d91793ddf7e46aea2292f80b9b7cfb21e5023605089051c594b085cb"
   },
   {
    "path": "data/mushaf/hisham.json",
-   "bytes": 2016853,
-   "sha256": "365166b3a7ce0f9d11a567a64a7d76798dd8b861b741e0eb36935c430cc7988c"
+   "bytes": 2083610,
+   "sha256": "df47582abbffe169d4571027e74802c0185c9ad20a0ca177e7abf63cb371d515"
   },
   {
    "path": "data/mushaf/hisham.nested.json.gz",
-   "bytes": 1276396,
-   "sha256": "a829bd78729e86ed7bfb580e23b53f0f87fbc3f6fe4fc0bb82043c48fd01b6bd"
+   "bytes": 1278674,
+   "sha256": "c2470ed0743d7cc4d2b2dd479bca4745ef9bc31845a06baf9a242d7a7c72bd1c"
+  },
+  {
+   "path": "data/mushaf/ibn-dhakwan.csv.gz",
+   "bytes": 1050095,
+   "sha256": "a746c1b4fb4e8dbf11db614473bba5a89ee7ad88dd7750e2b25495dc441c22c9"
+  },
+  {
+   "path": "data/mushaf/ibn-dhakwan.json",
+   "bytes": 2083935,
+   "sha256": "0be5647bef7a95bd582057f26cc9d4c0d492d3dddc3e30514793d35c475408fb"
+  },
+  {
+   "path": "data/mushaf/ibn-dhakwan.nested.json.gz",
+   "bytes": 1279075,
+   "sha256": "cfc7abda3a055590061658c3cbad39ffc7d0ca003daf9786ebf807244eedb057"
   },
   {
    "path": "data/mushaf/ibn-jammaz.csv.gz",
-   "bytes": 1043562,
-   "sha256": "76a3d1408ff2363c141c9d63f593c0cba98b2c50dd0cc8408ec9c5984cc7fc08"
+   "bytes": 1043230,
+   "sha256": "f79662b79ae8e355c578ad50d7604abcd0fb5300ae14541f1fd4c67fe74ceef2"
   },
   {
    "path": "data/mushaf/ibn-jammaz.json",
-   "bytes": 2229399,
-   "sha256": "ba046fdd88cc91e85e31e89a87c1f1b395b3fb8bf5269165705c4c759ebc0675"
+   "bytes": 2686907,
+   "sha256": "43fc7847e2502dcc7d76c9e832b5306b9c92766b8bb9b91fc740dfc79d72486d"
   },
   {
    "path": "data/mushaf/ibn-jammaz.nested.json.gz",
-   "bytes": 1276637,
-   "sha256": "58f8da9b9dcfbee7e0a3cb1062fefaa5c4cc1c708d42fe2222b4542ef70b33c6"
+   "bytes": 1277608,
+   "sha256": "29cfed6b4c35173d62141ad2f4cf170f8112f0a2471d74439d89b252064f3fdb"
   },
   {
    "path": "data/mushaf/ibn-wardan.csv.gz",
-   "bytes": 1043540,
-   "sha256": "c179963c1f034825a22384cc32d8fe9a09fb43e4234e6bd0b6de03bf56c2c1ce"
+   "bytes": 1043205,
+   "sha256": "b80eeebbb9e0a3aa31e047ca5fa52e191b39473f96b0895af2f95d5b807c07af"
   },
   {
    "path": "data/mushaf/ibn-wardan.json",
-   "bytes": 2229891,
-   "sha256": "087ce129feb94e3fbab3480e48d58e68e315ff13080cf540661351bd482042d2"
+   "bytes": 2685724,
+   "sha256": "05a5b6a08a79086d8a1522b068b1aab4c91c8119c84d3ce941a0d6f202df9827"
   },
   {
    "path": "data/mushaf/ibn-wardan.nested.json.gz",
-   "bytes": 1276643,
-   "sha256": "229e5b4b6aceb523ac946b7009681934b046a0388d415a4d1a3a77a611a3210d"
+   "bytes": 1277583,
+   "sha256": "471765c68176cb61a7510da89e21f6dcd63a596dd2b1dd8e5ded678a967b84e5"
+  },
+  {
+   "path": "data/mushaf/idris.csv.gz",
+   "bytes": 1048237,
+   "sha256": "6aead0f2d3c6d07ef8b7e24b5e5a6d557f39383ff516b0c7c3d57daf5bf02374"
+  },
+  {
+   "path": "data/mushaf/idris.json",
+   "bytes": 2207371,
+   "sha256": "4dabd84ae58ac6f27ef63bb6efdeb55a5727f11acd0108f69d1d24af43adef4b"
+  },
+  {
+   "path": "data/mushaf/idris.nested.json.gz",
+   "bytes": 1286310,
+   "sha256": "1760ad4ac660ee10fc98d1598ae833e3453857b3f2ed2e9d455c68347ea98a6d"
   },
   {
    "path": "data/mushaf/ishaq.csv.gz",
-   "bytes": 1049454,
-   "sha256": "00be23d58029ec22524a4d486c0c8bff7260653ed7dd1e0f15fa10315085c064"
+   "bytes": 1048237,
+   "sha256": "6ad7c292d88fec3cf1060ce6d39eb95d0466de33c0f11d4a98cef88283cdbf10"
   },
   {
    "path": "data/mushaf/ishaq.json",
-   "bytes": 2067063,
-   "sha256": "bc6696b7d830e6c430eeb4c5e08e5061da7633a2146f66f99de1fdf05cbfb4e7"
+   "bytes": 2207033,
+   "sha256": "d278bd74d267d74013064aeaa51d7e1eb7c15c85d383360535d4e4acf957ea2b"
   },
   {
    "path": "data/mushaf/ishaq.nested.json.gz",
-   "bytes": 1284391,
-   "sha256": "d2a9de46dcd7f2f27dbe193a17176b38c5b41fc0845cf65fd0d6aed49add0008"
+   "bytes": 1286275,
+   "sha256": "c7b8f011a72e216daedc327dff567e142260361167b25c9bebe55ce9b3436868"
   },
   {
    "path": "data/mushaf/khalaf.csv.gz",
-   "bytes": 1054778,
-   "sha256": "54f0fd77056185e97ac16c5d911f8a6382e48d8f3c63d7ca943c54bda0bdb41b"
+   "bytes": 1053231,
+   "sha256": "fb4a8f1a14eb62f643c8f2397543a292bc51243526e80da46f4b7851849d75f9"
   },
   {
    "path": "data/mushaf/khalaf.json",
-   "bytes": 2318072,
-   "sha256": "f769f53d4d7fa11775f20a093cef404afd5711a83c1712eef73247df1e95c3f7"
+   "bytes": 2978230,
+   "sha256": "b96db191e462c7eda00f385dc299fd2b3908f023a200a809b4b58a3775101521"
   },
   {
    "path": "data/mushaf/khalaf.nested.json.gz",
-   "bytes": 1281574,
-   "sha256": "01cb3567694bc5386b8718ec268696002cd66dc6586e9e38c47b1803b1b47f60"
+   "bytes": 1282941,
+   "sha256": "e162dc07fa3de8a1f060aa1a317950be3b814835d75bad450c9e821619e6eb27"
   },
   {
    "path": "data/mushaf/khallad.csv.gz",
-   "bytes": 1051617,
-   "sha256": "f24afd88b24a1a71a075feb4337426269200d4453b64f888d40646cd9962a202"
+   "bytes": 1050270,
+   "sha256": "1d44a705372857aaeb03296b27006fbb06150ad58d822500313dd5bfff57ac85"
   },
   {
    "path": "data/mushaf/khallad.json",
-   "bytes": 2093412,
-   "sha256": "51595c18aa1fd80a78c28a090659598eb30721aa0b73caa6b8ce5725ad46252a"
+   "bytes": 2339033,
+   "sha256": "df0c9f9b768678e55d230651f2cdf1fa1bf5fabbd571e2e2b6aad9aa511caaeb"
   },
   {
    "path": "data/mushaf/khallad.nested.json.gz",
-   "bytes": 1277819,
-   "sha256": "a04606cb2778bee21738b0b201d87cfa15401386a71fd90548c8c3690ba904c6"
+   "bytes": 1279335,
+   "sha256": "21ef17d30dfe11af46dfcd8429b5344ab2b09aff4dbca7ffc63af205c36e3a49"
+  },
+  {
+   "path": "data/mushaf/qalun-islamweb.csv.gz",
+   "bytes": 1046673,
+   "sha256": "abc6a3f1a60d0a5b3f07b19ae8f9358adedde7fddee2bddbb6e1569acf16cca5"
+  },
+  {
+   "path": "data/mushaf/qalun-islamweb.json",
+   "bytes": 2099825,
+   "sha256": "2cacc9757a15ea3f14df48b7c3fd5e9179b260ae8972e3fed024c642506a3242"
+  },
+  {
+   "path": "data/mushaf/qalun-islamweb.nested.json.gz",
+   "bytes": 1273820,
+   "sha256": "9cde44952cd4f4a759847409cad715c6d8639d35c3511a9dd7e00ecec9f7e376"
   },
   {
    "path": "data/mushaf/qalun.csv.gz",
-   "bytes": 1062683,
-   "sha256": "03a9b0e6eb75318d95e1fbdc6bc752e3006f11a7e492bd6116436be44214b083"
+   "bytes": 1061430,
+   "sha256": "a3214664e3264d90515ea68abf5ade444942ba953928caf8d33ba0c420c7441c"
   },
   {
    "path": "data/mushaf/qalun.json",
-   "bytes": 2158300,
-   "sha256": "3797f7a8079c34d0c0d1f8589be5a1d788dd7d684c41752385aae7c19cd43af0"
+   "bytes": 2158260,
+   "sha256": "32147bf083e7fd1ed0b7451f292cc0b22e4a90450d461dc1cc520fc08885b41e"
   },
   {
    "path": "data/mushaf/qalun.nested.json.gz",
-   "bytes": 1325599,
-   "sha256": "4894b0a59bab831fc8707bf48def5c620e523d1f9075e756d4f4f411a436bb31"
+   "bytes": 1326002,
+   "sha256": "105c7f550fb07a7a1cfa26c55e74f5c7aec5515668c4b7b9ff12fdf9c702ebf5"
+  },
+  {
+   "path": "data/mushaf/qunbul.csv.gz",
+   "bytes": 1045300,
+   "sha256": "dd252e2e06f7e83d3821f355ccbf8c82fbe70f8b1d87597ac840cde17ea152fc"
+  },
+  {
+   "path": "data/mushaf/qunbul.json",
+   "bytes": 2605013,
+   "sha256": "2ec1894cf6405b6244ca021c44792a266885de759a4c5c32e17777d4b8166f1b"
+  },
+  {
+   "path": "data/mushaf/qunbul.nested.json.gz",
+   "bytes": 1272746,
+   "sha256": "465b2a0e646489c86365ede36566a85f93730c4ec54a50e774b6b4d5bf1f3d2e"
   },
   {
    "path": "data/mushaf/rawh.csv.gz",
-   "bytes": 1045791,
-   "sha256": "06b2f6b148db472a4a9aab97fded72739b257cca44452619d17d7ad11ed829bc"
+   "bytes": 1043068,
+   "sha256": "d50fb4b61dac70122dfb4c218c0a5098328526757a5a570f3de44d45a783e8b8"
   },
   {
    "path": "data/mushaf/rawh.json",
-   "bytes": 2037940,
-   "sha256": "6548639561af5bd4f2002a3345c71855ed12f3943eafa575ea328cc245ba07da"
+   "bytes": 2100523,
+   "sha256": "7c18cb9d1f1c40c6ecd149329159a441c13814000382290b8cdff679fb195154"
   },
   {
    "path": "data/mushaf/rawh.nested.json.gz",
-   "bytes": 1279762,
-   "sha256": "ed448c0f2c33dad38be4ed27da21649624bd90cabb3018517dc0f0bfa275cf96"
+   "bytes": 1278962,
+   "sha256": "6310416b9348333d5cb27632790ffd5a77df06e9636ce2446c1cf6901dfd61ae"
   },
   {
    "path": "data/mushaf/ruways.csv.gz",
-   "bytes": 1047857,
-   "sha256": "c887d7b130c1275719b03a4a82f60362ba3a40b16c9a18bb0468728c0f016b15"
+   "bytes": 1044279,
+   "sha256": "62298eeb87880017c7b1a71fd30cb1d99efac4cb5d8d1f8d0a446d2557619b20"
   },
   {
    "path": "data/mushaf/ruways.json",
-   "bytes": 2047674,
-   "sha256": "e323cfc4331e1ce01e598b80c29b61faa05ba65adbf3ec2f9cc4f9bd6435442b"
+   "bytes": 2129554,
+   "sha256": "226652eb7bbb0361855a8897fb9ac4ea83246ee35c58423f9ad073093511e425"
   },
   {
    "path": "data/mushaf/ruways.nested.json.gz",
-   "bytes": 1279542,
-   "sha256": "392a98e3ed736db4109003549554e9a7c91397e603c2a2c95da8965711a718d4"
+   "bytes": 1280315,
+   "sha256": "d17362862e1f16de00092570adf9e1586284b4aae63c59d532768506adb378c1"
+  },
+  {
+   "path": "data/mushaf/shubah-islamweb.csv.gz",
+   "bytes": 1049815,
+   "sha256": "0678ac06f46073e0a586ed9d8c1c4ed06c56be1ba32b0934ddc45e405e430836"
+  },
+  {
+   "path": "data/mushaf/shubah-islamweb.json",
+   "bytes": 2028230,
+   "sha256": "8b4dbb5af318c487b1d89b82e96b7eb3eb821a8d35c2f96bb6741cdf723e70ec"
+  },
+  {
+   "path": "data/mushaf/shubah-islamweb.nested.json.gz",
+   "bytes": 1277317,
+   "sha256": "761315fd04f0266edd283f0770a83d40acd276a9a5cdc60dfb498851d3f22505"
   },
   {
    "path": "data/mushaf/shubah.csv.gz",
-   "bytes": 1050805,
-   "sha256": "0f1cec0c5bc3183dc77f6681e2f90fb243fbea3cc2fb5685a0dec079ab3f24ee"
+   "bytes": 1048716,
+   "sha256": "332153f73aec99fe191face034a653ce067a2313cc038d8c31867500d95e0731"
   },
   {
    "path": "data/mushaf/shubah.json",
-   "bytes": 1995414,
-   "sha256": "69baf4b77b6e15130041f42826c5315c09cfc5d81a59a5b647d733f412e97499"
+   "bytes": 1995375,
+   "sha256": "1da2d5d6a55f948d1ad5067443a6963c159ea5a047f582e949cffa3bd8868bdb"
   },
   {
    "path": "data/mushaf/shubah.nested.json.gz",
-   "bytes": 1306124,
-   "sha256": "415dc371caeb2c45ed740ad3f230b2925201b66475d4f188783b8204152f3db8"
+   "bytes": 1306400,
+   "sha256": "a9f73ef883d765d1a3c7de5f8e72bff73cc50cc950bf6bca3061e9336c3cf656"
+  },
+  {
+   "path": "data/mushaf/susi-islamweb.csv.gz",
+   "bytes": 1048155,
+   "sha256": "0a3985c0a051157aa100cca5cdb9c4edfa44fdf1ed458f8dad65405052f91f60"
+  },
+  {
+   "path": "data/mushaf/susi-islamweb.json",
+   "bytes": 2455520,
+   "sha256": "f9084bc5ded3fcaa3210a86ffd25c7eb50821c1d00deac076bb2fae8c229044f"
+  },
+  {
+   "path": "data/mushaf/susi-islamweb.nested.json.gz",
+   "bytes": 1276261,
+   "sha256": "0cec192dbd075915c8a97134738f982eaf2bc5160376f8c79e571111b6c888b0"
   },
   {
    "path": "data/mushaf/susi.csv.gz",
-   "bytes": 1059131,
-   "sha256": "1887e018a35a0353590a105ac86546d8e5755c6118840524009bc138bc3f692a"
+   "bytes": 1057543,
+   "sha256": "986ba0e40ebc964a5ae529e1140913fd1ad42bc4af183d83c17ae04d220095e6"
   },
   {
    "path": "data/mushaf/susi.json",
-   "bytes": 2034456,
-   "sha256": "46cc2143e7e33f28d2203484ea1e04b0a3e0f9375599f5707922145b22d3b043"
+   "bytes": 2034415,
+   "sha256": "3eab2f9ec7ab1f1ae2a4d8d329b2b6a20072ef990136a6316dff3d9fa78aedbe"
   },
   {
    "path": "data/mushaf/susi.nested.json.gz",
-   "bytes": 1320245,
-   "sha256": "0110aa0175da185aec64d641b6ec277c3f0667372c57a43c142ed0dc48f613b8"
+   "bytes": 1320526,
+   "sha256": "e3856fa3b8e1b69a0caac579b784029a2483223bea21af1bfcf60cb1f2c3427f"
+  },
+  {
+   "path": "data/mushaf/warsh-islamweb.csv.gz",
+   "bytes": 1055059,
+   "sha256": "bc401e9f1c6eb91dc2e7cb634f0e883653947679b7bbc8e01a6c5905ea4fe1a1"
+  },
+  {
+   "path": "data/mushaf/warsh-islamweb.json",
+   "bytes": 2985521,
+   "sha256": "b1585f2d71277f3cfdca5e1b730f6b093613bb1afde9181038e614ed4af5cc5d"
+  },
+  {
+   "path": "data/mushaf/warsh-islamweb.nested.json.gz",
+   "bytes": 1286115,
+   "sha256": "3e61765c301e0f9de962eb75c8228e95b659ace85cff1fd4f9a2c335aa5bb888"
   },
   {
    "path": "data/mushaf/warsh.csv.gz",
-   "bytes": 1071391,
-   "sha256": "cdc6772c1848757f4afa82a3461535d0fe71dcbdcc95ed11d165cf4ad784c6eb"
+   "bytes": 1070110,
+   "sha256": "027182645ef472de22d341e43c4e33f6e0542bf860eec4c73b0096255d6f3b61"
   },
   {
    "path": "data/mushaf/warsh.json",
-   "bytes": 2161239,
-   "sha256": "f3581cb2f2f457ad6ff6fed5a24f4dd81e6110c98b6747b11435a538d0c97eb7"
+   "bytes": 2161199,
+   "sha256": "f65ce1ed50d45c5c00e3ef6ab682a4c21b6f5c289e74276736db5dfce84eab05"
   },
   {
    "path": "data/mushaf/warsh.nested.json.gz",
-   "bytes": 1337841,
-   "sha256": "75008b3a0cba2cace35d2440c2062a7d1fbc15140cf741579be39152d3b48eb5"
+   "bytes": 1338233,
+   "sha256": "10c70e779a3226f30fbe6122c165aa3eef51fac6019f511464983f2f49e6fb34"
   },
   {
    "path": "data/quran.sqlite.gz",
-   "bytes": 44523561,
-   "sha256": "9482d400937c507be29b7c2c468870792eb49bb28a733d0e7dc8b6ea80ee03b4"
+   "bytes": 73591453,
+   "sha256": "9a68da6683ecaf9d96969f30c9e3fba8c67d835edddd4326249d60a52516b61f"
   },
   {
    "path": "data/reports/COMPARISON.md",
-   "bytes": 534677,
-   "sha256": "7e94d85b00066e12bd49171e440340713828f4678674b80ce0fd350e11b05c77"
+   "bytes": 170283,
+   "sha256": "706cfde852e9aeeabb17549275e9feee5caa9c5d8bce4ae4c88f9423e306a467"
   },
   {
    "path": "data/reports/agreement-matrix.csv",
-   "bytes": 5543,
-   "sha256": "a73a91a3de257096cebaa7b6d40bc514dfd0e875613d136559634210abc18c20"
+   "bytes": 17594,
+   "sha256": "e659d378b98e1159a184ff68b79c38ed64a38484ad5222af19c5c506f3af6a5f"
   },
   {
    "path": "data/reports/compare.html",
-   "bytes": 2511601,
-   "sha256": "f5669497e74b39d06978f762de95e736c35594126b58848a3319021c63950186"
+   "bytes": 2581165,
+   "sha256": "6e8b6502e4788ea12a2ec4d11055564e0a23d3fac61ac2f0681e55ddaea1b1f6"
   },
   {
    "path": "data/reports/rasm-variants.md",
-   "bytes": 529681,
-   "sha256": "ae1e7e83c7345ab401258dd75b294e89e22fbd7dd5ab1dfbfd05521e67e37a4d"
+   "bytes": 223330,
+   "sha256": "3666c8976f6841f3410088c6061b4fb5355266c61238d46e9403fc0fb5d7442e"
   },
   {
    "path": "data/reports/resegmentation.csv",
-   "bytes": 27302,
-   "sha256": "aee6d517f540eb55517ea5ceab3ef0904cbe51bb0f305d4fc2c72487bbde12c8"
+   "bytes": 10103,
+   "sha256": "d8afd5216fca96498d544f2abaa84875673bb544a89879862f05fc8ebc911739"
   },
   {
    "path": "data/reports/variants.csv",
-   "bytes": 48430978,
-   "sha256": "d235c49ec57e97be84a72da819ea004501b3af0a3be4aeb540dabc29c361b46f"
+   "bytes": 55033765,
+   "sha256": "c9b22fed828a9a700ac86e9ee22d404ea07af00d83c9d8e0aaab22131cdc26a8"
   },
   {
    "path": "data/word-index.csv",
-   "bytes": 32848683,
-   "sha256": "d7806bef500708db0b26dba41e73f32a47af7901ae14bef2ad1159e433446738"
+   "bytes": 50112926,
+   "sha256": "d10f49fbe611585648c64b13ca63a942432d914002f312eb423b081fd2b1a180"
   },
   {
    "path": "data/word-index.json",
-   "bytes": 90173272,
-   "sha256": "9a1979233651246f332e6187d5ac8fde7892d61216925a06d38f0238d9473f83"
+   "bytes": 144375706,
+   "sha256": "3713cc79b573a01d36a113289088ce04c75a0a9c60875ebf699e7b6cb25c8cce"
   }
  ]
 }
