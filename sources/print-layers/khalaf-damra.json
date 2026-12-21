@@ -1,0 +1,13599 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "khalaf-damra",
+ "print_url": "https://archive.org/details/20190826_20190826_1159",
+ "main": "khalaf",
+ "margin": "khallad",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 33,
+   "rawi": "khalaf",
+   "first_n": 3546,
+   "last_n": 3700,
+   "words": [
+    {
+     "n": 3552,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3553,
+     "line_end": true
+    },
+    {
+     "n": 3556,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3558,
+     "color": "pink"
+    },
+    {
+     "n": 3563,
+     "color": "pink",
+     "line_end": true
+    },
+    {
+     "n": 3564,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 3566,
+     "color": "pink"
+    },
+    {
+     "n": 3567,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 3570,
+     "ayah_end": 191
+    },
+    {
+     "n": 3572,
+     "line_end": true
+    },
+    {
+     "n": 3576,
+     "ayah_end": 192
+    },
+    {
+     "n": 3577,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 3582,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 3584,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 3591,
+     "ayah_end": 193
+    },
+    {
+     "n": 3593,
+     "line_end": true
+    },
+    {
+     "n": 3597,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3599,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 3601,
+     "line_end": true
+    },
+    {
+     "n": 3605,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 3606,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3612,
+     "line_end": true
+    },
+    {
+     "n": 3613,
+     "ayah_end": 194
+    },
+    {
+     "n": 3620,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 3622,
+     "waqf": "ۛ",
+     "line_end": true
+    },
+    {
+     "n": 3623,
+     "waqf": "ۛ"
+    },
+    {
+     "n": 3627,
+     "ayah_end": 195
+    },
+    {
+     "n": 3631,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 3632,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 3637,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 3642,
+     "line_end": true
+    },
+    {
+     "n": 3644,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3648,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 3651,
+     "color": "pink"
+    },
+    {
+     "n": 3654,
+     "line_end": true
+    },
+    {
+     "n": 3656,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 3658,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 3660,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3667,
+     "line_end": true
+    },
+    {
+     "n": 3671,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3680,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 3682,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 3685,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 3689,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 3691,
+     "line_end": true
+    },
+    {
+     "n": 3693,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3700,
+     "ayah_end": 196,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 3623,
+     "text": "وَأَحْسِنُوٓا — وقفاً: التحقيق أو التسهيل"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 46,
+   "rawi": "khalaf",
+   "first_n": 5249,
+   "last_n": 5382,
+   "words": [
+    {
+     "n": 5257,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 5263,
+     "line_end": true
+    },
+    {
+     "n": 5266,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5269,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5271,
+     "line_end": true
+    },
+    {
+     "n": 5272,
+     "ayah_end": 257
+    },
+    {
+     "n": 5280,
+     "line_end": true
+    },
+    {
+     "n": 5281,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5282,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5288,
+     "color": "pink"
+    },
+    {
+     "n": 5290,
+     "line_end": true
+    },
+    {
+     "n": 5295,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5300,
+     "line_end": true
+    },
+    {
+     "n": 5309,
+     "line_end": true
+    },
+    {
+     "n": 5310,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5315,
+     "ayah_end": 258
+    },
+    {
+     "n": 5318,
+     "line_end": true
+    },
+    {
+     "n": 5321,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 5326,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5329,
+     "line_end": true
+    },
+    {
+     "n": 5331,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5337,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5340,
+     "color": "pink",
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 5342,
+     "color": "pink"
+    },
+    {
+     "n": 5343,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5346,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5349,
+     "color": "pink"
+    },
+    {
+     "n": 5351,
+     "line_end": true
+    },
+    {
+     "n": 5352,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5357,
+     "color": "pink",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5358,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5359,
+     "line_end": true
+    },
+    {
+     "n": 5363,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5364,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5365,
+     "line_end": true
+    },
+    {
+     "n": 5371,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5372,
+     "line_end": true
+    },
+    {
+     "n": 5376,
+     "color": "pink",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5381,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 5382,
+     "ayah_end": 259,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 5295,
+     "text": "وَأُمِيتُ — وقفاً: التحقيق أو التسهيل"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 50,
+   "rawi": "khalaf",
+   "first_n": 5749,
+   "last_n": 5882,
+   "words": [
+    {
+     "n": 5751,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5757,
+     "line_end": true
+    },
+    {
+     "n": 5761,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5766,
+     "line_end": true
+    },
+    {
+     "n": 5768,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5773,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5775,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5776,
+     "line_end": true
+    },
+    {
+     "n": 5779,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5785,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5787,
+     "line_end": true
+    },
+    {
+     "n": 5790,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5793,
+     "ayah_end": 275
+    },
+    {
+     "n": 5794,
+     "line_end": true
+    },
+    {
+     "n": 5796,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5798,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5803,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5804,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 276,
+     "line_end": true
+    },
+    {
+     "n": 5811,
+     "line_end": true
+    },
+    {
+     "n": 5814,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5820,
+     "color": "pink",
+     "line_end": true
+    },
+    {
+     "n": 5823,
+     "ayah_end": 277
+    },
+    {
+     "n": 5828,
+     "line_end": true
+    },
+    {
+     "n": 5833,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5836,
+     "ayah_end": 278
+    },
+    {
+     "n": 5839,
+     "line_end": true
+    },
+    {
+     "n": 5840,
+     "color": "pink"
+    },
+    {
+     "n": 5844,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5848,
+     "line_end": true
+    },
+    {
+     "n": 5853,
+     "ayah_end": 279
+    },
+    {
+     "n": 5855,
+     "line_end": true
+    },
+    {
+     "n": 5858,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 5860,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5861,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 5862,
+     "color": "pink"
+    },
+    {
+     "n": 5864,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 5867,
+     "ayah_end": 280
+    },
+    {
+     "n": 5872,
+     "line_end": true
+    },
+    {
+     "n": 5873,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5875,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 5882,
+     "ayah_end": 281,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 5803,
+     "text": "كَفَّارٍ س أَثِيمٍ — وقفاً: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    },
+    {
+     "n": 5836,
+     "text": "مُّؤْمِنِينَ — وقفاً: إبدال الهمزة واواً"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 52,
+   "rawi": "khalaf",
+   "first_n": 6011,
+   "last_n": 6146,
+   "words": [
+    {
+     "n": 6011,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 6015,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 6019,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 6020,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 6028,
+     "line_end": true
+    },
+    {
+     "n": 6030,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 6033,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 6035,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 6036,
+     "line_end": true
+    },
+    {
+     "n": 6038,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 6042,
+     "ayah_end": 283
+    },
+    {
+     "n": 6046,
+     "line_end": true
+    },
+    {
+     "n": 6049,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۗ"
+    },
+    {
+     "n": 6054,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 6056,
+     "line_end": true
+    },
+    {
+     "n": 6059,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 6060,
+     "color": "pink"
+    },
+    {
+     "n": 6063,
+     "color": "pink"
+    },
+    {
+     "n": 6065,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 6069,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 6070,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 284
+    },
+    {
+     "n": 6074,
+     "line_end": true
+    },
+    {
+     "n": 6078,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 6079,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 6083,
+     "color": "pink",
+     "line_end": true
+    },
+    {
+     "n": 6090,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 6092,
+     "line_end": true
+    },
+    {
+     "n": 6093,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 6097,
+     "ayah_end": 285
+    },
+    {
+     "n": 6099,
+     "line_end": true
+    },
+    {
+     "n": 6101,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 6103,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 6109,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 6115,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 6116,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 6119,
+     "line_end": true
+    },
+    {
+     "n": 6127,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 6129,
+     "line_end": true
+    },
+    {
+     "n": 6135,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 6140,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 6142,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 6146,
+     "ayah_end": 286,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 6011,
+     "text": "ثلاثة أرباع الحزب ٥"
+    },
+    {
+     "n": 6115,
+     "text": "أَوْ س أَخْطَأْنَا — وقفاً: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    },
+    {
+     "n": 6116,
+     "text": "أَخْطَانَا — وقفاً: الإبدال"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 69,
+   "rawi": "khalaf",
+   "first_n": 8227,
+   "last_n": 8352,
+   "words": [
+    {
+     "n": 8230,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 8234,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8235,
+     "line_end": true
+    },
+    {
+     "n": 8238,
+     "ayah_end": 122
+    },
+    {
+     "n": 8243,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8244,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8248,
+     "ayah_end": 123
+    },
+    {
+     "n": 8249,
+     "color": "red"
+    },
+    {
+     "n": 8251,
+     "line_end": true
+    },
+    {
+     "n": 8253,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 8255,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8260,
+     "line_end": true
+    },
+    {
+     "n": 8261,
+     "ayah_end": 124
+    },
+    {
+     "n": 8262,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8268,
+     "line_end": true
+    },
+    {
+     "n": 8276,
+     "color": "red",
+     "line_end": true,
+     "ayah_end": 125
+    },
+    {
+     "n": 8281,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8285,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8286,
+     "line_end": true
+    },
+    {
+     "n": 8293,
+     "ayah_end": 126
+    },
+    {
+     "n": 8295,
+     "line_end": true
+    },
+    {
+     "n": 8302,
+     "ayah_end": 127
+    },
+    {
+     "n": 8304,
+     "line_end": true
+    },
+    {
+     "n": 8306,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 8307,
+     "signs": [
+      "sakt_sin_black",
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 8310,
+     "color": "red",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 8314,
+     "line_end": true,
+     "ayah_end": 128
+    },
+    {
+     "n": 8321,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8324,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8327,
+     "signs": [
+      "red_shadda"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8330,
+     "ayah_end": 129
+    },
+    {
+     "n": 8331,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8332,
+     "line_end": true
+    },
+    {
+     "n": 8336,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8338,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8339,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8340,
+     "line_end": true
+    },
+    {
+     "n": 8342,
+     "ayah_end": 130
+    },
+    {
+     "n": 8347,
+     "line_end": true,
+     "ayah_end": 131
+    },
+    {
+     "n": 8352,
+     "ayah_end": 132,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 8238,
+     "text": "ٱلمُومِنُونَ — وقفاً: إبدال الهمزة واواً"
+    },
+    {
+     "n": 8302,
+     "text": "خَابِين — وقفًا: التسهيل مع الإشباع أو القصر"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 71,
+   "rawi": "khalaf",
+   "first_n": 8467,
+   "last_n": 8598,
+   "words": [
+    {
+     "n": 8472,
+     "ayah_end": 141
+    },
+    {
+     "n": 8473,
+     "line_end": true
+    },
+    {
+     "n": 8474,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 8482,
+     "line_end": true
+    },
+    {
+     "n": 8485,
+     "ayah_end": 142
+    },
+    {
+     "n": 8490,
+     "line_end": true
+    },
+    {
+     "n": 8497,
+     "ayah_end": 143
+    },
+    {
+     "n": 8499,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8506,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8510,
+     "line_end": true
+    },
+    {
+     "n": 8513,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8515,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8519,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8521,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8522,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8524,
+     "ayah_end": 144
+    },
+    {
+     "n": 8526,
+     "line_end": true
+    },
+    {
+     "n": 8527,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 8534,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8535,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8536,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 8538,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8539,
+     "color": "red"
+    },
+    {
+     "n": 8542,
+     "color": "red"
+    },
+    {
+     "n": 8544,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 8545,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 8546,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8548,
+     "ayah_end": 145
+    },
+    {
+     "n": 8553,
+     "line_end": true
+    },
+    {
+     "n": 8564,
+     "line_end": true
+    },
+    {
+     "n": 8566,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8569,
+     "ayah_end": 146
+    },
+    {
+     "n": 8572,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8583,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8588,
+     "ayah_end": 147
+    },
+    {
+     "n": 8589,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8590,
+     "line_end": true
+    },
+    {
+     "n": 8592,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8595,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8598,
+     "ayah_end": 148,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 8521,
+     "text": "شَيَّا — وقفاً وجهان: نقل حركة الهمزة إلى الياء. أو إبدال الهمزة ياءً وإدغامها في الياء قبلها"
+    },
+    {
+     "n": 8534,
+     "text": "مُوجَلَا — وقفاً: إبدال الهمزة واواً مفتوحة"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 72,
+   "rawi": "khalaf",
+   "first_n": 8599,
+   "last_n": 8700,
+   "words": [
+    {
+     "n": 8605,
+     "line_end": true
+    },
+    {
+     "n": 8610,
+     "ayah_end": 149,
+     "line_end": true
+    },
+    {
+     "n": 8613,
+     "color": "red",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8616,
+     "ayah_end": 150
+    },
+    {
+     "n": 8617,
+     "line_end": true
+    },
+    {
+     "n": 8625,
+     "line_end": true
+    },
+    {
+     "n": 8630,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8631,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8632,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8633,
+     "line_end": true
+    },
+    {
+     "n": 8634,
+     "color": "red"
+    },
+    {
+     "n": 8635,
+     "ayah_end": 151
+    },
+    {
+     "n": 8636,
+     "color": "red"
+    },
+    {
+     "n": 8638,
+     "line_end": true
+    },
+    {
+     "n": 8640,
+     "color": "red"
+    },
+    {
+     "n": 8642,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8645,
+     "line_end": true
+    },
+    {
+     "n": 8648,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 8653,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 8655,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8658,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8659,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8660,
+     "line_end": true
+    },
+    {
+     "n": 8662,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8663,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8667,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 8670,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8675,
+     "line_end": true,
+     "ayah_end": 152
+    },
+    {
+     "n": 8676,
+     "color": "red"
+    },
+    {
+     "n": 8681,
+     "line_end": true
+    },
+    {
+     "n": 8682,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8685,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 8686,
+     "line_end": true
+    },
+    {
+     "n": 8693,
+     "line_end": true
+    },
+    {
+     "n": 8696,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8700,
+     "ayah_end": 153,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 8675,
+     "text": "ٱلمُومِنِينَ — وقفاً: إبدال الهمزة واواً"
+    },
+    {
+     "n": 8676,
+     "text": "ثلاثة أرباع الحزب ٧"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 75,
+   "rawi": "khalaf",
+   "first_n": 8989,
+   "last_n": 9121,
+   "words": [
+    {
+     "n": 8989,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 8992,
+     "color": "red"
+    },
+    {
+     "n": 8997,
+     "line_end": true,
+     "ayah_end": 166
+    },
+    {
+     "n": 9000,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9007,
+     "line_end": true
+    },
+    {
+     "n": 9009,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 9014,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 9016,
+     "line_end": true
+    },
+    {
+     "n": 9017,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9020,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9024,
+     "line_end": true
+    },
+    {
+     "n": 9026,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 9030,
+     "ayah_end": 167
+    },
+    {
+     "n": 9033,
+     "line_end": true
+    },
+    {
+     "n": 9035,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9038,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 9041,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9042,
+     "line_end": true
+    },
+    {
+     "n": 9046,
+     "ayah_end": 168
+    },
+    {
+     "n": 9051,
+     "line_end": true
+    },
+    {
+     "n": 9054,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9055,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9059,
+     "ayah_end": 169
+    },
+    {
+     "n": 9060,
+     "line_end": true
+    },
+    {
+     "n": 9062,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 9069,
+     "line_end": true
+    },
+    {
+     "n": 9072,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9075,
+     "color": "red"
+    },
+    {
+     "n": 9078,
+     "ayah_end": 170,
+     "line_end": true
+    },
+    {
+     "n": 9084,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9088,
+     "line_end": true
+    },
+    {
+     "n": 9089,
+     "ayah_end": 171
+    },
+    {
+     "n": 9096,
+     "line_end": true
+    },
+    {
+     "n": 9098,
+     "color": "red",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9102,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9104,
+     "ayah_end": 172,
+     "line_end": true
+    },
+    {
+     "n": 9111,
+     "color": "red"
+    },
+    {
+     "n": 9114,
+     "line_end": true
+    },
+    {
+     "n": 9115,
+     "color": "red",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9117,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9121,
+     "ayah_end": 173,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 8997,
+     "text": "ٱلمُومِنِينَ — وقفاً: إبدال الهمزة واواً"
+    },
+    {
+     "n": 9079,
+     "text": "الحزب ٨"
+    },
+    {
+     "n": 9089,
+     "text": "ٱلمُومِنِينَ — وقفاً: إبدال الهمزة واواً"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 81,
+   "rawi": "khalaf",
+   "first_n": 9767,
+   "last_n": 9897,
+   "words": [
+    {
+     "n": 9772,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 9774,
+     "line_end": true
+    },
+    {
+     "n": 9778,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 9783,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9784,
+     "line_end": true
+    },
+    {
+     "n": 9785,
+     "ayah_end": 7
+    },
+    {
+     "n": 9786,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9790,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 9791,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 9798,
+     "line_end": true,
+     "ayah_end": 8
+    },
+    {
+     "n": 9799,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9806,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 9807,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 9808,
+     "color": "red"
+    },
+    {
+     "n": 9813,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 9,
+     "line_end": true
+    },
+    {
+     "n": 9818,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 9819,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9822,
+     "line_end": true
+    },
+    {
+     "n": 9824,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 9825,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9826,
+     "ayah_end": 10
+    },
+    {
+     "n": 9827,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9828,
+     "line_end": true
+    },
+    {
+     "n": 9830,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 9834,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9837,
+     "line_end": true
+    },
+    {
+     "n": 9843,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 9847,
+     "line_end": true
+    },
+    {
+     "n": 9848,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9856,
+     "line_end": true
+    },
+    {
+     "n": 9859,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9865,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 9867,
+     "color": "red"
+    },
+    {
+     "n": 9868,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 9873,
+     "color": "red"
+    },
+    {
+     "n": 9874,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9878,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 9881,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۗ"
+    },
+    {
+     "n": 9886,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 9888,
+     "line_end": true
+    },
+    {
+     "n": 9889,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 9892,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 9897,
+     "ayah_end": 11,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 9806,
+     "text": "ضِعَٰفًا — خلاد وجهان: ١. الفتح (وهو المقدم) ٢. الإمالة"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 83,
+   "rawi": "khalaf",
+   "first_n": 10017,
+   "last_n": 10130,
+   "words": [
+    {
+     "n": 10017,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10022,
+     "line_end": true
+    },
+    {
+     "n": 10025,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10029,
+     "line_end": true
+    },
+    {
+     "n": 10030,
+     "color": "red"
+    },
+    {
+     "n": 10032,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 10038,
+     "line_end": true,
+     "ayah_end": 15
+    },
+    {
+     "n": 10039,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10042,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10044,
+     "line_end": true
+    },
+    {
+     "n": 10047,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 10052,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true,
+     "ayah_end": 16
+    },
+    {
+     "n": 10060,
+     "line_end": true
+    },
+    {
+     "n": 10068,
+     "color": "red",
+     "waqf": "ۗ"
+    },
+    {
+     "n": 10069,
+     "line_end": true
+    },
+    {
+     "n": 10072,
+     "ayah_end": 17
+    },
+    {
+     "n": 10073,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10075,
+     "line_end": true
+    },
+    {
+     "n": 10082,
+     "line_end": true
+    },
+    {
+     "n": 10086,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10091,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 10095,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 10096,
+     "ayah_end": 18
+    },
+    {
+     "n": 10097,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10098,
+     "line_end": true
+    },
+    {
+     "n": 10102,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 10106,
+     "color": "red",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10107,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10108,
+     "line_end": true
+    },
+    {
+     "n": 10115,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10116,
+     "line_end": true
+    },
+    {
+     "n": 10117,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10118,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10119,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10122,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 10125,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10126,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10130,
+     "ayah_end": 19,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 10096,
+     "text": "عَذَابًا أَلِيمًا — وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 86,
+   "rawi": "khalaf",
+   "first_n": 10344,
+   "last_n": 10458,
+   "words": [
+    {
+     "n": 10344,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10347,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10351,
+     "line_end": true
+    },
+    {
+     "n": 10356,
+     "ayah_end": 27
+    },
+    {
+     "n": 10357,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10360,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 10361,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10363,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10364,
+     "ayah_end": 28
+    },
+    {
+     "n": 10365,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10366,
+     "line_end": true
+    },
+    {
+     "n": 10374,
+     "line_end": true
+    },
+    {
+     "n": 10379,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10382,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 10387,
+     "ayah_end": 29
+    },
+    {
+     "n": 10388,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10389,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10391,
+     "line_end": true
+    },
+    {
+     "n": 10392,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10395,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10396,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10399,
+     "line_end": true
+    },
+    {
+     "n": 10400,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 30
+    },
+    {
+     "n": 10407,
+     "line_end": true
+    },
+    {
+     "n": 10412,
+     "ayah_end": 31,
+     "line_end": true
+    },
+    {
+     "n": 10413,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10421,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10422,
+     "line_end": true
+    },
+    {
+     "n": 10425,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10429,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 10433,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 10438,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 10439,
+     "ayah_end": 32
+    },
+    {
+     "n": 10440,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10445,
+     "line_end": true
+    },
+    {
+     "n": 10446,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10448,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 10450,
+     "line_end": true
+    },
+    {
+     "n": 10451,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10457,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10458,
+     "ayah_end": 33,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 90,
+   "rawi": "khalaf",
+   "first_n": 10843,
+   "last_n": 10985,
+   "words": [
+    {
+     "n": 10846,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10848,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10853,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 52,
+     "line_end": true
+    },
+    {
+     "n": 10863,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 53
+    },
+    {
+     "n": 10864,
+     "line_end": true
+    },
+    {
+     "n": 10869,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 10872,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10873,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 10874,
+     "line_end": true
+    },
+    {
+     "n": 10881,
+     "ayah_end": 54,
+     "line_end": true
+    },
+    {
+     "n": 10883,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 10889,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10890,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 10892,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true,
+     "ayah_end": 55
+    },
+    {
+     "n": 10901,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 10907,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 10909,
+     "line_end": true
+    },
+    {
+     "n": 10912,
+     "ayah_end": 56
+    },
+    {
+     "n": 10913,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10916,
+     "line_end": true
+    },
+    {
+     "n": 10922,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10925,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 10929,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10930,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10932,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 57
+    },
+    {
+     "n": 10933,
+     "line_end": true
+    },
+    {
+     "n": 10935,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 10938,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10943,
+     "line_end": true
+    },
+    {
+     "n": 10947,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10950,
+     "color": "red"
+    },
+    {
+     "n": 10952,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 10956,
+     "line_end": true
+    },
+    {
+     "n": 10957,
+     "ayah_end": 58
+    },
+    {
+     "n": 10958,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10965,
+     "line_end": true
+    },
+    {
+     "n": 10966,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10967,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 10971,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 10977,
+     "line_end": true
+    },
+    {
+     "n": 10981,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 10984,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 10985,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 59,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 10933,
+     "text": "نصف الحزب ٩"
+    },
+    {
+     "n": 10985,
+     "text": "تَاوِيلًا — وقفاً: إبدال الهمزة ألفاً"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 97,
+   "rawi": "khalaf",
+   "first_n": 11773,
+   "last_n": 11916,
+   "words": [
+    {
+     "n": 11781,
+     "line_end": true
+    },
+    {
+     "n": 11786,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11790,
+     "line_end": true
+    },
+    {
+     "n": 11794,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11795,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11796,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11798,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11800,
+     "line_end": true
+    },
+    {
+     "n": 11805,
+     "ayah_end": 95
+    },
+    {
+     "n": 11808,
+     "line_end": true
+    },
+    {
+     "n": 11809,
+     "signs": [
+      "red_shadda"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11810,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11813,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 96
+    },
+    {
+     "n": 11816,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 11817,
+     "line_end": true
+    },
+    {
+     "n": 11822,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 11827,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 11830,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 11835,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11837,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 11838,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 11840,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 97
+    },
+    {
+     "n": 11844,
+     "line_end": true
+    },
+    {
+     "n": 11850,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11852,
+     "ayah_end": 98,
+     "line_end": true
+    },
+    {
+     "n": 11854,
+     "color": "red"
+    },
+    {
+     "n": 11857,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11858,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11862,
+     "ayah_end": 99,
+     "line_end": true
+    },
+    {
+     "n": 11863,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11864,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11870,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 11873,
+     "signs": [
+      "red_shadda"
+     ],
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 11874,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11875,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11878,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 11884,
+     "line_end": true
+    },
+    {
+     "n": 11889,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 11893,
+     "ayah_end": 100
+    },
+    {
+     "n": 11894,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11895,
+     "line_end": true
+    },
+    {
+     "n": 11897,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 11900,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 11906,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 11908,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 11910,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11916,
+     "ayah_end": 101,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 11786,
+     "text": "وَأَنفُسِهِمۡ — وقفًا: التحقيق أو التسهيل"
+    },
+    {
+     "n": 11863,
+     "text": "ربع الحزب ١٠"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 100,
+   "rawi": "khalaf",
+   "first_n": 12167,
+   "last_n": 12286,
+   "words": [
+    {
+     "n": 12172,
+     "color": "red",
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 12174,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 12176,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 12178,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 12179,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 12182,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 12184,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12185,
+     "line_end": true
+    },
+    {
+     "n": 12190,
+     "color": "red"
+    },
+    {
+     "n": 12192,
+     "ayah_end": 114
+    },
+    {
+     "n": 12193,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 12194,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12201,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 12203,
+     "line_end": true
+    },
+    {
+     "n": 12206,
+     "color": "red"
+    },
+    {
+     "n": 12208,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 12209,
+     "color": "red"
+    },
+    {
+     "n": 12210,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 12211,
+     "line_end": true
+    },
+    {
+     "n": 12212,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 115
+    },
+    {
+     "n": 12218,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12222,
+     "line_end": true
+    },
+    {
+     "n": 12225,
+     "signs": [
+      "red_shadda"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 12227,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12229,
+     "color": "red"
+    },
+    {
+     "n": 12232,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true,
+     "ayah_end": 116
+    },
+    {
+     "n": 12234,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12239,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12240,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 12243,
+     "ayah_end": 117
+    },
+    {
+     "n": 12247,
+     "line_end": true
+    },
+    {
+     "n": 12251,
+     "ayah_end": 118
+    },
+    {
+     "n": 12252,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12253,
+     "line_end": true
+    },
+    {
+     "n": 12257,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 12258,
+     "line_end": true
+    },
+    {
+     "n": 12261,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 12263,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12265,
+     "line_end": true
+    },
+    {
+     "n": 12272,
+     "ayah_end": 119,
+     "line_end": true
+    },
+    {
+     "n": 12273,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12274,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 12279,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 120,
+     "line_end": true
+    },
+    {
+     "n": 12281,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 12286,
+     "ayah_end": 121,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 12167,
+     "text": "نصف الحزب ١٠"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 106,
+   "rawi": "khalaf",
+   "first_n": 12940,
+   "last_n": 13077,
+   "words": [
+    {
+     "n": 12946,
+     "color": "pink"
+    },
+    {
+     "n": 12947,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 12950,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12952,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 12953,
+     "color": "pink"
+    },
+    {
+     "n": 12957,
+     "line_end": true
+    },
+    {
+     "n": 12961,
+     "ayah_end": 155
+    },
+    {
+     "n": 12962,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 12965,
+     "line_end": true
+    },
+    {
+     "n": 12967,
+     "ayah_end": 156
+    },
+    {
+     "n": 12968,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 12972,
+     "color": "pink"
+    },
+    {
+     "n": 12974,
+     "line_end": true
+    },
+    {
+     "n": 12983,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 12985,
+     "line_end": true
+    },
+    {
+     "n": 12990,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 12995,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 12998,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13001,
+     "ayah_end": 157
+    },
+    {
+     "n": 13005,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13009,
+     "line_end": true,
+     "ayah_end": 158
+    },
+    {
+     "n": 13010,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13011,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13018,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 13019,
+     "line_end": true
+    },
+    {
+     "n": 13022,
+     "color": "pink"
+    },
+    {
+     "n": 13023,
+     "ayah_end": 159
+    },
+    {
+     "n": 13027,
+     "line_end": true
+    },
+    {
+     "n": 13029,
+     "color": "pink"
+    },
+    {
+     "n": 13030,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13036,
+     "line_end": true
+    },
+    {
+     "n": 13037,
+     "ayah_end": 160
+    },
+    {
+     "n": 13038,
+     "color": "pink"
+    },
+    {
+     "n": 13039,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13043,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13045,
+     "line_end": true
+    },
+    {
+     "n": 13046,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13050,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13051,
+     "ayah_end": 161
+    },
+    {
+     "n": 13052,
+     "line_end": true
+    },
+    {
+     "n": 13062,
+     "line_end": true
+    },
+    {
+     "n": 13065,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13067,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13069,
+     "line_end": true
+    },
+    {
+     "n": 13073,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 13075,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13077,
+     "line_end": true,
+     "ayah_end": 162,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 12953,
+     "text": "بل طبع — خلاد وجهان: ١. الإظهار (وهو المقدم) ٢. الإدغام"
+    },
+    {
+     "n": 13050,
+     "text": "عذابًا أليمًا — وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 107,
+   "rawi": "khalaf",
+   "first_n": 13078,
+   "last_n": 13201,
+   "words": [
+    {
+     "n": 13085,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13087,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13093,
+     "line_end": true
+    },
+    {
+     "n": 13094,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 13095,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13099,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13102,
+     "ayah_end": 163,
+     "color": "pink"
+    },
+    {
+     "n": 13103,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13106,
+     "line_end": true
+    },
+    {
+     "n": 13112,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13115,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13116,
+     "ayah_end": 164
+    },
+    {
+     "n": 13121,
+     "line_end": true
+    },
+    {
+     "n": 13127,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13131,
+     "line_end": true,
+     "ayah_end": 165
+    },
+    {
+     "n": 13137,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 13139,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 13141,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13142,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13144,
+     "ayah_end": 166,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13146,
+     "line_end": true
+    },
+    {
+     "n": 13152,
+     "color": "pink"
+    },
+    {
+     "n": 13155,
+     "line_end": true,
+     "ayah_end": 167,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13165,
+     "line_end": true
+    },
+    {
+     "n": 13167,
+     "ayah_end": 168,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13173,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13174,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13178,
+     "ayah_end": 169
+    },
+    {
+     "n": 13179,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13181,
+     "color": "pink"
+    },
+    {
+     "n": 13182,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13189,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13191,
+     "line_end": true
+    },
+    {
+     "n": 13197,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 13201,
+     "line_end": true,
+     "ayah_end": 170
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 13078,
+     "text": "ربع الحزب ١١"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 114,
+   "rawi": "khalaf",
+   "first_n": 13916,
+   "last_n": 14047,
+   "words": [
+    {
+     "n": 13916,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13918,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13922,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13923,
+     "line_end": true
+    },
+    {
+     "n": 13926,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 13927,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13931,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 13933,
+     "line_end": true
+    },
+    {
+     "n": 13934,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13937,
+     "waqf": "ۚ",
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13941,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 13943,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 13945,
+     "ayah_end": 18
+    },
+    {
+     "n": 13948,
+     "color": "pink"
+    },
+    {
+     "n": 13949,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13960,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13963,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13964,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 13965,
+     "color": "pink"
+    },
+    {
+     "n": 13966,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13968,
+     "waqf": "ۗ",
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13969,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13971,
+     "line_end": true
+    },
+    {
+     "n": 13972,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 13973,
+     "ayah_end": 19
+    },
+    {
+     "n": 13974,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 13976,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13979,
+     "line_end": true
+    },
+    {
+     "n": 13982,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13985,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 13988,
+     "line_end": true
+    },
+    {
+     "n": 13989,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 13995,
+     "ayah_end": 20
+    },
+    {
+     "n": 13997,
+     "line_end": true
+    },
+    {
+     "n": 13998,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 14007,
+     "line_end": true
+    },
+    {
+     "n": 14009,
+     "ayah_end": 21
+    },
+    {
+     "n": 14011,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 14015,
+     "line_end": true
+    },
+    {
+     "n": 14023,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 14024,
+     "line_end": true
+    },
+    {
+     "n": 14026,
+     "ayah_end": 22
+    },
+    {
+     "n": 14031,
+     "line_end": true
+    },
+    {
+     "n": 14036,
+     "color": "pink"
+    },
+    {
+     "n": 14039,
+     "line_end": true
+    },
+    {
+     "n": 14041,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 14047,
+     "line_end": true,
+     "ayah_end": 23
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 13922,
+     "text": "وأحبٰٓؤه — وقفًا: أربعة أوجه: التحقيق أو التسهيل في الأولى، والتسهيل في الثانية مع الإشباع أو القصر"
+    },
+    {
+     "n": 14047,
+     "text": "مؤمنين — وقفًا: إبدال الهمزة واوًا"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 135,
+   "rawi": "khalaf",
+   "first_n": 16738,
+   "last_n": 16877,
+   "words": [
+    {
+     "n": 16742,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16746,
+     "line_end": true
+    },
+    {
+     "n": 16747,
+     "ayah_end": 36
+    },
+    {
+     "n": 16754,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 16755,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16757,
+     "line_end": true
+    },
+    {
+     "n": 16761,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16763,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16766,
+     "ayah_end": 37
+    },
+    {
+     "n": 16767,
+     "line_end": true
+    },
+    {
+     "n": 16771,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 16774,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16777,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16778,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 16784,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 16788,
+     "line_end": true,
+     "ayah_end": 38
+    },
+    {
+     "n": 16793,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16795,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 16797,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16798,
+     "line_end": true
+    },
+    {
+     "n": 16801,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16804,
+     "color": "pink"
+    },
+    {
+     "n": 16805,
+     "ayah_end": 39
+    },
+    {
+     "n": 16806,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16807,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16808,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16809,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16812,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16816,
+     "line_end": true
+    },
+    {
+     "n": 16820,
+     "ayah_end": 40
+    },
+    {
+     "n": 16821,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16825,
+     "line_end": true
+    },
+    {
+     "n": 16829,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16832,
+     "ayah_end": 41
+    },
+    {
+     "n": 16833,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16834,
+     "line_end": true
+    },
+    {
+     "n": 16843,
+     "line_end": true,
+     "ayah_end": 42
+    },
+    {
+     "n": 16846,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16851,
+     "line_end": true
+    },
+    {
+     "n": 16857,
+     "ayah_end": 43
+    },
+    {
+     "n": 16858,
+     "line_end": true
+    },
+    {
+     "n": 16864,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16867,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 16877,
+     "line_end": true,
+     "ayah_end": 44
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 16738,
+     "text": "الحزب ١٤"
+    },
+    {
+     "n": 16784,
+     "text": "شيء — وقفًا أربعة أوجه."
+    },
+    {
+     "n": 16804,
+     "text": "صراط — خلاد: بالصاد"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 136,
+   "rawi": "khalaf",
+   "first_n": 16878,
+   "last_n": 17016,
+   "words": [
+    {
+     "n": 16882,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 16886,
+     "line_end": true,
+     "ayah_end": 45
+    },
+    {
+     "n": 16887,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16888,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16896,
+     "line_end": true
+    },
+    {
+     "n": 16897,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16902,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 16906,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 16909,
+     "ayah_end": 46,
+     "color": "pink"
+    },
+    {
+     "n": 16910,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16911,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16912,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16913,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16915,
+     "line_end": true
+    },
+    {
+     "n": 16916,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16923,
+     "ayah_end": 47
+    },
+    {
+     "n": 16924,
+     "line_end": true
+    },
+    {
+     "n": 16929,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 16930,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16932,
+     "line_end": true
+    },
+    {
+     "n": 16935,
+     "color": "pink"
+    },
+    {
+     "n": 16938,
+     "ayah_end": 48
+    },
+    {
+     "n": 16941,
+     "line_end": true
+    },
+    {
+     "n": 16946,
+     "ayah_end": 49
+    },
+    {
+     "n": 16950,
+     "line_end": true
+    },
+    {
+     "n": 16959,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16961,
+     "line_end": true,
+     "waqf": "ۖ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16962,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 16966,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16967,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 16971,
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 16972,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 16974,
+     "ayah_end": 50
+    },
+    {
+     "n": 16980,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16982,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 16988,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 16991,
+     "line_end": true,
+     "ayah_end": 51
+    },
+    {
+     "n": 16999,
+     "line_end": true
+    },
+    {
+     "n": 17000,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 17006,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 17007,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17009,
+     "line_end": true
+    },
+    {
+     "n": 17010,
+     "color": "pink"
+    },
+    {
+     "n": 17012,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 17016,
+     "line_end": true,
+     "ayah_end": 52
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 138,
+   "rawi": "khalaf",
+   "first_n": 17153,
+   "last_n": 17294,
+   "words": [
+    {
+     "n": 17153,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17155,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17161,
+     "line_end": true
+    },
+    {
+     "n": 17164,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17166,
+     "waqf": "ۖ",
+     "color": "pink"
+    },
+    {
+     "n": 17169,
+     "line_end": true
+    },
+    {
+     "n": 17174,
+     "ayah_end": 60
+    },
+    {
+     "n": 17178,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 17184,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17187,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17191,
+     "ayah_end": 61
+    },
+    {
+     "n": 17196,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17197,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 17203,
+     "ayah_end": 62
+    },
+    {
+     "n": 17206,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17207,
+     "line_end": true
+    },
+    {
+     "n": 17213,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17214,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 17215,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17217,
+     "line_end": true
+    },
+    {
+     "n": 17220,
+     "ayah_end": 63
+    },
+    {
+     "n": 17227,
+     "line_end": true
+    },
+    {
+     "n": 17230,
+     "ayah_end": 64
+    },
+    {
+     "n": 17236,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17238,
+     "line_end": true
+    },
+    {
+     "n": 17240,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 17244,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 17248,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17249,
+     "line_end": true
+    },
+    {
+     "n": 17251,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 17255,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 17257,
+     "line_end": true,
+     "ayah_end": 65
+    },
+    {
+     "n": 17262,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 17266,
+     "ayah_end": 66
+    },
+    {
+     "n": 17267,
+     "line_end": true
+    },
+    {
+     "n": 17269,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 17270,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 17271,
+     "ayah_end": 67
+    },
+    {
+     "n": 17276,
+     "line_end": true
+    },
+    {
+     "n": 17284,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 17286,
+     "line_end": true
+    },
+    {
+     "n": 17291,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 17294,
+     "line_end": true,
+     "ayah_end": 68
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 159,
+   "rawi": "khalaf",
+   "first_n": 19904,
+   "last_n": 20040,
+   "words": [
+    {
+     "n": 19904,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 19915,
+     "line_end": true
+    },
+    {
+     "n": 19921,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 19923,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 19926,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 19927,
+     "line_end": true,
+     "color": "pink"
+    },
+    {
+     "n": 19928,
+     "color": "pink"
+    },
+    {
+     "n": 19931,
+     "ayah_end": 44
+    },
+    {
+     "n": 19937,
+     "line_end": true
+    },
+    {
+     "n": 19939,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 19940,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 19941,
+     "ayah_end": 45
+    },
+    {
+     "n": 19943,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 19944,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 19945,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 19947,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 19949,
+     "waqf": "ۚ",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 19950,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 19955,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 19959,
+     "ayah_end": 46
+    },
+    {
+     "n": 19961,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 19963,
+     "line_end": true
+    },
+    {
+     "n": 19972,
+     "ayah_end": 47
+    },
+    {
+     "n": 19973,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 19974,
+     "line_end": true
+    },
+    {
+     "n": 19975,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 19977,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 19978,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 19981,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 19983,
+     "line_end": true
+    },
+    {
+     "n": 19986,
+     "ayah_end": 48
+    },
+    {
+     "n": 19991,
+     "line_end": true
+    },
+    {
+     "n": 19993,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20001,
+     "line_end": true,
+     "ayah_end": 49
+    },
+    {
+     "n": 20002,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20007,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 20009,
+     "line_end": true
+    },
+    {
+     "n": 20015,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20020,
+     "line_end": true
+    },
+    {
+     "n": 20021,
+     "ayah_end": 50
+    },
+    {
+     "n": 20026,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20027,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20029,
+     "waqf": "ۚ",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20031,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20033,
+     "line_end": true
+    },
+    {
+     "n": 20040,
+     "line_end": true,
+     "ayah_end": 51
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 19960,
+     "text": "نصف الحزب ١٦"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 166,
+   "rawi": "khalaf",
+   "first_n": 20792,
+   "last_n": 20912,
+   "words": [
+    {
+     "n": 20792,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 20795,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20799,
+     "color": "pink"
+    },
+    {
+     "n": 20800,
+     "line_end": true
+    },
+    {
+     "n": 20803,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 20808,
+     "line_end": true
+    },
+    {
+     "n": 20809,
+     "ayah_end": 96
+    },
+    {
+     "n": 20812,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20814,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20816,
+     "line_end": true
+    },
+    {
+     "n": 20817,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20818,
+     "ayah_end": 97
+    },
+    {
+     "n": 20821,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20823,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20824,
+     "line_end": true
+    },
+    {
+     "n": 20825,
+     "color": "pink"
+    },
+    {
+     "n": 20826,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20827,
+     "ayah_end": 98
+    },
+    {
+     "n": 20830,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20832,
+     "line_end": true
+    },
+    {
+     "n": 20837,
+     "ayah_end": 99
+    },
+    {
+     "n": 20840,
+     "line_end": true
+    },
+    {
+     "n": 20842,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 20849,
+     "line_end": true
+    },
+    {
+     "n": 20850,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20856,
+     "line_end": true,
+     "ayah_end": 100
+    },
+    {
+     "n": 20858,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20861,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 20862,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20863,
+     "color": "pink"
+    },
+    {
+     "n": 20864,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20865,
+     "line_end": true
+    },
+    {
+     "n": 20873,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20879,
+     "ayah_end": 101
+    },
+    {
+     "n": 20881,
+     "line_end": true
+    },
+    {
+     "n": 20884,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20885,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20886,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 20888,
+     "line_end": true,
+     "ayah_end": 102
+    },
+    {
+     "n": 20893,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20897,
+     "line_end": true
+    },
+    {
+     "n": 20899,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20904,
+     "line_end": true,
+     "ayah_end": 103
+    },
+    {
+     "n": 20906,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 20912,
+     "line_end": true,
+     "ayah_end": 104
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 20818,
+     "text": "نائمون — وقفًا: التسهيل مع الإشباع أو القصر"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 173,
+   "rawi": "khalaf",
+   "first_n": 21668,
+   "last_n": 21779,
+   "words": [
+    {
+     "n": 21672,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 21674,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 21675,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21676,
+     "line_end": true
+    },
+    {
+     "n": 21678,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21683,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 21684,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 21685,
+     "line_end": true
+    },
+    {
+     "n": 21688,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21692,
+     "line_end": true
+    },
+    {
+     "n": 21697,
+     "ayah_end": 156
+    },
+    {
+     "n": 21699,
+     "line_end": true
+    },
+    {
+     "n": 21702,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21706,
+     "line_end": true
+    },
+    {
+     "n": 21708,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 21709,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21712,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 21719,
+     "line_end": true,
+     "color": "pink"
+    },
+    {
+     "n": 21722,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 21724,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21726,
+     "line_end": true
+    },
+    {
+     "n": 21727,
+     "waqf": "ۚ",
+     "color": "pink"
+    },
+    {
+     "n": 21733,
+     "line_end": true
+    },
+    {
+     "n": 21737,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 21740,
+     "ayah_end": 157
+    },
+    {
+     "n": 21741,
+     "line_end": true
+    },
+    {
+     "n": 21749,
+     "line_end": true
+    },
+    {
+     "n": 21753,
+     "waqf": "ۖ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21759,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 21764,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 21767,
+     "line_end": true
+    },
+    {
+     "n": 21771,
+     "line_end": true,
+     "ayah_end": 158
+    },
+    {
+     "n": 21774,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 21776,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 21779,
+     "line_end": true,
+     "ayah_end": 159
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 21668,
+     "text": "ثلاثة أرباع الحزب ١٧"
+    },
+    {
+     "n": 21684,
+     "text": "من أشاء — وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق. وفي أشاء خمسة القياس"
+    },
+    {
+     "n": 21697,
+     "text": "يؤمنون — وقفًا: إبدال الهمزة واوًا"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 184,
+   "rawi": "khalaf",
+   "first_n": 23024,
+   "last_n": 23138,
+   "words": [
+    {
+     "n": 23025,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 23032,
+     "line_end": true
+    },
+    {
+     "n": 23036,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23037,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 23040,
+     "line_end": true
+    },
+    {
+     "n": 23044,
+     "ayah_end": 34
+    },
+    {
+     "n": 23047,
+     "line_end": true
+    },
+    {
+     "n": 23052,
+     "waqf": "ۚ",
+     "color": "pink"
+    },
+    {
+     "n": 23054,
+     "line_end": true
+    },
+    {
+     "n": 23057,
+     "ayah_end": 35
+    },
+    {
+     "n": 23061,
+     "line_end": true
+    },
+    {
+     "n": 23066,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23069,
+     "line_end": true
+    },
+    {
+     "n": 23070,
+     "color": "pink"
+    },
+    {
+     "n": 23073,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 23077,
+     "line_end": true
+    },
+    {
+     "n": 23078,
+     "ayah_end": 36
+    },
+    {
+     "n": 23079,
+     "color": "pink"
+    },
+    {
+     "n": 23084,
+     "line_end": true
+    },
+    {
+     "n": 23091,
+     "line_end": true
+    },
+    {
+     "n": 23093,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23096,
+     "ayah_end": 37
+    },
+    {
+     "n": 23098,
+     "line_end": true
+    },
+    {
+     "n": 23101,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23105,
+     "color": "pink"
+    },
+    {
+     "n": 23108,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23110,
+     "color": "pink"
+    },
+    {
+     "n": 23112,
+     "ayah_end": 38,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 23114,
+     "line_end": true
+    },
+    {
+     "n": 23118,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23121,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23122,
+     "line_end": true
+    },
+    {
+     "n": 23128,
+     "ayah_end": 39
+    },
+    {
+     "n": 23129,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23130,
+     "line_end": true
+    },
+    {
+     "n": 23134,
+     "waqf": "ۚ",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 23136,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "color": "pink"
+    },
+    {
+     "n": 23138,
+     "line_end": true,
+     "ayah_end": 40
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 23038,
+     "text": "أولياؤه — وقفًا: التسهيل مع الإشباع أو القصر"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 186,
+   "rawi": "khalaf",
+   "first_n": 23258,
+   "last_n": 23380,
+   "words": [
+    {
+     "n": 23265,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 23266,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23270,
+     "ayah_end": 46
+    },
+    {
+     "n": 23273,
+     "line_end": true
+    },
+    {
+     "n": 23278,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23280,
+     "line_end": true
+    },
+    {
+     "n": 23283,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23287,
+     "ayah_end": 47
+    },
+    {
+     "n": 23288,
+     "color": "pink"
+    },
+    {
+     "n": 23290,
+     "line_end": true
+    },
+    {
+     "n": 23298,
+     "line_end": true
+    },
+    {
+     "n": 23302,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 23306,
+     "line_end": true
+    },
+    {
+     "n": 23312,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 23314,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 23317,
+     "line_end": true
+    },
+    {
+     "n": 23320,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23323,
+     "ayah_end": 48
+    },
+    {
+     "n": 23325,
+     "line_end": true
+    },
+    {
+     "n": 23333,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 23335,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23341,
+     "ayah_end": 49,
+     "line_end": true
+    },
+    {
+     "n": 23342,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 23343,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 23345,
+     "color": "pink"
+    },
+    {
+     "n": 23347,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 23349,
+     "line_end": true
+    },
+    {
+     "n": 23354,
+     "ayah_end": 50
+    },
+    {
+     "n": 23355,
+     "line_end": true
+    },
+    {
+     "n": 23357,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 23363,
+     "ayah_end": 51,
+     "line_end": true
+    },
+    {
+     "n": 23366,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 23369,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 23372,
+     "line_end": true
+    },
+    {
+     "n": 23375,
+     "waqf": "ۗ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 23380,
+     "ayah_end": 52,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 23288,
+     "text": "وَإِذ زَّيَّنَ — خلاد: إدغام الذال في الزاي"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 199,
+   "rawi": "khalaf",
+   "first_n": 24827,
+   "last_n": 24947,
+   "words": [
+    {
+     "n": 24831,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24835,
+     "line_end": true
+    },
+    {
+     "n": 24839,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 24843,
+     "ayah_end": 55,
+     "line_end": true
+    },
+    {
+     "n": 24851,
+     "line_end": true
+    },
+    {
+     "n": 24853,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 56
+    },
+    {
+     "n": 24856,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24858,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 24861,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24864,
+     "ayah_end": 57
+    },
+    {
+     "n": 24867,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 24870,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24878,
+     "line_end": true
+    },
+    {
+     "n": 24880,
+     "ayah_end": 58
+    },
+    {
+     "n": 24881,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24885,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 24886,
+     "line_end": true
+    },
+    {
+     "n": 24894,
+     "line_end": true
+    },
+    {
+     "n": 24899,
+     "ayah_end": 59
+    },
+    {
+     "n": 24901,
+     "line_end": true
+    },
+    {
+     "n": 24907,
+     "line_end": true
+    },
+    {
+     "n": 24915,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 24918,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 24921,
+     "ayah_end": 60
+    },
+    {
+     "n": 24922,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 24928,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 24929,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24931,
+     "line_end": true
+    },
+    {
+     "n": 24937,
+     "color": "pink"
+    },
+    {
+     "n": 24938,
+     "line_end": true
+    },
+    {
+     "n": 24940,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 24946,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 24947,
+     "ayah_end": 61,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 24900,
+     "text": "نصف الحزب ٢٠"
+    },
+    {
+     "n": 24946,
+     "text": "عَذَابٌ أَلِيمٌ — وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 209,
+   "rawi": "khalaf",
+   "first_n": 26039,
+   "last_n": 26169,
+   "words": [
+    {
+     "n": 26039,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26045,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26046,
+     "color": "pink"
+    },
+    {
+     "n": 26047,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26050,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26051,
+     "color": "pink",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26056,
+     "line_end": true
+    },
+    {
+     "n": 26063,
+     "color": "pink"
+    },
+    {
+     "n": 26064,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26068,
+     "line_end": true
+    },
+    {
+     "n": 26069,
+     "ayah_end": 118
+    },
+    {
+     "n": 26076,
+     "line_end": true
+    },
+    {
+     "n": 26077,
+     "ayah_end": 119
+    },
+    {
+     "n": 26083,
+     "line_end": true
+    },
+    {
+     "n": 26085,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 26087,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26093,
+     "line_end": true
+    },
+    {
+     "n": 26095,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26101,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26102,
+     "line_end": true
+    },
+    {
+     "n": 26103,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26111,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26117,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26120,
+     "line_end": true
+    },
+    {
+     "n": 26123,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26129,
+     "ayah_end": 120,
+     "line_end": true
+    },
+    {
+     "n": 26134,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26136,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26137,
+     "line_end": true
+    },
+    {
+     "n": 26138,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26146,
+     "line_end": true
+    },
+    {
+     "n": 26147,
+     "ayah_end": 121
+    },
+    {
+     "n": 26152,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 26162,
+     "line_end": true
+    },
+    {
+     "n": 26164,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26167,
+     "color": "pink"
+    },
+    {
+     "n": 26169,
+     "ayah_end": 122,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 26148,
+     "text": "نصف الحزب ٢١"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 215,
+   "rawi": "khalaf",
+   "first_n": 26804,
+   "last_n": 26938,
+   "words": [
+    {
+     "n": 26806,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26807,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26808,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26811,
+     "line_end": true
+    },
+    {
+     "n": 26812,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26813,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26816,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26819,
+     "ayah_end": 26
+    },
+    {
+     "n": 26820,
+     "line_end": true
+    },
+    {
+     "n": 26827,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26830,
+     "line_end": true
+    },
+    {
+     "n": 26833,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26840,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26843,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26846,
+     "ayah_end": 27
+    },
+    {
+     "n": 26848,
+     "line_end": true
+    },
+    {
+     "n": 26854,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26856,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26857,
+     "line_end": true
+    },
+    {
+     "n": 26858,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26862,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26864,
+     "ayah_end": 28
+    },
+    {
+     "n": 26865,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26866,
+     "line_end": true
+    },
+    {
+     "n": 26869,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26874,
+     "ayah_end": 29,
+     "line_end": true
+    },
+    {
+     "n": 26876,
+     "color": "pink"
+    },
+    {
+     "n": 26880,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26884,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26885,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26890,
+     "ayah_end": 30
+    },
+    {
+     "n": 26893,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26896,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 26898,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26900,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 26902,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26911,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 26912,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 26914,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26915,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 26917,
+     "ayah_end": 31
+    },
+    {
+     "n": 26921,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 26926,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26927,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26928,
+     "ayah_end": 32
+    },
+    {
+     "n": 26929,
+     "line_end": true
+    },
+    {
+     "n": 26938,
+     "ayah_end": 33,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 26804,
+     "text": "الحزب ٢٢"
+    },
+    {
+     "n": 26938,
+     "text": "يومنون — وقفاً: إبدال الهمزة واواً"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 217,
+   "rawi": "khalaf",
+   "first_n": 27097,
+   "last_n": 27240,
+   "words": [
+    {
+     "n": 27099,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27100,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 27105,
+     "line_end": true
+    },
+    {
+     "n": 27107,
+     "ayah_end": 43
+    },
+    {
+     "n": 27113,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 27114,
+     "color": "pink",
+     "line_end": true
+    },
+    {
+     "n": 27115,
+     "color": "pink"
+    },
+    {
+     "n": 27117,
+     "ayah_end": 44
+    },
+    {
+     "n": 27119,
+     "color": "pink"
+    },
+    {
+     "n": 27123,
+     "line_end": true
+    },
+    {
+     "n": 27128,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 27134,
+     "line_end": true
+    },
+    {
+     "n": 27137,
+     "ayah_end": 45
+    },
+    {
+     "n": 27142,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27144,
+     "line_end": true
+    },
+    {
+     "n": 27152,
+     "ayah_end": 46
+    },
+    {
+     "n": 27153,
+     "line_end": true
+    },
+    {
+     "n": 27155,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 27157,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27162,
+     "line_end": true
+    },
+    {
+     "n": 27164,
+     "ayah_end": 47
+    },
+    {
+     "n": 27166,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27171,
+     "ayah_end": 48,
+     "line_end": true
+    },
+    {
+     "n": 27177,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27178,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27181,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27182,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 27184,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 27185,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27187,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27191,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 27192,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27193,
+     "ayah_end": 49,
+     "line_end": true
+    },
+    {
+     "n": 27194,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27195,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27196,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27197,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27199,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27204,
+     "line_end": true
+    },
+    {
+     "n": 27205,
+     "ayah_end": 50
+    },
+    {
+     "n": 27211,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 27212,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 27215,
+     "line_end": true
+    },
+    {
+     "n": 27216,
+     "ayah_end": 51
+    },
+    {
+     "n": 27223,
+     "line_end": true
+    },
+    {
+     "n": 27224,
+     "color": "pink"
+    },
+    {
+     "n": 27229,
+     "ayah_end": 52
+    },
+    {
+     "n": 27230,
+     "line_end": true
+    },
+    {
+     "n": 27232,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 27233,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27237,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 27238,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27240,
+     "ayah_end": 53,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 27230,
+     "text": "ربع الحزب ٢٢"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 222,
+   "rawi": "khalaf",
+   "first_n": 27787,
+   "last_n": 27917,
+   "words": [
+    {
+     "n": 27788,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27794,
+     "line_end": true
+    },
+    {
+     "n": 27797,
+     "ayah_end": 89
+    },
+    {
+     "n": 27801,
+     "line_end": true
+    },
+    {
+     "n": 27806,
+     "waqf": "ۖ",
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27809,
+     "line_end": true
+    },
+    {
+     "n": 27813,
+     "color": "pink"
+    },
+    {
+     "n": 27821,
+     "line_end": true
+    },
+    {
+     "n": 27824,
+     "ayah_end": 90
+    },
+    {
+     "n": 27825,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 27829,
+     "line_end": true
+    },
+    {
+     "n": 27831,
+     "ayah_end": 91
+    },
+    {
+     "n": 27836,
+     "line_end": true
+    },
+    {
+     "n": 27838,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 27839,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27843,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 27845,
+     "ayah_end": 92,
+     "line_end": true
+    },
+    {
+     "n": 27852,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 27854,
+     "line_end": true
+    },
+    {
+     "n": 27858,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27859,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 27865,
+     "line_end": true
+    },
+    {
+     "n": 27869,
+     "ayah_end": 93
+    },
+    {
+     "n": 27876,
+     "line_end": true
+    },
+    {
+     "n": 27882,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 27883,
+     "color": "pink"
+    },
+    {
+     "n": 27884,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 27891,
+     "ayah_end": 94
+    },
+    {
+     "n": 27893,
+     "line_end": true
+    },
+    {
+     "n": 27901,
+     "ayah_end": 95,
+     "line_end": true
+    },
+    {
+     "n": 27905,
+     "color": "pink"
+    },
+    {
+     "n": 27909,
+     "ayah_end": 96,
+     "line_end": true
+    },
+    {
+     "n": 27911,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 27917,
+     "ayah_end": 97,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 27798,
+     "text": "ثلاثة أرباع الحزب ٢٢"
+    },
+    {
+     "n": 27917,
+     "text": "ٱلۡأَلِيم — وقفًا: من سكت فله السكت أو النقل. ومن لم يسكت فله النقل فقط"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 224,
+   "rawi": "khalaf",
+   "first_n": 28058,
+   "last_n": 28185,
+   "words": [
+    {
+     "n": 28059,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 28066,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 28067,
+     "line_end": true
+    },
+    {
+     "n": 28068,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 28072,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 28076,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 28078,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 28081,
+     "ayah_end": 107
+    },
+    {
+     "n": 28085,
+     "color": "pink"
+    },
+    {
+     "n": 28086,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 28089,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 28091,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 28094,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 28095,
+     "line_end": true
+    },
+    {
+     "n": 28099,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 28103,
+     "ayah_end": 108
+    },
+    {
+     "n": 28104,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 28106,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 28111,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 28114,
+     "ayah_end": 109,
+     "line_end": true
+    },
+    {
+     "n": 28115,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 28116,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 28117,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 28124,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 1,
+     "line_end": true
+    },
+    {
+     "n": 28128,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 28133,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 2
+    },
+    {
+     "n": 28134,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 28135,
+     "line_end": true
+    },
+    {
+     "n": 28142,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 28145,
+     "color": "pink"
+    },
+    {
+     "n": 28146,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 28150,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 28157,
+     "line_end": true
+    },
+    {
+     "n": 28158,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 3
+    },
+    {
+     "n": 28161,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 28165,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 28166,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 4
+    },
+    {
+     "n": 28168,
+     "line_end": true
+    },
+    {
+     "n": 28172,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 28176,
+     "line_end": true
+    },
+    {
+     "n": 28181,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 28185,
+     "ayah_end": 5,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 243,
+   "rawi": "khalaf",
+   "first_n": 30607,
+   "last_n": 30734,
+   "words": [
+    {
+     "n": 30612,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 30614,
+     "line_end": true
+    },
+    {
+     "n": 30620,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 30626,
+     "line_end": true
+    },
+    {
+     "n": 30632,
+     "ayah_end": 38
+    },
+    {
+     "n": 30633,
+     "line_end": true
+    },
+    {
+     "n": 30637,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 30641,
+     "ayah_end": 39,
+     "line_end": true
+    },
+    {
+     "n": 30649,
+     "line_end": true
+    },
+    {
+     "n": 30656,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 30660,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 30665,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 30670,
+     "line_end": true
+    },
+    {
+     "n": 30673,
+     "ayah_end": 40
+    },
+    {
+     "n": 30677,
+     "line_end": true
+    },
+    {
+     "n": 30680,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 30681,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30682,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 30685,
+     "line_end": true
+    },
+    {
+     "n": 30687,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 30689,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 30692,
+     "ayah_end": 41
+    },
+    {
+     "n": 30694,
+     "line_end": true
+    },
+    {
+     "n": 30702,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 30710,
+     "ayah_end": 42,
+     "line_end": true
+    },
+    {
+     "n": 30714,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 30718,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 30721,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30724,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30725,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 30726,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30734,
+     "ayah_end": 43,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 30620,
+     "text": "شَيّ — وقفًا أربعة أوجه: ١. نقل مع الإسكان. ٢. نقل مع الروم. ٣. إبدال ثم إدغام ثم إسكان. ٤. إبدال ثم إدغام ثم روم."
+    },
+    {
+     "n": 30687,
+     "text": "رَاسِهِۦ — وقفاً: إبدال الهمزة ألفًا"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 244,
+   "rawi": "khalaf",
+   "first_n": 30735,
+   "last_n": 30878,
+   "words": [
+    {
+     "n": 30737,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 30738,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30741,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 30742,
+     "ayah_end": 44,
+     "line_end": true
+    },
+    {
+     "n": 30749,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 30752,
+     "line_end": true
+    },
+    {
+     "n": 30753,
+     "ayah_end": 45
+    },
+    {
+     "n": 30760,
+     "line_end": true
+    },
+    {
+     "n": 30762,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30765,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30767,
+     "line_end": true
+    },
+    {
+     "n": 30768,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 30775,
+     "ayah_end": 46
+    },
+    {
+     "n": 30776,
+     "line_end": true
+    },
+    {
+     "n": 30780,
+     "color": "pink"
+    },
+    {
+     "n": 30786,
+     "line_end": true
+    },
+    {
+     "n": 30789,
+     "ayah_end": 47
+    },
+    {
+     "n": 30797,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 30804,
+     "ayah_end": 48
+    },
+    {
+     "n": 30809,
+     "line_end": true
+    },
+    {
+     "n": 30815,
+     "color": "pink",
+     "ayah_end": 49
+    },
+    {
+     "n": 30818,
+     "line_end": true
+    },
+    {
+     "n": 30819,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 30821,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 30824,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 30829,
+     "line_end": true
+    },
+    {
+     "n": 30833,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 30837,
+     "ayah_end": 50
+    },
+    {
+     "n": 30838,
+     "line_end": true
+    },
+    {
+     "n": 30845,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 30848,
+     "line_end": true
+    },
+    {
+     "n": 30853,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 30857,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 30858,
+     "line_end": true
+    },
+    {
+     "n": 30866,
+     "ayah_end": 51
+    },
+    {
+     "n": 30867,
+     "line_end": true
+    },
+    {
+     "n": 30870,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 30878,
+     "ayah_end": 52,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 30753,
+     "text": "فَارۡسِلُونِ — وقفًا: التحقيق أو التسهيل"
+    },
+    {
+     "n": 30789,
+     "text": "تَاكُلُونَ — وقفاً: إبدال الهمزة ألفًا"
+    },
+    {
+     "n": 30853,
+     "text": "سُوءٍ — وقفًا: أربعة أوجه (انظر صفحة ل-١)"
+    },
+    {
+     "n": 30878,
+     "text": "ٱلۡخَآئِنِينَ — وقفًا: التسهيل مع الإشباع أو القصر"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 252,
+   "rawi": "khalaf",
+   "first_n": 31809,
+   "last_n": 31925,
+   "words": [
+    {
+     "n": 31809,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 31812,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 31818,
+     "line_end": true
+    },
+    {
+     "n": 31823,
+     "ayah_end": 1
+    },
+    {
+     "n": 31828,
+     "line_end": true
+    },
+    {
+     "n": 31830,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31832,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 31834,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31837,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31838,
+     "line_end": true
+    },
+    {
+     "n": 31839,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 31841,
+     "color": "pink",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 31842,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 31843,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 31845,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 31847,
+     "line_end": true
+    },
+    {
+     "n": 31849,
+     "ayah_end": 2
+    },
+    {
+     "n": 31853,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 31856,
+     "line_end": true
+    },
+    {
+     "n": 31857,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31858,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 31864,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31865,
+     "color": "pink"
+    },
+    {
+     "n": 31866,
+     "line_end": true
+    },
+    {
+     "n": 31867,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 31873,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 3
+    },
+    {
+     "n": 31875,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 31878,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 31879,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 31881,
+     "color": "pink"
+    },
+    {
+     "n": 31882,
+     "color": "pink"
+    },
+    {
+     "n": 31883,
+     "color": "pink",
+     "line_end": true
+    },
+    {
+     "n": 31884,
+     "color": "pink"
+    },
+    {
+     "n": 31886,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 31888,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 31889,
+     "color": "pink"
+    },
+    {
+     "n": 31892,
+     "line_end": true
+    },
+    {
+     "n": 31894,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 31900,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 4,
+     "line_end": true
+    },
+    {
+     "n": 31902,
+     "color": "pink"
+    },
+    {
+     "n": 31904,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 31907,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 31910,
+     "line_end": true
+    },
+    {
+     "n": 31911,
+     "waqf": "ۗ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 31915,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31917,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 31919,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31922,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31925,
+     "ayah_end": 5,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 31823,
+     "text": "يُومِنُونَ — وقفاً: إبدال الهمزة واواً"
+    },
+    {
+     "n": 31857,
+     "text": "وَأَنۡهَٰرࣰا — وقفًا: التحقيق أو التسهيل"
+    },
+    {
+     "n": 31902,
+     "text": "تَعۡجَب فَّعَجَبٌ — خلاد: إدغام الباء في الفاء"
+    },
+    {
+     "n": 31901,
+     "text": "ثلاثة أرباع الحزب ٢٥"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 281,
+   "rawi": "khalaf",
+   "first_n": 35499,
+   "last_n": 35622,
+   "words": [
+    {
+     "n": 35507,
+     "line_end": true
+    },
+    {
+     "n": 35514,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 35516,
+     "line_end": true
+    },
+    {
+     "n": 35517,
+     "ayah_end": 94
+    },
+    {
+     "n": 35518,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 35523,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 35526,
+     "line_end": true
+    },
+    {
+     "n": 35529,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 35532,
+     "ayah_end": 95
+    },
+    {
+     "n": 35535,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 35539,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 35540,
+     "color": "red"
+    },
+    {
+     "n": 35544,
+     "line_end": true
+    },
+    {
+     "n": 35547,
+     "ayah_end": 96
+    },
+    {
+     "n": 35552,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 35553,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 35554,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 35559,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 35560,
+     "line_end": true,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 35565,
+     "ayah_end": 97
+    },
+    {
+     "n": 35568,
+     "line_end": true
+    },
+    {
+     "n": 35573,
+     "ayah_end": 98
+    },
+    {
+     "n": 35577,
+     "line_end": true
+    },
+    {
+     "n": 35583,
+     "ayah_end": 99
+    },
+    {
+     "n": 35584,
+     "line_end": true
+    },
+    {
+     "n": 35592,
+     "line_end": true,
+     "ayah_end": 100
+    },
+    {
+     "n": 35597,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 35598,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 35599,
+     "line_end": true
+    },
+    {
+     "n": 35605,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 35606,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 35609,
+     "line_end": true,
+     "ayah_end": 101
+    },
+    {
+     "n": 35617,
+     "line_end": true
+    },
+    {
+     "n": 35620,
+     "color": "red"
+    },
+    {
+     "n": 35621,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 35622,
+     "line_end": true,
+     "ayah_end": 102
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 293,
+   "rawi": "khalaf",
+   "first_n": 37044,
+   "last_n": 37179,
+   "words": [
+    {
+     "n": 37044,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37048,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 37050,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37056,
+     "ayah_end": 76
+    },
+    {
+     "n": 37059,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 37063,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37067,
+     "ayah_end": 77,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 37068,
+     "line_end": true
+    },
+    {
+     "n": 37076,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37077,
+     "line_end": true
+    },
+    {
+     "n": 37081,
+     "ayah_end": 78
+    },
+    {
+     "n": 37082,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37085,
+     "line_end": true
+    },
+    {
+     "n": 37088,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 37093,
+     "ayah_end": 79
+    },
+    {
+     "n": 37094,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37095,
+     "line_end": true
+    },
+    {
+     "n": 37099,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37102,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37104,
+     "line_end": true
+    },
+    {
+     "n": 37107,
+     "ayah_end": 80
+    },
+    {
+     "n": 37108,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37109,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 37112,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37116,
+     "ayah_end": 81
+    },
+    {
+     "n": 37117,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37122,
+     "line_end": true
+    },
+    {
+     "n": 37123,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37124,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 37129,
+     "ayah_end": 82
+    },
+    {
+     "n": 37130,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37133,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 37135,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 37136,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37141,
+     "line_end": true,
+     "ayah_end": 83
+    },
+    {
+     "n": 37147,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 37151,
+     "line_end": true,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 37152,
+     "ayah_end": 84
+    },
+    {
+     "n": 37153,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37155,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37158,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 37160,
+     "line_end": true
+    },
+    {
+     "n": 37166,
+     "ayah_end": 85
+    },
+    {
+     "n": 37167,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37169,
+     "line_end": true
+    },
+    {
+     "n": 37179,
+     "line_end": true,
+     "ayah_end": 86,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 37135,
+     "text": "وَنَـٔا — خلاد: فتح النون"
+    },
+    {
+     "n": 37141,
+     "text": "يَـُٔوسًا — وقفًا: التسهيل أو الحذف — يَوسًا"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 300,
+   "rawi": "khalaf",
+   "first_n": 37977,
+   "last_n": 38112,
+   "words": [
+    {
+     "n": 37977,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 37984,
+     "line_end": true
+    },
+    {
+     "n": 37986,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37993,
+     "line_end": true
+    },
+    {
+     "n": 37994,
+     "waqf": "ۖ",
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 37997,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38003,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 38004,
+     "line_end": true
+    },
+    {
+     "n": 38006,
+     "ayah_end": 28
+    },
+    {
+     "n": 38007,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38010,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 38012,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 38014,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38015,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 38016,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38020,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38023,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 38030,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 38031,
+     "line_end": true
+    },
+    {
+     "n": 38034,
+     "ayah_end": 29,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38038,
+     "line_end": true
+    },
+    {
+     "n": 38044,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38046,
+     "ayah_end": 30,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38047,
+     "line_end": true
+    },
+    {
+     "n": 38053,
+     "color": "red"
+    },
+    {
+     "n": 38054,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 38057,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38058,
+     "line_end": true
+    },
+    {
+     "n": 38061,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38066,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38067,
+     "line_end": true
+    },
+    {
+     "n": 38070,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 38074,
+     "ayah_end": 31
+    },
+    {
+     "n": 38075,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38082,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38084,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38086,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38088,
+     "ayah_end": 32
+    },
+    {
+     "n": 38091,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 38093,
+     "line_end": true
+    },
+    {
+     "n": 38096,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 38097,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38099,
+     "ayah_end": 33
+    },
+    {
+     "n": 38100,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38102,
+     "color": "red"
+    },
+    {
+     "n": 38103,
+     "line_end": true
+    },
+    {
+     "n": 38111,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 38112,
+     "line_end": true,
+     "ayah_end": 34
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 38070,
+     "text": "الأرائك — وقفًا: في الأولى من سكت فله السكت أو النقل ومن لم يسكت فله النقل فقط. وفي الثانية التسهيل مع الإشباع أو القصر"
+    },
+    {
+     "n": 38075,
+     "text": "نصف الحزب ٣٠"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 318,
+   "rawi": "khalaf",
+   "first_n": 40454,
+   "last_n": 40584,
+   "words": [
+    {
+     "n": 40459,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 40464,
+     "line_end": true,
+     "ayah_end": 52,
+     "color": "red"
+    },
+    {
+     "n": 40468,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 40470,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 40474,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 40483,
+     "ayah_end": 53,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40484,
+     "line_end": true
+    },
+    {
+     "n": 40485,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40486,
+     "waqf": "ۗ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40492,
+     "ayah_end": 54,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40493,
+     "line_end": true
+    },
+    {
+     "n": 40499,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40500,
+     "ayah_end": 55,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40501,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40506,
+     "ayah_end": 56,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40509,
+     "line_end": true
+    },
+    {
+     "n": 40510,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40513,
+     "ayah_end": 57,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40516,
+     "line_end": true
+    },
+    {
+     "n": 40526,
+     "line_end": true
+    },
+    {
+     "n": 40527,
+     "ayah_end": 58,
+     "color": "red"
+    },
+    {
+     "n": 40533,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 40535,
+     "line_end": true,
+     "ayah_end": 59,
+     "color": "red"
+    },
+    {
+     "n": 40536,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40541,
+     "ayah_end": 60,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40543,
+     "line_end": true
+    },
+    {
+     "n": 40544,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40552,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 40553,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 40554,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40556,
+     "ayah_end": 61,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40560,
+     "line_end": true
+    },
+    {
+     "n": 40561,
+     "ayah_end": 62,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40563,
+     "color": "red"
+    },
+    {
+     "n": 40568,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 40569,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40574,
+     "ayah_end": 63,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40575,
+     "line_end": true
+    },
+    {
+     "n": 40579,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 40580,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 40584,
+     "line_end": true,
+     "ayah_end": 64,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 40499,
+     "text": "تارةً أخرى — وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    },
+    {
+     "n": 40506,
+     "text": "وأبى — وقفًا: التحقيق أو التسهيل"
+    },
+    {
+     "n": 40493,
+     "text": "ربع الحزب ٣٢"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 335,
+   "rawi": "khalaf",
+   "first_n": 42591,
+   "last_n": 42713,
+   "words": [
+    {
+     "n": 42594,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 42598,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 42599,
+     "ayah_end": 1
+    },
+    {
+     "n": 42600,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 42605,
+     "line_end": true
+    },
+    {
+     "n": 42612,
+     "color": "red"
+    },
+    {
+     "n": 42613,
+     "line_end": true
+    },
+    {
+     "n": 42614,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 42617,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 42621,
+     "line_end": true,
+     "ayah_end": 2
+    },
+    {
+     "n": 42622,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 42625,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 42630,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 42631,
+     "line_end": true
+    },
+    {
+     "n": 42633,
+     "ayah_end": 3
+    },
+    {
+     "n": 42638,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 42640,
+     "line_end": true
+    },
+    {
+     "n": 42644,
+     "ayah_end": 4
+    },
+    {
+     "n": 42649,
+     "line_end": true
+    },
+    {
+     "n": 42660,
+     "line_end": true
+    },
+    {
+     "n": 42667,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 42670,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 42673,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 42678,
+     "color": "red"
+    },
+    {
+     "n": 42680,
+     "line_end": true
+    },
+    {
+     "n": 42684,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 42687,
+     "line_end": true,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 42690,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 42696,
+     "line_end": true
+    },
+    {
+     "n": 42699,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 42700,
+     "color": "red"
+    },
+    {
+     "n": 42701,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 42705,
+     "line_end": true
+    },
+    {
+     "n": 42713,
+     "line_end": true,
+     "ayah_end": 5
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 42591,
+     "text": "الحزب ٣٤"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 346,
+   "rawi": "khalaf",
+   "first_n": 43976,
+   "last_n": 44118,
+   "words": [
+    {
+     "n": 43983,
+     "waqf": "ۖ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 43986,
+     "line_end": true
+    },
+    {
+     "n": 43988,
+     "ayah_end": 18
+    },
+    {
+     "n": 43995,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 44000,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 44001,
+     "ayah_end": 19
+    },
+    {
+     "n": 44004,
+     "line_end": true
+    },
+    {
+     "n": 44010,
+     "ayah_end": 20,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 44013,
+     "line_end": true
+    },
+    {
+     "n": 44014,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 44015,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 44023,
+     "line_end": true
+    },
+    {
+     "n": 44024,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 44025,
+     "ayah_end": 21
+    },
+    {
+     "n": 44029,
+     "ayah_end": 22
+    },
+    {
+     "n": 44030,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 44032,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 44041,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 44042,
+     "line_end": true
+    },
+    {
+     "n": 44043,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 44045,
+     "ayah_end": 23
+    },
+    {
+     "n": 44053,
+     "line_end": true
+    },
+    {
+     "n": 44059,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 44062,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 44064,
+     "line_end": true
+    },
+    {
+     "n": 44071,
+     "ayah_end": 24,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 44074,
+     "line_end": true
+    },
+    {
+     "n": 44081,
+     "ayah_end": 25
+    },
+    {
+     "n": 44084,
+     "line_end": true
+    },
+    {
+     "n": 44086,
+     "ayah_end": 26
+    },
+    {
+     "n": 44092,
+     "line_end": true
+    },
+    {
+     "n": 44095,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 44098,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 44101,
+     "line_end": true
+    },
+    {
+     "n": 44102,
+     "color": "red"
+    },
+    {
+     "n": 44110,
+     "line_end": true
+    },
+    {
+     "n": 44111,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 44116,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 44118,
+     "line_end": true,
+     "ayah_end": 27
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 44001,
+     "text": "تأكلون — وقفًا: إبدال الهمزة ألفًا"
+    },
+    {
+     "n": 44010,
+     "text": "للآكلين — وقفًا: من سكت فله السكت أو النقل. ومن لم يسكت فله النقل فقط"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 358,
+   "rawi": "khalaf",
+   "first_n": 45596,
+   "last_n": 45749,
+   "words": [
+    {
+     "n": 45600,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45607,
+     "line_end": true
+    },
+    {
+     "n": 45608,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 45614,
+     "line_end": true,
+     "ayah_end": 37,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 45622,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 45624,
+     "line_end": true
+    },
+    {
+     "n": 45626,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45628,
+     "ayah_end": 38
+    },
+    {
+     "n": 45629,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45632,
+     "line_end": true
+    },
+    {
+     "n": 45634,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45639,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 45642,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 45643,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45646,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 45647,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 45650,
+     "line_end": true,
+     "ayah_end": 39
+    },
+    {
+     "n": 45656,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 45661,
+     "line_end": true
+    },
+    {
+     "n": 45663,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45667,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45671,
+     "line_end": true
+    },
+    {
+     "n": 45673,
+     "waqf": "ۗ",
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 45683,
+     "ayah_end": 40,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45686,
+     "line_end": true
+    },
+    {
+     "n": 45693,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 45695,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 45697,
+     "line_end": true
+    },
+    {
+     "n": 45700,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 45704,
+     "ayah_end": 41
+    },
+    {
+     "n": 45706,
+     "line_end": true
+    },
+    {
+     "n": 45708,
+     "waqf": "ۖ",
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 45711,
+     "ayah_end": 42
+    },
+    {
+     "n": 45716,
+     "line_end": true
+    },
+    {
+     "n": 45724,
+     "color": "red"
+    },
+    {
+     "n": 45727,
+     "line_end": true
+    },
+    {
+     "n": 45740,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45744,
+     "waqf": "ۖ",
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45749,
+     "line_end": true,
+     "ayah_end": 43,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 45614,
+     "text": "والأبصر — وقفًا: من سكت فله السكت أو النقل. ومن لم يسكت فله النقل فقط"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 359,
+   "rawi": "khalaf",
+   "first_n": 45750,
+   "last_n": 45895,
+   "words": [
+    {
+     "n": 45753,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45759,
+     "line_end": true,
+     "ayah_end": 44,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 45761,
+     "color": "red"
+    },
+    {
+     "n": 45762,
+     "color": "red"
+    },
+    {
+     "n": 45765,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 45768,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45772,
+     "line_end": true
+    },
+    {
+     "n": 45773,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45778,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45780,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45781,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45784,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45789,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 45790,
+     "ayah_end": 45
+    },
+    {
+     "n": 45791,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45794,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45795,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45798,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45800,
+     "color": "red",
+     "signs": [
+      "ishmam_dot_above"
+     ]
+    },
+    {
+     "n": 45801,
+     "ayah_end": 46
+    },
+    {
+     "n": 45802,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45808,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 45812,
+     "line_end": true
+    },
+    {
+     "n": 45813,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45816,
+     "ayah_end": 47
+    },
+    {
+     "n": 45821,
+     "line_end": true
+    },
+    {
+     "n": 45823,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45827,
+     "ayah_end": 48
+    },
+    {
+     "n": 45829,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45831,
+     "line_end": true
+    },
+    {
+     "n": 45834,
+     "ayah_end": 49
+    },
+    {
+     "n": 45837,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45841,
+     "line_end": true
+    },
+    {
+     "n": 45843,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45845,
+     "color": "red"
+    },
+    {
+     "n": 45846,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45847,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45850,
+     "line_end": true,
+     "ayah_end": 50
+    },
+    {
+     "n": 45861,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45863,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45865,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 45868,
+     "ayah_end": 51
+    },
+    {
+     "n": 45869,
+     "line_end": true
+    },
+    {
+     "n": 45870,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 45875,
+     "color": "red"
+    },
+    {
+     "n": 45878,
+     "line_end": true,
+     "ayah_end": 52
+    },
+    {
+     "n": 45883,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45885,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 45886,
+     "line_end": true
+    },
+    {
+     "n": 45888,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 45890,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 45895,
+     "line_end": true,
+     "ayah_end": 53
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 45800,
+     "text": "صراط — خلاد: بالصاد"
+    },
+    {
+     "n": 45875,
+     "text": "ويتقه — خلاد وجهان: ١. بالصلة (وهو المقدم) ٢. إسكان الهاء"
+    },
+    {
+     "n": 45879,
+     "text": "نصف الحزب ٣٦"
+    },
+    {
+     "n": 45878,
+     "text": "الفائزون — وقفًا: التسهيل مع الإشباع أو القصر"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 372,
+   "rawi": "khalaf",
+   "first_n": 47390,
+   "last_n": 47523,
+   "words": [
+    {
+     "n": 47396,
+     "ayah_end": 40
+    },
+    {
+     "n": 47398,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 47399,
+     "line_end": true
+    },
+    {
+     "n": 47404,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 47408,
+     "ayah_end": 41
+    },
+    {
+     "n": 47410,
+     "line_end": true
+    },
+    {
+     "n": 47411,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 47414,
+     "ayah_end": 42
+    },
+    {
+     "n": 47417,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 47421,
+     "line_end": true,
+     "ayah_end": 43
+    },
+    {
+     "n": 47429,
+     "line_end": true
+    },
+    {
+     "n": 47430,
+     "ayah_end": 44
+    },
+    {
+     "n": 47431,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 47432,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 47436,
+     "color": "red"
+    },
+    {
+     "n": 47438,
+     "line_end": true,
+     "ayah_end": 45
+    },
+    {
+     "n": 47441,
+     "ayah_end": 46
+    },
+    {
+     "n": 47445,
+     "line_end": true,
+     "ayah_end": 47
+    },
+    {
+     "n": 47447,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 47448,
+     "ayah_end": 48
+    },
+    {
+     "n": 47450,
+     "color": "red"
+    },
+    {
+     "n": 47453,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 47455,
+     "waqf": "ۖ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 47456,
+     "line_end": true
+    },
+    {
+     "n": 47462,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 47464,
+     "line_end": true
+    },
+    {
+     "n": 47468,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 47469,
+     "ayah_end": 49
+    },
+    {
+     "n": 47472,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 47473,
+     "line_end": true
+    },
+    {
+     "n": 47476,
+     "ayah_end": 50
+    },
+    {
+     "n": 47480,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 47485,
+     "line_end": true
+    },
+    {
+     "n": 47487,
+     "ayah_end": 51
+    },
+    {
+     "n": 47490,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 47491,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 47494,
+     "line_end": true
+    },
+    {
+     "n": 47495,
+     "ayah_end": 52
+    },
+    {
+     "n": 47500,
+     "ayah_end": 53
+    },
+    {
+     "n": 47502,
+     "line_end": true
+    },
+    {
+     "n": 47504,
+     "ayah_end": 54
+    },
+    {
+     "n": 47507,
+     "ayah_end": 55
+    },
+    {
+     "n": 47510,
+     "line_end": true,
+     "ayah_end": 56
+    },
+    {
+     "n": 47514,
+     "ayah_end": 57,
+     "color": "red"
+    },
+    {
+     "n": 47515,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 47516,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 47517,
+     "line_end": true,
+     "ayah_end": 58
+    },
+    {
+     "n": 47521,
+     "ayah_end": 59
+    },
+    {
+     "n": 47523,
+     "line_end": true,
+     "ayah_end": 60
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 47438,
+     "text": "يأفكون — وقفًا: إبدال الهمزة ألفًا"
+    },
+    {
+     "n": 47488,
+     "text": "ثلاثة أرباع الحزب ٣٧"
+    },
+    {
+     "n": 47507,
+     "text": "لغائظون — وقفًا: التسهيل مع الإشباع أو القصر"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 407,
+   "rawi": "khalaf",
+   "first_n": 51921,
+   "last_n": 52029,
+   "words": [
+    {
+     "n": 51924,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 51927,
+     "waqf": "ۚ",
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 51928,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 51930,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 51932,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 51935,
+     "ayah_end": 64
+    },
+    {
+     "n": 51938,
+     "line_end": true
+    },
+    {
+     "n": 51946,
+     "color": "red",
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 51949,
+     "line_end": true
+    },
+    {
+     "n": 51951,
+     "ayah_end": 65
+    },
+    {
+     "n": 51955,
+     "waqf": "ۖ",
+     "color": "red"
+    },
+    {
+     "n": 51956,
+     "line_end": true
+    },
+    {
+     "n": 51957,
+     "ayah_end": 66
+    },
+    {
+     "n": 51959,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 51962,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 51964,
+     "line_end": true,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 51967,
+     "waqf": "ۚ",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 51972,
+     "line_end": true,
+     "ayah_end": 67
+    },
+    {
+     "n": 51973,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 51976,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 51979,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 51982,
+     "line_end": true
+    },
+    {
+     "n": 51984,
+     "waqf": "ۚ",
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 51988,
+     "color": "red"
+    },
+    {
+     "n": 51989,
+     "ayah_end": 68
+    },
+    {
+     "n": 51990,
+     "line_end": true
+    },
+    {
+     "n": 51994,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 51998,
+     "line_end": true,
+     "ayah_end": 69
+    },
+    {
+     "n": 51999,
+     "ayah_end": 1
+    },
+    {
+     "n": 52001,
+     "ayah_end": 2
+    },
+    {
+     "n": 52003,
+     "color": "red"
+    },
+    {
+     "n": 52004,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 52007,
+     "line_end": true
+    },
+    {
+     "n": 52009,
+     "ayah_end": 3
+    },
+    {
+     "n": 52012,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 52014,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 52018,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 52020,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 52021,
+     "line_end": true,
+     "ayah_end": 4
+    },
+    {
+     "n": 52023,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 52026,
+     "waqf": "ۖ",
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 52029,
+     "line_end": true,
+     "ayah_end": 5
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 51999,
+     "text": "ربع الحزب ٤١"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 476,
+   "rawi": "khalaf",
+   "first_n": 60904,
+   "last_n": 61012,
+   "words": [
+    {
+     "n": 60909,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60910,
+     "line_end": true
+    },
+    {
+     "n": 60911,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60913,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 60919,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 50,
+     "line_end": true
+    },
+    {
+     "n": 60927,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 60930,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 51
+    },
+    {
+     "n": 60935,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 60940,
+     "ayah_end": 52
+    },
+    {
+     "n": 60941,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 60943,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 60944,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 60948,
+     "ayah_end": 53
+    },
+    {
+     "n": 60949,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 60950,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 60952,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 54
+    },
+    {
+     "n": 60953,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 60956,
+     "line_end": true
+    },
+    {
+     "n": 60958,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 60963,
+     "line_end": true
+    },
+    {
+     "n": 60964,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 55
+    },
+    {
+     "n": 60969,
+     "line_end": true
+    },
+    {
+     "n": 60972,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 60973,
+     "color": "red",
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_black"
+     ],
+     "waqf": "ۙ"
+    },
+    {
+     "n": 60976,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 60978,
+     "line_end": true
+    },
+    {
+     "n": 60981,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60983,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60986,
+     "line_end": true
+    },
+    {
+     "n": 60987,
+     "ayah_end": 56
+    },
+    {
+     "n": 60990,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 60992,
+     "line_end": true
+    },
+    {
+     "n": 60999,
+     "ayah_end": 57,
+     "line_end": true
+    },
+    {
+     "n": 61002,
+     "color": "red",
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 61006,
+     "line_end": true
+    },
+    {
+     "n": 61009,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 61012,
+     "ayah_end": 58,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 61009,
+     "text": "ٱلۡمُسِيٓءُ وقفًا: ستة أوجه (انظر صفحة م-١)"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 488,
+   "rawi": "khalaf",
+   "first_n": 62442,
+   "last_n": 62569,
+   "words": [
+    {
+     "n": 62451,
+     "line_end": true
+    },
+    {
+     "n": 62455,
+     "color": "red"
+    },
+    {
+     "n": 62457,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62459,
+     "ayah_end": 16,
+     "line_end": true
+    },
+    {
+     "n": 62465,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 62467,
+     "line_end": true
+    },
+    {
+     "n": 62470,
+     "ayah_end": 17
+    },
+    {
+     "n": 62471,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62475,
+     "line_end": true
+    },
+    {
+     "n": 62476,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 62483,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 62492,
+     "ayah_end": 18,
+     "line_end": true
+    },
+    {
+     "n": 62498,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62501,
+     "ayah_end": 19,
+     "line_end": true
+    },
+    {
+     "n": 62506,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 62510,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 62511,
+     "line_end": true
+    },
+    {
+     "n": 62515,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 62516,
+     "color": "red"
+    },
+    {
+     "n": 62521,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 62522,
+     "line_end": true
+    },
+    {
+     "n": 62523,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 20
+    },
+    {
+     "n": 62530,
+     "line_end": true
+    },
+    {
+     "n": 62535,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 62540,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 62544,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 62545,
+     "ayah_end": 21
+    },
+    {
+     "n": 62546,
+     "color": "red"
+    },
+    {
+     "n": 62547,
+     "line_end": true
+    },
+    {
+     "n": 62553,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 62554,
+     "line_end": true
+    },
+    {
+     "n": 62560,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 62565,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 62569,
+     "ayah_end": 22,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 490,
+   "rawi": "khalaf",
+   "first_n": 62715,
+   "last_n": 62861,
+   "words": [
+    {
+     "n": 62715,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 62720,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 32
+    },
+    {
+     "n": 62722,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62724,
+     "line_end": true
+    },
+    {
+     "n": 62728,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 62735,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 33,
+     "line_end": true
+    },
+    {
+     "n": 62742,
+     "ayah_end": 34
+    },
+    {
+     "n": 62743,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62744,
+     "line_end": true
+    },
+    {
+     "n": 62751,
+     "ayah_end": 35
+    },
+    {
+     "n": 62755,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 62756,
+     "line_end": true
+    },
+    {
+     "n": 62758,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۖ"
+    },
+    {
+     "n": 62763,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 62767,
+     "line_end": true
+    },
+    {
+     "n": 62768,
+     "ayah_end": 36
+    },
+    {
+     "n": 62771,
+     "color": "red"
+    },
+    {
+     "n": 62772,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 62775,
+     "line_end": true
+    },
+    {
+     "n": 62778,
+     "ayah_end": 37
+    },
+    {
+     "n": 62783,
+     "line_end": true
+    },
+    {
+     "n": 62785,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 62789,
+     "ayah_end": 38
+    },
+    {
+     "n": 62792,
+     "line_end": true
+    },
+    {
+     "n": 62795,
+     "ayah_end": 39
+    },
+    {
+     "n": 62799,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 62801,
+     "line_end": true
+    },
+    {
+     "n": 62805,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 62809,
+     "ayah_end": 40
+    },
+    {
+     "n": 62811,
+     "line_end": true
+    },
+    {
+     "n": 62816,
+     "color": "red"
+    },
+    {
+     "n": 62818,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 41
+    },
+    {
+     "n": 62822,
+     "line_end": true
+    },
+    {
+     "n": 62827,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 62829,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 62831,
+     "line_end": true
+    },
+    {
+     "n": 62832,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 62833,
+     "ayah_end": 42
+    },
+    {
+     "n": 62834,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62841,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 43,
+     "line_end": true
+    },
+    {
+     "n": 62843,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62848,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 62850,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 62851,
+     "color": "red"
+    },
+    {
+     "n": 62852,
+     "line_end": true
+    },
+    {
+     "n": 62857,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 62861,
+     "ayah_end": 44,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 62833,
+     "text": "عَذَابٌ أَلِيمٌ وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 501,
+   "rawi": "khalaf",
+   "first_n": 64115,
+   "last_n": 64218,
+   "words": [
+    {
+     "n": 64118,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64119,
+     "ayah_end": 40
+    },
+    {
+     "n": 64123,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 64125,
+     "color": "red"
+    },
+    {
+     "n": 64126,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 64127,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64129,
+     "ayah_end": 41
+    },
+    {
+     "n": 64133,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 64137,
+     "ayah_end": 42
+    },
+    {
+     "n": 64140,
+     "ayah_end": 43,
+     "line_end": true
+    },
+    {
+     "n": 64142,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 44
+    },
+    {
+     "n": 64144,
+     "color": "red"
+    },
+    {
+     "n": 64146,
+     "ayah_end": 45
+    },
+    {
+     "n": 64147,
+     "line_end": true
+    },
+    {
+     "n": 64148,
+     "ayah_end": 46
+    },
+    {
+     "n": 64153,
+     "ayah_end": 47
+    },
+    {
+     "n": 64154,
+     "line_end": true
+    },
+    {
+     "n": 64160,
+     "ayah_end": 48
+    },
+    {
+     "n": 64161,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64162,
+     "line_end": true
+    },
+    {
+     "n": 64165,
+     "ayah_end": 49
+    },
+    {
+     "n": 64171,
+     "ayah_end": 50,
+     "line_end": true
+    },
+    {
+     "n": 64175,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64176,
+     "ayah_end": 51
+    },
+    {
+     "n": 64179,
+     "color": "red",
+     "ayah_end": 52,
+     "line_end": true
+    },
+    {
+     "n": 64180,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64183,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64184,
+     "ayah_end": 53,
+     "line_end": true
+    },
+    {
+     "n": 64188,
+     "ayah_end": 54
+    },
+    {
+     "n": 64189,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64191,
+     "line_end": true
+    },
+    {
+     "n": 64192,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64193,
+     "ayah_end": 55
+    },
+    {
+     "n": 64197,
+     "line_end": true
+    },
+    {
+     "n": 64200,
+     "color": "red",
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ],
+     "waqf": "ۖ"
+    },
+    {
+     "n": 64201,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64203,
+     "ayah_end": 56
+    },
+    {
+     "n": 64204,
+     "line_end": true
+    },
+    {
+     "n": 64206,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64210,
+     "ayah_end": 57
+    },
+    {
+     "n": 64213,
+     "line_end": true
+    },
+    {
+     "n": 64215,
+     "ayah_end": 58
+    },
+    {
+     "n": 64216,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64218,
+     "ayah_end": 59,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 64142,
+     "text": "ٱلۡأَثِيمِ وقفًا: من سكت فله السكت أو النقل. ومن لم يسكت فله النقل فقط"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 504,
+   "rawi": "khalaf",
+   "first_n": 64489,
+   "last_n": 64649,
+   "words": [
+    {
+     "n": 64493,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64498,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64500,
+     "line_end": true
+    },
+    {
+     "n": 64505,
+     "color": "red"
+    },
+    {
+     "n": 64507,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64510,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64511,
+     "line_end": true
+    },
+    {
+     "n": 64512,
+     "ayah_end": 23
+    },
+    {
+     "n": 64518,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64520,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64522,
+     "line_end": true
+    },
+    {
+     "n": 64524,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64529,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۖ"
+    },
+    {
+     "n": 64531,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64533,
+     "ayah_end": 24
+    },
+    {
+     "n": 64535,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 64536,
+     "color": "red",
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64541,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64547,
+     "line_end": true
+    },
+    {
+     "n": 64549,
+     "ayah_end": 25
+    },
+    {
+     "n": 64556,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64558,
+     "line_end": true
+    },
+    {
+     "n": 64567,
+     "ayah_end": 26
+    },
+    {
+     "n": 64569,
+     "line_end": true
+    },
+    {
+     "n": 64571,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64576,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64577,
+     "ayah_end": 27,
+     "line_end": true
+    },
+    {
+     "n": 64578,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64581,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64584,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64590,
+     "line_end": true
+    },
+    {
+     "n": 64591,
+     "ayah_end": 28
+    },
+    {
+     "n": 64596,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64599,
+     "line_end": true
+    },
+    {
+     "n": 64602,
+     "ayah_end": 29
+    },
+    {
+     "n": 64607,
+     "line_end": true
+    },
+    {
+     "n": 64611,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 64615,
+     "ayah_end": 30
+    },
+    {
+     "n": 64616,
+     "line_end": true
+    },
+    {
+     "n": 64620,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 64622,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 64626,
+     "line_end": true
+    },
+    {
+     "n": 64627,
+     "ayah_end": 31
+    },
+    {
+     "n": 64634,
+     "color": "red"
+    },
+    {
+     "n": 64638,
+     "line_end": true
+    },
+    {
+     "n": 64647,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 64649,
+     "ayah_end": 32,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 517,
+   "rawi": "khalaf",
+   "first_n": 66266,
+   "last_n": 66394,
+   "words": [
+    {
+     "n": 66266,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 66275,
+     "line_end": true
+    },
+    {
+     "n": 66277,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 66279,
+     "color": "red",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 66284,
+     "ayah_end": 24
+    },
+    {
+     "n": 66285,
+     "line_end": true
+    },
+    {
+     "n": 66292,
+     "line_end": true
+    },
+    {
+     "n": 66293,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 66295,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 66296,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 66301,
+     "line_end": true
+    },
+    {
+     "n": 66304,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 66310,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 66316,
+     "signs": [
+      "red_shadda"
+     ],
+     "waqf": "ۚ"
+    },
+    {
+     "n": 66320,
+     "line_end": true
+    },
+    {
+     "n": 66323,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 66324,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 25
+    },
+    {
+     "n": 66328,
+     "line_end": true
+    },
+    {
+     "n": 66330,
+     "color": "red"
+    },
+    {
+     "n": 66336,
+     "line_end": true
+    },
+    {
+     "n": 66343,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 66347,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 66351,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 66352,
+     "ayah_end": 26,
+     "line_end": true
+    },
+    {
+     "n": 66353,
+     "color": "red"
+    },
+    {
+     "n": 66358,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 66360,
+     "line_end": true
+    },
+    {
+     "n": 66363,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 66368,
+     "line_end": true
+    },
+    {
+     "n": 66370,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 66378,
+     "line_end": true
+    },
+    {
+     "n": 66380,
+     "ayah_end": 27
+    },
+    {
+     "n": 66385,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 66386,
+     "line_end": true
+    },
+    {
+     "n": 66391,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 66392,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 66394,
+     "ayah_end": 28,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 530,
+   "rawi": "khalaf",
+   "first_n": 67979,
+   "last_n": 68129,
+   "words": [
+    {
+     "n": 67983,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 67987,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 27,
+     "line_end": true
+    },
+    {
+     "n": 67992,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "waqf": "ۖ"
+    },
+    {
+     "n": 67994,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 67996,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 68001,
+     "line_end": true
+    },
+    {
+     "n": 68003,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 28
+    },
+    {
+     "n": 68007,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 68011,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 68013,
+     "line_end": true
+    },
+    {
+     "n": 68014,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 29
+    },
+    {
+     "n": 68018,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 68025,
+     "line_end": true
+    },
+    {
+     "n": 68030,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 30
+    },
+    {
+     "n": 68035,
+     "line_end": true
+    },
+    {
+     "n": 68037,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 68045,
+     "line_end": true
+    },
+    {
+     "n": 68046,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 31
+    },
+    {
+     "n": 68049,
+     "color": "red"
+    },
+    {
+     "n": 68050,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 68053,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 68057,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 68060,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 68061,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 68064,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 68065,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 68066,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 68070,
+     "color": "red",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 68073,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 68075,
+     "line_end": true
+    },
+    {
+     "n": 68077,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 32
+    },
+    {
+     "n": 68080,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 33
+    },
+    {
+     "n": 68081,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 68083,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 34,
+     "line_end": true
+    },
+    {
+     "n": 68088,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 35
+    },
+    {
+     "n": 68094,
+     "line_end": true
+    },
+    {
+     "n": 68095,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 36
+    },
+    {
+     "n": 68098,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 37
+    },
+    {
+     "n": 68102,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 68103,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 38,
+     "line_end": true
+    },
+    {
+     "n": 68106,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 68109,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 39
+    },
+    {
+     "n": 68112,
+     "line_end": true
+    },
+    {
+     "n": 68113,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 40
+    },
+    {
+     "n": 68115,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 68117,
+     "color": "red",
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ],
+     "ayah_end": 41
+    },
+    {
+     "n": 68121,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 42,
+     "line_end": true
+    },
+    {
+     "n": 68125,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 43
+    },
+    {
+     "n": 68129,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "ayah_end": 44,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 68083,
+     "text": "وَأَكۡدَىٰٓ وقفًا: التحقيق أو التسهيل"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 563,
+   "rawi": "khalaf",
+   "first_n": 72216,
+   "last_n": 72340,
+   "words": [
+    {
+     "n": 72216,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 72223,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 72226,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 72227,
+     "line_end": true
+    },
+    {
+     "n": 72229,
+     "ayah_end": 1
+    },
+    {
+     "n": 72235,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 72237,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 72240,
+     "ayah_end": 2
+    },
+    {
+     "n": 72241,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 72247,
+     "line_end": true
+    },
+    {
+     "n": 72258,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 72263,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 72265,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 72269,
+     "ayah_end": 3,
+     "line_end": true
+    },
+    {
+     "n": 72274,
+     "color": "red"
+    },
+    {
+     "n": 72276,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 72279,
+     "line_end": true
+    },
+    {
+     "n": 72283,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 72284,
+     "color": "red"
+    },
+    {
+     "n": 72286,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 72287,
+     "line_end": true
+    },
+    {
+     "n": 72290,
+     "ayah_end": 4,
+     "signs": [
+      "other:small hook-shaped mark above the tanwin of the last letter"
+     ]
+    },
+    {
+     "n": 72291,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 72296,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 72297,
+     "line_end": true
+    },
+    {
+     "n": 72305,
+     "line_end": true
+    },
+    {
+     "n": 72307,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 5
+    },
+    {
+     "n": 72308,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 72313,
+     "line_end": true
+    },
+    {
+     "n": 72315,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 72319,
+     "signs": [
+      "other:small hook-shaped mark above the tanwin of the last letter"
+     ]
+    },
+    {
+     "n": 72321,
+     "line_end": true
+    },
+    {
+     "n": 72329,
+     "ayah_end": 6
+    },
+    {
+     "n": 72330,
+     "line_end": true
+    },
+    {
+     "n": 72335,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 72340,
+     "ayah_end": 7,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 72216,
+     "text": "ثلاثة أرباع الحزب ٥٦"
+    },
+    {
+     "n": 72307,
+     "text": "وَأَبۡكَارًا وقفًا: التحقيق أو التسهيل"
+    },
+    {
+     "n": 72329,
+     "text": "يُؤۡمَرُونَ وقفًا: إبدال الهمزة واوًا"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 582,
+   "rawi": "khalaf",
+   "first_n": 74745,
+   "last_n": 74891,
+   "words": [
+    {
+     "n": 74746,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74751,
+     "ayah_end": 6
+    },
+    {
+     "n": 74752,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74754,
+     "line_end": true
+    },
+    {
+     "n": 74758,
+     "ayah_end": 7
+    },
+    {
+     "n": 74759,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74763,
+     "line_end": true
+    },
+    {
+     "n": 74764,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74765,
+     "signs": [
+      "red_shadda",
+      "sakt_sin_black"
+     ],
+     "ayah_end": 8
+    },
+    {
+     "n": 74774,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74775,
+     "ayah_end": 9,
+     "line_end": true
+    },
+    {
+     "n": 74782,
+     "ayah_end": 10
+    },
+    {
+     "n": 74783,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74786,
+     "line_end": true
+    },
+    {
+     "n": 74788,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74790,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 11
+    },
+    {
+     "n": 74791,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74795,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 12,
+     "line_end": true
+    },
+    {
+     "n": 74799,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "waqf": "ۖ"
+    },
+    {
+     "n": 74804,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74805,
+     "ayah_end": 13,
+     "line_end": true
+    },
+    {
+     "n": 74806,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74807,
+     "color": "red"
+    },
+    {
+     "n": 74811,
+     "ayah_end": 14
+    },
+    {
+     "n": 74812,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74813,
+     "color": "red"
+    },
+    {
+     "n": 74814,
+     "line_end": true
+    },
+    {
+     "n": 74817,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74819,
+     "color": "red",
+     "ayah_end": 15
+    },
+    {
+     "n": 74824,
+     "ayah_end": 16,
+     "line_end": true
+    },
+    {
+     "n": 74825,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74830,
+     "ayah_end": 17
+    },
+    {
+     "n": 74833,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74834,
+     "ayah_end": 18,
+     "line_end": true
+    },
+    {
+     "n": 74835,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74836,
+     "color": "red"
+    },
+    {
+     "n": 74843,
+     "ayah_end": 19,
+     "line_end": true
+    },
+    {
+     "n": 74844,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74849,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74850,
+     "ayah_end": 20
+    },
+    {
+     "n": 74851,
+     "color": "red"
+    },
+    {
+     "n": 74853,
+     "line_end": true
+    },
+    {
+     "n": 74854,
+     "color": "red"
+    },
+    {
+     "n": 74855,
+     "color": "red",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 74856,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74860,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74862,
+     "line_end": true
+    },
+    {
+     "n": 74863,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 21
+    },
+    {
+     "n": 74869,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74871,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 22
+    },
+    {
+     "n": 74872,
+     "line_end": true
+    },
+    {
+     "n": 74877,
+     "ayah_end": 23
+    },
+    {
+     "n": 74882,
+     "line_end": true
+    },
+    {
+     "n": 74883,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 74884,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 74886,
+     "ayah_end": 24
+    },
+    {
+     "n": 74887,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74891,
+     "signs": [
+      "red_shadda"
+     ],
+     "ayah_end": 25,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 74799,
+     "text": "ٱلۡأَرَآئِكِ وقفًا: الأولى كما في الـ التعريف. وفي الثانية التسهيل مع الإشباع أو القصر"
+    },
+    {
+     "n": 74835,
+     "text": "ثلاثة أرباع الحزب ٥٨"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 583,
+   "rawi": "khalaf",
+   "first_n": 74892,
+   "last_n": 74998,
+   "words": [
+    {
+     "n": 74892,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74898,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 26
+    },
+    {
+     "n": 74899,
+     "line_end": true
+    },
+    {
+     "n": 74906,
+     "ayah_end": 27
+    },
+    {
+     "n": 74907,
+     "line_end": true
+    },
+    {
+     "n": 74910,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 74915,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 28,
+     "line_end": true
+    },
+    {
+     "n": 74918,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 74920,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74924,
+     "ayah_end": 29,
+     "line_end": true
+    },
+    {
+     "n": 74925,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74929,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74930,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 74935,
+     "ayah_end": 30,
+     "line_end": true
+    },
+    {
+     "n": 74936,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74938,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74940,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 74944,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 74945,
+     "ayah_end": 31,
+     "line_end": true
+    },
+    {
+     "n": 74946,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74947,
+     "ayah_end": 1
+    },
+    {
+     "n": 74949,
+     "ayah_end": 2
+    },
+    {
+     "n": 74950,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74951,
+     "ayah_end": 3,
+     "line_end": true
+    },
+    {
+     "n": 74953,
+     "ayah_end": 4
+    },
+    {
+     "n": 74954,
+     "color": "red"
+    },
+    {
+     "n": 74955,
+     "ayah_end": 5
+    },
+    {
+     "n": 74956,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 74958,
+     "signs": [
+      "sakt_sin_black"
+     ],
+     "ayah_end": 6
+    },
+    {
+     "n": 74959,
+     "line_end": true
+    },
+    {
+     "n": 74961,
+     "ayah_end": 7
+    },
+    {
+     "n": 74964,
+     "ayah_end": 8
+    },
+    {
+     "n": 74967,
+     "ayah_end": 9,
+     "line_end": true
+    },
+    {
+     "n": 74970,
+     "ayah_end": 10
+    },
+    {
+     "n": 74973,
+     "ayah_end": 11
+    },
+    {
+     "n": 74975,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 74976,
+     "ayah_end": 12,
+     "line_end": true
+    },
+    {
+     "n": 74978,
+     "ayah_end": 13
+    },
+    {
+     "n": 74980,
+     "color": "red",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74983,
+     "ayah_end": 14
+    },
+    {
+     "n": 74985,
+     "signs": [
+      "red_shadda"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 74986,
+     "ayah_end": 15
+    },
+    {
+     "n": 74989,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 16
+    },
+    {
+     "n": 74992,
+     "signs": [
+      "sakt_sin_red"
+     ],
+     "ayah_end": 17,
+     "line_end": true
+    },
+    {
+     "n": 74995,
+     "ayah_end": 18
+    },
+    {
+     "n": 74997,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 74998,
+     "ayah_end": 19,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 74954,
+     "text": "فَٱلۡمُلۡقِيَٰتِ ذِكۡرًا خلاد وجهان: ١. إدغام التاء في الذال ٢. الإظهار (وهو المقدم)"
+    },
+    {
+     "n": 74976,
+     "text": "يَوۡمٍ أُجِّلَتۡ وقفًا: من سكت فله السكت أو النقل أو التحقيق. ومن لم يسكت فله النقل أو التحقيق."
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 587,
+   "rawi": "khalaf",
+   "first_n": 75345,
+   "last_n": 75478,
+   "words": [
+    {
+     "n": 75346,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75350,
+     "color": "pink",
+     "ayah_end": 16
+    },
+    {
+     "n": 75351,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 75355,
+     "color": "pink",
+     "ayah_end": 17,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75361,
+     "color": "pink",
+     "ayah_end": 18,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75365,
+     "color": "pink",
+     "ayah_end": 19,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75366,
+     "color": "pink",
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75367,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 75368,
+     "color": "pink",
+     "ayah_end": 20,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75370,
+     "color": "pink",
+     "ayah_end": 21,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75373,
+     "color": "pink",
+     "ayah_end": 22,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75374,
+     "line_end": true
+    },
+    {
+     "n": 75375,
+     "color": "pink",
+     "ayah_end": 23,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75379,
+     "color": "pink",
+     "ayah_end": 24,
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 75383,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 75384,
+     "color": "pink",
+     "ayah_end": 25,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 75390,
+     "color": "pink",
+     "ayah_end": 26,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75391,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 75393,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 75395,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 75396,
+     "color": "pink",
+     "ayah_end": 27,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75399,
+     "color": "pink",
+     "ayah_end": 28,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75403,
+     "color": "pink",
+     "ayah_end": 29,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75404,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 75407,
+     "ayah_end": 30
+    },
+    {
+     "n": 75411,
+     "color": "pink",
+     "ayah_end": 31,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75413,
+     "color": "pink",
+     "ayah_end": 32,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75416,
+     "ayah_end": 33
+    },
+    {
+     "n": 75418,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75419,
+     "line_end": true
+    },
+    {
+     "n": 75420,
+     "color": "pink",
+     "ayah_end": 34,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75423,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 75425,
+     "color": "pink",
+     "ayah_end": 35,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75427,
+     "line_end": true
+    },
+    {
+     "n": 75429,
+     "color": "pink",
+     "ayah_end": 36,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75432,
+     "color": "pink",
+     "ayah_end": 37,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75435,
+     "color": "pink",
+     "ayah_end": 38,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75437,
+     "line_end": true
+    },
+    {
+     "n": 75439,
+     "color": "pink",
+     "ayah_end": 39,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75442,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75445,
+     "color": "pink"
+    },
+    {
+     "n": 75448,
+     "color": "pink",
+     "ayah_end": 40,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75452,
+     "color": "pink",
+     "ayah_end": 41,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75457,
+     "color": "pink",
+     "ayah_end": 42,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75461,
+     "color": "pink",
+     "ayah_end": 43,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75464,
+     "color": "pink",
+     "ayah_end": 44,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75467,
+     "line_end": true
+    },
+    {
+     "n": 75469,
+     "color": "pink",
+     "ayah_end": 45,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 75476,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 75478,
+     "color": "pink",
+     "ayah_end": 46,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 75416,
+     "text": "وَلِأَنۡعَٰمِكُمۡ — وقفًا: التحقيق أو الإبدال ياءً مفتوحة"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 594,
+   "rawi": "khalaf",
+   "first_n": 76181,
+   "last_n": 76298,
+   "words": [
+    {
+     "n": 76181,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76182,
+     "ayah_end": 1
+    },
+    {
+     "n": 76184,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76186,
+     "ayah_end": 2
+    },
+    {
+     "n": 76188,
+     "ayah_end": 3
+    },
+    {
+     "n": 76190,
+     "line_end": true
+    },
+    {
+     "n": 76194,
+     "ayah_end": 4
+    },
+    {
+     "n": 76196,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76198,
+     "ayah_end": 5
+    },
+    {
+     "n": 76201,
+     "line_end": true
+    },
+    {
+     "n": 76202,
+     "ayah_end": 6
+    },
+    {
+     "n": 76203,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76207,
+     "ayah_end": 7
+    },
+    {
+     "n": 76211,
+     "ayah_end": 8,
+     "line_end": true
+    },
+    {
+     "n": 76212,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76213,
+     "color": "pink"
+    },
+    {
+     "n": 76214,
+     "ayah_end": 9
+    },
+    {
+     "n": 76219,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76220,
+     "ayah_end": 10
+    },
+    {
+     "n": 76221,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76223,
+     "ayah_end": 11,
+     "line_end": true
+    },
+    {
+     "n": 76224,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76226,
+     "ayah_end": 12
+    },
+    {
+     "n": 76229,
+     "ayah_end": 13
+    },
+    {
+     "n": 76230,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76232,
+     "ayah_end": 14
+    },
+    {
+     "n": 76233,
+     "line_end": true
+    },
+    {
+     "n": 76235,
+     "ayah_end": 15
+    },
+    {
+     "n": 76236,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76237,
+     "ayah_end": 16
+    },
+    {
+     "n": 76241,
+     "ayah_end": 17,
+     "line_end": true
+    },
+    {
+     "n": 76245,
+     "color": "pink",
+     "ayah_end": 1,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76248,
+     "color": "pink",
+     "ayah_end": 2,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76251,
+     "color": "pink",
+     "ayah_end": 3,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76254,
+     "color": "pink",
+     "ayah_end": 4,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76256,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 76257,
+     "color": "pink",
+     "ayah_end": 5,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76258,
+     "line_end": true
+    },
+    {
+     "n": 76260,
+     "color": "pink",
+     "ayah_end": 6,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76263,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76264,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 76269,
+     "color": "pink",
+     "ayah_end": 7,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76270,
+     "line_end": true
+    },
+    {
+     "n": 76271,
+     "color": "pink",
+     "ayah_end": 8,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76272,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 76275,
+     "color": "pink",
+     "ayah_end": 9,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76278,
+     "color": "pink",
+     "ayah_end": 10,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76280,
+     "color": "pink",
+     "ayah_end": 11,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76282,
+     "color": "pink"
+    },
+    {
+     "n": 76284,
+     "color": "pink",
+     "ayah_end": 12,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76287,
+     "line_end": true
+    },
+    {
+     "n": 76290,
+     "color": "pink",
+     "ayah_end": 13,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76291,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 76294,
+     "color": "pink",
+     "ayah_end": 14,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76298,
+     "color": "pink",
+     "ayah_end": 15,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 76207,
+     "text": "وَٱلتَّرَآئِبِ — وقفًا: التسهيل مع الإشباع أو القصر"
+    },
+    {
+     "n": 76242,
+     "text": "الحزب ٦٠"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 598,
+   "rawi": "khalaf",
+   "first_n": 76625,
+   "last_n": 76723,
+   "words": [
+    {
+     "n": 76625,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76626,
+     "color": "pink",
+     "ayah_end": 1,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76629,
+     "ayah_end": 2
+    },
+    {
+     "n": 76632,
+     "color": "pink",
+     "ayah_end": 3,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76635,
+     "color": "pink",
+     "ayah_end": 4,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76638,
+     "color": "pink",
+     "ayah_end": 5,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76639,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76641,
+     "ayah_end": 6,
+     "line_end": true
+    },
+    {
+     "n": 76643,
+     "signs": [
+      "red_shadda"
+     ]
+    },
+    {
+     "n": 76644,
+     "color": "pink",
+     "ayah_end": 7,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76647,
+     "color": "pink",
+     "ayah_end": 8,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76648,
+     "line_end": true,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 76651,
+     "color": "pink",
+     "ayah_end": 9,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76653,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76655,
+     "color": "pink",
+     "ayah_end": 10,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76656,
+     "color": "pink"
+    },
+    {
+     "n": 76657,
+     "line_end": true
+    },
+    {
+     "n": 76658,
+     "color": "pink",
+     "ayah_end": 11,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76661,
+     "color": "pink",
+     "ayah_end": 12,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76665,
+     "line_end": true
+    },
+    {
+     "n": 76668,
+     "color": "pink",
+     "ayah_end": 13,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76671,
+     "line_end": true
+    },
+    {
+     "n": 76672,
+     "color": "pink"
+    },
+    {
+     "n": 76675,
+     "color": "pink",
+     "ayah_end": 14,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76678,
+     "color": "pink",
+     "ayah_end": 15,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76681,
+     "color": "pink",
+     "ayah_end": 1,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76684,
+     "color": "pink",
+     "ayah_end": 2,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76688,
+     "color": "pink",
+     "ayah_end": 3,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76691,
+     "color": "pink",
+     "ayah_end": 4,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76693,
+     "signs": [
+      "sakt_sin_black"
+     ]
+    },
+    {
+     "n": 76694,
+     "color": "pink",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76695,
+     "color": "pink",
+     "ayah_end": 5,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76697,
+     "color": "pink",
+     "ayah_end": 6,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76699,
+     "color": "pink",
+     "ayah_end": 7,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76703,
+     "color": "pink",
+     "ayah_end": 8,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76705,
+     "color": "pink",
+     "ayah_end": 9,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76707,
+     "color": "pink",
+     "ayah_end": 10,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76713,
+     "color": "pink",
+     "ayah_end": 11,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76715,
+     "line_end": true
+    },
+    {
+     "n": 76716,
+     "color": "pink",
+     "ayah_end": 12,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 76719,
+     "signs": [
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76720,
+     "color": "pink",
+     "ayah_end": 13,
+     "signs": [
+      "imala_dot_below",
+      "sakt_sin_red"
+     ]
+    },
+    {
+     "n": 76723,
+     "color": "pink",
+     "ayah_end": 14,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 76688,
+     "text": "وَٱلۡأُنثَىٰٓ — وقفًا: من سكت فله السكت أو النقل. ومن لم يسكت فله النقل فقط"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

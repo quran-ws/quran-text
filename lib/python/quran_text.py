@@ -214,7 +214,7 @@ def _segments(word: str, spans: list, runs: list, style: "Style") -> list[Segmen
                         color[i] = rule["color"]
             if "sign" in rule:
                 k = _sign_place(word, start, end, rule.get("on"))
-                at_end = k >= n
+                at_end = _silent_tail(word[k:])
                 c = rule.get("sign_color_at_word_end", rule.get("sign_color")) if at_end else rule.get("sign_color")
                 if all(sign != rule["sign"] for sign, _ in inserts.get(k, ())):
                     inserts.setdefault(k, []).append((rule["sign"], c))
@@ -234,6 +234,12 @@ def _segments(word: str, spans: list, runs: list, style: "Style") -> list[Segmen
 
 
 _SAKIN = set("\u06e1\u064b\u064c\u064d\u08f0\u08f1\u08f2")   # U+0652 is the ring over a silent letter here
+
+
+def _silent_tail(rest: str) -> bool:
+    """True when nothing pronounced follows: only the alif after a tanwīn, a silent letter
+    (U+0652, U+06DF), alif maqṣūrah or their marks — the sākin is then the word's last sound."""
+    return all(c in "\u0627\u0649\u0652\u06df\u0670\u0653" for c in rest)
 
 
 def _sign_place(word: str, start: int, end: int, on: Optional[str]) -> int:

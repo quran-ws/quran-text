@@ -1,0 +1,2606 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "bazzi-damra",
+ "print_url": "https://archive.org/details/20230202_20230202_1128",
+ "main": "bazzi-islamweb",
+ "margin": "qunbul",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 33,
+   "rawi": "bazzi-islamweb",
+   "first_n": 3424,
+   "last_n": 3545,
+   "words": [
+    {
+     "n": 3430,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3432,
+     "line_end": true
+    },
+    {
+     "n": 3436,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 3441,
+     "line_end": true
+    },
+    {
+     "n": 3446,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 3448,
+     "line_end": true
+    },
+    {
+     "n": 3453,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3458,
+     "line_end": true
+    },
+    {
+     "n": 3465,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 3468,
+     "line_end": true
+    },
+    {
+     "n": 3470,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3476,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 3481,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 3485,
+     "line_end": true
+    },
+    {
+     "n": 3488,
+     "ayah_end": 186
+    },
+    {
+     "n": 3492,
+     "line_end": true
+    },
+    {
+     "n": 3500,
+     "line_end": true
+    },
+    {
+     "n": 3505,
+     "ayah_end": 187
+    },
+    {
+     "n": 3506,
+     "line_end": true
+    },
+    {
+     "n": 3508,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 3513,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 3515,
+     "line_end": true
+    },
+    {
+     "n": 3518,
+     "color": "red"
+    },
+    {
+     "n": 3524,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 3526,
+     "color": "red"
+    },
+    {
+     "n": 3528,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3531,
+     "line_end": true
+    },
+    {
+     "n": 3532,
+     "ayah_end": 188
+    },
+    {
+     "n": 3538,
+     "line_end": true
+    },
+    {
+     "n": 3540,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 3545,
+     "ayah_end": 189,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 47,
+   "rawi": "bazzi-islamweb",
+   "first_n": 5249,
+   "last_n": 5382,
+   "words": [
+    {
+     "n": 5257,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 5263,
+     "line_end": true
+    },
+    {
+     "n": 5266,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5269,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5271,
+     "line_end": true
+    },
+    {
+     "n": 5272,
+     "ayah_end": 256
+    },
+    {
+     "n": 5280,
+     "line_end": true
+    },
+    {
+     "n": 5290,
+     "line_end": true
+    },
+    {
+     "n": 5295,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5300,
+     "line_end": true
+    },
+    {
+     "n": 5309,
+     "line_end": true
+    },
+    {
+     "n": 5310,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5315,
+     "ayah_end": 257
+    },
+    {
+     "n": 5318,
+     "line_end": true
+    },
+    {
+     "n": 5329,
+     "line_end": true
+    },
+    {
+     "n": 5331,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5337,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5340,
+     "line_end": true
+    },
+    {
+     "n": 5346,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5351,
+     "line_end": true
+    },
+    {
+     "n": 5357,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5359,
+     "line_end": true
+    },
+    {
+     "n": 5363,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5365,
+     "line_end": true
+    },
+    {
+     "n": 5368,
+     "color": "red"
+    },
+    {
+     "n": 5371,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5372,
+     "line_end": true
+    },
+    {
+     "n": 5382,
+     "ayah_end": 258,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 67,
+   "rawi": "bazzi-islamweb",
+   "first_n": 7850,
+   "last_n": 7978,
+   "words": [
+    {
+     "n": 7857,
+     "line_end": true
+    },
+    {
+     "n": 7858,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7865,
+     "color": "red"
+    },
+    {
+     "n": 7866,
+     "ayah_end": 101,
+     "line_end": true
+    },
+    {
+     "n": 7877,
+     "line_end": true
+    },
+    {
+     "n": 7878,
+     "ayah_end": 102
+    },
+    {
+     "n": 7883,
+     "color": "red"
+    },
+    {
+     "n": 7884,
+     "color": "red",
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 7886,
+     "color": "red"
+    },
+    {
+     "n": 7894,
+     "line_end": true
+    },
+    {
+     "n": 7903,
+     "line_end": true
+    },
+    {
+     "n": 7905,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7912,
+     "ayah_end": 103,
+     "line_end": true
+    },
+    {
+     "n": 7920,
+     "line_end": true
+    },
+    {
+     "n": 7923,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 7926,
+     "ayah_end": 104
+    },
+    {
+     "n": 7927,
+     "line_end": true
+    },
+    {
+     "n": 7936,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 7940,
+     "ayah_end": 105
+    },
+    {
+     "n": 7944,
+     "line_end": true
+    },
+    {
+     "n": 7945,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 7952,
+     "line_end": true
+    },
+    {
+     "n": 7957,
+     "ayah_end": 106
+    },
+    {
+     "n": 7960,
+     "line_end": true
+    },
+    {
+     "n": 7967,
+     "ayah_end": 107
+    },
+    {
+     "n": 7969,
+     "line_end": true
+    },
+    {
+     "n": 7973,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7978,
+     "ayah_end": 108,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 7865,
+     "text": "صِرَٰطٍ قنبل: بالسين بدل الصاد"
+    },
+    {
+     "n": 7884,
+     "text": "وَلَا تَفَرَّقُواْ قنبل: تخفيف التاء مع المد الطبيعي"
+    },
+    {
+     "n": 7886,
+     "text": "نِعۡمَتَ بالهاء وقفاً"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 70,
+   "rawi": "bazzi-islamweb",
+   "first_n": 8227,
+   "last_n": 8352,
+   "words": [
+    {
+     "n": 8234,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8235,
+     "line_end": true
+    },
+    {
+     "n": 8238,
+     "ayah_end": 122
+    },
+    {
+     "n": 8243,
+     "line_end": true
+    },
+    {
+     "n": 8244,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8248,
+     "ayah_end": 123
+    },
+    {
+     "n": 8251,
+     "line_end": true
+    },
+    {
+     "n": 8260,
+     "line_end": true
+    },
+    {
+     "n": 8261,
+     "ayah_end": 124
+    },
+    {
+     "n": 8262,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8268,
+     "line_end": true
+    },
+    {
+     "n": 8276,
+     "ayah_end": 125,
+     "line_end": true
+    },
+    {
+     "n": 8285,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 8286,
+     "line_end": true
+    },
+    {
+     "n": 8293,
+     "ayah_end": 126
+    },
+    {
+     "n": 8295,
+     "line_end": true
+    },
+    {
+     "n": 8302,
+     "ayah_end": 127
+    },
+    {
+     "n": 8304,
+     "line_end": true
+    },
+    {
+     "n": 8314,
+     "ayah_end": 128,
+     "line_end": true
+    },
+    {
+     "n": 8321,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8324,
+     "line_end": true
+    },
+    {
+     "n": 8327,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 8330,
+     "ayah_end": 129
+    },
+    {
+     "n": 8332,
+     "line_end": true
+    },
+    {
+     "n": 8338,
+     "color": "red",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 8340,
+     "line_end": true
+    },
+    {
+     "n": 8342,
+     "ayah_end": 130
+    },
+    {
+     "n": 8347,
+     "ayah_end": 131,
+     "line_end": true
+    },
+    {
+     "n": 8352,
+     "ayah_end": 132,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 152,
+   "rawi": "bazzi-islamweb",
+   "first_n": 18821,
+   "last_n": 18947,
+   "words": [
+    {
+     "n": 18829,
+     "line_end": true
+    },
+    {
+     "n": 18833,
+     "ayah_end": 148
+    },
+    {
+     "n": 18836,
+     "line_end": true
+    },
+    {
+     "n": 18847,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 18855,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 18862,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18865,
+     "line_end": true
+    },
+    {
+     "n": 18870,
+     "ayah_end": 149
+    },
+    {
+     "n": 18874,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 18878,
+     "ayah_end": 150
+    },
+    {
+     "n": 18882,
+     "line_end": true
+    },
+    {
+     "n": 18887,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18891,
+     "line_end": true
+    },
+    {
+     "n": 18892,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 18899,
+     "line_end": true
+    },
+    {
+     "n": 18905,
+     "ayah_end": 151
+    },
+    {
+     "n": 18906,
+     "line_end": true
+    },
+    {
+     "n": 18912,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18915,
+     "line_end": true
+    },
+    {
+     "n": 18916,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18918,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18922,
+     "line_end": true
+    },
+    {
+     "n": 18923,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18926,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18929,
+     "line_end": true
+    },
+    {
+     "n": 18934,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18938,
+     "line_end": true
+    },
+    {
+     "n": 18942,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 18947,
+     "ayah_end": 152,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 153,
+   "rawi": "bazzi-islamweb",
+   "first_n": 18948,
+   "last_n": 19073,
+   "words": [
+    {
+     "n": 18958,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 18962,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18966,
+     "line_end": true
+    },
+    {
+     "n": 18967,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18974,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18975,
+     "line_end": true
+    },
+    {
+     "n": 18977,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 18982,
+     "color": "red",
+     "ayah_end": 153,
+     "line_end": true
+    },
+    {
+     "n": 18985,
+     "color": "red"
+    },
+    {
+     "n": 18987,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 18990,
+     "line_end": true
+    },
+    {
+     "n": 18991,
+     "color": "red"
+    },
+    {
+     "n": 18994,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 18998,
+     "line_end": true
+    },
+    {
+     "n": 18999,
+     "ayah_end": 154
+    },
+    {
+     "n": 19006,
+     "line_end": true
+    },
+    {
+     "n": 19014,
+     "line_end": true
+    },
+    {
+     "n": 19016,
+     "ayah_end": 155
+    },
+    {
+     "n": 19021,
+     "line_end": true
+    },
+    {
+     "n": 19024,
+     "ayah_end": 156
+    },
+    {
+     "n": 19029,
+     "line_end": true
+    },
+    {
+     "n": 19038,
+     "ayah_end": 157,
+     "line_end": true
+    },
+    {
+     "n": 19048,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 19055,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 19056,
+     "line_end": true
+    },
+    {
+     "n": 19063,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 19065,
+     "line_end": true
+    },
+    {
+     "n": 19073,
+     "ayah_end": 158,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 18985,
+     "text": "صِرَٰطِي قنبل : بالسين بدل الصاد"
+    },
+    {
+     "n": 18991,
+     "text": "فَتَفَرَّقَ قنبل: تخفيف التاء"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 171,
+   "rawi": "bazzi-islamweb",
+   "first_n": 21286,
+   "last_n": 21409,
+   "words": [
+    {
+     "n": 21294,
+     "line_end": true
+    },
+    {
+     "n": 21296,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21304,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 21308,
+     "ayah_end": 138
+    },
+    {
+     "n": 21315,
+     "line_end": true
+    },
+    {
+     "n": 21318,
+     "ayah_end": 139
+    },
+    {
+     "n": 21323,
+     "line_end": true
+    },
+    {
+     "n": 21327,
+     "ayah_end": 140
+    },
+    {
+     "n": 21329,
+     "line_end": true
+    },
+    {
+     "n": 21335,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 21336,
+     "line_end": true
+    },
+    {
+     "n": 21339,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21343,
+     "line_end": true
+    },
+    {
+     "n": 21345,
+     "ayah_end": 141
+    },
+    {
+     "n": 21349,
+     "line_end": true
+    },
+    {
+     "n": 21356,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21357,
+     "line_end": true
+    },
+    {
+     "n": 21366,
+     "line_end": true
+    },
+    {
+     "n": 21368,
+     "ayah_end": 142
+    },
+    {
+     "n": 21373,
+     "line_end": true
+    },
+    {
+     "n": 21377,
+     "color": "red"
+    },
+    {
+     "n": 21379,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21383,
+     "color": "red"
+    },
+    {
+     "n": 21384,
+     "line_end": true
+    },
+    {
+     "n": 21391,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21393,
+     "line_end": true
+    },
+    {
+     "n": 21400,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21402,
+     "line_end": true
+    },
+    {
+     "n": 21409,
+     "ayah_end": 143,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 175,
+   "rawi": "bazzi-islamweb",
+   "first_n": 21780,
+   "last_n": 21886,
+   "words": [
+    {
+     "n": 21784,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21787,
+     "line_end": true
+    },
+    {
+     "n": 21794,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 21799,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 21803,
+     "line_end": true
+    },
+    {
+     "n": 21804,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21810,
+     "line_end": true
+    },
+    {
+     "n": 21811,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 21816,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21817,
+     "line_end": true
+    },
+    {
+     "n": 21822,
+     "ayah_end": 160
+    },
+    {
+     "n": 21823,
+     "line_end": true
+    },
+    {
+     "n": 21831,
+     "line_end": true
+    },
+    {
+     "n": 21838,
+     "line_end": true
+    },
+    {
+     "n": 21840,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21842,
+     "ayah_end": 161,
+     "line_end": true
+    },
+    {
+     "n": 21851,
+     "line_end": true
+    },
+    {
+     "n": 21858,
+     "line_end": true
+    },
+    {
+     "n": 21859,
+     "ayah_end": 162
+    },
+    {
+     "n": 21860,
+     "color": "red"
+    },
+    {
+     "n": 21864,
+     "line_end": true
+    },
+    {
+     "n": 21872,
+     "line_end": true
+    },
+    {
+     "n": 21879,
+     "waqf": "ۙ",
+     "line_end": true
+    },
+    {
+     "n": 21881,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 21886,
+     "ayah_end": 163,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 177,
+   "rawi": "bazzi-islamweb",
+   "first_n": 22018,
+   "last_n": 22144,
+   "words": [
+    {
+     "n": 22027,
+     "line_end": true
+    },
+    {
+     "n": 22036,
+     "ayah_end": 171,
+     "line_end": true
+    },
+    {
+     "n": 22046,
+     "line_end": true
+    },
+    {
+     "n": 22050,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 22052,
+     "waqf": "ۛ"
+    },
+    {
+     "n": 22053,
+     "waqf": "ۛ"
+    },
+    {
+     "n": 22056,
+     "line_end": true
+    },
+    {
+     "n": 22062,
+     "ayah_end": 172
+    },
+    {
+     "n": 22066,
+     "line_end": true
+    },
+    {
+     "n": 22073,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 22076,
+     "line_end": true
+    },
+    {
+     "n": 22077,
+     "ayah_end": 173
+    },
+    {
+     "n": 22082,
+     "ayah_end": 174,
+     "line_end": true
+    },
+    {
+     "n": 22090,
+     "line_end": true
+    },
+    {
+     "n": 22095,
+     "ayah_end": 175
+    },
+    {
+     "n": 22097,
+     "line_end": true
+    },
+    {
+     "n": 22105,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 22106,
+     "line_end": true
+    },
+    {
+     "n": 22114,
+     "line_end": true
+    },
+    {
+     "n": 22115,
+     "color": "red",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 22121,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 22122,
+     "line_end": true
+    },
+    {
+     "n": 22125,
+     "ayah_end": 176
+    },
+    {
+     "n": 22129,
+     "line_end": true
+    },
+    {
+     "n": 22134,
+     "ayah_end": 177
+    },
+    {
+     "n": 22137,
+     "line_end": true
+    },
+    {
+     "n": 22139,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 22144,
+     "ayah_end": 178,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 249,
+   "rawi": "bazzi-islamweb",
+   "first_n": 31284,
+   "last_n": 31416,
+   "words": [
+    {
+     "n": 31294,
+     "line_end": true
+    },
+    {
+     "n": 31296,
+     "ayah_end": 79
+    },
+    {
+     "n": 31298,
+     "color": "red"
+    },
+    {
+     "n": 31301,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 31310,
+     "line_end": true
+    },
+    {
+     "n": 31319,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31321,
+     "line_end": true
+    },
+    {
+     "n": 31326,
+     "color": "red"
+    },
+    {
+     "n": 31330,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31333,
+     "ayah_end": 80,
+     "line_end": true
+    },
+    {
+     "n": 31341,
+     "line_end": true
+    },
+    {
+     "n": 31350,
+     "ayah_end": 81,
+     "line_end": true
+    },
+    {
+     "n": 31351,
+     "color": "red"
+    },
+    {
+     "n": 31359,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 31361,
+     "ayah_end": 82
+    },
+    {
+     "n": 31367,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 31369,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 31375,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 31377,
+     "line_end": true
+    },
+    {
+     "n": 31379,
+     "ayah_end": 83
+    },
+    {
+     "n": 31384,
+     "line_end": true
+    },
+    {
+     "n": 31391,
+     "ayah_end": 84,
+     "line_end": true
+    },
+    {
+     "n": 31399,
+     "line_end": true
+    },
+    {
+     "n": 31403,
+     "ayah_end": 85
+    },
+    {
+     "n": 31407,
+     "line_end": true
+    },
+    {
+     "n": 31416,
+     "ayah_end": 86,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 31298,
+     "text": "ٱسۡتَيَسُواْ البزي وجهان: ١. بالهمز ٢. تقديم الهمزة وجعلها في موضع الياء مع إبدالها ألفاً وتأخير الياء وجعلها في موضع الهمزة (فيصير النطق بألف بعد التاء وبعدها ياء مفتوحة)"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 257,
+   "rawi": "bazzi-islamweb",
+   "first_n": 32355,
+   "last_n": 32507,
+   "words": [
+    {
+     "n": 32361,
+     "line_end": true
+    },
+    {
+     "n": 32362,
+     "ayah_end": 30
+    },
+    {
+     "n": 32371,
+     "line_end": true
+    },
+    {
+     "n": 32379,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 32390,
+     "line_end": true,
+     "ayah_end": 31
+    },
+    {
+     "n": 32393,
+     "color": "red"
+    },
+    {
+     "n": 32402,
+     "line_end": true
+    },
+    {
+     "n": 32404,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 32408,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 32410,
+     "color": "red"
+    },
+    {
+     "n": 32412,
+     "line_end": true
+    },
+    {
+     "n": 32419,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 32423,
+     "line_end": true
+    },
+    {
+     "n": 32434,
+     "line_end": true
+    },
+    {
+     "n": 32436,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 32441,
+     "ayah_end": 32
+    },
+    {
+     "n": 32442,
+     "color": "red"
+    },
+    {
+     "n": 32444,
+     "line_end": true
+    },
+    {
+     "n": 32451,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 32453,
+     "line_end": true
+    },
+    {
+     "n": 32454,
+     "ayah_end": 33
+    },
+    {
+     "n": 32462,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 32463,
+     "line_end": true
+    },
+    {
+     "n": 32467,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 32475,
+     "line_end": true
+    },
+    {
+     "n": 32478,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 32484,
+     "color": "red"
+    },
+    {
+     "n": 32485,
+     "line_end": true
+    },
+    {
+     "n": 32486,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 32493,
+     "ayah_end": 34,
+     "color": "red"
+    },
+    {
+     "n": 32497,
+     "line_end": true
+    },
+    {
+     "n": 32498,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 32501,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 32507,
+     "line_end": true,
+     "ayah_end": 35,
+     "color": "red"
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 32410,
+     "text": "البزي وجهان: ١. بالهمز ٢. تقديم الهمزة وجعلها في موضع الياء مع إبدالها ألفاً وتأخير الياء وجعلها في موضع الهمزة (فيصير النطق بألف بعد الياء وبعدها ياء مفتوحة)"
+    },
+    {
+     "n": 32493,
+     "text": "بالياء وقفاً"
+    },
+    {
+     "n": 32507,
+     "text": "بالياء وقفاً"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 299,
+   "rawi": "bazzi-islamweb",
+   "first_n": 37716,
+   "last_n": 37841,
+   "words": [
+    {
+     "n": 37724,
+     "line_end": true
+    },
+    {
+     "n": 37734,
+     "line_end": true,
+     "ayah_end": 16
+    },
+    {
+     "n": 37739,
+     "color": "red"
+    },
+    {
+     "n": 37742,
+     "line_end": true
+    },
+    {
+     "n": 37751,
+     "line_end": true
+    },
+    {
+     "n": 37752,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37756,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 37761,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37762,
+     "line_end": true
+    },
+    {
+     "n": 37768,
+     "ayah_end": 17
+    },
+    {
+     "n": 37769,
+     "color": "red"
+    },
+    {
+     "n": 37770,
+     "line_end": true
+    },
+    {
+     "n": 37772,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37777,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37778,
+     "line_end": true
+    },
+    {
+     "n": 37781,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37786,
+     "line_end": true
+    },
+    {
+     "n": 37788,
+     "color": "red"
+    },
+    {
+     "n": 37790,
+     "ayah_end": 18
+    },
+    {
+     "n": 37792,
+     "line_end": true
+    },
+    {
+     "n": 37794,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37799,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37801,
+     "line_end": true
+    },
+    {
+     "n": 37805,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37811,
+     "line_end": true
+    },
+    {
+     "n": 37819,
+     "line_end": true
+    },
+    {
+     "n": 37826,
+     "line_end": true
+    },
+    {
+     "n": 37828,
+     "ayah_end": 19
+    },
+    {
+     "n": 37833,
+     "line_end": true
+    },
+    {
+     "n": 37841,
+     "line_end": true,
+     "ayah_end": 20
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 37735,
+     "text": "ربع الحزب ٣٠"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 342,
+   "rawi": "bazzi-islamweb",
+   "first_n": 43368,
+   "last_n": 43496,
+   "words": [
+    {
+     "n": 43373,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 43375,
+     "line_end": true
+    },
+    {
+     "n": 43381,
+     "ayah_end": 45,
+     "color": "red"
+    },
+    {
+     "n": 43382,
+     "color": "red"
+    },
+    {
+     "n": 43383,
+     "line_end": true
+    },
+    {
+     "n": 43392,
+     "line_end": true,
+     "ayah_end": 46
+    },
+    {
+     "n": 43400,
+     "ayah_end": 47
+    },
+    {
+     "n": 43401,
+     "line_end": true
+    },
+    {
+     "n": 43408,
+     "line_end": true,
+     "ayah_end": 48
+    },
+    {
+     "n": 43413,
+     "color": "red"
+    },
+    {
+     "n": 43416,
+     "line_end": true,
+     "ayah_end": 49
+    },
+    {
+     "n": 43427,
+     "line_end": true
+    },
+    {
+     "n": 43436,
+     "line_end": true
+    },
+    {
+     "n": 43440,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 43443,
+     "ayah_end": 50
+    },
+    {
+     "n": 43444,
+     "line_end": true
+    },
+    {
+     "n": 43453,
+     "line_end": true
+    },
+    {
+     "n": 43454,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 43459,
+     "ayah_end": 51
+    },
+    {
+     "n": 43460,
+     "line_end": true
+    },
+    {
+     "n": 43469,
+     "line_end": true
+    },
+    {
+     "n": 43472,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 43479,
+     "line_end": true,
+     "color": "red"
+    },
+    {
+     "n": 43480,
+     "ayah_end": 52
+    },
+    {
+     "n": 43488,
+     "line_end": true
+    },
+    {
+     "n": 43496,
+     "line_end": true,
+     "ayah_end": 53
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 43479,
+     "text": "قنبل: بالسين بدل الصاد"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 378,
+   "rawi": "bazzi-islamweb",
+   "first_n": 48058,
+   "last_n": 48194,
+   "words": [
+    {
+     "n": 48061,
+     "ayah_end": 160
+    },
+    {
+     "n": 48068,
+     "line_end": true,
+     "ayah_end": 161
+    },
+    {
+     "n": 48072,
+     "ayah_end": 162
+    },
+    {
+     "n": 48075,
+     "ayah_end": 163
+    },
+    {
+     "n": 48076,
+     "line_end": true
+    },
+    {
+     "n": 48080,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48082,
+     "color": "red"
+    },
+    {
+     "n": 48086,
+     "line_end": true,
+     "ayah_end": 164
+    },
+    {
+     "n": 48090,
+     "ayah_end": 165
+    },
+    {
+     "n": 48095,
+     "line_end": true
+    },
+    {
+     "n": 48097,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 48101,
+     "ayah_end": 166
+    },
+    {
+     "n": 48106,
+     "line_end": true
+    },
+    {
+     "n": 48109,
+     "ayah_end": 167
+    },
+    {
+     "n": 48114,
+     "line_end": true,
+     "ayah_end": 168
+    },
+    {
+     "n": 48119,
+     "ayah_end": 169
+    },
+    {
+     "n": 48122,
+     "line_end": true,
+     "ayah_end": 170
+    },
+    {
+     "n": 48126,
+     "ayah_end": 171
+    },
+    {
+     "n": 48129,
+     "ayah_end": 172
+    },
+    {
+     "n": 48131,
+     "line_end": true
+    },
+    {
+     "n": 48132,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48135,
+     "ayah_end": 173
+    },
+    {
+     "n": 48139,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48142,
+     "line_end": true
+    },
+    {
+     "n": 48143,
+     "ayah_end": 174
+    },
+    {
+     "n": 48148,
+     "ayah_end": 175
+    },
+    {
+     "n": 48150,
+     "line_end": true
+    },
+    {
+     "n": 48151,
+     "color": "red"
+    },
+    {
+     "n": 48152,
+     "ayah_end": 176
+    },
+    {
+     "n": 48158,
+     "ayah_end": 177
+    },
+    {
+     "n": 48160,
+     "line_end": true
+    },
+    {
+     "n": 48162,
+     "ayah_end": 178
+    },
+    {
+     "n": 48165,
+     "ayah_end": 179
+    },
+    {
+     "n": 48168,
+     "line_end": true
+    },
+    {
+     "n": 48170,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48172,
+     "color": "red"
+    },
+    {
+     "n": 48176,
+     "ayah_end": 180
+    },
+    {
+     "n": 48179,
+     "line_end": true
+    },
+    {
+     "n": 48182,
+     "ayah_end": 181
+    },
+    {
+     "n": 48184,
+     "color": "red"
+    },
+    {
+     "n": 48185,
+     "line_end": true,
+     "ayah_end": 182
+    },
+    {
+     "n": 48194,
+     "line_end": true,
+     "ayah_end": 183
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 48177,
+     "text": "ربع الحزب ٣٨"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 382,
+   "rawi": "bazzi-islamweb",
+   "first_n": 48580,
+   "last_n": 48710,
+   "words": [
+    {
+     "n": 48585,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 48587,
+     "line_end": true
+    },
+    {
+     "n": 48590,
+     "ayah_end": 14
+    },
+    {
+     "n": 48595,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48605,
+     "line_end": true,
+     "ayah_end": 15
+    },
+    {
+     "n": 48608,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48614,
+     "line_end": true
+    },
+    {
+     "n": 48618,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48623,
+     "ayah_end": 16
+    },
+    {
+     "n": 48624,
+     "line_end": true
+    },
+    {
+     "n": 48632,
+     "line_end": true,
+     "ayah_end": 17
+    },
+    {
+     "n": 48643,
+     "line_end": true
+    },
+    {
+     "n": 48651,
+     "line_end": true,
+     "ayah_end": 18
+    },
+    {
+     "n": 48658,
+     "color": "red"
+    },
+    {
+     "n": 48660,
+     "line_end": true
+    },
+    {
+     "n": 48669,
+     "line_end": true
+    },
+    {
+     "n": 48675,
+     "line_end": true,
+     "ayah_end": 19
+    },
+    {
+     "n": 48686,
+     "line_end": true
+    },
+    {
+     "n": 48687,
+     "ayah_end": 20
+    },
+    {
+     "n": 48692,
+     "line_end": true
+    },
+    {
+     "n": 48694,
+     "color": "red"
+    },
+    {
+     "n": 48696,
+     "ayah_end": 21
+    },
+    {
+     "n": 48697,
+     "color": "red"
+    },
+    {
+     "n": 48700,
+     "line_end": true
+    },
+    {
+     "n": 48708,
+     "color": "red"
+    },
+    {
+     "n": 48710,
+     "line_end": true,
+     "ayah_end": 22
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 48658,
+     "text": "قنبل: إسكان الياء"
+    },
+    {
+     "n": 48708,
+     "text": "قنبل: إسكان الهمزة"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 430,
+   "rawi": "bazzi-islamweb",
+   "first_n": 54766,
+   "last_n": 54892,
+   "words": [
+    {
+     "n": 54776,
+     "line_end": true,
+     "color": "red",
+     "signs": [
+      "tashil_dot"
+     ]
+    },
+    {
+     "n": 54777,
+     "color": "red"
+    },
+    {
+     "n": 54780,
+     "color": "red",
+     "signs": [
+      "tashil_dot"
+     ]
+    },
+    {
+     "n": 54785,
+     "line_end": true
+    },
+    {
+     "n": 54786,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 54788,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 54795,
+     "line_end": true,
+     "ayah_end": 55
+    },
+    {
+     "n": 54801,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 54803,
+     "line_end": true
+    },
+    {
+     "n": 54808,
+     "ayah_end": 56
+    },
+    {
+     "n": 54811,
+     "line_end": true
+    },
+    {
+     "n": 54821,
+     "line_end": true
+    },
+    {
+     "n": 54822,
+     "ayah_end": 57
+    },
+    {
+     "n": 54826,
+     "line_end": true
+    },
+    {
+     "n": 54834,
+     "line_end": true,
+     "ayah_end": 58
+    },
+    {
+     "n": 54842,
+     "line_end": true
+    },
+    {
+     "n": 54845,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 54851,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 54852,
+     "line_end": true
+    },
+    {
+     "n": 54855,
+     "ayah_end": 59
+    },
+    {
+     "n": 54860,
+     "line_end": true
+    },
+    {
+     "n": 54867,
+     "line_end": true
+    },
+    {
+     "n": 54874,
+     "ayah_end": 60
+    },
+    {
+     "n": 54875,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 54880,
+     "ayah_end": 61
+    },
+    {
+     "n": 54883,
+     "line_end": true
+    },
+    {
+     "n": 54887,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 54892,
+     "line_end": true,
+     "ayah_end": 62
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 54776,
+     "text": "قنبل وجهان: ١. تحقيق الهمزة الأولى وتسهيل الهمزة الثانية"
+    },
+    {
+     "n": 54776,
+     "text": "٢. تحقيق الهمزة الأولى وإبدال الهمزة الثانية ياء ساكنة مع المد المشبع"
+    },
+    {
+     "n": 54856,
+     "text": "نصف الحزب ٤٣"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 470,
+   "rawi": "bazzi-islamweb",
+   "first_n": 60028,
+   "last_n": 60152,
+   "words": [
+    {
+     "n": 60037,
+     "line_end": true
+    },
+    {
+     "n": 60041,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60049,
+     "line_end": true,
+     "ayah_end": 65
+    },
+    {
+     "n": 60056,
+     "line_end": true
+    },
+    {
+     "n": 60064,
+     "line_end": true,
+     "ayah_end": 66
+    },
+    {
+     "n": 60073,
+     "line_end": true,
+     "ayah_end": 67
+    },
+    {
+     "n": 60079,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60082,
+     "line_end": true
+    },
+    {
+     "n": 60083,
+     "color": "red"
+    },
+    {
+     "n": 60091,
+     "line_end": true
+    },
+    {
+     "n": 60098,
+     "line_end": true
+    },
+    {
+     "n": 60099,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60107,
+     "line_end": true,
+     "ayah_end": 68
+    },
+    {
+     "n": 60113,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60115,
+     "line_end": true
+    },
+    {
+     "n": 60116,
+     "ayah_end": 69
+    },
+    {
+     "n": 60121,
+     "line_end": true
+    },
+    {
+     "n": 60123,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60127,
+     "color": "red"
+    },
+    {
+     "n": 60130,
+     "line_end": true
+    },
+    {
+     "n": 60136,
+     "line_end": true,
+     "ayah_end": 70
+    },
+    {
+     "n": 60144,
+     "line_end": true
+    },
+    {
+     "n": 60149,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60152,
+     "line_end": true,
+     "ayah_end": 71
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 476,
+   "rawi": "bazzi-islamweb",
+   "first_n": 60779,
+   "last_n": 60903,
+   "words": [
+    {
+     "n": 60780,
+     "color": "red"
+    },
+    {
+     "n": 60781,
+     "color": "red"
+    },
+    {
+     "n": 60786,
+     "line_end": true
+    },
+    {
+     "n": 60787,
+     "ayah_end": 41
+    },
+    {
+     "n": 60794,
+     "line_end": true
+    },
+    {
+     "n": 60802,
+     "ayah_end": 42
+    },
+    {
+     "n": 60804,
+     "line_end": true
+    },
+    {
+     "n": 60815,
+     "line_end": true
+    },
+    {
+     "n": 60824,
+     "line_end": true,
+     "ayah_end": 43
+    },
+    {
+     "n": 60828,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60831,
+     "line_end": true
+    },
+    {
+     "n": 60832,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60836,
+     "ayah_end": 44
+    },
+    {
+     "n": 60839,
+     "line_end": true
+    },
+    {
+     "n": 60841,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60846,
+     "ayah_end": 45
+    },
+    {
+     "n": 60847,
+     "line_end": true
+    },
+    {
+     "n": 60851,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60855,
+     "line_end": true,
+     "color": "red"
+    },
+    {
+     "n": 60859,
+     "ayah_end": 46
+    },
+    {
+     "n": 60862,
+     "line_end": true
+    },
+    {
+     "n": 60869,
+     "line_end": true
+    },
+    {
+     "n": 60878,
+     "line_end": true,
+     "ayah_end": 47
+    },
+    {
+     "n": 60886,
+     "line_end": true
+    },
+    {
+     "n": 60890,
+     "ayah_end": 48
+    },
+    {
+     "n": 60895,
+     "line_end": true
+    },
+    {
+     "n": 60903,
+     "line_end": true,
+     "ayah_end": 49
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 60779,
+     "text": "الحزب ٤٨"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 599,
+   "rawi": "bazzi-islamweb",
+   "first_n": 76625,
+   "last_n": 76723,
+   "words": [
+    {
+     "n": 76626,
+     "ayah_end": 1
+    },
+    {
+     "n": 76629,
+     "ayah_end": 2
+    },
+    {
+     "n": 76632,
+     "line_end": true,
+     "ayah_end": 3
+    },
+    {
+     "n": 76635,
+     "ayah_end": 4
+    },
+    {
+     "n": 76638,
+     "ayah_end": 5
+    },
+    {
+     "n": 76641,
+     "line_end": true,
+     "ayah_end": 6
+    },
+    {
+     "n": 76644,
+     "ayah_end": 7
+    },
+    {
+     "n": 76647,
+     "ayah_end": 8
+    },
+    {
+     "n": 76648,
+     "line_end": true
+    },
+    {
+     "n": 76651,
+     "ayah_end": 9
+    },
+    {
+     "n": 76655,
+     "ayah_end": 10
+    },
+    {
+     "n": 76657,
+     "line_end": true
+    },
+    {
+     "n": 76658,
+     "ayah_end": 11
+    },
+    {
+     "n": 76661,
+     "ayah_end": 12
+    },
+    {
+     "n": 76665,
+     "line_end": true
+    },
+    {
+     "n": 76668,
+     "ayah_end": 13
+    },
+    {
+     "n": 76671,
+     "line_end": true
+    },
+    {
+     "n": 76675,
+     "ayah_end": 14
+    },
+    {
+     "n": 76678,
+     "line_end": true,
+     "ayah_end": 15
+    },
+    {
+     "n": 76681,
+     "ayah_end": 1
+    },
+    {
+     "n": 76684,
+     "ayah_end": 2
+    },
+    {
+     "n": 76688,
+     "line_end": true,
+     "ayah_end": 3
+    },
+    {
+     "n": 76691,
+     "ayah_end": 4
+    },
+    {
+     "n": 76695,
+     "ayah_end": 5
+    },
+    {
+     "n": 76697,
+     "line_end": true,
+     "ayah_end": 6
+    },
+    {
+     "n": 76699,
+     "ayah_end": 7
+    },
+    {
+     "n": 76703,
+     "ayah_end": 8
+    },
+    {
+     "n": 76705,
+     "line_end": true,
+     "ayah_end": 9
+    },
+    {
+     "n": 76707,
+     "ayah_end": 10
+    },
+    {
+     "n": 76713,
+     "ayah_end": 11
+    },
+    {
+     "n": 76715,
+     "line_end": true
+    },
+    {
+     "n": 76716,
+     "ayah_end": 12
+    },
+    {
+     "n": 76720,
+     "ayah_end": 13
+    },
+    {
+     "n": 76723,
+     "line_end": true,
+     "ayah_end": 14,
+     "color": "red"
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 76723,
+     "text": "قنبل: تخفيف التاء"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

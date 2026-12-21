@@ -69,6 +69,14 @@ def write_styles() -> None:
         if doc.get("format") != "quran-dabt-style" or doc.get("key") != src.stem:
             raise SystemExit(f"{src}: not a quran-dabt-style file named after its key")
         (out / src.name).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # what each print shows, page by page, read off its scans: published beside the styles
+    layers = ROOT / "data" / "print-layers"
+    layers.mkdir(parents=True, exist_ok=True)
+    for src in sorted((ROOT / "sources" / "print-layers").glob("*.json")):
+        doc = json.loads(src.read_text(encoding="utf-8"))
+        if doc.get("format") != "quran-print-layers":
+            raise SystemExit(f"{src}: not a quran-print-layers file")
+        (layers / src.name).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def main() -> int:
