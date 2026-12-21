@@ -832,7 +832,49 @@ def write_mushafs(words: list[Word], riwayahs: list[Riwayah]) -> dict[str, dict]
         doc["counting"] = counting.derive(doc, words)
         _dump(MUSHAF_DIR / f"{r.key}.json", doc)
         docs[r.key] = doc
+    for key in _carry_dabt(docs):
+        _dump(MUSHAF_DIR / f"{key}.json", docs[key])
     return docs
+
+
+#: A rule the uṣūl give to both rāwīs of a reader, which only one rāwī's document colours.
+#: The type is carried to the other rāwī's text at the words both write identically.
+DABT_CARRY = {
+    "abu-al-harith": [("duri-kisai", "imalat_ha_waqf",
+                       "al-Kisāʾī reads the feminine hāʾ and the letter before it with imālah in pause, "
+                       "for both his rāwīs (al-Shāṭibiyyah, bāb imālat hāʾ al-taʾnīth); the Abū al-Ḥārith "
+                       "document does not colour it, the al-Dūrī ʿan al-Kisāʾī document does")],
+}
+
+
+def _carry_dabt(docs: dict[str, dict]) -> list[str]:
+    import unicodedata
+    changed = []
+    for key, rules in DABT_CARRY.items():
+        doc = docs.get(key)
+        if not doc or not doc.get("dabt"):
+            continue
+        at = {first: p for p, (first, _last) in enumerate(numbers_of(doc))}
+        for src, typ, why in rules:
+            sdoc = docs.get(src)
+            if not sdoc or not sdoc.get("dabt"):
+                continue
+            snum = numbers_of(sdoc)
+            have = {(p, s, e) for p, s, e, _t in doc["dabt"]["spans"]}
+            n = 0
+            for p, s, e, t in sdoc["dabt"]["spans"]:
+                if t != typ:
+                    continue
+                q = at.get(snum[p][0])
+                if q is None or unicodedata.normalize("NFC", doc["words"][q]) != unicodedata.normalize("NFC", sdoc["words"][p]):
+                    continue
+                if (q, s, e) not in have:
+                    doc["dabt"]["spans"].append([q, s, e, typ]); n += 1
+            doc["dabt"]["spans"].sort()
+            doc["dabt"]["types"][typ] = {"name_ar": DABT_TYPES[typ][0], "name_en": DABT_TYPES[typ][1]}
+            doc["dabt"].setdefault("carried", {})[typ] = {"from": src, "spans": n, "why": why}
+        changed.append(key)
+    return changed
 
 
 def write_manifest(docs: dict[str, dict]) -> dict:

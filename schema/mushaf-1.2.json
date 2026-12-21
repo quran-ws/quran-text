@@ -924,6 +924,18 @@
       "minItems": 4,
       "maxItems": 4
      }
+    },
+    "carried": {
+     "type": "object",
+     "description": "Types carried from the other rāwī of the same reader, where the uṣūl give both the rule and only that rāwī's document colours it: {type: {from, spans, why}}.",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "from",
+       "spans",
+       "why"
+      ]
+     }
     }
    }
   }

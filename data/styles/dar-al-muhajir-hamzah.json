@@ -6,6 +6,8 @@
  "name_en": "Dār al-Muhājir print of Khalaf with Khallād in the margin",
  "label_ar": "علامات مصحف دار المهاجر",
  "label_en": "Dār al-Muhājir signs",
+ "main": "khalaf",
+ "margin": "khallad",
  "applies_to": [
   "khalaf",
   "khallad"
@@ -18,6 +20,9 @@
    "sakt": "وَضْعُ (س) بلون أحمر فوق الحرف الساكن يدل على السكت بلا خلاف لخلف … وَضْعُ (س) بلون أسود فوق الحرف الساكن يدل على السكت بخلاف لخلف نحو: (هَلۡ أَتَىٰكَ)",
    "idgham": "وجُعِلَ مصطلح ضبطه تعرية النون أو تابع التنوين وشدة حمراء فوق الواو أو الياء",
    "imalah": "فإذا كانت الكلمة ممالة وقفًا لا وصلًا … اكتفي بتلوينها دون وضع النقطة المذكورة"
+  },
+  "colors_measured": {
+   "differs": "#de587b, median of the coloured pixels of PDF p. 162"
   }
  },
  "document_colors": false,
@@ -43,5 +48,6 @@
    "word_color": "#d6337f",
    "note": "observed on the print's pages; the legend does not name this colour"
   }
- }
+ },
+ "margin_note": "The print sets Khallād only in the margin, at the words where he differs from Khalaf. A Khallād text drawn in this style shows his words with the print’s signs; the red sīn then marks a sakt that is one of his two ways, as the legend says, and he has no sakt where the sīn would be black."
 }

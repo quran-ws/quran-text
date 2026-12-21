@@ -1,0 +1,33 @@
+{
+ "format": "quran-dabt-style",
+ "format_version": "1.0",
+ "document_colors": false,
+ "key": "dar-al-muhajir-ibn-kathir",
+ "name_ar": "ضبط مصحف دار المهاجر برواية البزي وبهامشه قنبل",
+ "name_en": "Dār al-Muhājir print of al-Bazzī with Qunbul in the margin",
+ "label_ar": "علامات مصحف دار المهاجر",
+ "label_en": "Dār al-Muhājir signs",
+ "main": "bazzi-islamweb",
+ "margin": "qunbul",
+ "applies_to": [
+  "bazzi-islamweb",
+  "qunbul"
+ ],
+ "source": {
+  "print": "رواية البزي عن ابن كثير وبالهامش رواية قنبل — دار المهاجر",
+  "url": "https://archive.org/details/20230202_20230202_1128",
+  "pages": "609–611 of the PDF",
+  "rules_quoted": {
+   "differs": "وقد لُوِّنت الكلمة المخالفة لحفص بلون مميز داخل المصحف",
+   "tashil": "وَضْعُ نقطة مطموسة الوسط مكان الهمزة من غير حركة يدل على تسهيل الهمزة بين بين — carried by the text itself"
+  },
+  "colors_measured": {
+   "differs": "#9f3134, median of the coloured pixels of PDF p. 162"
+  }
+ },
+ "rules": {
+  "differs": {
+   "word_color": "#9f3134"
+  }
+ }
+}

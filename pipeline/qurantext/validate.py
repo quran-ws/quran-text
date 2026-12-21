@@ -637,8 +637,9 @@ def check_dabt(docs: dict[str, dict]) -> list[dict]:
         if not d:
             continue
         runs = {(p, s, e) for p, s, e, _c in doc.get("color_runs", [])}
+        carried = set(d.get("carried", {}))   # a carried type has no colour run in this document
         for p, s, e, t in d["spans"]:
-            if not (0 <= p < len(doc["words"]) and 0 <= s < e <= len(doc["words"][p])) or t not in d["types"] or (p, s, e) not in runs:
+            if not (0 <= p < len(doc["words"]) and 0 <= s < e <= len(doc["words"][p])) or t not in d["types"] or (t not in carried and (p, s, e) not in runs):
                 out.append({"check": "dabt_span", "mushaf": key, "position": p, "start": s, "end": e, "type": t})
     return out
 
