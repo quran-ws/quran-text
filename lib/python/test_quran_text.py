@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 DATA = HERE.parents[1] / "data"
 
-from quran_text import AyahMap, Mushaf, WordIndex, ayah_mark, fold  # noqa: E402
+from quran_text import AyahMap, Mushaf, Style, WordIndex, ayah_mark, fold  # noqa: E402
 
 hafs = Mushaf.load(DATA / "mushaf" / "hafs.json")
 warsh = Mushaf.load(DATA / "mushaf" / "warsh.json")
@@ -122,6 +122,22 @@ class TestToAnotherRiwayah(unittest.TestCase):
             self.assertEqual(got.relation, cell["relation"], r["ayah"])
             if got.ayahs:
                 self.assertEqual(got.first.number, cell["ayah"], r["ayah"])
+
+
+class TestDabt(unittest.TestCase):
+    def test_styles_draw_the_same_annotations(self):
+        khalaf = Mushaf.load(DATA / "mushaf" / "khalaf.json")
+        muhajir = Style.load(DATA / "styles" / "dar-al-muhajir-hamzah.json")
+        islamweb = Style.load(DATA / "styles" / "islamweb.json")
+        qad = khalaf.ayah(23, 1).word_list[0]            # قَدۡ أَفۡلَحَ: sakt on the separated sākin
+        self.assertIn("sakt", [t for *_, t in qad.dabt])
+        self.assertEqual(qad.styled(Style.PLAIN), qad.text)
+        self.assertEqual(qad.styled(muhajir), qad.text + "\u06dc")
+        self.assertEqual(qad.segments(muhajir)[-1].color, "#000000")   # at the word's end: black
+        self.assertEqual(qad.styled(islamweb), qad.text)              # colour only, no sign
+        self.assertTrue(any(s.color for s in qad.segments(islamweb)))
+        self.assertIn("\u06dc", khalaf.ayah(23, 1).html(muhajir))
+        self.assertEqual(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text)   # no layer, nothing drawn
 
 
 class TestAyahMap(unittest.TestCase):

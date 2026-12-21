@@ -1,6 +1,6 @@
 {
  "format": "quran-mushaf",
- "format_version": "1.1",
+ "format_version": "1.2",
  "generated": "2026-09-08",
  "normative": [
   "data/mushaf/hafs.json",
@@ -1448,13 +1448,13 @@
   },
   {
    "path": "data/mushaf/abu-al-harith.json",
-   "bytes": 2214455,
-   "sha256": "2859b6a4709e8721fd7a91850217efec89746aefc7c05fc17dd7cd9f36816b54"
+   "bytes": 2378784,
+   "sha256": "9f6be833a38bc116237eaf414a9afb9e51476a33460b09ff0c2cd9782cf7e4e5"
   },
   {
    "path": "data/mushaf/abu-al-harith.nested.json.gz",
    "bytes": 1279374,
-   "sha256": "378db83d714228a4d21ba6eb0cc3b4cb09b0e8b04ba32ea04a875576ed3a4c16"
+   "sha256": "8267c0dd54dea8c4d4e334686a2ca19fd18950338623d071ef60140d36bfc79e"
   },
   {
    "path": "data/mushaf/bazzi-islamweb.csv.gz",
@@ -1463,13 +1463,13 @@
   },
   {
    "path": "data/mushaf/bazzi-islamweb.json",
-   "bytes": 2619177,
-   "sha256": "78be407112dd2c77527f342d9d0d9dec2480c7f201c9e700f7de0e64ce4716f8"
+   "bytes": 3067505,
+   "sha256": "81ca9f25cbb2398f4053de56f1b60fec0a34425282001458634ef8841692b0e2"
   },
   {
    "path": "data/mushaf/bazzi-islamweb.nested.json.gz",
    "bytes": 1272754,
-   "sha256": "cf44f2d2f6098020a1bf93643b6844d7a721b85cbc97a216c27e9d960d5ff086"
+   "sha256": "00323fe7097c3f4da3c675ec5d4bce44190b0804bec8c0c62bd4517915499a7c"
   },
   {
    "path": "data/mushaf/bazzi.csv.gz",
@@ -1479,12 +1479,12 @@
   {
    "path": "data/mushaf/bazzi.json",
    "bytes": 2004188,
-   "sha256": "f0364b671e60b49eb351f2e6a2894afaf4b367b4a6e5311ab43aff05aefa7a5e"
+   "sha256": "b5448e0736856ed9e8132ecd70d7c720077768cd0e7e8e51401555cc1b399aa1"
   },
   {
    "path": "data/mushaf/bazzi.nested.json.gz",
    "bytes": 1273821,
-   "sha256": "de863e2c026384620e45bae7a50470dea1d24bcfc131d7ef206d25212e052978"
+   "sha256": "43b4aebc3f68dbe09504833cc32dd384a16b63a3fa6dfd30160685e752c438ea"
   },
   {
    "path": "data/mushaf/duri-islamweb.csv.gz",
@@ -1493,13 +1493,13 @@
   },
   {
    "path": "data/mushaf/duri-islamweb.json",
-   "bytes": 2225538,
-   "sha256": "7e07a0f76f817a07fca9da89744b8dbf95230e92456d077f9e7c777a4b951eca"
+   "bytes": 2393245,
+   "sha256": "7d39e28ad9aedc0dea3ddf012fbad64c4526d2c7a18577a05243f46b94e24eb2"
   },
   {
    "path": "data/mushaf/duri-islamweb.nested.json.gz",
    "bytes": 1276191,
-   "sha256": "8cac08ba698ce302ef390a03d0f5daeea2a97686747fbb506ba47f3b4c783b1f"
+   "sha256": "0ca49336281d759f966a86f91e3b4b42766e040c07b748d020cec6595647b51a"
   },
   {
    "path": "data/mushaf/duri-kisai.csv.gz",
@@ -1508,13 +1508,13 @@
   },
   {
    "path": "data/mushaf/duri-kisai.json",
-   "bytes": 2377628,
-   "sha256": "751437c50f54616e8fb96209d49fd3f58f74fe2ee9ac5d11af6cec315bf7ccb6"
+   "bytes": 2674749,
+   "sha256": "e3696bf52c970ae99f8f0adfb9edecfcb5456662ccfe1036685b93acbd946155"
   },
   {
    "path": "data/mushaf/duri-kisai.nested.json.gz",
    "bytes": 1280285,
-   "sha256": "361106080ccde5139a398e3e0cbdcf5f5b1502d1063209612aad91d5796d7a3a"
+   "sha256": "97d8abdad007a9e4aff4ca3e099b1297185fe77942e3c52ef6f7c5f4c8dbbeec"
   },
   {
    "path": "data/mushaf/duri.csv.gz",
@@ -1524,12 +1524,12 @@
   {
    "path": "data/mushaf/duri.json",
    "bytes": 2047929,
-   "sha256": "684f0111934e36371420d39e0521f01d240a0bb70de25ae789fe88eef695a03d"
+   "sha256": "d3cfe563d79b2453a34307c17b7bbfea77a39bfe97537a129c4ea261247bfdc4"
   },
   {
    "path": "data/mushaf/duri.nested.json.gz",
    "bytes": 1322188,
-   "sha256": "71b31150172cf35670a57d72ecbe3712dbe47a3706906c686fb5cdc58144c82b"
+   "sha256": "668e8b49565ac5e97ccd7410470aec3e7bd21483f744e809184227d2794fb935"
   },
   {
    "path": "data/mushaf/hafs-islamweb.csv.gz",
@@ -1539,12 +1539,12 @@
   {
    "path": "data/mushaf/hafs-islamweb.json",
    "bytes": 2005521,
-   "sha256": "f7497a4bfd0ca28c74364add3f476d5b805bb7f49b33b7a4a655d6b0f00526ab"
+   "sha256": "288d21c7403e6a7a1df51eacfe6aeb07dd39b84982ab1fa6db0d0eb6b1d7a5f4"
   },
   {
    "path": "data/mushaf/hafs-islamweb.nested.json.gz",
-   "bytes": 1285263,
-   "sha256": "83d877023cf17729ca05bd6d6b89ef3e91caa409f6c9b33675d896fa01950d20"
+   "bytes": 1285264,
+   "sha256": "6e3eebb1c3ba1b42e716ef5787a41c4b46ef3840c91cbc848a4607b3d64ad827"
   },
   {
    "path": "data/mushaf/hafs.csv.gz",
@@ -1554,12 +1554,12 @@
   {
    "path": "data/mushaf/hafs.json",
    "bytes": 3120973,
-   "sha256": "a413678c239757684ca1d6ca45824b9f2ef3381f6404a24dda05c08b94d610c0"
+   "sha256": "a7c8bbd9e5470658fdd82a49df8adb83c8736430e7b9ba75bcb448f5b9dcd70c"
   },
   {
    "path": "data/mushaf/hafs.nested.json.gz",
    "bytes": 1753478,
-   "sha256": "e709f63eb1cc3954a35543ab1f14d5fa543256016ce3ae6a7381d9f50fe3c910"
+   "sha256": "471fb2c2771e9215e7ea14bc71e432cf892e6d41432890e7274ad72de2c0e8a0"
   },
   {
    "path": "data/mushaf/hisham.csv.gz",
@@ -1568,13 +1568,13 @@
   },
   {
    "path": "data/mushaf/hisham.json",
-   "bytes": 2083610,
-   "sha256": "df47582abbffe169d4571027e74802c0185c9ad20a0ca177e7abf63cb371d515"
+   "bytes": 2152357,
+   "sha256": "ae14ec411129f7d87f6dcedfe2d096f80a93c18d92134a899b035ecb6b1cf0e3"
   },
   {
    "path": "data/mushaf/hisham.nested.json.gz",
-   "bytes": 1278674,
-   "sha256": "c2470ed0743d7cc4d2b2dd479bca4745ef9bc31845a06baf9a242d7a7c72bd1c"
+   "bytes": 1278673,
+   "sha256": "0ef391d97319ce3c908c3ca290b2ccc70422a1ee8637d5589afc5cfda308f162"
   },
   {
    "path": "data/mushaf/ibn-dhakwan.csv.gz",
@@ -1583,13 +1583,13 @@
   },
   {
    "path": "data/mushaf/ibn-dhakwan.json",
-   "bytes": 2083935,
-   "sha256": "0be5647bef7a95bd582057f26cc9d4c0d492d3dddc3e30514793d35c475408fb"
+   "bytes": 2150618,
+   "sha256": "11154ee14760437ef7ef74f7e7f528049e1332f0306e035523c2720713fe3e8d"
   },
   {
    "path": "data/mushaf/ibn-dhakwan.nested.json.gz",
-   "bytes": 1279075,
-   "sha256": "cfc7abda3a055590061658c3cbad39ffc7d0ca003daf9786ebf807244eedb057"
+   "bytes": 1279076,
+   "sha256": "4f0a058f14b2ead84cfa49eb92387942d741fde2c4393a565e8fd8c7bc8a4aa8"
   },
   {
    "path": "data/mushaf/ibn-jammaz.csv.gz",
@@ -1598,13 +1598,13 @@
   },
   {
    "path": "data/mushaf/ibn-jammaz.json",
-   "bytes": 2686907,
-   "sha256": "43fc7847e2502dcc7d76c9e832b5306b9c92766b8bb9b91fc740dfc79d72486d"
+   "bytes": 3183526,
+   "sha256": "3431bea2e69a018b7775a141e93f54f9caf09e5a280718b67efbb34a4d7d426c"
   },
   {
    "path": "data/mushaf/ibn-jammaz.nested.json.gz",
    "bytes": 1277608,
-   "sha256": "29cfed6b4c35173d62141ad2f4cf170f8112f0a2471d74439d89b252064f3fdb"
+   "sha256": "d2a0c958a04947243d6853a8228d6ace9d52ccd9d7b7e67d00959adbfbefa2c0"
   },
   {
    "path": "data/mushaf/ibn-wardan.csv.gz",
@@ -1613,13 +1613,13 @@
   },
   {
    "path": "data/mushaf/ibn-wardan.json",
-   "bytes": 2685724,
-   "sha256": "05a5b6a08a79086d8a1522b068b1aab4c91c8119c84d3ce941a0d6f202df9827"
+   "bytes": 3182994,
+   "sha256": "318d33048a91cbe346a6733a0d26656a38f75a886f846d5ffe6d2e5b42c1869f"
   },
   {
    "path": "data/mushaf/ibn-wardan.nested.json.gz",
    "bytes": 1277583,
-   "sha256": "471765c68176cb61a7510da89e21f6dcd63a596dd2b1dd8e5ded678a967b84e5"
+   "sha256": "bd4d58f4ba0684fd9e0d5bf2408ae6fcc986f6d577f3762a7677edad7a5feceb"
   },
   {
    "path": "data/mushaf/idris.csv.gz",
@@ -1628,13 +1628,13 @@
   },
   {
    "path": "data/mushaf/idris.json",
-   "bytes": 2207371,
-   "sha256": "4dabd84ae58ac6f27ef63bb6efdeb55a5727f11acd0108f69d1d24af43adef4b"
+   "bytes": 2352891,
+   "sha256": "a671d4dc3eba11fac289335e8cd2290221085dffa10b3870d07092245d5c43f3"
   },
   {
    "path": "data/mushaf/idris.nested.json.gz",
-   "bytes": 1286310,
-   "sha256": "1760ad4ac660ee10fc98d1598ae833e3453857b3f2ed2e9d455c68347ea98a6d"
+   "bytes": 1286309,
+   "sha256": "0d5936b047269e6fb3be7e281ef5562bf78897783eb13a4a9e0d9c9e977cab58"
   },
   {
    "path": "data/mushaf/ishaq.csv.gz",
@@ -1643,13 +1643,13 @@
   },
   {
    "path": "data/mushaf/ishaq.json",
-   "bytes": 2207033,
-   "sha256": "d278bd74d267d74013064aeaa51d7e1eb7c15c85d383360535d4e4acf957ea2b"
+   "bytes": 2352553,
+   "sha256": "b2769c154e3ee4df65d95e8fdd81fed8677cb11e651035b00cb6974f6c7fba20"
   },
   {
    "path": "data/mushaf/ishaq.nested.json.gz",
    "bytes": 1286275,
-   "sha256": "c7b8f011a72e216daedc327dff567e142260361167b25c9bebe55ce9b3436868"
+   "sha256": "4501302ef3e407b5faa9bd621b1537d3a9d139f6df1476f5ba7ffbf264167f36"
   },
   {
    "path": "data/mushaf/khalaf.csv.gz",
@@ -1658,13 +1658,13 @@
   },
   {
    "path": "data/mushaf/khalaf.json",
-   "bytes": 2978230,
-   "sha256": "b96db191e462c7eda00f385dc299fd2b3908f023a200a809b4b58a3775101521"
+   "bytes": 3687696,
+   "sha256": "3c9ad409b6155ca739436ec2d03dbf99efc1c29ba8dacc59c9a3c6cfd3bf7e47"
   },
   {
    "path": "data/mushaf/khalaf.nested.json.gz",
-   "bytes": 1282941,
-   "sha256": "e162dc07fa3de8a1f060aa1a317950be3b814835d75bad450c9e821619e6eb27"
+   "bytes": 1282942,
+   "sha256": "49288914cd5fcf29d98c3f73379516199dcccb6be2b0692f6ed4f6414862a7b9"
   },
   {
    "path": "data/mushaf/khallad.csv.gz",
@@ -1673,13 +1673,13 @@
   },
   {
    "path": "data/mushaf/khallad.json",
-   "bytes": 2339033,
-   "sha256": "df0c9f9b768678e55d230651f2cdf1fa1bf5fabbd571e2e2b6aad9aa511caaeb"
+   "bytes": 2579386,
+   "sha256": "95059a3f441fdce528ce59467425ff5494991ff4db3f332fb6fccb30b521c007"
   },
   {
    "path": "data/mushaf/khallad.nested.json.gz",
-   "bytes": 1279335,
-   "sha256": "21ef17d30dfe11af46dfcd8429b5344ab2b09aff4dbca7ffc63af205c36e3a49"
+   "bytes": 1279334,
+   "sha256": "f70dcd6c3b13b956e71886a03001ef397f92714c474cd336f87c51d96b32d6bc"
   },
   {
    "path": "data/mushaf/qalun-islamweb.csv.gz",
@@ -1688,13 +1688,13 @@
   },
   {
    "path": "data/mushaf/qalun-islamweb.json",
-   "bytes": 2099825,
-   "sha256": "2cacc9757a15ea3f14df48b7c3fd5e9179b260ae8972e3fed024c642506a3242"
+   "bytes": 2177953,
+   "sha256": "e8358d629c2ba7f66e840eae1d34dd810bdfa20afa2dd403c6d2fc3c05490d5b"
   },
   {
    "path": "data/mushaf/qalun-islamweb.nested.json.gz",
    "bytes": 1273820,
-   "sha256": "9cde44952cd4f4a759847409cad715c6d8639d35c3511a9dd7e00ecec9f7e376"
+   "sha256": "01e09409bb81a5d830377e008a4e2da4b4a0b8ed96b8b576c4c70d0fabfbfae7"
   },
   {
    "path": "data/mushaf/qalun.csv.gz",
@@ -1704,12 +1704,12 @@
   {
    "path": "data/mushaf/qalun.json",
    "bytes": 2158260,
-   "sha256": "32147bf083e7fd1ed0b7451f292cc0b22e4a90450d461dc1cc520fc08885b41e"
+   "sha256": "21a2e442ae3a35797a0fc72782145fea256b55c35b96b81ad364d3e8e24e6ec3"
   },
   {
    "path": "data/mushaf/qalun.nested.json.gz",
    "bytes": 1326002,
-   "sha256": "105c7f550fb07a7a1cfa26c55e74f5c7aec5515668c4b7b9ff12fdf9c702ebf5"
+   "sha256": "ce46fb86beeb5b5b83638734dc85a41ad871f0d05fcaba90e713fe2e8561f096"
   },
   {
    "path": "data/mushaf/qunbul.csv.gz",
@@ -1718,13 +1718,13 @@
   },
   {
    "path": "data/mushaf/qunbul.json",
-   "bytes": 2605930,
-   "sha256": "c7ec54cf5b84be7f49bf1de1e34d4b1fcf68f15e34420a444b61f7454b5a7919"
+   "bytes": 3055845,
+   "sha256": "16b564e33bcb7b0c3d63da9eb5b1d6881dc9ef3c19c7fc553e3aa3de0a7ec3c0"
   },
   {
    "path": "data/mushaf/qunbul.nested.json.gz",
-   "bytes": 1272745,
-   "sha256": "cc68f0950846998e30f9b1fa9b9aebd942820b55e8a9af9d87b8c7d52db45cfb"
+   "bytes": 1272744,
+   "sha256": "fd36ad94aa7ac1349c87bb5996cfbfe001aaca4d8b64bc109bc4bced225ee0b9"
   },
   {
    "path": "data/mushaf/rawh.csv.gz",
@@ -1733,13 +1733,13 @@
   },
   {
    "path": "data/mushaf/rawh.json",
-   "bytes": 2100523,
-   "sha256": "7c18cb9d1f1c40c6ecd149329159a441c13814000382290b8cdff679fb195154"
+   "bytes": 2174090,
+   "sha256": "3e38dfb82728a74c67e590b8c6956ca5f38b9caa58cc0e5248109966504579ed"
   },
   {
    "path": "data/mushaf/rawh.nested.json.gz",
    "bytes": 1278962,
-   "sha256": "6310416b9348333d5cb27632790ffd5a77df06e9636ce2446c1cf6901dfd61ae"
+   "sha256": "c8406d65fdeaa036f588866d822ee664a3d1dcd8b5d7099108afa1083bc551bc"
   },
   {
    "path": "data/mushaf/ruways.csv.gz",
@@ -1748,13 +1748,13 @@
   },
   {
    "path": "data/mushaf/ruways.json",
-   "bytes": 2129554,
-   "sha256": "226652eb7bbb0361855a8897fb9ac4ea83246ee35c58423f9ad073093511e425"
+   "bytes": 2224867,
+   "sha256": "4143554c46fb7eac134754a62fc2670fafa248911d9f07f6551601f3cbf82c16"
   },
   {
    "path": "data/mushaf/ruways.nested.json.gz",
    "bytes": 1280315,
-   "sha256": "d17362862e1f16de00092570adf9e1586284b4aae63c59d532768506adb378c1"
+   "sha256": "8744e239ea5f27a3467d2f683a38aeffc0e1358b95ca63b5f06f0438a403ed54"
   },
   {
    "path": "data/mushaf/shubah-islamweb.csv.gz",
@@ -1763,13 +1763,13 @@
   },
   {
    "path": "data/mushaf/shubah-islamweb.json",
-   "bytes": 2028230,
-   "sha256": "8b4dbb5af318c487b1d89b82e96b7eb3eb821a8d35c2f96bb6741cdf723e70ec"
+   "bytes": 2058870,
+   "sha256": "278a1aa58a6a36dac24c9021468196962aab6382fb37b7741325d927eb1fc210"
   },
   {
    "path": "data/mushaf/shubah-islamweb.nested.json.gz",
    "bytes": 1277317,
-   "sha256": "761315fd04f0266edd283f0770a83d40acd276a9a5cdc60dfb498851d3f22505"
+   "sha256": "86b13787a68c2f573fb267309d41737dfe704f4e85dab5d48c319f6ddb1ed6dd"
   },
   {
    "path": "data/mushaf/shubah.csv.gz",
@@ -1779,12 +1779,12 @@
   {
    "path": "data/mushaf/shubah.json",
    "bytes": 1995375,
-   "sha256": "1da2d5d6a55f948d1ad5067443a6963c159ea5a047f582e949cffa3bd8868bdb"
+   "sha256": "9cdfaeb612a1507d7b2bebe14d17496f3a7ac8ae9827ff67c939413ae303423c"
   },
   {
    "path": "data/mushaf/shubah.nested.json.gz",
    "bytes": 1306400,
-   "sha256": "a9f73ef883d765d1a3c7de5f8e72bff73cc50cc950bf6bca3061e9336c3cf656"
+   "sha256": "5b3216c6ccc20dd56b05529e630777d46025ac4172a38c6a4dec4fdd5d2c5a88"
   },
   {
    "path": "data/mushaf/susi-islamweb.csv.gz",
@@ -1793,13 +1793,13 @@
   },
   {
    "path": "data/mushaf/susi-islamweb.json",
-   "bytes": 2455520,
-   "sha256": "f9084bc5ded3fcaa3210a86ffd25c7eb50821c1d00deac076bb2fae8c229044f"
+   "bytes": 2797791,
+   "sha256": "76977ec1cc661524fbf3ea0230b8c034a47f13eb0707c6c3b8aba1f363eee377"
   },
   {
    "path": "data/mushaf/susi-islamweb.nested.json.gz",
    "bytes": 1276261,
-   "sha256": "0cec192dbd075915c8a97134738f982eaf2bc5160376f8c79e571111b6c888b0"
+   "sha256": "8d569c80184c5547023d9f0baeeebc3782c9f7cf368738f3d2214b479f8d2532"
   },
   {
    "path": "data/mushaf/susi.csv.gz",
@@ -1809,12 +1809,12 @@
   {
    "path": "data/mushaf/susi.json",
    "bytes": 2034415,
-   "sha256": "3eab2f9ec7ab1f1ae2a4d8d329b2b6a20072ef990136a6316dff3d9fa78aedbe"
+   "sha256": "a21fe123cda9de95f0c9ac5006191e5d91f737bfea4923a3b3f63b29c1a0452f"
   },
   {
    "path": "data/mushaf/susi.nested.json.gz",
    "bytes": 1320526,
-   "sha256": "e3856fa3b8e1b69a0caac579b784029a2483223bea21af1bfcf60cb1f2c3427f"
+   "sha256": "3d36117f33139c8540e05589c95862233c43ea4d1daabb0ae21172de276569a9"
   },
   {
    "path": "data/mushaf/warsh-islamweb.csv.gz",
@@ -1823,13 +1823,13 @@
   },
   {
    "path": "data/mushaf/warsh-islamweb.json",
-   "bytes": 2985521,
-   "sha256": "b1585f2d71277f3cfdca5e1b730f6b093613bb1afde9181038e614ed4af5cc5d"
+   "bytes": 3709871,
+   "sha256": "ea7b56960a4237c0970774baeeaafe0f468ba4f577281c5ba1440c507fd34d81"
   },
   {
    "path": "data/mushaf/warsh-islamweb.nested.json.gz",
    "bytes": 1286115,
-   "sha256": "3e61765c301e0f9de962eb75c8228e95b659ace85cff1fd4f9a2c335aa5bb888"
+   "sha256": "fdef21788e81df2f95492b2be0c8cba3f84c8a31b0f45e7e98d13ddea6eb6b33"
   },
   {
    "path": "data/mushaf/warsh.csv.gz",
@@ -1839,12 +1839,12 @@
   {
    "path": "data/mushaf/warsh.json",
    "bytes": 2161199,
-   "sha256": "f65ce1ed50d45c5c00e3ef6ab682a4c21b6f5c289e74276736db5dfce84eab05"
+   "sha256": "8e5e89061ad4a292afd0890536d5a2e9021448086c3ec752b17e54c7d3f57ac2"
   },
   {
    "path": "data/mushaf/warsh.nested.json.gz",
    "bytes": 1338233,
-   "sha256": "10c70e779a3226f30fbe6122c165aa3eef51fac6019f511464983f2f49e6fb34"
+   "sha256": "0313f5ece11b8af51042d5b60c4b132fab6a8dafe3683b7cd35c8c09d4007e15"
   },
   {
    "path": "data/quran.sqlite.gz",
@@ -1880,6 +1880,16 @@
    "path": "data/reports/variants.csv",
    "bytes": 55033854,
    "sha256": "8a634823d9aa77f5705a01cdd5cf35735d6d6806516f6cea26c09ec2c8a37d56"
+  },
+  {
+   "path": "data/styles/dar-al-muhajir-hamzah.json",
+   "bytes": 1875,
+   "sha256": "9ec5cc2acc1455dda23f1e9968961cc4de1cd92c4a8846cfd1f4088580520a49"
+  },
+  {
+   "path": "data/styles/islamweb.json",
+   "bytes": 403,
+   "sha256": "9b5cedd841bb44d78c8dbbc42db62cab58563f5953090a2f93a3fd861ce24ee5"
   },
   {
    "path": "data/word-index.csv",

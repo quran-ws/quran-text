@@ -28,7 +28,7 @@ from typing import Iterable, Optional, Union
 
 __all__ = ["Mushaf", "Surah", "Ayah", "Page", "Line", "Juz", "Word", "Mark", "Font", "AyahMatch",
            "Span", "AyahMap", "MappedAyah", "WordIndex", "IndexedWord",
-           "ayah_mark", "fold", "Layer"]
+           "ayah_mark", "fold", "Layer", "Style", "Segment"]
 
 AYAH_MARK = "۝"
 Layer = str  # "surahs" | "ayahs" | "pages" | "lines" | "juz" | "marks" | "rasm_imlai"
@@ -149,6 +149,129 @@ class Font:
     path: Optional[Path] = None
 
 
+# --- ḍabṭ styles ---------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Segment:
+    """A run of a word drawn one way: ``color`` is ``None`` for the default ink;
+    ``types`` are the ḍabṭ types it carries."""
+    text: str
+    color: Optional[str] = None
+    types: tuple = ()
+
+
+class Style:
+    """How a print presents the ḍabṭ layer: as the document's own colours, or as
+    signs and colours by type (``data/styles/<key>.json``).  :attr:`PLAIN` draws
+    nothing.  The text itself never changes; a style only adds signs and colour."""
+
+    def __init__(self, doc: dict):
+        if doc.get("format") != "quran-dabt-style":
+            raise ValueError("not a quran-dabt-style file")
+        self._doc = doc
+        self.key: str = doc["key"]
+        self.name_ar: str = doc.get("name_ar", "")
+        self.name_en: str = doc.get("name_en", "")
+        self.document_colors: bool = bool(doc.get("document_colors"))
+        self.rules: dict = doc.get("rules", {})
+
+    @classmethod
+    def load(cls, path: Union[str, Path]) -> "Style":
+        return cls(json.loads(Path(path).read_text(encoding="utf-8")))
+
+    def __repr__(self) -> str:
+        return f"Style({self.key!r})"
+
+
+Style.PLAIN = Style({"format": "quran-dabt-style", "key": "plain", "rules": {}})  # type: ignore[attr-defined]
+
+
+def _segments(word: str, spans: list, runs: list, style: "Style") -> list[Segment]:
+    """Split ``word`` into segments for ``style``; signs are inserted after their span."""
+    n = len(word)
+    color: list[Optional[str]] = [None] * n
+    types: list[set] = [set() for _ in range(n)]
+    inserts: dict[int, list[tuple[str, Optional[str]]]] = {}
+    for start, end, t in spans:
+        for i in range(start, min(end, n)):
+            types[i].add(t)
+    if style.document_colors:
+        for start, end, c in runs:
+            for i in range(start, min(end, n)):
+                color[i] = c
+    else:
+        word_color = None
+        for start, end, t in spans:
+            rule = style.rules.get(t)
+            if not rule:
+                continue
+            if "word_color" in rule:
+                word_color = word_color or rule["word_color"]
+            if "color" in rule:
+                chars = rule.get("color_chars")
+                for i in range(start, min(end, n)):
+                    if chars is None or word[i] in chars:
+                        color[i] = rule["color"]
+            if "sign" in rule:
+                k = _sign_place(word, start, end, rule.get("on"))
+                at_end = k >= n
+                c = rule.get("sign_color_at_word_end", rule.get("sign_color")) if at_end else rule.get("sign_color")
+                if all(sign != rule["sign"] for sign, _ in inserts.get(k, ())):
+                    inserts.setdefault(k, []).append((rule["sign"], c))
+        if word_color:
+            color = [c or word_color for c in color]
+    out: list[Segment] = []
+    def push(text: str, c: Optional[str], ty: tuple) -> None:
+        if out and out[-1].color == c and out[-1].types == ty:
+            out[-1] = Segment(out[-1].text + text, c, ty)
+        else:
+            out.append(Segment(text, c, ty))
+    for i, ch in enumerate(word):
+        push(ch, color[i], tuple(sorted(types[i])))
+        for sign, c in inserts.get(i + 1, ()):
+            push(sign, c or color[i], tuple(sorted(types[i])))
+    return out
+
+
+_SAKIN = set("\u06e1\u064b\u064c\u064d\u08f0\u08f1\u08f2")   # U+0652 is the ring over a silent letter here
+
+
+def _sign_place(word: str, start: int, end: int, on: Optional[str]) -> int:
+    """Where a sign goes: after every mark of its letter, never between two marks.  With
+    ``on == "sakin"`` the letter is the one in or just before the span that carries a sukūn
+    or a tanwīn (the document may colour the hamzah after it too)."""
+    n = len(word)
+    comb = lambda i: i < n and unicodedata.combining(word[i]) > 0 or (i < n and unicodedata.category(word[i]) == "Mn")
+    def cluster_end(i: int) -> int:
+        while i < n and comb(i):
+            i += 1
+        return i
+    if on == "sakin":
+        best = None
+        i = 0
+        while i < n:
+            j = i + 1
+            while j < n and comb(j):
+                j += 1
+            if i < end and j > start - 1 and any(c in _SAKIN for c in word[i + 1:j]):
+                best = j
+            if i >= end:
+                break
+            i = j
+        if best is not None:
+            return best
+    return cluster_end(min(end, n))
+
+
+def _html_escape(t: str) -> str:
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def segments_html(segs: list[Segment]) -> str:
+    return "".join(f'<span style="color:{s.color}">{_html_escape(s.text)}</span>' if s.color else _html_escape(s.text)
+                   for s in segs)
+
+
 @dataclass(frozen=True)
 class Mark:
     """A sign printed against a word: ``kind`` is waqf, division, sajdah,
@@ -222,6 +345,24 @@ class Word:
 
     def has_mark(self, kind: str) -> bool:
         return any(mk.kind == kind for mk in self.marks)
+
+    @property
+    def dabt(self) -> list[tuple[int, int, str]]:
+        """The ḍabṭ annotations on this word: ``(start, end, type)`` over its code points."""
+        return [tuple(x) for x in self._m._dabt_at.get(self.position, ())]
+
+    def segments(self, style: "Style") -> list[Segment]:
+        """The word cut into runs drawn the way ``style`` draws them."""
+        return _segments(self.text, self._m._dabt_at.get(self.position, ()),
+                         self._m._runs_at.get(self.position, ()), style)
+
+    def styled(self, style: "Style") -> str:
+        """The word with the style's signs inserted (colour dropped)."""
+        return "".join(s.text for s in self.segments(style))
+
+    def html(self, style: "Style") -> str:
+        """The word as HTML, with the style's signs and colours."""
+        return segments_html(self.segments(style))
 
     def to(self, other: "Mushaf") -> Optional["Word"]:
         """The same word in another riwāyah, by the shared number; ``None``
@@ -316,6 +457,18 @@ class Span:
                 if k is not None:
                     out.append(" " + ayah_mark(m._ayah_number(k)))
         return "".join(out)
+
+    def html(self, style: "Style", ayah_marks: bool = False) -> str:
+        """The span as HTML in ``style``: words separated by spaces, signs and colours
+        from the ḍabṭ layer, and ``۝`` with the number after each āyah if asked."""
+        m = self._m
+        out: list[str] = []
+        for position in range(self.start, self.end):
+            out.append(Word(m, position).html(style))
+            k = m._ayah_ends.get(position) if ayah_marks else None
+            if k is not None:
+                out.append(" " + ayah_mark(m._ayah_number(k)))
+        return " ".join(out)
 
     @property
     def ayahs(self) -> list["Ayah"]:
@@ -677,6 +830,12 @@ class Mushaf:
         for position, t in doc["marks"]:
             self._marks_at.setdefault(position, []).append(types[t])
         self._numbers_cache: Optional[list[tuple[int, int]]] = None
+        self._dabt_at: dict[int, list] = {}
+        for position, start, end, t in (doc.get("dabt") or {}).get("spans", []):
+            self._dabt_at.setdefault(position, []).append((start, end, t))
+        self._runs_at: dict[int, list] = {}
+        for position, start, end, c in doc.get("color_runs") or []:
+            self._runs_at.setdefault(position, []).append((start, end, c))
 
     # -- loading --
 

@@ -445,7 +445,7 @@ def check_mushaf_roundtrip(words, riwayahs) -> list[dict]:
 # the published files
 # --------------------------------------------------------------------------
 
-SCHEMA = paths.SCHEMA / "mushaf-1.1.json"
+SCHEMA = paths.SCHEMA / "mushaf-1.2.json"
 
 
 def check_numbering(docs: dict[str, dict]) -> list[dict]:
@@ -538,7 +538,7 @@ def check_positions(docs: dict[str, dict]) -> list[dict]:
 def check_schema_fields(docs: dict[str, dict], schema: Path = SCHEMA) -> list[dict]:
     """The muṣḥaf documents and the JSON Schema must agree on the field set.
 
-    ``schema/mushaf-1.1.json`` is published as the checkable specification and
+    ``schema/mushaf-1.2.json`` is published as the checkable specification and
     sets ``additionalProperties: false``.  A full JSON Schema validation would
     need a dependency this project does not take; comparing the field *names*
     needs none, and catches the drift that actually happens — a field emitted
@@ -625,6 +625,21 @@ def check_decoder(riwayahs: list[Riwayah]) -> list[dict]:
                 out.append({"check": "decoder_unsplit_words", "riwayah": r.key,
                             "detail": f"{len(too_long)} decoded word(s) longer than any "
                                       f"tier-1 word ({longest} rasm letters), e.g. {too_long[:3]}"})
+    return out
+
+
+def check_dabt(docs: dict[str, dict]) -> list[dict]:
+    """Every ḍabṭ span lies inside its word, names a type the file declares, and has a
+    colour run behind it (the layer is read from the colours, nothing else)."""
+    out = []
+    for key, doc in docs.items():
+        d = doc.get("dabt")
+        if not d:
+            continue
+        runs = {(p, s, e) for p, s, e, _c in doc.get("color_runs", [])}
+        for p, s, e, t in d["spans"]:
+            if not (0 <= p < len(doc["words"]) and 0 <= s < e <= len(doc["words"][p])) or t not in d["types"] or (p, s, e) not in runs:
+                out.append({"check": "dabt_span", "mushaf": key, "position": p, "start": s, "end": e, "type": t})
     return out
 
 

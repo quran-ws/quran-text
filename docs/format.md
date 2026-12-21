@@ -565,6 +565,53 @@ The layer is the document's annotation, published as
 such, and checked once: a word coloured as differing from Ḥafṣ must differ
 from Ḥafṣ (`check_colors`).
 
+### Ḍabṭ annotations and styles (format 1.2)
+
+Prints show the same reading in different ways. Khalaf's sakt is a cyan
+letter in the islamweb document, a small red or black sīn over the letter in
+the Dār al-Muhājir print, and nothing at all in a plain text. So the format
+keeps three things apart:
+
+1. **`words`**: the text. It carries what the source writes as characters (the
+   shaddah of Khalaf's idghām, the imālah dot, ṣilah) and nothing a single print
+   chose to add.
+2. **`dabt`**: what is annotated, independent of any palette. `spans` lists
+   `[position, start, end, type]` over a word's code points; `types` names each
+   type in Arabic and English. In a tier-2 file it is read from `color_runs`
+   through the document's own legend (`check_dabt` holds every span to a run).
+   The types are `sakt`, `idgham`, `imalah`, `taqlil`, `ishmam`,
+   `imalat_ha_waqf`, `silat_mim`, `ha_damir`, `ghunnah`, `tarqiq_ra`,
+   `taghliz_lam`, `madd_badal`, `madd_lin` and `differs` (from Ḥafṣ).
+3. **A style** (`data/styles/<key>.json`, format `quran-dabt-style`): how one
+   print presents the annotations. A style either draws the document's own
+   colours (`"document_colors": true`) or gives, per type, a rule:
+
+   | Rule | Effect |
+   |---|---|
+   | `sign` | inserted after the span, e.g. U+06DC for sakt |
+   | `sign_color`, `sign_color_at_word_end` | the sign's colour; the second when the span ends the word |
+   | `color`, `color_chars` | colours the span, or only the listed characters in it |
+   | `word_color` | colours the whole word |
+
+   Each style quotes the print's own legend in `source.rules_quoted`. A rule
+   the legend does not state, but the print's pages show, says so in `note`.
+
+The libraries render any span in any style (`Word.segments`, `Word.styled`,
+`Word.html`, `Span.html`); `Style.PLAIN` draws nothing. Rendering never
+changes `words`, so search, the word index and the digests are unaffected.
+
+| Style | Print | Applies to |
+|---|---|---|
+| `islamweb` | the islamweb documents' colours | every decoded text |
+| `dar-al-muhajir-hamzah` | Dār al-Muhājir, Khalaf with Khallād in the margin (legend on pp. 608–611) | `khalaf`, `khallad` |
+
+What is not done yet: the tier-1 KFGQPC texts have no `dabt` (their releases
+carry no colour); the annotations come from one document per riwāyah and have
+not been checked against a print letter by letter; the sakt layer does not
+mark which sakt is bi-khulf, so the Dār al-Muhājir style chooses the sign's
+colour by place (inside the word or at its end), which is what the legend's
+examples show.
+
 `data/manifest.json` carries the same hashes for every source package,
 for the vendored qiraat-ayah-map data, and for every emitted file, and lists
 the normative set.

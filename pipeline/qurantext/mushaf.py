@@ -44,7 +44,7 @@ from .sources import ISLAMWEB, ISLAMWEB_URL, PACKAGES, RELEASE_POLICY, TIER_POLI
 from .surahs import names
 
 FORMAT = "quran-mushaf"
-FORMAT_VERSION = "1.1"
+FORMAT_VERSION = "1.2"
 
 MUSHAF_DIR = DATA / "mushaf"
 
@@ -409,6 +409,48 @@ COLOR_LEGENDS = {
 }
 NOT_IN_LEGEND = "not in this document's printed legend"
 
+#: The ḍabṭ layer: what each document's colours say, as types that do not depend on
+#: the palette.  Keys of ``_MEANINGS`` -> a type; a colour with no legend entry gives
+#: no annotation.  A presentation (a print's signs, a document's colours) is chosen
+#: by the reader through a style file (``data/styles``), never written into ``words``.
+DABT_TYPES = {
+    "sakt": ("السكت", "sakt"),
+    "idgham": ("الإدغام", "idghām"),
+    "imalah": ("الإمالة", "imālah"),
+    "taqlil": ("التقليل", "taqlīl"),
+    "ishmam": ("إشمام الصاد صوت الزاي", "ishmām of the ṣād toward zāy"),
+    "imalat_ha_waqf": ("إمالة هاء التأنيث وقفًا", "imālah of the feminine hāʾ in pause"),
+    "silat_mim": ("صلة ميم الجمع", "ṣilat mīm al-jamʿ"),
+    "ha_damir": ("هاء الضمير المخالفة لحفص", "the pronoun hāʾ that differs from Ḥafṣ"),
+    "ghunnah": ("الغنة مع الخاء والغين", "ghunnah before khāʾ and ghayn"),
+    "tarqiq_ra": ("الراءات المرققة", "tarqīq al-rāʾ"),
+    "taghliz_lam": ("اللامات المغلظة", "taghlīẓ al-lām"),
+    "madd_badal": ("مد البدل", "madd al-badal"),
+    "madd_lin": ("مد اللين", "madd al-līn"),
+    "differs": ("المخالف لحفص", "differs from Ḥafṣ (the letter, or the word where the legend says word)"),
+}
+_DABT_OF = {"mukhalif": "differs", "kalima": "differs", "idgham": "idgham", "imala": "imalah", "taqlil": "taqlil",
+            "badal": "madd_badal", "lin": "madd_lin", "raat": "tarqiq_ra", "lamat": "taghliz_lam",
+            "silat_mim": "silat_mim", "ha_damir": "ha_damir", "ghunna": "ghunnah", "sakt": "sakt",
+            "ishmam": "ishmam", "ha_taneeth": "imalat_ha_waqf"}
+
+
+def _dabt(key: str, color_runs: list | None) -> dict | None:
+    """``{"source", "types", "spans": [[position, start, end, type]]}`` from the colour runs,
+    each colour read through the document's own legend.  Overlapping runs of one type
+    are kept as they are; a run whose colour the legend does not print is left out."""
+    if not color_runs:
+        return None
+    meaning_key = {v: k for k, v in _MEANINGS.items()}
+    legend = {c: _DABT_OF[meaning_key[m]] for c, m in COLOR_LEGENDS.get(key, {}).items() if m in meaning_key}
+    spans = [[pos, start, end, legend[c]] for pos, start, end, c in color_runs if c in legend]
+    used = sorted({t for *_, t in spans})
+    return {
+        "source": "the colours of the islamweb document, each read through the legend it prints (COLOR_LEGENDS)",
+        "types": {t: {"name_ar": DABT_TYPES[t][0], "name_en": DABT_TYPES[t][1]} for t in used},
+        "spans": spans,
+    }
+
 
 def _colors(key: str, printed, r: Riwayah) -> tuple[list | None, list | None, list | None]:
     """``[[position, type]]`` for every coloured word of a tier-2 file, the types, and
@@ -720,6 +762,7 @@ def document(words: list[Word], r: Riwayah,
         "colors": colors,
         "color_types": color_types,
         "color_runs": color_runs,
+        "dabt": _dabt(key, color_runs),
         "layers": _layers(r, line_check, juz is not None, len(marks)),
         "words": [p.word.forms[key] for p in printed],
         "rasm_imlai": ([rasm_imlai.get(p.first, rasm_imlai.get(p.last)) for p in printed]
@@ -758,7 +801,7 @@ def document(words: list[Word], r: Riwayah,
         } for c in applied]
         doc["corrections_unapplied"] = [{"number": c["number"], "ref_hafs": c["ref"], "printed": c["printed"], "corrected": c["corrected"]}
                                         for c in r.decoded.get("corrections", []) if not c.get("applied")]
-    for layer in ("page_starts", "line_starts", "juz_starts", "colors", "color_types", "color_runs"):
+    for layer in ("page_starts", "line_starts", "juz_starts", "colors", "color_types", "color_runs", "dabt"):
         if doc[layer] is None:
             del doc[layer]
     return doc

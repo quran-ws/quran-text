@@ -25,7 +25,7 @@ from qurantext.catalog import write_catalog      # noqa: E402
 from qurantext.mushaf import write_manifest, write_mushafs  # noqa: E402
 from qurantext.report import write_report        # noqa: E402
 from qurantext.sources import load_all           # noqa: E402
-from qurantext.validate import (check_ayah_numbers, check_colors,  # noqa: E402
+from qurantext.validate import (check_ayah_numbers, check_colors, check_dabt,  # noqa: E402
                                check_decoder, check_index,
                                check_layout_alignment,
                                check_mushaf_roundtrip, check_nothing_dropped,
@@ -59,6 +59,18 @@ def sync_bundled_hafs(doc: dict) -> None:
             shutil.copy(font, dest / font.name)
 
 
+def write_styles() -> None:
+    """The ḍabṭ presentation styles: sources/styles/*.json, checked and copied to data/styles."""
+    import json
+    out = ROOT / "data" / "styles"
+    out.mkdir(parents=True, exist_ok=True)
+    for src in sorted((ROOT / "sources" / "styles").glob("*.json")):
+        doc = json.loads(src.read_text(encoding="utf-8"))
+        if doc.get("format") != "quran-dabt-style" or doc.get("key") != src.stem:
+            raise SystemExit(f"{src}: not a quran-dabt-style file named after its key")
+        (out / src.name).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     t0 = time.time()
     print("loading sources ...")
@@ -77,6 +89,7 @@ def main() -> int:
 
     print("publishing each muṣḥaf ...")
     docs = write_mushafs(words, riwayahs)
+    write_styles()
     for key, doc in docs.items():
         line = doc["layers"]["derived"]["line"]
         scored = (f"{line['ayahs_agreeing']}/{line['ayahs_checked']} lines"
@@ -112,7 +125,7 @@ def main() -> int:
                 + check_schema_fields(docs)
                 + check_tier_precedence(riwayahs)
                 + check_decoder(riwayahs)
-                + check_colors(docs, words))
+                + check_colors(docs, words) + check_dabt(docs))
     print(f"checks: {len(problems)} finding(s)")
     for p in problems:
         print(f"  - [{p['check']}] {p.get('riwayah', '')} {p['detail']}")

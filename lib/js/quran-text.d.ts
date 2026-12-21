@@ -25,6 +25,22 @@ export class Mark {
   readonly sign: string;
 }
 
+/** A run of a word drawn one way; color null is the default ink. */
+export interface Segment { text: string; color: string | null; types: string[] }
+
+/** How a print presents the ḍabṭ layer (data/styles/<key>.json). */
+export class Style {
+  constructor(doc: object);
+  static readonly PLAIN: Style;
+  readonly key: string;
+  readonly nameAr: string;
+  readonly nameEn: string;
+  readonly documentColors: boolean;
+  readonly rules: Record<string, object>;
+}
+export function segments(word: string, spans: [number, number, string][], runs: [number, number, string][], style: Style): Segment[];
+export function segmentsHtml(segs: Segment[]): string;
+
 export class Word {
   readonly position: number;
   readonly text: string;
@@ -43,6 +59,12 @@ export class Word {
   readonly numberLast: number;
   readonly marks: Mark[];
   hasMark(kind: MarkKind): boolean;
+  /** The ḍabṭ annotations: [start, end, type] over the word's code points. */
+  readonly dabt: [number, number, string][];
+  segments(style: Style): Segment[];
+  /** The word with the style's signs inserted. */
+  styled(style: Style): string;
+  html(style: Style): string;
   /** The same word in another riwāyah; null where it does not read it. */
   to(other: Mushaf): Word | null;
   /** The word with its signs: ۞ before, waqf and ۩ after. */
@@ -57,6 +79,8 @@ export class Span implements Iterable<Word> {
   readonly length: number;
   readonly words: string[];
   readonly wordList: Word[];
+  /** The span as HTML in a ḍabṭ style. */
+  html(style: Style, options?: { ayahMarks?: boolean }): string;
   /** The words joined with spaces, without any sign. */
   readonly text: string;
   render(options?: RenderOptions): string;
