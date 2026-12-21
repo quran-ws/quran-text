@@ -86,7 +86,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | bazzi–bazzi-islamweb | 77,433 | 72.4% | 99.4% | 99.99% | 100.00% |
 | shubah–duri-kisai | 77,433 | 68.1% | 95.1% | 99.74% | 100.00% |
 | shubah–abu-al-harith | 77,433 | 68.3% | 95.5% | 99.74% | 100.00% |
-| bazzi–qunbul | 77,433 | 72.1% | 99.1% | 99.98% | 100.00% |
+| bazzi–qunbul | 77,433 | 72.2% | 99.1% | 99.99% | 100.00% |
 | duri-kisai–khalaf | 77,433 | 93.5% | 93.5% | 99.93% | 100.00% |
 | duri-kisai–khallad | 77,433 | 97.7% | 97.7% | 99.92% | 100.00% |
 | khalaf–abu-al-harith | 77,433 | 93.9% | 93.9% | 99.93% | 100.00% |
@@ -200,7 +200,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | shubah–bazzi-islamweb | 77,432 | 60.0% | 83.7% | 99.75% | 99.97% |
 | qunbul–duri-kisai | 77,432 | 81.2% | 81.2% | 99.64% | 99.97% |
 | qunbul–abu-al-harith | 77,432 | 81.5% | 81.5% | 99.64% | 99.97% |
-| qunbul–ruways | 77,432 | 87.9% | 88.0% | 99.75% | 99.97% |
+| qunbul–ruways | 77,432 | 87.9% | 88.0% | 99.74% | 99.97% |
 | ibn-wardan–warsh-islamweb | 77,431 | 78.0% | 80.0% | 99.87% | 99.97% |
 | ibn-jammaz–warsh-islamweb | 77,431 | 78.0% | 80.0% | 99.87% | 99.97% |
 | hafs–qunbul | 77,432 | 60.0% | 83.6% | 99.73% | 99.97% |
@@ -226,7 +226,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | bazzi–shubah-islamweb | 77,432 | 60.1% | 83.7% | 99.75% | 99.97% |
 | hafs-islamweb–bazzi-islamweb | 77,432 | 84.0% | 84.0% | 99.72% | 99.97% |
 | shubah-islamweb–bazzi-islamweb | 77,432 | 84.1% | 84.1% | 99.75% | 99.97% |
-| qunbul–qalun-islamweb | 77,431 | 88.0% | 88.0% | 99.79% | 99.97% |
+| qunbul–qalun-islamweb | 77,431 | 88.0% | 88.0% | 99.78% | 99.97% |
 | ishaq–qalun-islamweb | 77,431 | 91.5% | 91.6% | 99.67% | 99.97% |
 | idris–qalun-islamweb | 77,431 | 91.5% | 91.6% | 99.67% | 99.97% |
 | susi–shubah-islamweb | 77,432 | 55.6% | 72.5% | 99.72% | 99.97% |

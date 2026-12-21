@@ -1122,8 +1122,30 @@ each one of his two wujūh, Ibn Wardān's yāʾ in ٱلتَّلَٰقِ and ٱل
 as KFGQPC's Warsh keeps it. The candidates and their outcome are in
 `sources/scan-audit/sweep-*.json`.
 
-In all, `corrections.json` holds 673 corrections over the twenty documents —
+How much the read misses was then measured. Two errors were planted in our
+text on each of 24 pages, two pages of each print, and the pages were audited
+blind with the same prompt: 38 of the 48 were reported (25 of 28 on the prints
+that check the decoded texts, 13 of 20 on the KFGQPC prints). A dropped letter
+is almost always caught (13 of 14), a changed vowel mostly (22 of 26), a dropped
+shaddah less often (3 of 5), and a yāʾ read for a tāʾ at the start of a verb
+not at all (0 of 3). The record is `sources/scan-audit/recall-test.json`.
+
+Two checks followed from that. Every reading Quranpedia's qirāʾāt table gives
+as بالياء, بالتاء or بالنون (4,284 rows) was held against the rāwī's word in our
+text: 24 disagree, and one is a slip — Qunbul's تَعۡقِلُونَ at 6:32, where both
+rāwīs of Ibn Kathīr read with yāʾ; the rest are one of a rāwī's two ways, or
+rows of the table that contradict themselves (`yaa-taa-check.json`). That slip
+had also passed the margin check: the margin list was filtered by comparing
+the margin rāwī with Ḥafṣ, so a margin word whose text had slipped to Ḥafṣ's
+form never reached the agents. The 101 places where the margin rāwī's letters
+equal Ḥafṣ and differ from the main rāwī were then read against the margin:
+99 agree with the print, and two are slips of the Qunbul document, 6:32 and
+مِّنۡهُ at 22:55, which lacks Ibn Kathīr's ṣilah before حَتَّىٰ
+(`hidden-margin.json`). The same filter hides 3,612 places that differ only in
+vowels; most are uṣūl the margin does not note, and they have not been read.
+
+In all, `corrections.json` holds 675 corrections over the twenty documents —
 505 decided by the panel, 66 carried to identical words in other documents, 44
-from the scans (6 in the first pass, 38 in the full read) and 58 from the
-sweeps; 556 slips of the documents and 117 decoder errors.
+from the scans (6 in the first pass, 38 in the full read), 58 from the sweeps
+and 2 from the checks above; 558 slips of the documents and 117 decoder errors.
 

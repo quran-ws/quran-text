@@ -27,7 +27,7 @@ This project has not had a tagged release yet; everything below is unreleased.
   It found four more slips and one decoder pattern in more documents, now
   corrected. Four sweeps over every word (consistency within a rāwī, between the
   two rāwīs of a reader, and across the Kūfī readers) found 58 more, each settled
-  against nquran.com, and the full read 38 more; 673 corrections in all. See `docs/known-issues.md` §22.
+  against nquran.com, and the full read 38 more. A blind recall test (38 of 48 planted errors found), a check of every yāʾ/tāʾ/nūn reading against Quranpedia's table and a margin check of 101 places the filter had hidden found two more Qunbul slips (6:32, 22:55); 675 corrections in all. See `docs/known-issues.md` §22.
 - **Decided corrections are applied, and listed.** The panel's places across the
   documents, decided by a panel
   of qirāʾāt specialists from the tables, the books of each riwāyah, the KFGQPC

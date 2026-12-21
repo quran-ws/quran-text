@@ -1,0 +1,498 @@
+{
+ "about": "Blind recall test of the scan audit: 2 errors planted on each of 24 pages (2 per print), audited with the same prompt and workflow as the full read; margins off. A planted error counts as caught when the agent reports a text error at that word.",
+ "seed": 20261221,
+ "pages": 24,
+ "planted": 48,
+ "caught": 38,
+ "false_reports": [
+  {
+   "scan": "qalun-kfgqpc",
+   "page": 555,
+   "ref": "61:14",
+   "word": "لِّلهِ",
+   "outcome": "not an error: the shaddah on the first lām marks idghām after tanwīn, as in all 15 such places of the Qālūn and Warsh releases"
+  }
+ ],
+ "planted_errors": [
+  {
+   "scan": "alharith-damra",
+   "page": 75,
+   "n": 8928,
+   "ref": "3:162:6",
+   "kind": "vowel",
+   "true": "بَآءَ",
+   "planted": "بِآءَ",
+   "caught": true
+  },
+  {
+   "scan": "alharith-damra",
+   "page": 75,
+   "n": 8946,
+   "ref": "3:164:3",
+   "kind": "letter",
+   "true": "ٱللَّهُ",
+   "planted": "ٱلَّهُ",
+   "caught": true
+  },
+  {
+   "scan": "alharith-damra",
+   "page": 99,
+   "n": 11964,
+   "ref": "4:102:48",
+   "kind": "letter",
+   "true": "مَّطَرٍ",
+   "planted": "مَّرٍ",
+   "caught": true
+  },
+  {
+   "scan": "alharith-damra",
+   "page": 99,
+   "n": 12018,
+   "ref": "4:104:20",
+   "kind": "vowel",
+   "true": "ٱللَّهُ",
+   "planted": "ٱللِّهُ",
+   "caught": true
+  },
+  {
+   "scan": "bazzi-damra",
+   "page": 445,
+   "n": 56827,
+   "ref": "36:19:9",
+   "kind": "vowel",
+   "true": "مُّسۡرِفُونَ",
+   "planted": "مَّسۡرِفُونَ",
+   "caught": true
+  },
+  {
+   "scan": "bazzi-damra",
+   "page": 445,
+   "n": 56862,
+   "ref": "36:23:10",
+   "kind": "prefix",
+   "true": "تُغۡنِ",
+   "planted": "يُغۡنِ",
+   "caught": false
+  },
+  {
+   "scan": "bazzi-damra",
+   "page": 474,
+   "n": 60642,
+   "ref": "40:33:7",
+   "kind": "shadda",
+   "true": "ٱللَّهِ",
+   "planted": "ٱللَهِ",
+   "caught": true
+  },
+  {
+   "scan": "bazzi-damra",
+   "page": 474,
+   "n": 60615,
+   "ref": "40:30:10",
+   "kind": "vowel",
+   "true": "ٱلۡأَحۡزَابِ",
+   "planted": "ٱلۡأِحۡزَابِ",
+   "caught": true
+  },
+  {
+   "scan": "duri-kfgqpc",
+   "page": 211,
+   "n": 26352,
+   "ref": "10:4:11",
+   "kind": "vowel",
+   "true": "يُعِيدُهُۥ",
+   "planted": "يُعَيدُهُۥ",
+   "caught": true
+  },
+  {
+   "scan": "duri-kfgqpc",
+   "page": 211,
+   "n": 26336,
+   "ref": "10:3:24",
+   "kind": "letter",
+   "true": "ذَٰلِكُمُ",
+   "planted": "ذَٰلِمُ",
+   "caught": true
+  },
+  {
+   "scan": "duri-kfgqpc",
+   "page": 156,
+   "n": 19581,
+   "ref": "7:28:17",
+   "kind": "vowel",
+   "true": "اَ۬تَقُولُونَ",
+   "planted": "اَ۬تَقُولَونَ",
+   "caught": true
+  },
+  {
+   "scan": "duri-kfgqpc",
+   "page": 156,
+   "n": 19555,
+   "ref": "7:27:21",
+   "kind": "letter",
+   "true": "حَيۡثُ",
+   "planted": "حَثُ",
+   "caught": true
+  },
+  {
+   "scan": "hisham-damra",
+   "page": 101,
+   "n": 12229,
+   "ref": "4:116:17",
+   "kind": "vowel",
+   "true": "فَقَد",
+   "planted": "فَقِد",
+   "caught": true
+  },
+  {
+   "scan": "hisham-damra",
+   "page": 101,
+   "n": 12238,
+   "ref": "4:117:6",
+   "kind": "letter",
+   "true": "إِنَٰثࣰا",
+   "planted": "إِثࣰا",
+   "caught": true
+  },
+  {
+   "scan": "hisham-damra",
+   "page": 541,
+   "n": 69203,
+   "ref": "56:81:2",
+   "kind": "letter",
+   "true": "ٱلۡحَدِيثِ",
+   "planted": "ٱلۡحَيثِ",
+   "caught": true
+  },
+  {
+   "scan": "hisham-damra",
+   "page": 541,
+   "n": 69258,
+   "ref": "56:92:6",
+   "kind": "vowel",
+   "true": "ٱلضَّآلِّينَ",
+   "planted": "ٱلضَّآلَّينَ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-damra",
+   "page": 305,
+   "n": 38731,
+   "ref": "18:78:11",
+   "kind": "letter",
+   "true": "عَّلَيۡهِ",
+   "planted": "عَّيۡهِ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-damra",
+   "page": 305,
+   "n": 38692,
+   "ref": "18:76:9",
+   "kind": "vowel",
+   "true": "قَدۡ",
+   "planted": "قِدۡ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-damra",
+   "page": 515,
+   "n": 66001,
+   "ref": "48:10:9",
+   "kind": "vowel",
+   "true": "فَوۡقَ",
+   "planted": "فَوۡقِ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-damra",
+   "page": 515,
+   "n": 66010,
+   "ref": "48:10:18",
+   "kind": "vowel",
+   "true": "أَوۡفٜىٰ",
+   "planted": "أِوۡفٜىٰ",
+   "caught": true
+  },
+  {
+   "scan": "qalun-kfgqpc",
+   "page": 555,
+   "n": 71188,
+   "ref": "61:6:15",
+   "kind": "shadda",
+   "true": "يَدَيَّ",
+   "planted": "يَدَيَ",
+   "caught": true
+  },
+  {
+   "scan": "qalun-kfgqpc",
+   "page": 555,
+   "n": 71245,
+   "ref": "61:9:14",
+   "kind": "vowel",
+   "true": "ࡰ۬لْمُشْرِكُونَ",
+   "planted": "ࡰ۬لْمُشْرَكُونَ",
+   "caught": true
+  },
+  {
+   "scan": "qalun-kfgqpc",
+   "page": 430,
+   "n": 54947,
+   "ref": "33:68:6",
+   "kind": "letter",
+   "true": "وَالْعَنْهُمْ",
+   "planted": "وَالْنْهُمْ",
+   "caught": true
+  },
+  {
+   "scan": "qalun-kfgqpc",
+   "page": 430,
+   "n": 54972,
+   "ref": "33:70:7",
+   "kind": "vowel",
+   "true": "قَوْلاࣰ",
+   "planted": "قِوْلاࣰ",
+   "caught": true
+  },
+  {
+   "scan": "rajih-ten",
+   "page": 201,
+   "n": 25159,
+   "ref": "9:72:21",
+   "kind": "letter",
+   "true": "ذَٰلِكَ",
+   "planted": "ذَٰكَ",
+   "caught": false
+  },
+  {
+   "scan": "rajih-ten",
+   "page": 201,
+   "n": 25145,
+   "ref": "9:72:7",
+   "kind": "vowel",
+   "true": "مِن",
+   "planted": "مَن",
+   "caught": true
+  },
+  {
+   "scan": "rajih-ten",
+   "page": 525,
+   "n": 67535,
+   "ref": "52:4:1",
+   "kind": "vowel",
+   "true": "وَٱلۡبَيۡتِ",
+   "planted": "وَٱلۡبِيۡتِ",
+   "caught": true
+  },
+  {
+   "scan": "rajih-ten",
+   "page": 525,
+   "n": 67479,
+   "ref": "51:53:5",
+   "kind": "vowel",
+   "true": "قَوۡمࣱ",
+   "planted": "قِوۡمࣱ",
+   "caught": true
+  },
+  {
+   "scan": "rawh-damra",
+   "page": 372,
+   "n": 47285,
+   "ref": "26:23:4",
+   "kind": "vowel",
+   "true": "رَبُّ",
+   "planted": "رَبَّ",
+   "caught": true
+  },
+  {
+   "scan": "rawh-damra",
+   "page": 372,
+   "n": 47425,
+   "ref": "26:44:4",
+   "kind": "letter",
+   "true": "وَقَالُواْ",
+   "planted": "وَالُواْ",
+   "caught": true
+  },
+  {
+   "scan": "rawh-damra",
+   "page": 308,
+   "n": 39033,
+   "ref": "18:103:5",
+   "kind": "letter",
+   "true": "أَعۡمَٰلًا",
+   "planted": "أَعۡلًا",
+   "caught": true
+  },
+  {
+   "scan": "rawh-damra",
+   "page": 308,
+   "n": 39004,
+   "ref": "18:101:1",
+   "kind": "shadda",
+   "true": "ٱلَّذِينَ",
+   "planted": "ٱلَذِينَ",
+   "caught": true
+  },
+  {
+   "scan": "shubah-kfgqpc",
+   "page": 245,
+   "n": 30884,
+   "ref": "12:53:6",
+   "kind": "vowel",
+   "true": "لَأَمَّارَةُۢ",
+   "planted": "لَأَمَّارَةَۢ",
+   "caught": false
+  },
+  {
+   "scan": "shubah-kfgqpc",
+   "page": 245,
+   "n": 30938,
+   "ref": "12:57:6",
+   "kind": "letter",
+   "true": "وَكَانُواْ",
+   "planted": "وَانُواْ",
+   "caught": true
+  },
+  {
+   "scan": "shubah-kfgqpc",
+   "page": 150,
+   "n": 18738,
+   "ref": "6:144:25",
+   "kind": "vowel",
+   "true": "أَظۡلَمُ",
+   "planted": "أَظۡلِمُ",
+   "caught": false
+  },
+  {
+   "scan": "shubah-kfgqpc",
+   "page": 150,
+   "n": 18747,
+   "ref": "6:144:34",
+   "kind": "vowel",
+   "true": "عِلۡمٍ",
+   "planted": "عَلۡمٍ",
+   "caught": true
+  },
+  {
+   "scan": "susi-kfgqpc",
+   "page": 407,
+   "n": 51974,
+   "ref": "29:68:2",
+   "kind": "vowel",
+   "true": "أَظۡلَم",
+   "planted": "أِظۡلَم",
+   "caught": true
+  },
+  {
+   "scan": "susi-kfgqpc",
+   "page": 407,
+   "n": 51959,
+   "ref": "29:67:2",
+   "kind": "prefix",
+   "true": "يَرَوۡاْ",
+   "planted": "تَرَوۡاْ",
+   "caught": false
+  },
+  {
+   "scan": "susi-kfgqpc",
+   "page": 575,
+   "n": 73815,
+   "ref": "72:2:4",
+   "kind": "vowel",
+   "true": "فَـَٔامَنَّا",
+   "planted": "فَـَٔامَنِّا",
+   "caught": true
+  },
+  {
+   "scan": "susi-kfgqpc",
+   "page": 575,
+   "n": 73914,
+   "ref": "72:12:5",
+   "kind": "shadda",
+   "true": "نُّعۡجِزَ",
+   "planted": "نُعۡجِزَ",
+   "caught": false
+  },
+  {
+   "scan": "warsh-kfgqpc",
+   "page": 69,
+   "n": 9415,
+   "ref": "3:188:12",
+   "kind": "letter",
+   "true": "يَفْعَلُواْ",
+   "planted": "يَفْلُواْ",
+   "caught": true
+  },
+  {
+   "scan": "warsh-kfgqpc",
+   "page": 69,
+   "n": 9490,
+   "ref": "3:193:15",
+   "kind": "vowel",
+   "true": "وَكَفِّرْ",
+   "planted": "وَكَفَّرْ",
+   "caught": false
+  },
+  {
+   "scan": "warsh-kfgqpc",
+   "page": 487,
+   "n": 68398,
+   "ref": "54:31:7",
+   "kind": "vowel",
+   "true": "كَهَشِيمِ",
+   "planted": "كَهِشِيمِ",
+   "caught": false
+  },
+  {
+   "scan": "warsh-kfgqpc",
+   "page": 487,
+   "n": 68366,
+   "ref": "54:26:3",
+   "kind": "shadda",
+   "true": "مَّنِ",
+   "planted": "مَنِ",
+   "caught": false
+  },
+  {
+   "scan": "khalaf-ashir-bazzar",
+   "page": 93,
+   "n": 10948,
+   "ref": "4:58:16",
+   "kind": "vowel",
+   "true": "إِنَّ",
+   "planted": "إِنِّ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-ashir-bazzar",
+   "page": 93,
+   "n": 10969,
+   "ref": "4:59:12",
+   "kind": "vowel",
+   "true": "تَنَٰزَعۡتُمۡ",
+   "planted": "تَنَٰزَعۡتَمۡ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-ashir-bazzar",
+   "page": 500,
+   "n": 63712,
+   "ref": "43:70:4",
+   "kind": "letter",
+   "true": "وَأَزۡوَٰجُكُمۡ",
+   "planted": "وَأَزۡوَٰكُمۡ",
+   "caught": true
+  },
+  {
+   "scan": "khalaf-ashir-bazzar",
+   "page": 500,
+   "n": 63654,
+   "ref": "43:63:13",
+   "kind": "prefix",
+   "true": "تَخۡتَلِفُونَ",
+   "planted": "يَخۡتَلِفُونَ",
+   "caught": false
+  }
+ ]
+}

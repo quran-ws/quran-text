@@ -286,9 +286,14 @@ corrections.
 | Carried to identical words in other documents | 66 |
 | Scans (first pass and full read) | 44 |
 | Sweeps | 58 |
-| **All** | **673** |
+| Checks after the recall test (yāʾ/tāʾ table check, hidden margin places) | 2 |
+| **All** | **675** |
 
-556 are slips of the documents and 117 are decoder errors. A correction carried
+558 are slips of the documents and 117 are decoder errors.
+
+A blind test then measured the scan read: 48 errors planted on 24 pages, 38
+reported. It missed every yāʾ/tāʾ swap, which led to the two checks in the
+table; see `docs/known-issues.md` §22. A correction carried
 from one document to another was applied only where it restores a mark every
 reader has. A ṣilah, a yāʾ al-iḍāfah or an idghām kabīr is the rāwī's own, and
 is never carried.
