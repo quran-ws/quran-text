@@ -127,4 +127,19 @@ final class QuranTextTests: XCTestCase {
         XCTAssertTrue(idx.search("مالك").contains { $0.number == 11 })
         XCTAssertEqual(idx.differing().count, 61003)
     }
+
+    func testDabtStyles() throws {
+        let khalaf = try mushaf("khalaf")
+        let muhajir = try Style.load(out.appendingPathComponent("styles/dar-al-muhajir-hamzah.json"))
+        let islamweb = try Style.load(out.appendingPathComponent("styles/islamweb.json"))
+        let qad = khalaf.ayah(23, 1).word(1)   // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+        XCTAssertTrue(qad.dabt.contains { $0.type == "sakt" })
+        XCTAssertEqual(qad.styled(.plain), qad.text)
+        XCTAssertEqual(qad.styled(muhajir), qad.text + "\u{06DC}")
+        XCTAssertEqual(qad.segments(muhajir).last?.color, "#000000")
+        XCTAssertEqual(qad.styled(islamweb), qad.text)
+        XCTAssertTrue(qad.segments(islamweb).contains { $0.color != nil })
+        XCTAssertTrue(khalaf.ayah(23, 1).html(muhajir).unicodeScalars.contains("\u{06DC}"))
+        XCTAssertEqual(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text)   // no layer, nothing drawn
+    }
 }

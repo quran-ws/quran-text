@@ -11,6 +11,7 @@ spl_autoload_register(function (string $class): void {
 
 use QuranText\AyahMap;
 use QuranText\Mushaf;
+use QuranText\Style;
 use QuranText\Text;
 use QuranText\WordIndex;
 
@@ -119,6 +120,21 @@ check('form', $idx->word(11)->form('warsh'), 'مَلِكِ');
 check('find', $idx->find(2, 255, 3)->rasm_uthmani(), 'إِلَٰهَ');
 check('index search', in_array(11, array_map(fn ($x) => $x->number(), $idx->search('مالك')), true), true);
 check('differing', count($idx->differing()), 61003);
+
+$khalaf = Mushaf::load($out . 'mushaf/khalaf.json');
+$muhajir = Style::load($out . 'styles/dar-al-muhajir-hamzah.json');
+$islamweb = Style::load($out . 'styles/islamweb.json');
+$qad = $khalaf->ayah(23, 1)->word(1);   // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+check('dabt', in_array('sakt', array_column($qad->dabt(), 2), true), true);
+check('styled plain', $qad->styled(Style::plain()), $qad->text());
+check('styled muhajir', $qad->styled($muhajir), $qad->text() . "\u{06DC}");
+$segments = $qad->segments($muhajir);
+check('sign colour', end($segments)->color, '#000000');
+check('styled islamweb', $qad->styled($islamweb), $qad->text());
+check('islamweb colours', count(array_filter($qad->segments($islamweb), fn ($s) => $s->color !== null)) > 0, true);
+check('html', str_contains($khalaf->ayah(23, 1)->html($muhajir), "\u{06DC}"), true);
+check('no layer, nothing drawn', $hafs->ayah(1, 1)->html($muhajir), $hafs->ayah(1, 1)->text());
+check('html ayah marks', $hafs->ayah(1, 1)->html($muhajir, true), $hafs->ayah(1, 1)->render(ayahMarks: true));
 
 echo $failures === 0 ? "OK\n" : "$failures failure(s)\n";
 exit($failures === 0 ? 0 : 1);

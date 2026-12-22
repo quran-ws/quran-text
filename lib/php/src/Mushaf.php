@@ -48,6 +48,8 @@ final class Mushaf
     private readonly array $surahFirstAyah;
     private ?array $numbers = null;
     private ?array $folded = null;
+    private ?array $dabtAt = null;
+    private ?array $colorRunsAt = null;
 
     public function __construct(array $doc)
     {
@@ -442,6 +444,29 @@ final class Mushaf
     }
 
     // -- internals --
+
+    /** @internal @return list<array{int, int, string}> */
+    public function dabtAt(int $position): array
+    {
+        $this->dabtAt ??= self::byPosition($this->doc['dabt']['spans'] ?? []);
+        return $this->dabtAt[$position] ?? [];
+    }
+
+    /** @internal @return list<array{int, int, string}> */
+    public function colorRunsAt(int $position): array
+    {
+        $this->colorRunsAt ??= self::byPosition($this->doc['color_runs'] ?? []);
+        return $this->colorRunsAt[$position] ?? [];
+    }
+
+    private static function byPosition(array $rows): array
+    {
+        $out = [];
+        foreach ($rows as [$position, $start, $end, $value]) {
+            $out[$position][] = [$start, $end, $value];
+        }
+        return $out;
+    }
 
     /** @internal */
     public function surahOfAyahIndex(int $k): int

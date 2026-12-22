@@ -82,6 +82,137 @@ data class Mark(val kind: MarkKind, val side: MarkSide, val sign: String) {
     override fun toString() = sign
 }
 
+/** A run of a word drawn one way; [color] null is the default ink, [types] the ḍabṭ types on it. */
+data class Segment(val text: String, val color: String?, val types: List<String>)
+
+/** Segments as HTML: a coloured run is a `<span style="color:…">`. */
+fun segmentsHtml(segments: List<Segment>): String = segments.joinToString("") { s ->
+    val t = s.text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    if (s.color == null) t else "<span style=\"color:${s.color}\">$t</span>"
+}
+
+/** One ḍabṭ annotation: [type] over the code points [start] … [end]-1 of a word. */
+data class DabtSpan(val start: Int, val end: Int, val type: String)
+
+/** A colour of the source document over the code points [start] … [end]-1 of a word. */
+data class ColorRun(val start: Int, val end: Int, val color: String)
+
+private fun JSONObject.stringOrNull(name: String): String? = if (isNull(name)) null else getString(name)
+
+/**
+ * How a print presents the ḍabṭ layer (`data/styles/<key>.json`).  The text
+ * never changes; a style adds signs and colour.  [Style.plain] draws nothing.
+ */
+class Style(doc: JSONObject) {
+    init {
+        require(doc.optString("format") == "quran-dabt-style") { "not a quran-dabt-style file" }
+    }
+
+    private class Rule(o: JSONObject) {
+        val sign = o.stringOrNull("sign")
+        val signColor = o.stringOrNull("sign_color")
+        val signColorAtWordEnd = o.stringOrNull("sign_color_at_word_end")
+        val on = o.stringOrNull("on")
+        val color = o.stringOrNull("color")
+        val colorChars = o.stringOrNull("color_chars")?.codePoints()?.toArray()?.toSet()
+        val wordColor = o.stringOrNull("word_color")
+    }
+
+    val key: String = doc.getString("key")
+    val nameAr: String = doc.optString("name_ar")
+    val nameEn: String = doc.optString("name_en")
+    /** True when the style draws the document's own colours. */
+    val documentColors: Boolean = doc.optBoolean("document_colors")
+    private val rules: Map<String, Rule> = HashMap<String, Rule>().also { out ->
+        doc.optJSONObject("rules")?.let { r -> for (k in r.keys()) out[k] = Rule(r.getJSONObject(k)) }
+    }
+
+    /** Cut a word into segments; a sign goes after the marks of its letter. */
+    fun segments(word: String, spans: List<DabtSpan>, runs: List<ColorRun> = emptyList()): List<Segment> {
+        val chars = word.codePoints().toArray()
+        val n = chars.size
+        val color = arrayOfNulls<String>(n)
+        val types = Array(n) { sortedSetOf<String>() }
+        val inserts = HashMap<Int, LinkedHashMap<String, String?>>()
+        for (s in spans) for (i in s.start until minOf(s.end, n)) types[i].add(s.type)
+        if (documentColors) {
+            for (r in runs) for (i in r.start until minOf(r.end, n)) color[i] = r.color
+        } else {
+            var wordColor: String? = null
+            for (s in spans) {
+                val rule = rules[s.type] ?: continue
+                wordColor = wordColor ?: rule.wordColor
+                if (rule.color != null) for (i in s.start until minOf(s.end, n)) {
+                    if (rule.colorChars == null || chars[i] in rule.colorChars) color[i] = rule.color
+                }
+                if (rule.sign != null) {
+                    val k = signPlace(chars, s.start, s.end, rule.on)
+                    val silent = (k until n).all { chars[it] in SILENT_TAIL }
+                    val c = if (silent) rule.signColorAtWordEnd ?: rule.signColor else rule.signColor
+                    val at = inserts.getOrPut(k) { LinkedHashMap() }
+                    if (rule.sign !in at) at[rule.sign] = c
+                }
+            }
+            if (wordColor != null) for (i in 0 until n) color[i] = color[i] ?: wordColor
+        }
+        val out = ArrayList<Segment>()
+        fun push(text: String, c: String?, ty: List<String>) {
+            val last = out.lastOrNull()
+            if (last != null && last.color == c && last.types == ty) out[out.size - 1] = last.copy(text = last.text + text)
+            else out.add(Segment(text, c, ty))
+        }
+        for (i in 0 until n) {
+            val ty = types[i].toList()
+            push(String(Character.toChars(chars[i])), color[i], ty)
+            inserts[i + 1]?.forEach { (sign, c) -> push(sign, c ?: color[i], ty) }
+        }
+        return out
+    }
+
+    override fun toString() = key
+
+    companion object {
+        /** Draws nothing: the text as it is. */
+        val plain = fromJson("""{"format": "quran-dabt-style", "key": "plain"}""")
+        fun fromJson(json: String) = Style(JSONObject(json))
+        fun load(file: File) = fromJson(file.readText())
+
+        // U+0652 is the silent-letter ring in these texts, not a sukūn
+        private val SAKIN = setOf(0x06E1, 0x064B, 0x064C, 0x064D, 0x08F0, 0x08F1, 0x08F2)
+        // a tanwīn's alif, alif maqṣūrah, a silent letter's ring, and marks on them
+        private val SILENT_TAIL = setOf(0x0627, 0x0649, 0x0652, 0x06DF, 0x0670, 0x0653)
+
+        private fun isMark(c: Int) = when (Character.getType(c).toByte()) {
+            Character.NON_SPACING_MARK, Character.ENCLOSING_MARK, Character.COMBINING_SPACING_MARK -> true
+            else -> false
+        }
+
+        /**
+         * After every mark of the sign's letter; with [on] "sakin", the letter in
+         * or just before the span that carries a sukūn or tanwīn.
+         */
+        private fun signPlace(chars: IntArray, start: Int, end: Int, on: String?): Int {
+            val n = chars.size
+            fun clusterEnd(from: Int): Int {
+                var i = from
+                while (i < n && isMark(chars[i])) i++
+                return i
+            }
+            if (on == "sakin") {
+                var best = -1
+                var i = 0
+                while (i < n && i < end) {
+                    val j = clusterEnd(i + 1)
+                    if (j > start - 1 && (i + 1 until j).any { chars[it] in SAKIN }) best = j
+                    i = j
+                }
+                if (best >= 0) return best
+            }
+            return clusterEnd(minOf(end, n))
+        }
+    }
+}
+
 /** One printed word and everything the muṣḥaf says about it. */
 class Word internal constructor(private val m: Mushaf, val position: Int) {
     init {
@@ -105,6 +236,14 @@ class Word internal constructor(private val m: Mushaf, val position: Int) {
     val numberLast: Int get() = m.numbers[position].last
     val marks: List<Mark> get() = m.marksAt[position] ?: emptyList()
     fun hasMark(kind: MarkKind) = marks.any { it.kind == kind }
+
+    /** The ḍabṭ annotations on this word. */
+    val dabt: List<DabtSpan> get() = m.dabtAt[position] ?: emptyList()
+    /** The word cut into runs of one colour, as a style draws it. */
+    fun segments(style: Style): List<Segment> = style.segments(text, dabt, m.colorRunsAt[position] ?: emptyList())
+    /** The word with the style's signs inserted (colour dropped). */
+    fun styled(style: Style): String = segments(style).joinToString("") { it.text }
+    fun html(style: Style): String = segmentsHtml(segments(style))
 
     /** The same word in another riwāyah, by the shared number; null where it does not read it. */
     fun to(other: Mushaf): Word? = other.wordByNumber(number)
@@ -155,6 +294,16 @@ open class Span internal constructor(internal val m: Mushaf, val start: Int, val
             if (ayahMarks) m.ayahEnds[position]?.let { out.append(' ').append(ayahMark(m.ayahNumber(it))) }
         }
         return out.toString()
+    }
+
+    /** The span as HTML in a style, with the āyah sign after each āyah if asked. */
+    fun html(style: Style, ayahMarks: Boolean = false): String {
+        val out = ArrayList<String>()
+        for (p in start until end) {
+            out.add(Word(m, p).html(style))
+            if (ayahMarks) m.ayahEnds[p]?.let { out.add(ayahMark(m.ayahNumber(it))) }
+        }
+        return out.joinToString(" ")
     }
 
     /** Every numbered āyah with at least one word in the span. */
@@ -374,6 +523,20 @@ class Mushaf(private val doc: JSONObject) {
         (if (k + 1 < ayahStarts.size) ayahStarts[k + 1] else words.size) - 1
     }
     internal val marksAt: Map<Int, List<Mark>>
+    internal val dabtAt: Map<Int, List<DabtSpan>> by lazy {
+        byPosition(doc.optJSONObject("dabt")?.optJSONArray("spans")) { DabtSpan(it.getInt(1), it.getInt(2), it.getString(3)) }
+    }
+    internal val colorRunsAt: Map<Int, List<ColorRun>> by lazy {
+        byPosition(doc.optJSONArray("color_runs")) { ColorRun(it.getInt(1), it.getInt(2), it.getString(3)) }
+    }
+    private fun <T> byPosition(rows: JSONArray?, make: (JSONArray) -> T): Map<Int, List<T>> {
+        val out = HashMap<Int, MutableList<T>>()
+        if (rows != null) for (i in 0 until rows.length()) {
+            val row = rows.getJSONArray(i)
+            out.getOrPut(row.getInt(0)) { ArrayList(1) }.add(make(row))
+        }
+        return out
+    }
     private val numberingBlock = doc.getJSONObject("numbering")
     private var numbersCache: List<IntRange>? = null
     private var foldCache: List<String>? = null

@@ -19,6 +19,8 @@ m.search("مالك يوم الدين")                                          
 
 val w = Mushaf.fromJson(assets.open("warsh.json").bufferedReader().readText())   // another riwāyah, Android
 val w = Mushaf.load(File("data/mushaf/warsh.json"))                              // another riwāyah, JVM
+val s = Style.load(File("data/styles/dar-al-muhajir-hamzah.json"))      // Style.fromJson on Android
+Mushaf.load(File("data/mushaf/khalaf.json")).ayah(23, 1).html(s)     // with that print's signs and colours
 AyahMap.load(File("data/ayah-map.json")).convert(2, 255, "warsh")     // MappedAyah(2, 253, "split", 254)
 ```
 

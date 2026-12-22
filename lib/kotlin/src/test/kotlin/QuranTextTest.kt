@@ -2,6 +2,7 @@ import ws.quran.qurantext.AyahMap
 import ws.quran.qurantext.MappedAyah
 import ws.quran.qurantext.MarkKind
 import ws.quran.qurantext.Mushaf
+import ws.quran.qurantext.Style
 import ws.quran.qurantext.WordIndex
 import ws.quran.qurantext.ayahMark
 import ws.quran.qurantext.fold
@@ -130,5 +131,20 @@ class QuranTextTest {
         assertEquals("إِلَٰهَ", idx.find(2, 255, 3)!!.rasm_uthmani)
         assertTrue(idx.search("مالك").any { it.number == 11 })
         assertEquals(61003, idx.differing().size)
+    }
+
+    @Test fun dabtStyles() {
+        val khalaf = Mushaf.load(File(data, "mushaf/khalaf.json"))
+        val muhajir = Style.load(File(data, "styles/dar-al-muhajir-hamzah.json"))
+        val islamweb = Style.load(File(data, "styles/islamweb.json"))
+        val qad = khalaf.ayah(23, 1).word(1)   // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+        assertTrue(qad.dabt.any { it.type == "sakt" })
+        assertEquals(qad.text, qad.styled(Style.plain))
+        assertEquals(qad.text + "\u06dc", qad.styled(muhajir))
+        assertEquals("#000000", qad.segments(muhajir).last().color)
+        assertEquals(qad.text, qad.styled(islamweb))
+        assertTrue(qad.segments(islamweb).any { it.color != null })
+        assertTrue(khalaf.ayah(23, 1).html(muhajir).contains("\u06dc"))
+        assertEquals(hafs.ayah(1, 1).text, hafs.ayah(1, 1).html(muhajir))   // no layer, nothing drawn
     }
 }

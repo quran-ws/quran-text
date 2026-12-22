@@ -86,6 +86,20 @@ class Span implements \Countable, \IteratorAggregate
         return $out;
     }
 
+    /** The span as HTML in a style, with the āyah sign after each āyah if asked. */
+    public function html(Style $style, bool $ayahMarks = false): string
+    {
+        $m = $this->mushaf;
+        $out = [];
+        for ($p = $this->start; $p < $this->end; $p++) {
+            $out[] = (new Word($m, $p))->html($style);
+            if ($ayahMarks && isset($m->ayahEnds[$p])) {
+                $out[] = Text::ayahMark($m->ayahNumber($m->ayahEnds[$p]));
+            }
+        }
+        return implode(' ', $out);
+    }
+
     /** Every numbered āyah with at least one word in the span. @return Ayah[] */
     public function ayahs(): array
     {

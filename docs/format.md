@@ -592,18 +592,24 @@ keeps three things apart:
    | `sign_color`, `sign_color_at_word_end` | the sign's colour; the second when the span ends the word |
    | `color`, `color_chars` | colours the span, or only the listed characters in it |
    | `word_color` | colours the whole word |
+   | `on` | where the sign goes: `"sakin"` puts it on the sākin letter of the span (the one with the sukūn or tanwīn), after its marks, even where the document also coloured the letter after it |
 
    Each style quotes the print's own legend in `source.rules_quoted`. A rule
    the legend does not state, but the print's pages show, says so in `note`.
 
-The libraries render any span in any style (`Word.segments`, `Word.styled`,
-`Word.html`, `Span.html`); `Style.PLAIN` draws nothing. Rendering never
+All six libraries render any span in any style, with the same result
+(`Word.segments`, `Word.styled`, `Word.html`, `Span.html`); the plain style
+(`Style.PLAIN`, `Style.plain`) draws nothing. Rendering never
 changes `words`, so search, the word index and the digests are unaffected.
 
 | Style | Print | Applies to |
 |---|---|---|
 | `islamweb` | the islamweb documents' colours | every decoded text |
 | `dar-al-muhajir-hamzah` | Dār al-Muhājir, Khalaf with Khallād in the margin (legend on pp. 608–611) | `khalaf`, `khallad` |
+| `dar-al-muhajir-hisham` | Dār al-Muhājir, Hishām with Ibn Dhakwān in the margin (pp. 610–611) | `hisham`, `ibn-dhakwan` |
+| `dar-al-muhajir-ibn-kathir` | Dār al-Muhājir, Bazzī with Qunbul in the margin (pp. 609–611) | `bazzi-islamweb`, `qunbul` |
+| `dar-al-muhajir-kisai` | Dār al-Muhājir, Abū al-Ḥārith with Dūrī ʿan al-Kisāʾī in the margin (pp. 609–613) | `abu-al-harith`, `duri-kisai` |
+| `dar-al-muhajir-yaqub` | Dār al-Muhājir, Rawḥ with Ruways in the margin (pp. 609–611) | `rawh`, `ruways` |
 
 What is not done yet: the tier-1 KFGQPC texts have no `dabt` (their releases
 carry no colour); the annotations come from one document per riwāyah and have

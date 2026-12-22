@@ -19,7 +19,7 @@ The same six lines in every language:
 |---|---|---|---|
 | Python 3.9+ | [`python/`](python/), no dependencies | `Mushaf.hafs()` | `python3 -m unittest lib/python/test_quran_text.py` |
 | JavaScript / TypeScript | [`js/`](js/), ESM with `.d.ts`, no dependencies | `await Mushaf.hafs()` | `cd lib/js && node --test` |
-| PHP 8.1+ | [`php/`](php/), Composer, `QuranText\` | `Mushaf::hafs()` | `cd lib/php && php -d memory_limit=1G tests/run.php` |
+| PHP 8.1+ | [`php/`](php/), Composer, `QuranText\` | `Mushaf::hafs()` | `cd lib/php && php -d memory_limit=2G tests/run.php` |
 | Dart / Flutter | [`dart/`](dart/), pub package `quran_text` | `await Mushaf.hafs(read: rootBundle.loadString)` | `cd lib/dart && dart test` |
 | Swift (iOS, macOS) | [`swift/`](swift/), Swift Package `QuranText` | `try Mushaf.hafs()` | `cd lib/swift && swift test` |
 | Kotlin (Android, JVM) | [`kotlin/`](kotlin/), Gradle, `org.json` only | `Mushaf.hafs()` | `cd lib/kotlin && gradle test` |
@@ -62,6 +62,27 @@ For Dūrī and Sūsī they differ, and the full `counting` block says where.
 
 Search matches on a fold that drops harakah and waqf marks and unifies
 alif and yāʾ forms, so `مالك يوم الدين` finds `مَٰلِكِ يَوۡمِ ٱلدِّينِ`.
+
+## Ḍabṭ styles
+
+A decoded muṣḥaf (`khalaf`, `ruways`, …) says where the sakt, idghām, imālah and
+the words that differ from Ḥafṣ are. A style from `data/styles/` draws them the
+way one print does:
+
+```python
+from quran_text import Mushaf, Style
+m = Mushaf.load("data/mushaf/khalaf.json")
+s = Style.load("data/styles/dar-al-muhajir-hamzah.json")
+m.ayah(23, 1).html(s)             # HTML with the print's signs and colours
+w = m.ayah(23, 1).word(1)
+w.styled(s)                       # قَدۡۜ, the text with the style's signs
+w.segments(s)                     # pieces with text, colour and types, to draw yourself
+w.dabt                            # the annotations: (start, end, type) over code points
+```
+
+The names are the same in every library. `Style.plain` (`Style.PLAIN` in Python
+and JavaScript) draws nothing, and `words` never changes. The styles are listed
+in [`docs/format.md`](../docs/format.md).
 
 ## The font
 

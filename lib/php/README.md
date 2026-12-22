@@ -28,6 +28,8 @@ $m->sajdat();                                                    // every āyah 
 $m->search('مالك يوم الدين');                                    // [Span]
 
 $w = Mushaf::load('data/mushaf/warsh.json');                      // another riwāyah
+$s = Style::load('data/styles/dar-al-muhajir-hamzah.json');         // QuranText\Style
+Mushaf::load('data/mushaf/khalaf.json')->ayah(23, 1)->html($s);    // with that print's signs and colours
 AyahMap::load('data/ayah-map.json')->convert(2, 255, 'warsh');    // MappedAyah(2, 253, 'split', 254)
 ```
 

@@ -473,7 +473,7 @@ class Span:
             out.append(Word(m, position).html(style))
             k = m._ayah_ends.get(position) if ayah_marks else None
             if k is not None:
-                out.append(" " + ayah_mark(m._ayah_number(k)))
+                out.append(ayah_mark(m._ayah_number(k)))
         return " ".join(out)
 
     @property

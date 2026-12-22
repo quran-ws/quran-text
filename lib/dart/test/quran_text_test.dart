@@ -120,4 +120,19 @@ void main() {
     expect(idx.search('مالك').map((w) => w.number), contains(11));
     expect(idx.differing().length, 61003);
   });
+
+  test('dabt styles draw the same annotations', () {
+    final khalaf = Mushaf.fromJson(File('${out}mushaf/khalaf.json').readAsStringSync());
+    Style style(String k) => Style.fromJson(File('${out}styles/$k.json').readAsStringSync());
+    final muhajir = style('dar-al-muhajir-hamzah'), islamweb = style('islamweb');
+    final qad = khalaf.ayah(23, 1).word(1); // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+    expect(qad.dabt.map((s) => s.type), contains('sakt'));
+    expect(qad.styled(Style.plain), qad.text);
+    expect(qad.styled(muhajir), '${qad.text}\u06dc');
+    expect(qad.segments(muhajir).last.color, '#000000');
+    expect(qad.styled(islamweb), qad.text);
+    expect(qad.segments(islamweb).any((s) => s.color != null), isTrue);
+    expect(khalaf.ayah(23, 1).html(muhajir), contains('\u06dc'));
+    expect(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text); // no layer, nothing drawn
+  });
 }

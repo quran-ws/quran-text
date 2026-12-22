@@ -138,6 +138,7 @@ class TestDabt(unittest.TestCase):
         self.assertTrue(any(s.color for s in qad.segments(islamweb)))
         self.assertIn("\u06dc", khalaf.ayah(23, 1).html(muhajir))
         self.assertEqual(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text)   # no layer, nothing drawn
+        self.assertEqual(hafs.ayah(1, 1).html(muhajir, ayah_marks=True), hafs.ayah(1, 1).render(ayah_marks=True))
 
 
 class TestAyahMap(unittest.TestCase):

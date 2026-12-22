@@ -100,6 +100,179 @@ extension Set where Element == MarkKind {
     public static var all: Set<MarkKind> { Set(MarkKind.allCases) }
 }
 
+/// A run of a word drawn one way; `color` nil is the default ink.
+public struct Segment: Hashable, Sendable {
+    public var text: String
+    public let color: String?
+    /// The ḍabṭ types on the run.
+    public let types: [String]
+}
+
+/// Segments as HTML: a coloured run is a `<span style="color:…">`.
+public func segmentsHtml(_ segments: [Segment]) -> String {
+    segments.map { s in
+        let t = s.text.replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
+        return s.color.map { "<span style=\"color:\($0)\">\(t)</span>" } ?? t
+    }.joined()
+}
+
+/// One ḍabṭ annotation: `type` over the code points `start` … `end`-1 of a word.
+public struct DabtSpan: Hashable, Sendable {
+    public let start: Int
+    public let end: Int
+    public let type: String
+}
+
+/// A colour of the source document over the code points `start` … `end`-1 of a word.
+public struct ColorRun: Hashable, Sendable {
+    public let start: Int
+    public let end: Int
+    public let color: String
+}
+
+/// How a print presents the ḍabṭ layer (`data/styles/<key>.json`).  The text
+/// never changes; a style adds signs and colour.  `Style.plain` draws nothing.
+public struct Style: CustomStringConvertible, Sendable {
+    struct Rule: Sendable {
+        let sign, signColor, signColorAtWordEnd, on, color, wordColor: String?
+        let colorChars: Set<Unicode.Scalar>?
+
+        init(_ o: [String: Any]) {
+            sign = o["sign"] as? String
+            signColor = o["sign_color"] as? String
+            signColorAtWordEnd = o["sign_color_at_word_end"] as? String
+            on = o["on"] as? String
+            color = o["color"] as? String
+            wordColor = o["word_color"] as? String
+            colorChars = (o["color_chars"] as? String).map { Set($0.unicodeScalars) }
+        }
+    }
+
+    public enum Error: Swift.Error { case notAStyleFile }
+
+    public let key: String
+    public let nameAr: String
+    public let nameEn: String
+    /// True when the style draws the document's own colours.
+    public let documentColors: Bool
+    let rules: [String: Rule]
+
+    private init(key: String) {
+        self.key = key
+        nameAr = ""
+        nameEn = ""
+        documentColors = false
+        rules = [:]
+    }
+
+    public init(json doc: [String: Any]) throws {
+        guard doc["format"] as? String == "quran-dabt-style", let key = doc["key"] as? String else {
+            throw Error.notAStyleFile
+        }
+        self.key = key
+        nameAr = doc["name_ar"] as? String ?? ""
+        nameEn = doc["name_en"] as? String ?? ""
+        documentColors = doc["document_colors"] as? Bool ?? false
+        rules = (doc["rules"] as? [String: [String: Any]] ?? [:]).mapValues(Rule.init)
+    }
+
+    /// Draws nothing: the text as it is.
+    public static let plain = Style(key: "plain")
+
+    public static func load(_ url: URL) throws -> Style {
+        guard let doc = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any] else {
+            throw Error.notAStyleFile
+        }
+        return try Style(json: doc)
+    }
+
+    // U+0652 is the silent-letter ring in these texts, not a sukūn
+    private static let sakin: Set<Unicode.Scalar> =
+        ["\u{06E1}", "\u{064B}", "\u{064C}", "\u{064D}", "\u{08F0}", "\u{08F1}", "\u{08F2}"]
+    // a tanwīn's alif, alif maqṣūrah, a silent letter's ring, and marks on them
+    private static let silentTail: Set<Unicode.Scalar> =
+        ["\u{0627}", "\u{0649}", "\u{0652}", "\u{06DF}", "\u{0670}", "\u{0653}"]
+
+    private static func isMark(_ u: Unicode.Scalar) -> Bool {
+        switch u.properties.generalCategory {
+        case .nonspacingMark, .spacingMark, .enclosingMark: return true
+        default: return false
+        }
+    }
+
+    /// After every mark of the sign's letter; with `on` "sakin", the letter in or
+    /// just before the span that carries a sukūn or tanwīn.
+    private static func signPlace(_ chars: [Unicode.Scalar], _ start: Int, _ end: Int, _ on: String?) -> Int {
+        let n = chars.count
+        func clusterEnd(_ from: Int) -> Int {
+            var i = from
+            while i < n && isMark(chars[i]) { i += 1 }
+            return i
+        }
+        if on == "sakin" {
+            var best: Int?
+            var i = 0
+            while i < n && i < end {
+                let j = clusterEnd(i + 1)
+                if j > start - 1 && chars[(i + 1)..<j].contains(where: { sakin.contains($0) }) { best = j }
+                i = j
+            }
+            if let best = best { return best }
+        }
+        return clusterEnd(min(end, n))
+    }
+
+    /// Cut a word into segments; a sign goes after the marks of its letter.
+    public func segments(_ word: String, _ spans: [DabtSpan], runs: [ColorRun] = []) -> [Segment] {
+        let chars = Array(word.unicodeScalars)
+        let n = chars.count
+        var color = [String?](repeating: nil, count: n)
+        var types = [Set<String>](repeating: [], count: n)
+        var inserts: [Int: [(sign: String, color: String?)]] = [:]
+        for s in spans { for i in s.start..<max(s.start, min(s.end, n)) { types[i].insert(s.type) } }
+        if documentColors {
+            for r in runs { for i in r.start..<max(r.start, min(r.end, n)) { color[i] = r.color } }
+        } else {
+            var wordColor: String?
+            for s in spans {
+                guard let rule = rules[s.type] else { continue }
+                wordColor = wordColor ?? rule.wordColor
+                if let c = rule.color {
+                    for i in s.start..<max(s.start, min(s.end, n)) where rule.colorChars?.contains(chars[i]) ?? true {
+                        color[i] = c
+                    }
+                }
+                if let sign = rule.sign {
+                    let k = Style.signPlace(chars, s.start, s.end, rule.on)
+                    let silent = chars[k...].allSatisfy { Style.silentTail.contains($0) }
+                    let c = silent ? rule.signColorAtWordEnd ?? rule.signColor : rule.signColor
+                    if !(inserts[k] ?? []).contains(where: { $0.sign == sign }) {
+                        inserts[k, default: []].append((sign, c))
+                    }
+                }
+            }
+            if let w = wordColor { color = color.map { $0 ?? w } }
+        }
+        var out: [Segment] = []
+        func push(_ text: String, _ c: String?, _ ty: [String]) {
+            if let last = out.last, last.color == c, last.types == ty {
+                out[out.count - 1].text += text
+            } else {
+                out.append(Segment(text: text, color: c, types: ty))
+            }
+        }
+        for i in 0..<n {
+            let ty = types[i].sorted()
+            push(String(chars[i]), color[i], ty)
+            for ins in inserts[i + 1] ?? [] { push(ins.sign, ins.color ?? color[i], ty) }
+        }
+        return out
+    }
+
+    public var description: String { key }
+}
+
 /// One printed word and everything the muṣḥaf says about it.
 public struct Word: CustomStringConvertible {
     let m: Mushaf
@@ -128,6 +301,16 @@ public struct Word: CustomStringConvertible {
     public var numberLast: Int { m.numbers[position].last }
     public var marks: [Mark] { m.marksAt[position] ?? [] }
     public func hasMark(_ kind: MarkKind) -> Bool { marks.contains { $0.kind == kind } }
+
+    /// The ḍabṭ annotations on this word.
+    public var dabt: [DabtSpan] { m.dabtAt[position] ?? [] }
+    /// The word cut into runs of one colour, as a style draws it.
+    public func segments(_ style: Style) -> [Segment] {
+        style.segments(text, dabt, runs: m.colorRunsAt[position] ?? [])
+    }
+    /// The word with the style's signs inserted (colour dropped).
+    public func styled(_ style: Style) -> String { segments(style).map(\.text).joined() }
+    public func html(_ style: Style) -> String { segmentsHtml(segments(style)) }
 
     /// The same word in another riwāyah, by the shared number; nil where it does not read it.
     public func to(_ other: Mushaf) -> Word? { other.wordByNumber(number) }
@@ -183,6 +366,16 @@ public class Span: Sequence {
             if ayahMarks, let k = m.ayahEnds[position] { out += " " + ayahMark(m.ayahNumber(k)) }
         }
         return out
+    }
+
+    /// The span as HTML in a style, with the āyah sign after each āyah if asked.
+    public func html(_ style: Style, ayahMarks: Bool = false) -> String {
+        var out: [String] = []
+        for p in start..<end {
+            out.append(Word(m, p).html(style))
+            if ayahMarks, let k = m.ayahEnds[p] { out.append(ayahMark(m.ayahNumber(k))) }
+        }
+        return out.joined(separator: " ")
     }
 
     /// Every numbered āyah with at least one word in the span.
@@ -426,6 +619,8 @@ public final class Mushaf {
     private var surahFirstAyah: [Int] = []
     var ayahEnds: [Int: Int] = [:]
     var marksAt: [Int: [Mark]] = [:]
+    var dabtAt: [Int: [DabtSpan]] = [:]
+    var colorRunsAt: [Int: [ColorRun]] = [:]
     private let numbering: [String: Any]
     private let fontBlock: [String: Any]
     private var numbersCache: [(first: Int, last: Int)]?
@@ -477,6 +672,12 @@ public final class Mushaf {
                                      sign: $0["sign"] as! String) }
         let pairs: [[Int]] = try field("marks")
         for pair in pairs { marksAt[pair[0], default: []].append(marks[pair[1]]) }
+        for s in (doc["dabt"] as? [String: Any])?["spans"] as? [[Any]] ?? [] {
+            dabtAt[s[0] as! Int, default: []].append(DabtSpan(start: s[1] as! Int, end: s[2] as! Int, type: s[3] as! String))
+        }
+        for r in doc["color_runs"] as? [[Any]] ?? [] {
+            colorRunsAt[r[0] as! Int, default: []].append(ColorRun(start: r[1] as! Int, end: r[2] as! Int, color: r[3] as! String))
+        }
     }
 
     // MARK: loading
