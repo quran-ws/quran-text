@@ -61,7 +61,9 @@ def split_trailing_signs(token: str, letter_dots: bool = False) -> tuple[str, st
     places where a ṣaḥḥa is written mid-word are left where the release put it.
     In the islamweb documents (``letter_dots``) U+06EA–U+06EC are always marks on a
     letter — the open imālah dot under it, the dot over it — never a waqf sign, so
-    they are not peeled there even at the end of a word (طه۪).
+    they are not peeled there even at the end of a word (طه۪).  The Dūrī release
+    is read the same way: its U+06EA is the imālah dot, and seven words end in it
+    (طه۪, and the الٓر of six sūrahs).
     """
     waqf = chars.WAQF_MARKS - chars.CONTEXTUAL_WAQF if letter_dots else chars.WAQF_MARKS
     i = len(token)

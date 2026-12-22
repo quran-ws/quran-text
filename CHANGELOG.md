@@ -27,7 +27,26 @@ This project has not had a tagged release yet; everything below is unreleased.
   It found four more slips and one decoder pattern in more documents, now
   corrected. Four sweeps over every word (consistency within a rāwī, between the
   two rāwīs of a reader, and across the Kūfī readers) found 58 more, each settled
-  against nquran.com, and the full read 38 more. A blind recall test (38 of 48 planted errors found), a check of every yāʾ/tāʾ/nūn reading against Quranpedia's table and a margin check of 101 places the filter had hidden found two more Qunbul slips (6:32, 22:55); 675 corrections in all. See `docs/known-issues.md` §22.
+  against nquran.com, and the full read 38 more. A blind recall test (38 of 48 planted errors found), a check of every yāʾ/tāʾ/nūn reading against Quranpedia's table and a margin check of 101 places the filter had hidden found two more Qunbul slips (6:32, 22:55); Sorting the 3,701 places that differ only in signs found one Khallād slip (2:25). See `docs/known-issues.md` §22.
+- **The tailed ring is no longer read as the oval.** Three glyphs the documents
+  draw over a letter that is never read were decoded U+06E0 (read in pause) and
+  are now U+0652: Khallād at 22:23, 33:66, 35:33 and 76:15, Dūrī at 33:10 and 33:66, سَلَٰسِلَاْ (76:4) in
+  nine documents, and the hāʾ of 2:259 and 6:90 in five. See
+  `docs/known-issues.md` §22.
+- A tanwīn some documents type after its alef (رُحۡماࣰ, 18:81) is written before it,
+  as in the rest of the text.
+- **The open cases are decided.** The 168 questions prepared for reviewers and the
+  questions left open in the docs were ruled on by AI agents from the books of
+  the ṭarīq (no scholar has confirmed them): 78 new corrections, and one
+  withdrawn in six texts (the imālah dot of بِٱلۡحُسۡنَى at 53:31, where it is for
+  pause only). 748 corrections in all. See `docs/known-issues.md` §22 and
+  `sources/scan-audit/open-cases.json`.
+- Qunbul 17:98 reads بِأَنَّهُمُۥ; the decoder had kept the wrong one of two vowels.
+- The Dūrī release keeps its imālah mark at the end of a word (الٓر۪, طه۪: seven
+  words); it had been listed as a waqf sign.
+- Imlāʾī covers all of Ḥafṣ: six āyāt had none.
+- The strict decoder audit leaves out words a decided correction changed, and
+  Idrīs's words that are Isḥāq's.
 - **Decided corrections are applied, and listed.** The panel's places across the
   documents, decided by a panel
   of qirāʾāt specialists from the tables, the books of each riwāyah, the KFGQPC
@@ -55,6 +74,13 @@ This project has not had a tagged release yet; everything below is unreleased.
   four. Word keys (`surah:pointed#occurrence`) are unchanged except for the
   occurrence counters of مَا in sūrah 15, أَمِنَ in sūrah 7 and ءَابَآؤُنَا in
   sūrahs 37 and 56.
+
+### Libraries
+
+- **All six libraries draw ḍabṭ styles.** Dart, PHP, Kotlin and Swift now render
+  a word or a span in any `data/styles/` file, as Python and JavaScript did
+  (`segments`, `styled`, `html`). The six give the same HTML for whole muṣḥafs.
+- Python's `Span.html(style, ayah_marks=True)` put two spaces before the āyah mark.
 
 ### Format
 

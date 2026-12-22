@@ -1050,7 +1050,14 @@ def sukun_signs(T: Tables, kf_all: dict, log=print) -> None:
     their sukūn).  The Ḥafṣ and Shuʿbah releases write the two as U+06E1 and
     U+0652.  Every word of every document that decodes to a word of those two
     releases is asked which of the two each of its sukūn-writing entries wrote;
-    an entry writes the head when the votes say so, and stays U+0652 otherwise."""
+    an entry writes the head when the votes say so, and stays U+0652 otherwise.
+
+    An inspected entry marked ``"ring": true`` had its outline measured and is not
+    voted on: the documents set the ring over the hāʾ of يَتَسَنَّهْ that falls in
+    connected reading, where the two releases write a sukūn for their own reading."""
+    measured = {("mark", (e["font"], e["gid"]))
+                for e in json.loads((DECODER / "inspected.json").read_text(encoding="utf-8"))["entries"]
+                if e.get("ring")}
     forms = defaultdict(set)
     for key in ("hafs", "shubah"):
         for _s, _a, t in kf_all[key]:
@@ -1083,6 +1090,9 @@ def sukun_signs(T: Tables, kf_all: dict, log=print) -> None:
         kind, key = e
         v = where[kind].get(key)
         if v is None:
+            continue
+        if e in measured:
+            rings += 1
             continue
         c = votes.get(e)
         text = "".join(v["span"]) if isinstance(v["span"], tuple) else v["span"]

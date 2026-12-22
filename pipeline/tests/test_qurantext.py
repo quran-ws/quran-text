@@ -294,6 +294,17 @@ class TestCorrections(unittest.TestCase):
         self.assertFalse(out[1]["applied"])                          # never guessed
         self.assertNotIn("X", s.words)
 
+    def test_a_correction_can_name_one_of_two_identical_places(self):
+        from qurantext import hqpb
+        s = hqpb.Surah.__new__(hqpb.Surah)
+        s.index = 55
+        s.words = ["لَمۡ", "يَطۡمِثۡهُنَّ", "إِنسࣱ", hqpb.AYAH_SIGN, "لَمۡ", "يَطۡمِثۡهُنَّ", "إِنسࣱ"]
+        c = dict(surah=55, printed="يَطۡمِثۡهُنَّ", prev="لَمۡ", next="إِنسࣱ", corrected="يَطۡمُثۡهُنَّ")
+        self.assertFalse(hqpb.apply_corrections([s], [c])[0]["applied"])
+        self.assertFalse(hqpb.apply_corrections([s], [dict(c, occurrence=[1, 3])])[0]["applied"])
+        self.assertTrue(hqpb.apply_corrections([s], [dict(c, occurrence=[1, 2])])[0]["applied"])
+        self.assertEqual((s.words[1], s.words[5]), ("يَطۡمُثۡهُنَّ", "يَطۡمِثۡهُنَّ"))
+
 
 class TestAlign(unittest.TestCase):
     def test_identical_streams_share_every_column(self):
@@ -846,6 +857,27 @@ class TestRasmImlaiPairing(unittest.TestCase):
         # أَوَلَا is one word on the line and two in plain spelling.
         got = _pair(["أَوَلَا", "يَعۡلَمُونَ"], ["أو", "لا", "يعلمون"])
         self.assertEqual(got, ["أو لا", "يعلمون"])
+
+    def test_the_ayah_number_glyph_is_not_a_word(self):
+        from qurantext.rasm_imlai import _rasm_uthmani_tokens
+        uth = _rasm_uthmani_tokens("وَمَالِيَ لَآ أَعۡبُدُ \ufc15")
+        self.assertEqual(len(uth), 3)
+        self.assertEqual(_pair(uth, ["وما", "لي", "لا", "أعبد"]), ["وما لي", "لا", "أعبد"])
+
+    def test_one_split_word_is_found_without_its_alifs(self):
+        self.assertEqual(_pair(["هَٰٓأَنتُمۡ", "هَٰٓؤُلَآءِ"], ["ها", "أنتم", "هؤلاء"]), ["ها أنتم", "هؤلاء"])
+
+    def test_a_letter_dot_at_the_end_of_a_word_is_not_a_waqf_sign(self):
+        self.assertEqual(split_trailing_signs("الٓر۪ۚ", letter_dots=True)[:2], ("الٓر۪", "ۚ"))
+
+    def test_a_pronoun_after_a_fathah_keeps_its_dammah(self):
+        from qurantext.hqpb import doubled_vowel
+        self.assertEqual(doubled_vowel("بِأَنَّهُِمُۥ"), "بِأَنَّهُمُۥ")
+        self.assertEqual(doubled_vowel("عَلَيۡهُِمُۥ"), "عَلَيۡهِمُۥ")
+
+    def test_a_tanwin_typed_after_its_alef_is_written_before_it(self):
+        from qurantext.hqpb import _notation
+        self.assertEqual(_notation("رُحۡماࣰ"), "رُحۡمࣰا")
 
     def test_fewer_rasm_imlai_tokens_is_refused_rather_than_guessed(self):
         self.assertIsNone(_pair(["ا", "ب", "ج"], ["a", "b"]))

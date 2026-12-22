@@ -173,10 +173,20 @@ def accounted(test: str, pat: str, known: dict) -> list[str] | None:
     return None
 
 
-def audit(doc: dict, hafs: dict[int, tuple[int, str]], release: dict[int, tuple[int, str]] | None) -> dict:
+def audit(doc: dict, hafs: dict[int, tuple[int, str]], release: dict[int, tuple[int, str]] | None,
+          twin: dict[int, tuple[int, str]] | None = None) -> dict:
+    """The differences of one document's words, by test and pattern.
+
+    Two kinds of word are left out, each accounted for elsewhere: one that a decided
+    correction changed (its reason is in ``corrections.json`` and in the file's
+    ``corrections``), and, for Idrīs, one that Isḥāq's file has too (``twin``: the two
+    documents are glyph for glyph one, so the word is tested there).  The ``signs`` test
+    leaves nothing out."""
     words, pages = doc["words"], doc.get("page_starts") or [0]
     coloured = {p for p, _t in doc.get("colors", [])}
-    mine = by_number(doc)
+    corrected = {c["position"] for c in doc.get("corrections", [])}
+    mine = {n: (p, w) for n, (p, w) in by_number(doc).items()
+            if p not in corrected and not (twin and n in twin and twin[n][1] == w)}
     found: dict[str, dict[str, list]] = {"uncoloured": defaultdict(list), "release": defaultdict(list), "signs": defaultdict(list)}
 
     def note(test: str, key: str, position: int, other: str) -> None:
@@ -217,7 +227,7 @@ def main(argv: list[str]) -> int:
             continue
         rawi = doc["mushaf"].get("rawi", key)
         release = by_number(docs[rawi], hand=rawi) if rawi != key and rawi in docs else None
-        found = audit(doc, hafs, release)
+        found = audit(doc, hafs, release, by_number(docs["ishaq"]) if key == "idris" and "ishaq" in docs else None)
         counts = {}
         for test, pats in found.items():
             n_open = sum(len(v) for p, v in pats.items() if accounted(test, p, known) is None)

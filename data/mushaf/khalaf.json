@@ -103,7 +103,7 @@
   "decoder": {
    "table": "table-v1.json",
    "version": 1,
-   "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+   "sha256": "4762a68576db070ebfcb14cb0be78df1c47e55f0fbb8582cf2cfa93dd6f2800d",
    "learned_from": [
     "qaloon",
     "shuaba",
@@ -73493,7 +73493,7 @@
   [
    16728,
    0,
-   5,
+   4,
    "#ff0000"
   ],
   [
@@ -161299,7 +161299,7 @@
    [
     16728,
     0,
-    5,
+    4,
     "imalah"
    ],
    [
@@ -247875,7 +247875,7 @@
   "فَتَأۡتِيَهُم",
   "بِـَٔايَةࣲ",
   "وَّلَوۡ",
-  "شَٜآءَ",
+  "شٜآءَ",
   "ٱللَّهُ",
   "لَجَمَعَهُمۡ",
   "عَلَى",
@@ -269913,7 +269913,7 @@
   "مِّنۡهُ",
   "زَكَوٰةࣰ",
   "وَّأَقۡرَبَ",
-  "رُحۡماࣰ",
+  "رُحۡمࣰا",
   "وَّأَمَّا",
   "ٱلۡجِدَارُ",
   "فَكَانَ",
@@ -270117,7 +270117,7 @@
   "وَمَا",
   "ٱسۡتَطَٰعُواْ",
   "لَهُۥ",
-  "نَقۡباࣰ",
+  "نَقۡبࣰا",
   "قَالَ",
   "هَٰذَا",
   "رَحۡمَةࣱ",
@@ -299191,7 +299191,7 @@
   "وَيَجۡزِيَ",
   "ٱلَّذِينَ",
   "أَحۡسَنُواْ",
-  "بِٱلۡحُسۡنٜىٰ",
+  "بِٱلۡحُسۡنَى",
   "ٱلَّذِينَ",
   "يَجۡتَنِبُونَ",
   "كَبِيرَ",
@@ -342054,20 +342054,6 @@
    "matched_by": "word and both neighbours"
   },
   {
-   "position": 68044,
-   "number": 68046,
-   "ref_hafs": "53:31:16",
-   "printed": "بِٱلۡحُسۡنَى",
-   "corrected": "بِٱلۡحُسۡنٜىٰ",
-   "kind": "document_slip",
-   "layer": "text",
-   "decided_by": "full scan read, checked against nquran",
-   "confidence": "high",
-   "kfgqpc_check": "no KFGQPC text",
-   "reading": "",
-   "matched_by": "word and both neighbours"
-  },
-  {
    "position": 20905,
    "number": 20906,
    "ref_hafs": "7:104:2",
@@ -342079,6 +342065,20 @@
    "confidence": "high",
    "kfgqpc_check": "no KFGQPC text",
    "reading": "",
+   "matched_by": "word and both neighbours"
+  },
+  {
+   "position": 16728,
+   "number": 16729,
+   "ref_hafs": "6:35:20",
+   "printed": "شَٜآءَ",
+   "corrected": "شٜآءَ",
+   "kind": "document_slip",
+   "layer": "dabt",
+   "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)",
+   "confidence": "high",
+   "kfgqpc_check": "no KFGQPC text",
+   "reading": "بالإمالة",
    "matched_by": "word and both neighbours"
   }
  ],

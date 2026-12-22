@@ -435,6 +435,10 @@ _DABT_OF = {"mukhalif": "differs", "kalima": "differs", "idgham": "idgham", "ima
             "ishmam": "ishmam", "ha_taneeth": "imalat_ha_waqf"}
 
 
+#: the dots of imālah and taqlīl, filled and open
+_DOTS = {"\u065c", "\u06ea"}
+
+
 def _dabt(key: str, color_runs: list | None) -> dict | None:
     """``{"source", "types", "spans": [[position, start, end, type]]}`` from the colour runs,
     each colour read through the document's own legend.  Overlapping runs of one type
@@ -799,6 +803,13 @@ def document(words: list[Word], r: Riwayah,
             "decided_by": c["decided_by"], "confidence": c["confidence"], "kfgqpc_check": c["kfgqpc_check"],
             "reading": c.get("reading", ""), "matched_by": c["matched_by"],
         } for c in applied]
+        # a correction that takes the imālah or taqlīl dot off a word takes its annotation
+        # off too; the document's own colour stays in color_runs
+        undotted = {at.get(c["number"]) for c in applied
+                    if set(c["printed"]) & _DOTS and not set(c["corrected"]) & _DOTS}
+        if doc.get("dabt") and undotted:
+            doc["dabt"]["spans"] = [x for x in doc["dabt"]["spans"]
+                                    if not (x[0] in undotted and x[3] in ("imalah", "taqlil"))]
         doc["corrections_unapplied"] = [{"number": c["number"], "ref_hafs": c["ref"], "printed": c["printed"], "corrected": c["corrected"]}
                                         for c in r.decoded.get("corrections", []) if not c.get("applied")]
     for layer in ("page_starts", "line_starts", "juz_starts", "colors", "color_types", "color_runs", "dabt"):

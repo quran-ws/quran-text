@@ -558,10 +558,12 @@ Only `hafsData_v2-0.csv` carries an `aya_text_emlaey` column. Warsh, Qālūn, D�
 and Sūsī all have a v2 release and none of them has the column, so having a v2
 package is not the test — having something in the column is.
 
-Bringing it down from the āyah to the word is new work, and it does not fully
-close: 77,356 of Ḥafṣ's 77,432 words are mapped, 4 āyāt cannot be paired and 2
-cannot be aligned to the word index. Those words get a `null` entry. An absent
-spelling is recoverable; a guessed one is not.
+The column is per āyah and is brought down to the word: 6,175 āyāt have as many
+imlāʾī words as ʿUthmānī ones, and in 61 the imlāʾī writes one word as two
+(أو لم for أَوَلَمۡ). Six of those 61 had no imlāʾī until 2026-12-22, because the
+glyph of the āyah number was counted as a word and the totals looked equal. A
+word that cannot be paired would get a `null` entry: an absent spelling is
+recoverable; a guessed one is not.
 
 ### 11. The Ḥafṣ v2 CSV's juz column disagrees with the muṣḥaf's own printed marks
 
@@ -1075,9 +1077,11 @@ mīm its print has (72 of 73 such places carry it), and the Qālūn text writes
 قَالْ at 17:62 with a sukūn where its print, and the Warsh release, have قَالَ;
 the Warsh text drops the fatḥa and small alif of the rāʾ in فَادَّٰرَٰءْتُمْ at 2:72
 and the small yāʾ its print sets over the alif of لِيَهَبَ at 19:19; the Dūrī
-text omits the small wāw of Abū ʿAmr's وَأَكُونَ at 63:10 and the imāla mark of
-الٓر at 10:1, both in its print; the Sūsī text omits the same wāw at 63:10 and
-the imāla of ٱلۡكُبۡرَىٰ at 20:23.
+text omits the small wāw of Abū ʿAmr's وَأَكُونَ at 63:10, which is in its print;
+the Sūsī text omits the same wāw at 63:10 and the imāla of ٱلۡكُبۡرَىٰ at 20:23 and
+of أَرَى at 27:20. (The imāla mark of الٓر at 10:1 was listed here as a Dūrī slip.
+The release has it: our tokenizer took the U+06EA at the end of a word for a
+waqf sign, there and in 11:1, 12:1, 13:1, 14:1, 15:1 and 20:1. Fixed.)
 A tier-1 text is published as released, so these are left, and noted here.
 
 The scans, with identifier and checksum, are listed in
@@ -1141,11 +1145,46 @@ form never reached the agents. The 101 places where the margin rāwī's letters
 equal Ḥafṣ and differ from the main rāwī were then read against the margin:
 99 agree with the print, and two are slips of the Qunbul document, 6:32 and
 مِّنۡهُ at 22:55, which lacks Ibn Kathīr's ṣilah before حَتَّىٰ
-(`hidden-margin.json`). The same filter hides 3,612 places that differ only in
-vowels; most are uṣūl the margin does not note, and they have not been read.
+(`hidden-margin.json`). The same filter hides 3,701 places that differ only in
+signs. They were not read against the margin, which does not note most uṣūl;
+each was sorted by the rule that separates the two rāwīs instead
+(`hidden-vowels.json`). All but 200 follow one, 3,058 of them Khalaf's idghām
+without ghunnah into wāw and yāʾ. The 200 are 144 pairs of words, and
+Quranpedia's table has a row for 125: it agrees with our form in all but two,
+Ruways at 2:20 (لَذَهَب بِّسَمۡعِهِمۡ) and 27:37 (قِبَل لَّهُم), where the table gives
+iẓhār alone and the print's margin gives both ways, idghām first, as we have
+it. The 19 without a row are mostly spellings of the tanwīn or the final yāʾ.
+The check found one slip, a bare alef for ٱ in Khallād's ٱلۡأَنۡهَٰرُ at 2:25, and the
+ring read wrong described next.
 
-In all, `corrections.json` holds 675 corrections over the twenty documents —
-505 decided by the panel, 66 carried to identical words in other documents, 44
-from the scans (6 in the first pass, 38 in the full read), 58 from the sweeps
-and 2 from the checks above; 558 slips of the documents and 117 decoder errors.
+**Two rings.** The documents draw two rings: a slanted one with a tail over a
+letter never read (قَالُواْ, U+0652) and an upright oval over an alef read only in
+pause (أَنَا۠, U+06E0). Three glyphs that draw the first (HQPB4 24, MSH-Quraan1 49
+and 50) had been read as the second. Told apart by outline, they now read
+U+0652: Khallād's ٱلرَّسُولَاْ (33:66) and قَوَارِيرَاْ (76:15), which Ḥamzah reads without
+the alef in both cases, and سَلَٰسِلَاْ (76:4) in nine documents, as the KFGQPC Ḥafṣ and Bazzī
+releases have it. The documents are not consistent themselves. They set the
+tailed ring over the hāʾ of يَتَسَنَّهْ (2:259) and ٱقۡتَدِهْ (6:90) in some files and
+the oval in others for one reading, and Dūrī's and Khallād's have one of each at
+33:66 and 33:67. The sign is a convention of the ḍabṭ, so the text keeps what each prints.
+
+**The open cases.** The 168 questions prepared for reviewers, and the questions
+these docs had left open, were each decided on 2026-12-22 from the books of the
+ṭarīq, the tables and the page (`open-cases.json`). The rulings are by AI
+agents; no scholar has confirmed them, and the review site still asks. All 40
+sampled panel decisions held. One earlier correction was wrong and is
+withdrawn in six texts: the imālah dot on بِٱلۡحُسۡنَى at 53:31, before ٱلَّذِينَ, where
+the alef drops and imālah is for pause only. The review and the sweeps that
+followed it added 78 corrections: a madd sign left on the separated madd in 40
+words of readers who only shorten it, a fatḥah left beside the imālah dot, a
+dot one letter late, and single words such as أَرَهۡطِيٓ for Hishām (11:92),
+يَطۡمُثۡهُنَّ for Dūrī ʿan al-Kisāʾī (55:56) and لَّأٓتَيۡنَٰهُمُۥ in four texts (4:67). It
+also found that the decoder's rule for a doubled vowel gave Qunbul بِأَنَّهِمُۥ at
+17:98, which no one reads; that is fixed in the rule.
+
+In all, `corrections.json` holds 748 corrections over the twenty documents —
+505 decided by the panel, 66 carried to identical words in other documents, 38
+from the scans (6 in the first pass, 32 in the full read), 58 from the sweeps,
+3 from the checks above and 78 from the open cases; 613 slips of the documents
+and 135 decoder errors.
 

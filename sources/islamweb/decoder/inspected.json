@@ -23,10 +23,10 @@
    "font": "HQPB4",
    "gid": 24,
    "kind": "mark",
-   "text": "۠",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "eshaq p578: سَلَٰسِلَا۠",
-   "note": "small high rounded zero on the final alef; KFGQPC writes U+06E0"
+   "text": "ْ",
+   "by": "Claude (Opus 5.6), comparing the outlines in the embedded fonts of every document; no human read them",
+   "evidence": "eshaq p578: سَلَٰسِلَاْ",
+   "note": "outline: the slanted ring with a tail that HQPB5 9–11 draw over a silent letter (قَالُواْ), not the upright oval of HQPB5 50 and 55 (أَنَا۠). The KFGQPC Ḥafṣ and Bazzī releases write U+0652 here. Read earlier as U+06E0"
   },
   {
    "font": "HQPB4",
@@ -594,19 +594,21 @@
    "font": "MSH-Quraan1",
    "gid": 49,
    "kind": "mark",
-   "text": "۠",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "alhareth p43, p138: يَتَسَنَّهۡ، ٱقۡتَدِهۡ, a small circle over the final hāʾ",
-   "note": "the hāʾ al-sakt dropped in waṣl, marked with the rounded zero"
+   "text": "ْ",
+   "by": "Claude (Opus 5.6), comparing the outlines in the embedded fonts of every document; no human read them",
+   "evidence": "alhareth p43, p138: يَتَسَنَّهْ، ٱقۡتَدِهْ; khallad p427, p579: ٱلسَّبِيلَاْ، قَوَارِيرَاْ",
+   "note": "outline: the slanted ring with a tail that HQPB5 9–11 draw over a silent letter (قَالُواْ), not the upright oval of HQPB5 50 and 55 (أَنَا۠). Read earlier as U+06E0",
+   "ring": true
   },
   {
    "font": "MSH-Quraan1",
    "gid": 50,
    "kind": "mark",
-   "text": "۠",
-   "by": "Claude (Fable 5.1), reading rendered crops of the documents with the glyph boxed; no human read them",
-   "evidence": "khallad p43: يَتَسَنَّهۡ, a small circle over the final hāʾ",
-   "note": "the hāʾ al-sakt dropped in waṣl, marked with the rounded zero"
+   "text": "ْ",
+   "by": "Claude (Opus 5.6), comparing the outlines in the embedded fonts of every document; no human read them",
+   "evidence": "khallad p43: يَتَسَنَّهْ",
+   "note": "outline: the slanted ring with a tail that HQPB5 9–11 draw over a silent letter (قَالُواْ), not the upright oval of HQPB5 50 and 55 (أَنَا۠). Read earlier as U+06E0",
+   "ring": true
   },
   {
    "font": "Hamd2",
@@ -2634,10 +2636,10 @@
    "kind": "spread",
    "marks": [
     "َ",
-    "۠"
+    "ْ"
    ],
-   "evidence": "hafs, p578: سَلَٰسِلَا۠ (76:4) — one mark glyph over the lām-alef: a fatḥah on the right, over the lām, and a small ring on the left, over the alef (outline: a slanted stroke and a ring). Read earlier as the ring alone",
-   "by": "Claude (Fable 5.2), reading rendered crops of the documents with the glyph boxed; no human read them"
+   "evidence": "hafs, p578: سَلَٰسِلَاْ (76:4) — one mark glyph over the lām-alef: a fatḥah over the lām and a ring over the alef; outline: the slanted ring with a tail that HQPB5 9–11 draw over a silent letter (قَالُواْ), not the upright oval of HQPB5 50 and 55 (أَنَا۠). Read earlier with U+06E0",
+   "by": "Claude (Opus 5.6), comparing the outlines in the embedded fonts of every document; no human read them"
   },
   {
    "font": "HQPB5",

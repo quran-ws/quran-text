@@ -100,7 +100,7 @@ def streams_for(riwayahs: list[Riwayah]) -> dict[str, list[Token]]:
         # positions are a flat list over every āyah the document prints,
         # including the 112 unnumbered basmalahs, so dropping āyāt first would
         # slide every later word onto the wrong line.
-        toks = tokenize(r.ayahs, r.places or None, letter_dots=r.spec.tier == 2)
+        toks = tokenize(r.ayahs, r.places or None, letter_dots=r.spec.tier == 2 or r.key == "duri")
         out[r.key] = [t for t in toks if t.ayah > 0 or t.surah == 1]
     return out
 

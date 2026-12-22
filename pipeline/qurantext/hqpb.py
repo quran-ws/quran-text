@@ -273,18 +273,25 @@ def _sorted_marks(spans: list[str], order: dict[str, int]) -> str:
                    for p in parts)
 
 
+#: a tanwīn of fatḥah typed after its alef instead of before it
+_TANWIN_AFTER_ALEF = re.compile("\u0627([\u064b\u08f0])")
+
+
 def _notation(text: str) -> str:
-    """The decoded text's normal form: NFC, with two spellings settled.
+    """The decoded text's normal form: NFC, with three spellings settled.
 
     NFC composes alef + madda to U+0622; the KFGQPC releases and the learned
     table write the madda as a mark, so the composed letter is undone.  And a
     yāʾ that carries a dagger alef is the seat of an alef, ى: the Ḥafṣ, Shuʿbah,
     Sūsī and Bazzī releases write it so everywhere, the Warsh, Qālūn and Dūrī
     releases write ي inside a word (هَدَيٰكُمْ).  One glyph, one spelling: the former.
+    A tanwīn typed after the alef it sits on is written before it, as the documents
+    type it nearly everywhere (رُحۡمࣰا; typed the other way in some 25 words).
     Applied to every word, and again wherever two pieces of a word are joined,
     since joining can bring an alef and its madda together."""
     text = unicodedata.normalize("NFC", text).replace("\u0622", "\u0627\u0653")
     text = _WASL_ON_ALEF.sub("\u0671\\1", text)
+    text = _TANWIN_AFTER_ALEF.sub("\\1\u0627", text)
     return text.replace("\u064a\u0670", "\u0649\u0670")
 
 
@@ -912,6 +919,12 @@ def doubled_vowel(word: str) -> str | None:
         if len(set(vs)) != 2:
             continue
         nxt = [ch for ch in cl[i + 1][1:] if ch in _SHORT_VOWELS]
+        if cl[i][0] == "\u0647" and set(vs) == {"\u064f", "\u0650"} and i and "\u064e" in cl[i - 1]:
+            # the hāʾ of a pronoun after a fatḥah has only the ḍammah (بِأَنَّهُمُۥ, Qunbul 17:98),
+            # though the mīm of ṣilah after it has one too
+            cl[i] = cl[i].replace("\u0650", "", 1)
+            changed = True
+            continue
         if len(nxt) == 1 and nxt[0] in vs:
             cl[i] = cl[i].replace(nxt[0], "", 1)
             changed = True
@@ -948,7 +961,8 @@ def apply_corrections(surahs: list[Surah], corrections: list[dict]) -> list[dict
     A correction names the sūrah, the word as decoded (``printed``) and its neighbours
     (``prev``, ``next``).  It is applied only to a word that matches uniquely — by all
     three, else by the word and one neighbour, else by the word alone — and the signs
-    that trail the word are kept.  Returns every correction with ``applied`` set and,
+    that trail the word are kept.  Where all three are the same in two places, the
+    correction's ``occurrence`` (``[1, 2]``: the first of two) says which.  Returns every correction with ``applied`` set and,
     when applied, the index of the word in its sūrah; an unapplied one is a finding."""
     by_surah = {s.index: s for s in surahs}
     dup = [n for n, k in __import__("collections").Counter(c["number"] for c in corrections if "number" in c).items() if k > 1]
@@ -982,6 +996,13 @@ def apply_corrections(surahs: list[Surah], corrections: list[dict]) -> list[dict
         group = same[(c["surah"], c["printed"], c.get("prev", ""), c.get("next", ""), c["corrected"])]
         for how, t in zip(("word and both neighbours", "word and the word before", "word and the word after", "word alone"), tests):
             m = [k for k in hits if t(k)]
+            if c.get("occurrence") and how == "word and both neighbours":
+                # the same word between the same neighbours, of which one is corrected
+                # (لَمۡ يَطۡمِثۡهُنَّ إِنسࣱ, 55:56 and not 55:74): the correction says which, of how many
+                nth, of = c["occurrence"]
+                m = [m[nth - 1]] if len(m) == of else []
+                if not m:
+                    break
             if len(m) > 1 and len(m) == group and how == "word and both neighbours":
                 for k in m:
                     i = idx[k]

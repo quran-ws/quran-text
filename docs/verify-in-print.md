@@ -64,32 +64,23 @@ never printed at those (§7). Of the four disputed juz, only juz 7 has a mark
 standing on the boundary at all; at juz 4 and 11 the nearest marks are 15 and 19
 words away, which makes them neighbouring rubu_al_hizbs, not the division.
 
+**Evidence since (2026-12-22):** the Dār al-Muhājir print of Bazzī begins juz 26 at
+**46:1**, and Ghayth al-Nafʿ agrees (`sources/scan-audit/open-cases.json`). The
+KFGQPC Bazzī print itself has not been seen, so the layer is still not added.
+
 **If answered:** Bazzī gets a juz layer. It has none today.
 
 *`docs/known-issues.md` §9.*
 
 ---
 
-## Q3 · Why do six āyāt lack imlāʾī?
+## ~~Q3 · Why do six āyāt lack imlāʾī?~~ — closed
 
-> ### ▶ Do this — not a print check
-> A muṣḥaf does not print imlāʾī.
-> **Open** `hafsData_v2-0.csv`, column `aya_text_emlaey`, at the six āyāt below.
-> **Answer:** is the cell empty, or is it there and our alignment drops it?
-
-| āyah | page | words | |
-|---|---|---|---|
-| 3:66 | 58 | 19 | هَٰٓأَنتُمۡ هَٰٓؤُلَآءِ حَٰجَجۡتُمۡ … |
-| 4:109 | 96 | 18 | هَٰٓأَنتُمۡ هَٰٓؤُلَآءِ جَٰدَلۡتُمۡ … |
-| 27:20 | 378 | 2 | مَا لِيَ |
-| 28:48 | 391 | 26 | فَلَمَّا جَآءَهُمُ ٱلۡحَقُّ … |
-| 36:22 | 441 | 2 | وَمَا لِيَ |
-| 43:18 | 490 | 9 | أَوَمَن يُنَشَّؤُاْ … |
-
-76 words of 77,432 — 0.098%. Four fall into two known pairs
-(`هَٰٓأَنتُمۡ هَٰٓؤُلَآءِ`, `مَا لِيَ`). **28:48 and 43:18 are unexplained — start there.**
-
-*`docs/known-issues.md` §10.*
+**Answered, without a print.** The text is in `hafsData_v2-0.csv` at all six (3:66,
+4:109, 27:20, 28:48, 36:22, 43:18). Our pairing counted the glyph of the āyah
+number as a word, so an āyah whose imlāʾī writes one word as two (هَٰٓأَنتُمۡ «ها
+أنتم», أَوَلَمۡ «أو لم», مَالِيَ «ما لي») looked equal and was paired one word off.
+Fixed in `rasm_imlai.py`.
 
 ---
 

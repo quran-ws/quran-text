@@ -284,12 +284,13 @@ corrections.
 |---|---:|
 | Specialist panel | 505 |
 | Carried to identical words in other documents | 66 |
-| Scans (first pass and full read) | 44 |
+| Scans (first pass and full read) | 38 |
 | Sweeps | 58 |
-| Checks after the recall test (yāʾ/tāʾ table check, hidden margin places) | 2 |
-| **All** | **675** |
+| Checks after the recall test (yāʾ/tāʾ table check, hidden margin places) | 3 |
+| Review of the open cases | 78 |
+| **All** | **748** |
 
-558 are slips of the documents and 117 are decoder errors.
+613 are slips of the documents and 135 are decoder errors.
 
 A blind test then measured the scan read: 48 errors planted on 24 pages, 38
 reported. It missed every yāʾ/tāʾ swap, which led to the two checks in the

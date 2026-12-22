@@ -85,7 +85,7 @@
   "decoder": {
    "table": "table-v1.json",
    "version": 1,
-   "sha256": "9e067a9bf2edb6c5a214aa6063993f895cf96d0153e87b4c34eb15f9ebf5f9aa",
+   "sha256": "4762a68576db070ebfcb14cb0be78df1c47e55f0fbb8582cf2cfa93dd6f2800d",
    "learned_from": [
     "qaloon",
     "shuaba",
@@ -14413,19 +14413,7 @@
   [
    13181,
    0,
-   1,
-   "#ff0000"
-  ],
-  [
-   13181,
-   1,
-   2,
-   "#0000ff"
-  ],
-  [
-   13181,
-   2,
-   6,
+   5,
    "#ff0000"
   ],
   [
@@ -32149,19 +32137,7 @@
    [
     13181,
     0,
-    1,
-    "imalah"
-   ],
-   [
-    13181,
-    1,
-    2,
-    "idgham"
-   ],
-   [
-    13181,
-    2,
-    6,
+    5,
     "imalah"
    ],
    [
@@ -52574,7 +52550,7 @@
   "طَعَامِكَ",
   "وَشَرَابِكَ",
   "لَمۡ",
-  "يَتَسَنَّه۠",
+  "يَتَسَنَّهْ",
   "وَٱنظُرۡ",
   "إِلَىٰ",
   "حِمَارِكَ",
@@ -60399,7 +60375,7 @@
   "يَٰٓأَيُّهَا",
   "ٱلنَّاسُ",
   "قَد",
-  "جَّٜآءَكُمُ",
+  "جّٜآءَكُمُ",
   "ٱلرَّسُولُ",
   "بِٱلۡحَقِّ",
   "مِن",
@@ -64880,7 +64856,7 @@
   "هَدَى",
   "ٱللَّهُ",
   "فَبِهُدٜىٰهُمُ",
-  "ٱقۡتَدِه۠",
+  "ٱقۡتَدِهْ",
   "قُل",
   "لَّآ",
   "أَسۡـَٔلُكُمۡ",
@@ -111417,7 +111393,7 @@
   "إِلَّا",
   "ٱلۡمَوۡتَةَ",
   "ٱلۡأُولٜىٰ",
-  "وَوَقىٰٜهُمۡ",
+  "وَوَقٜىٰهُمۡ",
   "عَذَابَ",
   "ٱلۡجَحِيمِ",
   "فَضۡلࣰا",
@@ -115262,7 +115238,7 @@
   "وَيَجۡزِيَ",
   "ٱلَّذِينَ",
   "أَحۡسَنُواْ",
-  "بِٱلۡحُسۡنٜىٰ",
+  "بِٱلۡحُسۡنَى",
   "ٱلَّذِينَ",
   "يَجۡتَنِبُونَ",
   "كَبِيرَ",
@@ -121949,7 +121925,7 @@
   "إِنَّآ",
   "أَعۡتَدۡنَا",
   "لِلۡكَٰفِرِينَ",
-  "سَلَٰسِلَا۠",
+  "سَلَٰسِلَاْ",
   "وَأَغۡلَٰلࣰا",
   "وَسَعِيرًا",
   "إِنَّ",
@@ -160066,17 +160042,31 @@
    "matched_by": "word and both neighbours"
   },
   {
-   "position": 68044,
-   "number": 68046,
-   "ref_hafs": "53:31:16",
-   "printed": "بِٱلۡحُسۡنَى",
-   "corrected": "بِٱلۡحُسۡنٜىٰ",
+   "position": 13181,
+   "number": 13182,
+   "ref_hafs": "4:170:4",
+   "printed": "جَّٜآءَكُمُ",
+   "corrected": "جّٜآءَكُمُ",
    "kind": "document_slip",
-   "layer": "text",
-   "decided_by": "full scan read, checked against nquran",
+   "layer": "dabt",
+   "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)",
    "confidence": "high",
    "kfgqpc_check": "no KFGQPC text",
-   "reading": "",
+   "reading": "بالإمالة",
+   "matched_by": "word and both neighbours"
+  },
+  {
+   "position": 64199,
+   "number": 64201,
+   "ref_hafs": "44:56:8",
+   "printed": "وَوَقىٰٜهُمۡ",
+   "corrected": "وَوَقٜىٰهُمۡ",
+   "kind": "decoder_error",
+   "layer": "dabt",
+   "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)",
+   "confidence": "high",
+   "kfgqpc_check": "no KFGQPC text",
+   "reading": "الإمالة أو التقليل للحرف الذي قبل الألف",
    "matched_by": "word and both neighbours"
   }
  ],
