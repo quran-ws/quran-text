@@ -68,7 +68,7 @@ on purpose:
 
 Everything a scribe added later to fix a qiraah — dots, hamzah, vowels — is
 exactly what the riwāyāt are allowed to disagree about, so none of it is part
-of a word's identity. Each riwāyah's own spelling is kept in `forms`.
+of a word's identity. Each riwāyah's own spelling is kept in its own file.
 
 The numbering counts the **finest division** any muṣḥaf prints. Where one
 muṣḥaf writes two words as one — `وَأَلَّوِ` at 72:16, `أَلَّن` at 73:20 — both
@@ -84,21 +84,21 @@ and each concept means one thing. Specified in
 
 | status | words | share | meaning |
 |---|---|---|---|
-| `identical` | 40,558 | 52.4% | one qiraah, one spelling, everywhere |
-| `diacritic_variant` | 36,261 | 46.8% | same letters and dots — the vowelling differs |
-| `dotting_variant` | 338 | 0.44% | one rasm, pointed two ways |
-| `alif_variant` | 198 | 0.26% | one ā, on the line in one hand and above it in the other |
-| `rasm_variant` | 60 | 0.08% | the riwāyāt disagree about the letters |
-| `word_boundary` | 16 | 0.02% | a source joins the word to its neighbour, or a muṣḥaf really prints it joined |
-| `partial` | 3 | 0.004% | the word is absent from some riwāyah |
+| `identical` | 41,807 | 54.0% | one qiraah, one spelling, everywhere |
+| `diacritic_variant` | 34,712 | 44.8% | same letters and dots — the vowelling differs |
+| `dotting_variant` | 573 | 0.74% | one rasm, pointed two ways |
+| `alif_variant` | 197 | 0.25% | one ā, on the line in one hand and above it in the other |
+| `rasm_variant` | 105 | 0.14% | the riwāyāt disagree about the letters |
+| `word_boundary` | 38 | 0.05% | a source joins the word to its neighbour, or a muṣḥaf really prints it joined |
+| `partial` | 2 | 0.003% | the word is absent from some riwāyah |
 
-So **615 words in 77,434** — one in 126 — are anything more than a difference
-of vowelling, and only **60** of those are a letter one codex has and another
-does not. The other 198 letter-level differences are an ā the two typesettings
+So **915 words in 77,434** — one in 85 — are anything more than a difference
+of vowelling, and only **105** of those are a letter one codex has and another
+does not. The other 197 letter-level differences are an ā the two typesettings
 place differently, on the line in one hand and above it in the other. They are
-counted apart because the corpus says they belong apart: all 198 divide the
-seven riwāyāt along one line, Warsh+Qālūn against the rest, in both directions
-and without an exception, while the 60 divide them fourteen different ways.
+counted apart because the corpus says they belong apart: all 197 divide the
+seven KFGQPC muṣḥafs along one line, Warsh+Qālūn against the rest, in both directions
+and without an exception, while the 105, over all the texts, divide them 33 different ways.
 Ḥadhf/ithbāt al-alif does vary between the codices of the amṣār — but not by
 publisher. Rasm agreement between any two riwāyāt is **99.5 %–100 %**.
 
@@ -110,16 +110,14 @@ publisher. Rasm agreement between any two riwāyāt is **99.5 %–100 %**.
  "rasm": "ملك", "pointed": "مالك", "rasm_uthmani": "مَٰلِكِ", "plain": "مالك",
  "status": "dotting_variant",
  "hafs":  { "surah": 1, "ayah": 4, "position": 1 },
- "ayah":  { "hafs": 4, "shubah": 4, "warsh": 3, "qalun": 3,
-            "duri": 3, "susi": 3, "bazzi": 4 },
- "forms": { "hafs": "مَٰلِكِ", "shubah": "مَٰلِكِ", "warsh": "مَلِكِ", "qalun": "مَلِكِ",
-            "duri": "مَلِكِ", "susi": "مَّلِكِ", "bazzi": "مَلِكِ" }
+ "differs": true
 }
 ```
 
-One number, one word. `ayah` records that this word is in āyah 4 for the Kūfī
-and Makkī counts and āyah 3 for the Madanī ones. `forms` records that Ḥafṣ and
-Shuʿbah read *māliki* where the rest read *maliki* — and `rasm` records that
+One number, one word. Each muṣḥaf's file says which of its words has the number, and
+there the word is in āyah 4 for the Kūfī and Makkī counts and āyah 3 for the Madanī
+ones, and Ḥafṣ and Shuʿbah read *māliki* where others read *maliki*. `differs` says
+the spellings are not all alike, and `rasm` records that
 the codex writes `ملك` either way. Ḥafṣ's ā is printed as a superscript alef,
 which is precisely the scribal cue that it is *not* on the line: one skeleton,
 deliberately written to carry both qiraahs.

@@ -1,0 +1,256 @@
+{
+  "_description": "The evidence for the 480 thumns of the Qālūn muṣḥaf: the divisions the printed muṣḥaf marks only in its margin. The build adds them to the ۞ the docx prints inline and to the opening of the Qurʾān at 1:1, and gets 437 − 1 + 43 + 1 = 480; it fails if that total does not close (pipeline/qurantext/divisions.py). The result is published as `hizb_starts` and `thumn_starts` in data/mushaf/qalun.json. Nothing here is a word number: each entry is keyed by this edition's own `ayah`, and its division starts at that āyah's first word. `page` is this edition's. First assembled by haythemgataa (#53, #63), who found the five places where the print has an inline ۞ that the docx lacks or misplaces; those carry `inline_in_print`.",
+  "_checked": "Every label in the print was located, not only the ones listed here: each page was rendered, each label in the outer margin was found by its position, and its page and row were matched to the data. All 479 labels fell on a ۞ or on an entry below, and no label was left over. Then the label at every ḥizb start, and every label listed here, was read.",
+  "_labels": "`label` is the margin text as printed, without its vowel marks. This print words its labels: «حزب» at a ḥizb start, also where a juz starts, then «ثمن», «ربع», «ثمن», «نصف», «ثمن», «ربع», «ثمن». The third quarter reads «ربع», not «ثلاثة أرباع», and no label carries a number; the running head of each page names the ḥizb.",
+  "mushaf": "qalun",
+  "unit": "thumn",
+  "total": 480,
+  "print": {
+    "file": "qaloun-1.pdf",
+    "sha256": "57386a907a400bbad0cbc16002acb314db08350b5c5aabd43a6362085fb306cc",
+    "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/qaloun-1/qaloun-1.pdf",
+    "page_offset": 3
+  },
+  "margin_division_marks": [
+    {
+      "ayah": "6:1",
+      "page": 128,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "7:1",
+      "page": 151,
+      "label": "حزب"
+    },
+    {
+      "ayah": "14:1",
+      "page": 255,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "15:1",
+      "page": 262,
+      "label": "حزب"
+    },
+    {
+      "ayah": "16:1",
+      "page": 267,
+      "label": "نصف"
+    },
+    {
+      "ayah": "17:1",
+      "page": 282,
+      "label": "حزب"
+    },
+    {
+      "ayah": "18:1",
+      "page": 293,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "19:1",
+      "page": 305,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "20:1",
+      "page": 312,
+      "label": "حزب"
+    },
+    {
+      "ayah": "21:1",
+      "page": 322,
+      "label": "حزب"
+    },
+    {
+      "ayah": "22:1",
+      "page": 332,
+      "label": "حزب"
+    },
+    {
+      "ayah": "23:1",
+      "page": 342,
+      "label": "حزب"
+    },
+    {
+      "ayah": "26:1",
+      "page": 367,
+      "label": "نصف"
+    },
+    {
+      "ayah": "28:1",
+      "page": 385,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "36:1",
+      "page": 440,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "38:1",
+      "page": 453,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "39:50",
+      "page": 464,
+      "label": "ربع",
+      "inline_in_print": true
+    },
+    {
+      "ayah": "40:1",
+      "page": 467,
+      "label": "نصف"
+    },
+    {
+      "ayah": "42:1",
+      "page": 483,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "44:48",
+      "page": 498,
+      "label": "ثمن",
+      "inline_in_print": true
+    },
+    {
+      "ayah": "46:1",
+      "page": 502,
+      "label": "حزب"
+    },
+    {
+      "ayah": "49:1",
+      "page": 515,
+      "label": "ربع"
+    },
+    {
+      "ayah": "51:1",
+      "page": 520,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "55:1",
+      "page": 531,
+      "label": "حزب"
+    },
+    {
+      "ayah": "58:1",
+      "page": 542,
+      "label": "حزب"
+    },
+    {
+      "ayah": "60:1",
+      "page": 549,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "61:1",
+      "page": 551,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "62:1",
+      "page": 553,
+      "label": "حزب"
+    },
+    {
+      "ayah": "67:1",
+      "page": 562,
+      "label": "حزب"
+    },
+    {
+      "ayah": "72:1",
+      "page": 572,
+      "label": "حزب"
+    },
+    {
+      "ayah": "75:1",
+      "page": 577,
+      "label": "نصف"
+    },
+    {
+      "ayah": "76:1",
+      "page": 578,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "78:1",
+      "page": 582,
+      "label": "حزب"
+    },
+    {
+      "ayah": "79:1",
+      "page": 583,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "80:33",
+      "page": 585,
+      "label": "ثمن",
+      "inline_in_print": true
+    },
+    {
+      "ayah": "81:15",
+      "page": 586,
+      "label": "نصف",
+      "inline_in_print": true
+    },
+    {
+      "ayah": "83:7",
+      "page": 588,
+      "label": "ثمن",
+      "inline_in_print": true
+    },
+    {
+      "ayah": "87:1",
+      "page": 591,
+      "label": "حزب"
+    },
+    {
+      "ayah": "90:1",
+      "page": 594,
+      "label": "ربع"
+    },
+    {
+      "ayah": "92:1",
+      "page": 595,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "94:1",
+      "page": 596,
+      "label": "نصف"
+    },
+    {
+      "ayah": "97:1",
+      "page": 598,
+      "label": "ثمن"
+    },
+    {
+      "ayah": "105:1",
+      "page": 601,
+      "label": "ثمن"
+    }
+  ],
+  "not_a_division": [
+    {
+      "ayah": "39:51",
+      "sign": "۞",
+      "note": "the docx prints its ۞ here; the print has it one āyah earlier, at 39:50 (docs/known-issues.md §7)"
+    }
+  ],
+  "_juz": "Where the print starts a juz at a different āyah from the v2 CSV's `jozz` column. `juz_starts` still follows the CSV (docs/known-issues.md §11); `hizb_starts` follows the print.",
+  "juz_differs_from_layout": [
+    {
+      "juz": 20,
+      "print": "27:61",
+      "layout": "27:58"
+    },
+    {
+      "juz": 22,
+      "print": "33:35",
+      "layout": "33:31"
+    }
+  ]
+}

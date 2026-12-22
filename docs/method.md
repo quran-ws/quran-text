@@ -133,37 +133,35 @@ that keeps what was added later is not a rasm:
   hamzah is not one of the qiraah's letters either.
 
 An alef that *is* on the line stays, whichever hand wrote it, so a difference in
-one is a difference in the rasm — 260 words. But **the bare rasm cannot settle
+one is a difference in the rasm — 302 words. But **the bare rasm cannot settle
 on its own which ā a codex put there**, because the two typesettings disagree
 about that in both directions: the Warsh/Qālūn set prints `هَارُوتَ` where the
 Kūfī set prints `هَٰرُوتَ`, and `مُبَٰرَك` where it prints `مُبَارَك`. A sixth form,
-`rasm_plene`, spells every ā out and so makes the two hands comparable. The 198
+`rasm_plene`, spells every ā out and so makes the two hands comparable. The 197
 words whose skeletons agree once it is applied get their own status,
-`alif_variant`; the 62 that remain are `rasm_variant`.
+`alif_variant`; the 105 that remain are `rasm_variant`.
 
-That split is drawn by the corpus, not chosen. **All 198 plene/defective words
-divide the seven riwāyāt along exactly one line — Warsh+Qālūn against the other
-five — in both directions and without a single exception. The 62 divide them
-fourteen different ways**: Bazzī alone seven times, Ḥafṣ+Shuʿbah alone six,
-Qālūn alone five, Sūsī alone once. Ḥadhf and ithbāt al-alif genuinely do vary
+That split is drawn by the corpus, not chosen. **All 197 plene/defective words
+divide the seven KFGQPC muṣḥafs along exactly one line — Warsh+Qālūn against the other
+five — in both directions and without a single exception. The 105, over all the texts,
+divide them 33 different ways**: Hishām alone eighteen times, Hishām with Ibn Dhakwān
+fourteen, Abū Jaʿfar's two rāwīs alone six. Ḥadhf and ithbāt al-alif genuinely do vary
 between the codices of the amṣār — but a khilāf of the amṣār would sometimes put
-Makkah with Madinah, and this one never does, 198 times out of 198. What
+Makkah with Madinah, and this one never does, 197 times out of 197. What
 partitions by publisher is the publisher's hand. `validate.check_alif_splits`
 asserts the one-partition fact so that a future package cannot quietly break the
 ground the status stands on.
 
 The bare `rasm` keeps the distinction all the same, because inside one muṣḥaf it
 is that muṣḥaf's own ḥadhf and it is kept faithfully: Ḥafṣ writes قال plene 412
-times and defective 4, سبحان defective 12 and plene once, and 175 of the 198
-words show the identical split at every occurrence in the corpus. Each book is
-consistent with itself. What no font can say is which of the two hands is the
+times and defective 4, سبحان defective 12 and plene once. What no font can say is which of the two hands is the
 codex's.
 
-The 62 `rasm_variant` words are the received list, and the report tables them by
-what the difference is. 56 are one skeleton with one letter more —
+The 105 `rasm_variant` words are the received list, and the report tables them by
+what the difference is. 96 are one skeleton with one letter more —
 `ووصى`/`وأوصى` at 2:132, `ٮرٮد`/`ٮرٮدد` (يَرۡتَدَّ/يَرۡتَدِدۡ) at 5:54,
 `ٮسٮهى`/`ٮسٮهٮه` (تَشۡتَهِي/تَشۡتَهِيهِ) at 43:71, `قال`/`قل` at 21:4 and 23:112,
-`لله`/`الله` at 23:87. 6 are one letter exchanged for another:
+`لله`/`الله` at 23:87. 9 are one letter exchanged for another:
 `كلمت`/`كلمة` at 7:137, `ولا`/`فلا` at 91:15.
 
 Telling those two apart needs one more fold. The rasm keeps the final letter

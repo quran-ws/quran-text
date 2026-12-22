@@ -80,10 +80,6 @@ RELEASE_HANDS = [
      "Fatḥah and iqlāb mīm on the letter before a final alef: the Warsh and Qālūn releases write them after the "
      "alef (أَبَداَۢ), the documents before it (أَبَدَۢا).",
      lambda w: re.sub("\u0627(\u064e\u06e2)", "\\1\u0627", w)),
-    ("duri", "open-tanwin",
-     "The Dūrī release (2010 font) writes the open fatḥatān U+0657 and the open ḍammatān U+065E; the other "
-     "releases and the documents' notation have them the other way round.",
-     lambda w: w.translate({0x0657: 0x065E, 0x065E: 0x0657})),
     (None, "wasl-vowel",
      "A waṣl alef written as a plain alef with the vowel the reading begins with: the Dūrī release with a cue "
      "(اَ۬لَّذِينَ, اُ۪هۡدِنَا, اِ۟قۡتُلُوٓاْ), the Dūrī and Sūsī releases without one after a prefix (وَاَلَّذِينَ, فَاَتَّقُواْ), "

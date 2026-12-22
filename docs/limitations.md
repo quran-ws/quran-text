@@ -45,10 +45,10 @@ reasonably make differently:
   place where these sources cannot be taken at their word: the two typesettings
   disagree about it in *both* directions, the Warsh/Qālūn set printing `هَارُوتَ`
   where the Kūfī set prints `هَٰرُوتَ` and `مُبَٰرَك` where it prints `مُبَارَك`.
-  198 words are affected, and they get their own status, `alif_variant`, rather
+  197 words are affected, and they get their own status, `alif_variant`, rather
   than being counted among the letters the codices disagree about — because all
-  198 divide the seven riwāyāt along one line, Warsh+Qālūn against the rest,
-  where the 62 real letter differences divide them fourteen ways. That is enough
+  197 divide the seven KFGQPC muṣḥafs along one line, Warsh+Qālūn against the rest,
+  where the 105 real letter differences, over all the texts, divide them 33 ways. That is enough
   to say the class tracks the publisher; it is **not** enough to say which of
   the two hands is the codex's, or that no genuine ḥadhf khilāf is hiding inside
   the class. Deciding that needs a manuscript, not a font, and a project working
@@ -135,7 +135,7 @@ not derived; 40:26 `أَوۡ أَن` / `وَأَنْ` is deliberately *not* on t
 
 `status: identical` means identical **after notation folding** — the fold that
 makes the 2022 sukūn `U+06E1` equal the 2026 `U+0652`. It is a claim about the
-qiraah, not about bytes. The raw spelling of each riwāyah is always in `forms`;
+qiraah, not about bytes. The raw spelling of each riwāyah is in its own file;
 compare those if you need byte equality.
 
 The folding table itself is a judgement. It covers the mappings that could be
@@ -175,8 +175,8 @@ is set aside. They do **not** prove the packages are faithful to a printed
 muṣḥaf. **No edition has an unexplained āyah end**: the last one — the Bazzī
 edition counting 78:40 ﴿قريبًا﴾ — is cited to al-Qāḍī's *al-Farāʾid al-Ḥisān*,
 which records khilāf inside the Makkī count at that word, and
-`open-findings.json` is now empty. The 258 letter-level variants in `data/reports/rasm-variants.md` —
-62 `rasm_variant` and 198 `alif_variant` — have not been checked against the
+`open-findings.json` is now empty. The 302 letter-level variants in `data/reports/rasm-variants.md` —
+105 `rasm_variant` and 197 `alif_variant` — have not been checked against the
 qirāʾāt literature one by one; spot checks against
 well-known variants (9:101 Ibn Kathīr's `مِن`, 57:24 the Madanī rasm omitting
 `هُوَ`, `مَٰلِكِ`/`مَلِكِ`, Bazzī's ṣilat al-mīm) all came out right, which is

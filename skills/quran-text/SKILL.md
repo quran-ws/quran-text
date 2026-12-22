@@ -25,12 +25,12 @@ riwāyāt; Ḥafṣ answers them without the word ever coming up.
 ## Show a muṣḥaf only in its own form
 
 Every displayed word must come from the muṣḥaf it is labelled with — that
-muṣḥaf's own `words[]` in `data/mushaf/<key>.json`, or `forms["<key>"]` in
-`data/word-index.json`. Nothing else in the index is display text:
+muṣḥaf's own `words[]` in `data/mushaf/<key>.json`. Nothing in
+`data/word-index.json` is display text:
 `rasm_uthmani` is the canonical (Ḥafṣ-side) spelling, `pointed`, `plain` and
 `rasm` are search and matching keys with the ḍabṭ stripped. Rendering Warsh
 with Ḥafṣ's spelling, or a stripped key as if it were the muṣḥaf's text, is
-wrong text under a correct name. A riwāyah missing from `forms` does not read
+wrong text under a correct name. A riwāyah named in a number's `missing` does not read
 that word — show nothing there, never a substitute from another riwāyah.
 
 ## Which file
@@ -41,7 +41,7 @@ that word — show nothing there, never a substitute from another riwāyah.
 | one specific riwāyah, with pages, lines, juz, waqf marks | `data/mushaf/<key>.json` | keys: `hafs shubah warsh qalun duri susi bazzi` |
 | the same as sūrah → āyah → words | `data/mushaf/<key>.nested.json.gz` | a view; the JSON above is the file of record |
 | a word across riwāyāt; attach a Ḥafṣ-keyed dataset; search plain spelling | `data/word-index.json` | one record per shared number |
-| only where riwāyāt differ | `data/differences.json` | 277 words |
+| only where riwāyāt differ | `data/differences.json` | 342 words |
 | convert an āyah reference between riwāyāt | `data/ayah-map.json` | Kūfī (Ḥafṣ) reference → each edition |
 | which counting system an edition follows | `data/counting.json` | |
 | SQL | `data/quran.sqlite.gz` | tables `word`, `word_index`, `mushaf`, `surah`, `mark` |
@@ -99,8 +99,9 @@ for position in range(len(m["words"])):
 # The same word in every riwāyah, from a Ḥafṣ reference (2:255, word 3)
 idx = load("data/word-index.json")["words"]
 w = next(x for x in idx if x["hafs"] == {"surah": 2, "ayah": 255, "position": 3})
-print(w["forms"]["warsh"])  # that riwāyah's own spelling, the only form to show as Warsh;
-                            # a riwāyah absent from forms does not read the word
+i = next((i for i, (f, l) in enumerate(numbers) if f <= w["number"] <= l), None)
+print(m["words"][i] if i is not None else None)   # the spelling in the muṣḥaf `m` that `numbers`
+                            # was made from; load warsh.json for Warsh. None: it does not read the word
 
 # What 2:255 is in Warsh
 row = next(r for r in load("data/ayah-map.json")["ayahs"] if (r["surah"], r["ayah"]) == (2, 255))
@@ -113,7 +114,7 @@ print(row["warsh"])        # {'surah': 2, 'ayah': 253, 'ayah_last': 254, 'relati
   Ḥafṣ.
 - Do not display `rasm_uthmani`, `pointed`, `plain` or `rasm` as a muṣḥaf's
   text, and do not show one riwāyah's spelling under another's name; the text of
-  `<key>` is `data/mushaf/<key>.json` `words[]` or `forms["<key>"]`.
+  `<key>` is `data/mushaf/<key>.json` `words[]`.
 - Do not treat a position in one muṣḥaf as meaning anything in another; only
   numbers cross files.
 - Do not derive imlāʾī spelling from the ʿUthmānī text; `rasm_imlai` is published

@@ -18,7 +18,7 @@ from qurantext.align import (WRITTEN_JOINED, Column, _distribute,  # noqa: E402
 from qurantext.build import (STATUS_ALIF, STATUS_IDENTICAL,     # noqa: E402
                             STATUS_RASM, Word,
                             classify)
-from qurantext.normalize import (forms, pointed, rasm, rasm_plene,  # noqa: E402
+from qurantext.normalize import (fold_notation, forms, pointed, rasm, rasm_plene,  # noqa: E402
                                 plain, split_by_rasm, split_trailing_signs,
                                 unpositioned)
 from qurantext.report import _difference_is_length                 # noqa: E402
@@ -87,6 +87,16 @@ class TestNormalize(unittest.TestCase):
         # it is recited, so مَٰلِكِ and مَلِكِ stay two qiraahs of one rasm.
         self.assertNotEqual(pointed("مَٰلِكِ"), pointed("مَلِكِ"))
         self.assertEqual(pointed("مَٰلِكِ"), "مالك")
+
+    def test_v2_open_tanwin_folds_to_the_tanwin_it_writes(self):
+        # Dūrī's 2022 (V20) file reuses U+0657 for open tanwīn al-fatḥ and U+065E
+        # for al-ḍamm.  Folded the other way round, هُدٗى became هُدࣱى, a spelling
+        # no riwāyah has, and 4,250 words differed only in Dūrī's notation (#67).
+        self.assertEqual(fold_notation("هُدٗى"), fold_notation("هُدࣰى"))
+        self.assertEqual(fold_notation("مَرَضٗا"), fold_notation("مَرَضࣰا"))
+        self.assertEqual(fold_notation("عَظِيمٞ"), fold_notation("عَظِيمࣱ"))
+        self.assertEqual(fold_notation("شَيۡءٖ"), fold_notation("شَيۡءࣲ"))
+        self.assertNotEqual(fold_notation("هُدٗى"), fold_notation("هُدࣱى"))
 
     def test_a_dagger_on_an_alef_already_there_adds_nothing(self):
         self.assertEqual(pointed("ءَامَنُواْ"), pointed("اٰمَنُواْ"))
@@ -256,6 +266,33 @@ class TestSplitByRasm(unittest.TestCase):
     def test_round_trips(self):
         word = "وَمَالِيَ"
         self.assertEqual("".join(split_by_rasm(word, [3, 2])), word)
+
+
+class TestControls(unittest.TestCase):
+    """An invisible control the release wrote stays in the text and out of every
+    comparison form, as the kashida does (``docs/known-issues.md`` §4)."""
+
+    #: 60:12 in Warsh: يَٰٓأَيُّهَا with the right-to-left mark the release ends it with.
+    WARSH_YAAYYUHA = "\u064a\u064e\u0670\u0653\u0623\u064e\u064a\u0651\u064f\u0647\u064e\u0627\u200f"
+    #: 17:7 in Dūrī and Sūsī: a zero-width joiner where the others write a kashida.
+    DURI_LIYASUU = "\u0644\u0650\u064a\u064e\u0633\u064f\u200d\u064f\u0654\u0648\u0627\u0652"
+    HAFS_LIYASUU = "\u0644\u0650\u064a\u064e\u0633\u064f\u0640\u064f\u0654\u0648\u0627\u0652"
+
+    def test_the_text_keeps_the_control(self):
+        self.assertIn("\u200f", forms(self.WARSH_YAAYYUHA)["rasm_uthmani"])
+        self.assertIn("\u200d", forms(self.DURI_LIYASUU)["rasm_uthmani"])
+
+    def test_no_comparison_form_sees_it(self):
+        bare = self.WARSH_YAAYYUHA[:-1]
+        for name, f in (("rasm", rasm), ("rasm_plene", rasm_plene),
+                        ("pointed", pointed), ("plain", plain)):
+            with self.subTest(form=name):
+                self.assertEqual(f(self.WARSH_YAAYYUHA), f(bare))
+                self.assertNotIn("\u200f", f(self.WARSH_YAAYYUHA))
+
+    def test_a_joiner_where_others_write_a_kashida_is_the_same_rasm(self):
+        self.assertEqual(rasm(self.DURI_LIYASUU), rasm(self.HAFS_LIYASUU))
+        self.assertEqual(pointed(self.DURI_LIYASUU), pointed(self.HAFS_LIYASUU))
 
 
 class TestTokenize(unittest.TestCase):
@@ -820,7 +857,9 @@ class TestPublishedFiles(unittest.TestCase):
         import unicodedata
         nfc = lambda t: unicodedata.normalize("NFC", t)
         self.assertEqual(nfc(law["rasm_uthmani"]), nfc("لَّوِ"))  # not Ḥafṣ's joined form
-        self.assertEqual(nfc(law["forms"]["hafs"]), nfc("وَأَلَّوِ"))
+        self.assertIn("hafs", law["written_joined"])
+        self.assertTrue(law["differs"])
+        self.assertFalse({"forms", "ayah", "groups"} & {k for w in index["words"] for k in w})
         self.assertEqual(law["hafs"], index["words"][73949]["hafs"])
         self.assertIsNone(index["words"][25684]["hafs"])   # Ḥafṣ lacks مِن
         self.assertEqual(index["words"][25684]["missing"],
@@ -828,6 +867,36 @@ class TestPublishedFiles(unittest.TestCase):
                          # islamweb documents of his rāwīs
                          ["hafs", "shubah", "warsh", "qalun", "duri", "susi"]
                          + [k for k in TIER2 if k not in ("qunbul", "bazzi-islamweb")])
+
+    def test_the_word_index_joins_to_the_mushafs(self):
+        """What the index leaves out is in the muṣḥaf files, by number.
+
+        Each file's ``numbering`` has to give every number the index says it reads,
+        and only those; ``differs`` has to be what the joined spellings say."""
+        path = ROOT / "data" / "word-index.json"
+        if not path.exists():
+            self.skipTest("word index not built")
+        index = json.loads(path.read_text(encoding="utf-8"))
+        spelt = [set() for _ in range(index["total"] + 1)]
+        read = {}
+        for key in index["mushafs"]:
+            m = json.loads((ROOT / "data" / "mushaf" / f"{key}.json").read_text(encoding="utf-8"))
+            missing = set(m["numbering"]["missing"])
+            joined = {j["position"]: j["numbers"] for j in m["numbering"]["written_joined"]}
+            n, covered = 1, set()
+            for position, text in enumerate(m["words"]):
+                while n in missing:
+                    n += 1
+                first, last = joined.get(position, (n, n))
+                for k in range(first, last + 1):
+                    spelt[k].add(text)
+                    covered.add(k)
+                n = last + 1
+            read[key] = covered
+        for w in index["words"]:
+            n = w["number"]
+            self.assertEqual({k for k in read if n not in read[k]}, set(w.get("missing", [])), n)
+            self.assertEqual(len(spelt[n]) > 1, w.get("differs", False), n)
 
     def test_the_ayah_map_answers_what_an_ayah_is_elsewhere(self):
         path = ROOT / "data" / "ayah-map.json"

@@ -22,16 +22,19 @@ conversation, so the list survives.
 - [x] CI covers the service suite too — 39 tests, which needed pytest and
       fastapi and so had never run
 - [x] GitHub homepage and topics set
-- [x] the 240 `rubu_al_hizb` positions recorded with their provenance in
-      `sources/divisions/hafs-rubu-al-hizb.json`, so the thirteen medallion
-      readings survive
+- [x] the divisions of six muṣḥafs recorded with their evidence in
+      `sources/divisions/`, read from the printed muṣḥafs, and published as
+      `hizb_starts` with `rubu_al_hizb_starts` or `thumn_starts` (#61)
+- [x] **KFGQPC's terms are stated, not inferred.** The packages carry no terms
+      in their `read.me`, but the Complex publishes its usage rights: free for
+      personal, commercial, governmental, print, digital, media, web and
+      software use, inside the Kingdom and outside it. The one restriction is
+      printing muṣḥafs inside the Kingdom outside the Complex, and importing
+      them for commercial sale. `LICENSE` reproduces the statement in full in
+      Arabic and English, and `NOTICE.md` summarises it.
 
 ## Blocking
 
-- [ ] **Confirm KFGQPC's redistribution terms.** `NOTICE.md` tells others to
-      satisfy themselves; going public distributes 17 packages and 7 fonts, so
-      that advice should rest on something confirmed rather than inferred. The
-      packages state no terms in their `read.me`.
 - [ ] **Set `GUIDELINES_TOKEN`** in repository secrets. `quran-ws/guidelines` is
       private, so without it the terminology job warns and passes — the audit is
       not actually enforced until the secret exists.
@@ -45,8 +48,6 @@ conversation, so the list survives.
       those, not before. `NOTICE.md` promises whoever receives
       this data second-hand that the link reaches "corrections and later
       releases". There is nothing at the other end of that promise yet.
-- [ ] **`data/word-index.json` is 48 MB**, against GitHub's 50 MB warning
-      threshold, and it is rewritten on every build.
 - [ ] **The download page has never been redesigned.** `service/page.html` sets
       prose, headings, buttons, tables and code in one typeface at one size, so
       nothing on it can outrank anything. A redesign was drawn and discarded. If
@@ -67,7 +68,6 @@ conversation, so the list survives.
 - [ ] **Ship with the two open questions in `verify-in-print.md`** — Bazzī's juz
       26, and the six āyahs with no `rasm_imlai` — or resolve them first. Both
       are documented rather than hidden, which is what a known-issues file is for.
-- [ ] **Publish the divisions as a layer?** The 240 `rubu_al_hizb` positions are
-      recorded with their provenance in `sources/divisions/hafs-rubu-al-hizb.json`,
-      but `data/` still carries no `rubu_al_hizb_starts` or `hizb_starts`. Adding
-      them would give Bazzī a juz layer without depending on a v2 CSV.
+- [x] **Publish the divisions as a layer.** Done for six muṣḥafs (#61). Bazzī
+      has none: no printed Bazzī muṣḥaf was available to read the margin from,
+      so it still has no juz layer either.

@@ -1,6 +1,6 @@
 /** quran-text — read the muṣḥaf files of the quran-text dataset. */
 
-export type Layer = "surahs" | "ayahs" | "pages" | "lines" | "juz" | "marks" | "rasm_imlai";
+export type Layer = "surahs" | "ayahs" | "pages" | "lines" | "juz" | "hizb" | "rubu_al_hizb" | "thumn" | "marks" | "rasm_imlai";
 export type MarkKind = "waqf" | "division" | "sajdah" | "sajdah_line" | "sah" | "raised_dot";
 export type Relation = "same" | "merged" | "split" | "shifted" | "unnumbered";
 
@@ -54,6 +54,9 @@ export class Word {
   readonly page: Page;
   readonly line: Line | null;
   readonly juz: Juz | null;
+  readonly hizb: Hizb | null;
+  readonly rubuAlHizb: RubuAlHizb | null;
+  readonly thumn: Thumn | null;
   /** The shared number: the same word in every riwāyah. */
   readonly number: number;
   readonly numberLast: number;
@@ -93,6 +96,10 @@ export class Span implements Iterable<Word> {
   /** The page the span starts on. */
   readonly page: Page;
   readonly juz: Juz | null;
+  /** The ḥizb the span starts in, as the printed muṣḥaf marks it. */
+  readonly hizb: Hizb | null;
+  readonly rubuAlHizb: RubuAlHizb | null;
+  readonly thumn: Thumn | null;
   readonly marks: { word: Word; mark: Mark }[];
   /** The index-th word of the span, 1-based. */
   word(index: number): Word;
@@ -137,11 +144,12 @@ export class Surah extends Span {
   readonly nameAr: string;
   readonly nameEn: string;
   readonly revelation: "makki" | "madani";
+  /** Printed under a basmalah (all but Tawbah); over sūrahs 2–114 that heading is not in `words`. */
   readonly hasBasmalah: boolean;
   readonly ayahCount: number;
   readonly ayahs: Ayah[];
   ayah(number: number): Ayah;
-  /** The unnumbered basmalah before āyah 1, where the edition prints it so. */
+  /** The basmalah words printed unnumbered before āyah 1 (al-Fātiḥah in Warsh, Qālūn, Dūrī, Sūsī); null otherwise. */
   readonly basmalah: Span | null;
   readonly firstPage: Page;
   readonly lastPage: Page;
@@ -168,6 +176,28 @@ export class Juz extends Span {
   readonly number: number;
 }
 
+/** One of the 60 ḥizbs, as the printed muṣḥaf marks them. */
+export class Hizb extends Span {
+  readonly number: number;
+  readonly hizb: Hizb;
+}
+
+/** One of the 240 quarters of a muṣḥaf that divides the ḥizb into four. */
+export class RubuAlHizb extends Span {
+  readonly number: number;
+  readonly hizb: Hizb;
+  /** 1-based place inside its ḥizb: 1–4. */
+  readonly numberInHizb: number;
+}
+
+/** One of the 480 eighths of a muṣḥaf that divides the ḥizb into eight. */
+export class Thumn extends Span {
+  readonly number: number;
+  readonly hizb: Hizb;
+  /** 1-based place inside its ḥizb: 1–8. */
+  readonly numberInHizb: number;
+}
+
 export interface Font {
   /** e.g. "KFGQPC HAFS Uthmanic Script" — the name to use in CSS or a Typeface. */
   family: string;
@@ -183,7 +213,10 @@ export class Mushaf {
   constructor(doc: object);
   /** The KFGQPC font this text is set in; ship it with the text. */
   readonly font: Font;
-  /** A CSS @font-face rule for this muṣḥaf's font. */
+  /**
+   * A CSS @font-face rule for this muṣḥaf's font, with `format()` read from the
+   * URL's extension. Throws when neither `url` nor `font.url` is set.
+   */
   fontFace(url?: string): string;
   /** Ḥafṣ, bundled with the package. */
   static hafs(): Promise<Mushaf>;
@@ -223,12 +256,20 @@ export class Mushaf {
   readonly pageCount: number;
   readonly lineCount: number;
   readonly juzCount: number;
+  readonly hizbCount: number;
+  readonly rubuAlHizbCount: number;
+  readonly thumnCount: number;
 
   surah(number: number): Surah;
   /** Āyah `number` of `surah` in this edition's own count. */
   ayah(surah: number, number: number): Ayah;
   page(number: number): Page;
   juz(number: number): Juz;
+  hizb(number: number): Hizb;
+  /** Throws in a muṣḥaf that divides the ḥizb into eight. */
+  rubuAlHizb(number: number): RubuAlHizb;
+  /** Throws in a muṣḥaf that divides the ḥizb into four. */
+  thumn(number: number): Thumn;
   line(page: number, number: number): Line;
   /** Word `index` (1-based) of an āyah. */
   word(surah: number, ayah: number, index: number): Word;
@@ -237,6 +278,9 @@ export class Mushaf {
   readonly ayahs: Ayah[];
   readonly pages: Page[];
   readonly ajza: Juz[];
+  readonly hizbs: Hizb[];
+  readonly rubuAlHizbs: RubuAlHizb[];
+  readonly thumns: Thumn[];
 
   wordAt(position: number): Word;
   ayahAt(position: number): Ayah | null;
@@ -244,11 +288,16 @@ export class Mushaf {
   pageAt(position: number): Page;
   lineAt(position: number): Line | null;
   juzAt(position: number): Juz | null;
+  hizbAt(position: number): Hizb | null;
+  rubuAlHizbAt(position: number): RubuAlHizb | null;
+  thumnAt(position: number): Thumn | null;
 
   /** The shared number of the word at `position`. */
   numberAt(position: number): number;
   /** null where this muṣḥaf does not read the number. */
   wordByNumber(number: number): Word | null;
+  /** How many shared numbers there are; the same in all seven files. */
+  readonly numberingTotal: number;
   readonly missingNumbers: Set<number>;
 
   /** Every āyah printed with ۩. */
@@ -291,11 +340,17 @@ export class IndexedWord {
   readonly pointed: string;
   readonly status: "identical" | "diacritic_variant" | "dotting_variant" | "alif_variant" | "rasm_variant" | "word_boundary" | "partial";
   readonly hafs: HafsCoordinates | null;
+  /** Whether the muṣḥafs do not all spell it alike, vowelling included. */
+  readonly differs: boolean;
+  /** Āyah number in each attached muṣḥaf; 0 for the unnumbered basmalah. */
   readonly ayah: Record<string, number>;
+  /** The spelling in each attached muṣḥaf; absent where it does not read the word. */
   readonly forms: Record<string, string>;
+  /** The distinct spellings of the attached muṣḥafs; empty where they are all alike. */
   readonly groups: { text: string; riwayahs: string[] }[];
   readonly missing: string[];
   readonly writtenJoined: string[];
+  /** Null where the riwāyah does not read the word; throws where its muṣḥaf is not attached. */
   form(riwayah: string): string | null;
   readonly raw: Record<string, unknown>;
 }
@@ -307,10 +362,13 @@ export class WordIndex implements Iterable<IndexedWord> {
   readonly mushafs: string[];
   readonly total: number;
   readonly length: number;
+  /** Give the index the muṣḥafs whose spellings and āyāt it should answer for. */
+  attach(...mushafs: Mushaf[]): this;
   word(number: number): IndexedWord;
   /** By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word. */
   find(surah: number, ayah: number, index: number): IndexedWord | null;
   search(text: string): IndexedWord[];
+  /** Every number whose spellings differ in any way, vowelling and pointing included. This is not the set in `data/differences.json`. That file is chosen by status (rasm_variant, alif_variant, word_boundary, partial), and a few of its words are spelt alike wherever they are read, so they are not here: filter the whole index on `status` for that set. */
   differing(): IndexedWord[];
   [Symbol.iterator](): Iterator<IndexedWord>;
 }
@@ -322,5 +380,6 @@ export interface UpdateStatus {
   localSource: string | null;
   latestSource: string | null;
   dataset: string | null;
+  /** The built file on the host that answered: a mirror's `url` gives a mirror's link. */
   downloadUrl: string;
 }

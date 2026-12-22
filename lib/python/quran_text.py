@@ -6,10 +6,12 @@
     m.ayah(2, 255).render(marks=True, ayah_marks=True)
     m.page(3).lines                           # the printed lines
     m.juz(30).first_ayah.key                  # "78:1"
+    m.hizb(60).first_ayah.key                 # "87:1"; m.rubu_al_hizb(n) or m.thumn(n) for its parts
 
 Everything is a slice of one ``words`` array.  A :class:`Span` is a slice with
 ``text`` and ``render``; :class:`Surah`, :class:`Ayah`, :class:`Page`,
-:class:`Line` and :class:`Juz` are spans that know their place.  Positions are
+:class:`Line`, :class:`Juz`, :class:`Hizb`, :class:`RubuAlHizb` and
+:class:`Thumn` are spans that know their place.  Positions are
 0-based indices into ``words``; sūrah, āyah, page, line and juz numbers are
 1-based, as printed.  Āyah numbers are in *this edition's own count*; use
 :class:`AyahMap` to convert between editions.
@@ -26,12 +28,12 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Iterable, Optional, Union
 
-__all__ = ["Mushaf", "Surah", "Ayah", "Page", "Line", "Juz", "Word", "Mark", "Font", "AyahMatch",
+__all__ = ["Mushaf", "Surah", "Ayah", "Page", "Line", "Juz", "Hizb", "RubuAlHizb", "Thumn", "Word", "Mark", "Font", "AyahMatch",
            "Span", "AyahMap", "MappedAyah", "WordIndex", "IndexedWord",
            "ayah_mark", "fold", "Layer", "Style", "Segment"]
 
 AYAH_MARK = "۝"
-Layer = str  # "surahs" | "ayahs" | "pages" | "lines" | "juz" | "marks" | "rasm_imlai"
+Layer = str  # "surahs" | "ayahs" | "pages" | "lines" | "juz" | "hizb" | "rubu_al_hizb" | "thumn" | "marks" | "rasm_imlai"
 
 
 # --- text helpers ------------------------------------------------------------
@@ -336,6 +338,18 @@ class Word:
         return self._m.juz_at(self.position)
 
     @property
+    def hizb(self) -> Optional["Hizb"]:
+        return self._m.hizb_at(self.position)
+
+    @property
+    def rubu_al_hizb(self) -> Optional["RubuAlHizb"]:
+        return self._m.rubu_al_hizb_at(self.position)
+
+    @property
+    def thumn(self) -> Optional["Thumn"]:
+        return self._m.thumn_at(self.position)
+
+    @property
     def number(self) -> int:
         """The shared number: the same word in every riwāyah."""
         return self._m._numbers[self.position][0]
@@ -518,6 +532,19 @@ class Span:
         return self._m.juz_at(self.start)
 
     @property
+    def hizb(self) -> Optional["Hizb"]:
+        """The ḥizb the span starts in, as the printed muṣḥaf marks it."""
+        return self._m.hizb_at(self.start)
+
+    @property
+    def rubu_al_hizb(self) -> Optional["RubuAlHizb"]:
+        return self._m.rubu_al_hizb_at(self.start)
+
+    @property
+    def thumn(self) -> Optional["Thumn"]:
+        return self._m.thumn_at(self.start)
+
+    @property
     def marks(self) -> list[tuple[Word, Mark]]:
         """Every sign inside the span, with the word it is printed on."""
         m = self._m
@@ -693,6 +720,9 @@ class Surah(Span):
         self.name_ar: str = info["name_ar"]
         self.name_en: str = info["name_en"]
         self.revelation: str = info["revelation"]
+        # Printed under a basmalah: all but Tawbah.  Over sūrahs 2–114 that
+        # heading is not one of ``words``; ``basmalah`` covers only a basmalah
+        # the file carries as words.
         self.has_basmalah: bool = info["has_basmalah"]
         self.ayah_count: int = info["ayah_count"]
         self._first_ayah: int = info["first_ayah"]
@@ -706,8 +736,10 @@ class Surah(Span):
 
     @property
     def basmalah(self) -> Optional[Span]:
-        """The basmalah where it is printed unnumbered before āyah 1 (Warsh,
-        Qālūn, Dūrī, Sūsī at al-Fātiḥah); ``None`` otherwise."""
+        """The basmalah words printed unnumbered before āyah 1: al-Fātiḥah in
+        Warsh, Qālūn, Dūrī and Sūsī.  ``None`` everywhere else: Ḥafṣ, Shuʿbah
+        and Bazzī number it as āyah 1:1, and the basmalah heading over sūrahs
+        2–114 is not in ``words`` (see ``has_basmalah``)."""
         first = self._m._doc["ayah_starts"][self._first_ayah]
         return Span(self._m, self.start, first) if first > self.start else None
 
@@ -799,6 +831,62 @@ class Juz(Span):
 
     def __repr__(self) -> str:
         return f"Juz({self.number})"
+
+
+class _Division(Span):
+    """One unit of a division layer the printed muṣḥaf marks: a ḥizb or a part of one.
+
+    The layer is read from the margin of the print, not from the release
+    (``layers.derived.divisions``).  A muṣḥaf divides the ḥizb into four
+    rubu_al_hizbs or into eight thumns, never both, and one whose print was
+    not read carries none of the three.
+    """
+
+    _layer = ""
+
+    def __init__(self, mushaf: "Mushaf", number: int):
+        starts = mushaf._doc.get(f"{self._layer}_starts")
+        if not starts:
+            raise KeyError(mushaf._absent(self._layer))
+        if not 1 <= number <= len(starts):
+            raise IndexError(f"{self._layer} {number}: there are {len(starts)}")
+        end = starts[number] if number < len(starts) else len(mushaf.words)
+        super().__init__(mushaf, starts[number - 1], end)
+        self.number = number
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}({self.number})"
+
+
+class Hizb(_Division):
+    """One of the 60 ḥizbs.  ``Hizb(2k-1)`` starts where the print starts juz ``k``,
+    which is not always where ``juz_starts`` does (docs/known-issues.md §11)."""
+
+    _layer = "hizb"
+
+
+class _HizbPart(_Division):
+    @property
+    def hizb(self) -> Hizb:
+        return self._m.hizb_at(self.start)
+
+    @property
+    def number_in_hizb(self) -> int:
+        """1-based place inside its ḥizb: 1–4 for a rubu_al_hizb, 1–8 for a thumn."""
+        per = len(self._m._doc[f"{self._layer}_starts"]) // 60
+        return (self.number - 1) % per + 1
+
+
+class RubuAlHizb(_HizbPart):
+    """One of the 240 quarters of a muṣḥaf that divides the ḥizb into four."""
+
+    _layer = "rubu_al_hizb"
+
+
+class Thumn(_HizbPart):
+    """One of the 480 eighths of a muṣḥaf that divides the ḥizb into eight."""
+
+    _layer = "thumn"
 
 
 # --- the muṣḥaf ---------------------------------------------------------------
@@ -922,6 +1010,18 @@ class Mushaf:
     def juz_count(self) -> int:
         return len(self._doc.get("juz_starts") or [])
 
+    @property
+    def hizb_count(self) -> int:
+        return len(self._doc.get("hizb_starts") or [])
+
+    @property
+    def rubu_al_hizb_count(self) -> int:
+        return len(self._doc.get("rubu_al_hizb_starts") or [])
+
+    @property
+    def thumn_count(self) -> int:
+        return len(self._doc.get("thumn_starts") or [])
+
     # -- units by number --
 
     def surah(self, number: int) -> Surah:
@@ -938,6 +1038,15 @@ class Mushaf:
 
     def juz(self, number: int) -> Juz:
         return Juz(self, number)
+
+    def hizb(self, number: int) -> Hizb:
+        return Hizb(self, number)
+
+    def rubu_al_hizb(self, number: int) -> RubuAlHizb:
+        return RubuAlHizb(self, number)
+
+    def thumn(self, number: int) -> Thumn:
+        return Thumn(self, number)
 
     def line(self, page: int, number: int) -> Line:
         return Page(self, page).line(number)
@@ -968,6 +1077,18 @@ class Mushaf:
     def ajza(self) -> list[Juz]:
         return [Juz(self, n) for n in range(1, self.juz_count + 1)]
 
+    @property
+    def hizbs(self) -> list[Hizb]:
+        return [Hizb(self, n) for n in range(1, self.hizb_count + 1)]
+
+    @property
+    def rubu_al_hizbs(self) -> list[RubuAlHizb]:
+        return [RubuAlHizb(self, n) for n in range(1, self.rubu_al_hizb_count + 1)]
+
+    @property
+    def thumns(self) -> list[Thumn]:
+        return [Thumn(self, n) for n in range(1, self.thumn_count + 1)]
+
     # -- units by position --
 
     def word_at(self, position: int) -> Word:
@@ -991,6 +1112,18 @@ class Mushaf:
         starts = self._doc.get("juz_starts")
         return Juz(self, _index_of(starts, position) + 1) if starts else None
 
+    def hizb_at(self, position: int) -> Optional[Hizb]:
+        starts = self._doc.get("hizb_starts")
+        return Hizb(self, _index_of(starts, position) + 1) if starts else None
+
+    def rubu_al_hizb_at(self, position: int) -> Optional[RubuAlHizb]:
+        starts = self._doc.get("rubu_al_hizb_starts")
+        return RubuAlHizb(self, _index_of(starts, position) + 1) if starts else None
+
+    def thumn_at(self, position: int) -> Optional[Thumn]:
+        starts = self._doc.get("thumn_starts")
+        return Thumn(self, _index_of(starts, position) + 1) if starts else None
+
     # -- the shared numbering --
 
     @property
@@ -1008,6 +1141,11 @@ class Mushaf:
                 n = last + 1
             self._numbers_cache = runs
         return self._numbers_cache
+
+    @property
+    def numbering_total(self) -> int:
+        """How many shared numbers there are; the same in all seven files."""
+        return self._doc["numbering"]["total"]
 
     @property
     def missing_numbers(self) -> frozenset:
@@ -1152,10 +1290,11 @@ class AyahMap:
 class IndexedWord:
     """One record of ``data/word-index.json``: a shared number and what it is."""
 
-    __slots__ = ("_r",)
+    __slots__ = ("_r", "_x")
 
-    def __init__(self, record: dict):
+    def __init__(self, record: dict, index: Optional["WordIndex"] = None):
         self._r = record
+        self._x = index
 
     number = property(lambda s: s._r["number"])
     surah = property(lambda s: s._r["surah"])
@@ -1167,15 +1306,58 @@ class IndexedWord:
     pointed = property(lambda s: s._r["pointed"])
     status = property(lambda s: s._r["status"])
     hafs = property(lambda s: s._r["hafs"])
-    ayah = property(lambda s: s._r["ayah"])
-    forms = property(lambda s: s._r["forms"])
-    groups = property(lambda s: s._r.get("groups", []))
     missing = property(lambda s: s._r.get("missing", []))
     written_joined = property(lambda s: s._r.get("written_joined", []))
 
+    @property
+    def differs(self) -> bool:
+        """Whether the muṣḥafs do not all spell it alike, vowelling included."""
+        return self._r.get("differs", False) or "groups" in self._r
+
+    def _printed(self) -> dict:
+        """The printed word in each attached muṣḥaf that reads it."""
+        attached = self._x._attached if self._x else {}
+        words = {k: m.word_by_number(self.number) for k, m in attached.items()}
+        return {k: w for k, w in words.items() if w is not None}
+
+    @property
+    def ayah(self) -> dict:
+        """Āyah number in each attached muṣḥaf; 0 for the unnumbered basmalah."""
+        if "ayah" in self._r:
+            return self._r["ayah"]
+        return {k: w.ayah.number if w.ayah else 0 for k, w in self._printed().items()}
+
+    @property
+    def forms(self) -> dict:
+        """The spelling in each attached muṣḥaf; absent where it does not read the word."""
+        if "forms" in self._r:
+            return self._r["forms"]
+        return {k: w.text for k, w in self._printed().items()}
+
+    @property
+    def groups(self) -> list:
+        """The distinct spellings of the attached muṣḥafs, each with who uses it;
+        empty where they all spell it alike."""
+        if "forms" in self._r:
+            return self._r.get("groups", [])
+        by: dict = {}
+        for k, t in self.forms.items():
+            by.setdefault(t, []).append(k)
+        return [{"text": t, "riwayahs": ks} for t, ks in by.items()] if len(by) > 1 else []
+
     def form(self, riwayah: str) -> Optional[str]:
-        """How one riwāyah spells it; ``None`` where it does not read the word."""
-        return self._r["forms"].get(riwayah)
+        """How one riwāyah spells it; ``None`` where it does not read the word.
+
+        The spelling is in the muṣḥaf's own file: ``attach`` it to the index first."""
+        if "forms" in self._r:
+            return self._r["forms"].get(riwayah)
+        if riwayah in self.missing:
+            return None
+        if not self._x or riwayah not in self._x._attached:
+            raise KeyError(f"{riwayah!r} is not attached: WordIndex.attach(Mushaf.load("
+                           f"'data/mushaf/{riwayah}.json'))")
+        w = self._x._attached[riwayah].word_by_number(self.number)
+        return w.text if w else None
 
     @property
     def raw(self) -> dict:
@@ -1186,7 +1368,13 @@ class IndexedWord:
 
 
 class WordIndex:
-    """``data/word-index.json``: the numbering shared by all seven muṣḥafs."""
+    """``data/word-index.json``: the numbering shared by all the muṣḥafs.
+
+    A muṣḥaf's spellings are in its own file; attach the ones to compare::
+
+        idx = WordIndex.load("data/word-index.json").attach(hafs, warsh)
+        idx.word(11).forms          # {"hafs": "مَٰلِكِ", "warsh": "مَلِكِ"}
+    """
 
     def __init__(self, doc: dict):
         if doc.get("format") != "quran-word-index":
@@ -1194,6 +1382,7 @@ class WordIndex:
         self.mushafs: list[str] = doc["mushafs"]
         self.total: int = doc["total"]
         self._words = doc["words"]
+        self._attached: dict = {}
         self._by_hafs: Optional[dict] = None
         self._by_plain: Optional[dict] = None
 
@@ -1208,10 +1397,18 @@ class WordIndex:
             data = json.loads(data)
         return cls(data)
 
+    def attach(self, *mushafs: "Mushaf") -> "WordIndex":
+        """Give the index the muṣḥafs whose spellings and āyāt it should answer for."""
+        for m in mushafs:
+            if m.key not in self.mushafs:
+                raise ValueError(f"{m.key!r} is not in this index")
+            self._attached[m.key] = m
+        return self
+
     def word(self, number: int) -> IndexedWord:
         if not 1 <= number <= self.total:
             raise IndexError(f"number {number}: the numbering is 1 … {self.total}")
-        return IndexedWord(self._words[number - 1])
+        return IndexedWord(self._words[number - 1], self)
 
     def find(self, surah: int, ayah: int, index: int) -> Optional[IndexedWord]:
         """By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word."""
@@ -1222,7 +1419,7 @@ class WordIndex:
                 if h:
                     self._by_hafs.setdefault((h["surah"], h["ayah"], h["position"]), r)
         r = self._by_hafs.get((surah, ayah, index))
-        return IndexedWord(r) if r else None
+        return IndexedWord(r, self) if r else None
 
     def search(self, text: str) -> list[IndexedWord]:
         """Every number whose spelling matches ``text`` under the search fold."""
@@ -1236,14 +1433,18 @@ class WordIndex:
                     bucket = self._by_plain.setdefault(k, [])
                     if not bucket or bucket[-1] is not r:
                         bucket.append(r)
-        return [IndexedWord(r) for r in self._by_plain.get(q, [])]
+        return [IndexedWord(r, self) for r in self._by_plain.get(q, [])]
 
     def differing(self) -> list[IndexedWord]:
-        """Every number the riwāyāt spell in more than one way."""
-        return [IndexedWord(r) for r in self._words if "groups" in r]
+        """Every number whose spellings differ in any way, vowelling and
+        pointing included.  This is not the set in ``data/differences.json``. That
+        file is chosen by status (rasm_variant, alif_variant, word_boundary, partial),
+        and a few of its words are spelt alike wherever they are read, so they are not
+        here: filter the whole index on ``status`` for that set."""
+        return [IndexedWord(r, self) for r in self._words if r.get("differs") or "groups" in r]
 
     def __len__(self) -> int:
         return self.total
 
     def __iter__(self):
-        return (IndexedWord(r) for r in self._words)
+        return (IndexedWord(r, self) for r in self._words)

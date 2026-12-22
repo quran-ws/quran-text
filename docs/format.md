@@ -38,6 +38,8 @@ that array, addressed by position.**
   "page_starts": [0, 29, 65, "…"],
   "line_starts": [0, 4, 8, "…"],
   "juz_starts":  [0, 2522, "…"],
+  "hizb_starts": [0, 1196, "…"],
+  "rubu_al_hizb_starts": [0, 360, 662, 876, 1196, "…"],
 
   "surahs": [ { "number": 1, "name_ar": "الفَاتِحة", "name_en": "Al-Fātiḥah", "revelation": "makki",
                "has_basmalah": true, "ayah_count": 7, "first_ayah": 0 }, "…" ],
@@ -89,6 +91,11 @@ No field holds both. A key that ends in `_starts` holds positions. Only the
   `surahs[k].first_ayah` the prefix sum, so `(sūrah, n)` → index into
   `ayah_starts` is `first_ayah + n − 1`. `surahs[k].has_basmalah` is false for
   Tawbah alone; whether the basmalah is *counted* is `counting.basmalah_counted`.
+- **The basmalah heading over sūrahs 2–114 is not in `words`.** No position
+  holds it: a sūrah's words start at its first āyah. `has_basmalah` says the
+  sūrah is headed by one, so a reader rendering `words` in order draws the
+  heading from that flag. Only al-Fātiḥah's basmalah is ever in `words` (the
+  rule above).
 - **`page_starts` is read** from the release's explicit page breaks;
   **`line_starts` is reconstructed** and declared under `layers.derived.line`
   with its score. A line is counted within the whole muṣḥaf; the views convert
@@ -97,6 +104,12 @@ No field holds both. A key that ends in `_starts` holds positions. Only the
   word, to Ḥafṣ's.
 - **`juz_starts`** comes from the v2 CSV and is absent for Bazzī, which has
   none; `layers.absent` says why.
+- **`hizb_starts`** holds the 60 ḥizbs, and beside it a file carries the
+  subdivision its printed muṣḥaf uses: **`rubu_al_hizb_starts`**, 240 quarters,
+  in Ḥafṣ and Shuʿbah, or **`thumn_starts`**, 480 eighths, in Warsh, Qālūn,
+  Dūrī and Sūsī. Never both: these are two units, and the boundaries differ
+  between the two groups as well as the density. `hizb_starts` is every 4th
+  or every 8th entry of the subdivision. See *Divisions*.
 - **`marks`** is a list of `[position, type]` with `mark_types` interned per
   file and `mark_signs` naming every sign's codepoint. See *Marks*.
 - **`rasm_imlai`** is an array parallel to `words`, or `null` when the release
@@ -180,16 +193,14 @@ a file may set. Numbers are stable across rebuilds of the same sources and are
 
 Under this numbering the master is a division nobody prints, so it has a file
 of its own, normative alongside the seven: `data/word-index.json`, and
-`data/word-index.csv` with the same columns flattened. One record per number:
+`data/word-index.csv`, the same table with every muṣḥaf's spelling and āyah added. One record per number:
 
 ```json
 { "number": 73951, "surah": 72, "index": 153, "key": "72:لو#1",
   "rasm": "لو", "pointed": "لو", "rasm_uthmani": "لَّوِ", "plain": "لّو",
   "status": "word_boundary",
   "hafs": { "surah": 72, "ayah": 16, "position": 1 },
-  "forms": { "hafs": "وَأَلَّوِ", "shubah": "وَأَلَّوِ", "bazzi": "وَأَلَّوِ",
-             "qalun": "لَّوِ", "warsh": "لَّوِ", "duri": "لَّوِ", "susi": "لَّوِ" },
-  "ayah":  { "hafs": 16, "shubah": 16, "bazzi": 16, "qalun": 16, "warsh": 16, "duri": 16, "susi": 16 },
+  "differs": true,
   "written_joined": ["hafs", "shubah", "bazzi"] }
 ```
 
@@ -202,18 +213,19 @@ of its own, normative alongside the seven: `data/word-index.json`, and
   word audio segments, word by word translations — attach in one lookup. At
   72:16 two numbers carry the same coordinates, which is the honest statement
   that Ḥafṣ writes them as one word.
-- `forms[key]` is absent where that muṣḥaf lacks the number. Where a muṣḥaf
-  writes the number joined with its neighbour the form is the joined word,
-  repeated on both numbers, and `written_joined` names those muṣḥafs.
-- `ayah[key]` is absent in the same places; `0` is the unnumbered basmalah.
+- `written_joined` names the muṣḥafs that write the number joined with its
+  neighbour, `missing` those that do not read it, and `differs` is `true` where the
+  muṣḥafs do not all spell it alike.
+- A muṣḥaf's own spelling and āyah number are not repeated here: they are in its
+  file, joined by its `numbering` block. (Format 1.0 had them, as `forms`, `groups`
+  and `ayah`; `data/word-index.csv` still does.)
 - `status` keeps the vocabulary of `docs/files.md`, which also lists the
-  optional fields: `groups` (the distinct spellings and who uses each),
-  `missing`, `resegmented`, `waqf`, `division`, `sajdah`, `sajdah_line`.
+  optional fields.
 
 The word index is where a number gets a text. The muṣḥaf files are where a
 text gets a position. Neither is derivable from the other alone, so both are
-normative. `data/differences.json` is the same records filtered to the words
-where the riwāyāt disagree, and `data/ayah-map.json` answers what a Kūfī āyah
+normative. `data/differences.json` has the words where the riwāyāt
+disagree, with every spelling, and `data/ayah-map.json` answers what a Kūfī āyah
 reference is in each edition.
 
 ## Counting
@@ -350,9 +362,51 @@ Two things follow, and a consumer needs both:
   markable rubu_al_hizbs; the other 40 are in the margin.
 
 So `marks` answers "what symbols does this edition print, and where", not "where
-are this muṣḥaf's divisions". Only `juz_starts` is a division layer, and
-`docs/known-issues.md` §11 records two points where even it disagrees with the
-edition's own marks. See §7 for the full reconstruction.
+are this muṣḥaf's divisions". The division layers answer that: `juz_starts`,
+`hizb_starts`, and `rubu_al_hizb_starts` or `thumn_starts`.
+
+## Divisions
+
+The releases cannot supply the ḥizb and its parts alone, because a division
+that falls at a sūrah opening is printed in the margin and the `.docx` carries
+no margin. So the layer is built from two things:
+
+| part | source |
+|---|---|
+| the opening of the Qurʾān at 1:1 | no muṣḥaf marks it |
+| every inline ۞ | the release, as `marks` |
+| the divisions marked only in the margin | read from the printed muṣḥaf, recorded in `sources/divisions/<key>-<unit>.json` |
+
+The build adds the three and **refuses to publish unless the grid closes**: 240
+or 480 in all, every margin reading on a word that carries no ۞ and on the page
+the evidence states. `layers.derived.divisions` gives the three counts, and
+`provenance.divisions` names the evidence file and the print it was read from,
+each with its SHA-256.
+
+| muṣḥaf | layer | inline ۞ | margin | print |
+|---|---|---|---|---|
+| Ḥafṣ | `rubu_al_hizb_starts` | 199 | 40 | `standard39-2.pdf` |
+| Shuʿbah | `rubu_al_hizb_starts` | 199 | 40 | `shuba-1.pdf` |
+| Warsh | `thumn_starts` | 435 | 44 | `warsh39-1.pdf` |
+| Qālūn | `thumn_starts` | 436 of 437 | 43 | `qaloun-1.pdf` |
+| Dūrī | `thumn_starts` | 433 | 46 | `douri-1.pdf` |
+| Sūsī | `thumn_starts` | 433 | 46 | `sousi-1.pdf` |
+| Bazzī | none | 199 | not read | no print was available |
+
+Three things a consumer needs:
+
+- **A file carries one subdivision.** `layers.absent` names the other with the
+  reason, and names all three for Bazzī.
+- **`hizb_starts` follows the print, `juz_starts` follows the v2 CSV, and they
+  disagree in six places.** A juz is two ḥizbs, so `hizb_starts[2·(k−1)]` is
+  where the printed muṣḥaf starts juz *k*. That is not `juz_starts[k−1]` at
+  juz 4 and 11 in Ḥafṣ, 20 and 22 in Qālūn, and 11 and 26 in Dūrī and Sūsī.
+  `layers.derived.divisions.juz_differs_from_layout` lists them per file, and
+  `docs/known-issues.md` §11 has the detail. Neither layer is corrected to the
+  other.
+- **The same division is not the same word across muṣḥafs.** Ḥafṣ and Shuʿbah
+  divide at the same 240 words, and Dūrī and Sūsī at the same 480, but only
+  183 of Ḥafṣ's 240 fall on a Qālūn thumn.
 
 *۞ is the **rubu_al_hizb** sign; the ḥizb proper is the marginal label these
 files do not carry.*
@@ -385,7 +439,11 @@ NFC writes it after, in 22,000 of Ḥafṣ's 84,000 tokens, and write `ا` + `ٓ
 where NFC composes `آ`, 2,946 times more. Both forms are canonically
 equivalent, and normalising would make the published text differ from the
 package it claims to be, so the package wins. **For text comparison across
-datasets, normalise both strings to NFC before comparing.** The derived forms —
+datasets, normalise both strings to NFC before comparing.** If you record
+character offsets, compose without reordering instead: NFC's re-sort of the
+marks moves positions inside 22,114 Ḥafṣ words, and its compositions are
+four adjacent pairs that can be replaced in place (`docs/known-issues.md` §5c).
+The derived forms —
 `rasm`, `pointed`, `plain` in the word index, and the search fold — are
 computed from the NFC form already, so alignment, search and the word index are
 unaffected either way.
@@ -399,6 +457,22 @@ letter again and draws it from the font. Safari on iOS draws it from a fallback
 font instead, and the letter no longer joins the one before it. The Dūrī, Sūsī
 and Bazzī fonts have every letter NFC produces. Text shown to a reader should be
 the published string, untouched.
+
+What one shaper does with a normalised word is measured, not assumed. Every
+word of all seven muṣḥafs is shaped by HarfBuzz with its own font three times —
+as published, after NFC, after NFD — and the glyphs and their positions are
+compared: no word is drawn differently. `data/font-glyphs/<key>.json` records
+the result under `normalization`, and `conformance/display_test.py` fails the
+day one is. That is a statement about HarfBuzz at the version pinned in
+`conformance/requirements.txt`, and about no other shaper; the Safari result
+above is why the advice stands.
+
+**Removing a codepoint is not normalising.** The kashida in particular must
+stay: besides seating a sign, it is part of what the font matches when it
+draws a stretch of a word as one glyph (see *Font*). Without it the glyph is
+not chosen: the word of 17:7 in Ḥafṣ that holds a kashida is drawn with one
+such glyph, and with none of the listed glyphs once the kashida is taken out
+(`conformance/display_test.py` holds both).
 
 The kashida, the editorial signs and the invisible controls are ink, not
 letters: `rasm`, `pointed` and `plain` drop all three, the search fold drops
@@ -522,6 +596,38 @@ a stylesheet or a `Typeface` can refer to it exactly; `file` is the copy under
 The `font` block also says which one to ship with which text, because each
 muṣḥaf has its own: seven files, one per riwāyah, not one font for all seven.
 
+### Where the font draws more than the codepoints say
+
+The font does not draw every word sign by sign. For some stretches of two or
+more letters with their marks it substitutes one glyph drawn for that stretch.
+In the five muṣḥafs that print a sajdah line, every word under one is drawn
+this way. What such a glyph shows is the font's drawing, and it need not be
+the signs the codepoints name. The word of 17:7 in Ḥafṣ that holds a kashida
+is the plain case: its glyph, `gly030` in `data/fonts/UthmanicHafs-v-3.0.ttf`,
+shows a small wāw and a maddah when drawn — a reading by eye of the rendered
+glyph, which no test here makes — and the word contains neither `U+06E5` nor
+`U+0653`, which `conformance/display_test.py` does hold. The word is correct;
+the two signs live in the font.
+
+`data/font-glyphs/<key>.json` (`schema/font-glyphs-1.0.json`) lists, for each
+muṣḥaf, every such glyph with the run of glyphs it replaces, the codepoints
+that run was shaped from, and the positions in `words` of the words it draws.
+It is derived by reading the font's GSUB table and shaping every word; nothing
+in it is kept by hand, and the file states the rule it applies under
+`definition`. Two uses:
+
+- **Counting or classifying signs from codepoints.** In a listed word the
+  codepoints are what the release writes, and the picture is the glyph's. A
+  count taken from the string describes the string.
+- **Substituting another font.** The replacement has no such glyph, so it
+  draws a listed word from its codepoints alone.
+
+The layer says *that* a word is drawn this way. *Which* signs the glyph shows
+it can say only where the font does: a glyph the font assembles from other
+glyphs carries `assembled_from`, naming them — the lām-alif with a maddah in
+Warsh, Qālūn, Dūrī, Sūsī and Bazzī. Every other listed glyph is an outline of
+its own, and reading its signs needs an eye or the printed page.
+
 ## Provenance
 
 Every file names the source it came from, with a SHA-256 — in the file itself,
@@ -640,7 +746,9 @@ discovering a missing key at runtime. Bazzī:
 
 ```json
 "absent": { "juz": "no v2 package released for this riwāyah",
-            "rasm_imlai": "column not present in this riwāyah's release" }
+            "rasm_imlai": "column not present in this riwāyah's release",
+            "hizb": "no printed muṣḥaf of this riwāyah was read: …",
+            "rubu_al_hizb": "…", "thumn": "…" }
 ```
 
 Bazzī still has `page_starts`, because page comes from the `.docx` that every

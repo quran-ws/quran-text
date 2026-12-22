@@ -148,6 +148,20 @@ def test_fields_and_hafs_reference_for_warsh():
     assert a["page"] and a["line"] and a["juz"] == 3
 
 
+def test_hizb_scope_and_field():
+    doc = get("/download?edition=hafs&format=json&fields=surah,ayah,juz,hizb&ayah=2:255").json()
+    a = doc["ayahs"][0]
+    assert a["juz"] == 3 and a["hizb"] == 5
+    r = get("/download?edition=hafs&format=json&hizb=60")
+    first, last = r.json()["ayahs"][0], r.json()["ayahs"][-1]
+    assert (first["surah"], first["ayah"]) == (87, 1) and (last["surah"], last["ayah"]) == (114, 6)
+    assert r.headers["content-disposition"].endswith("quran-hafs-rasm_uthmani-hizb60.json")
+    words = get("/download?edition=warsh&format=json&by=word&fields=surah,ayah,position,number,hizb&hizb=2").json()
+    assert {w["hizb"] for w in words["words"]} == {2}
+    rows = get("/map?from=hafs&to=warsh&hizb=60&format=json&header=0").json()["rows"]
+    assert (rows[0]["surah"], rows[0]["ayah"]) == (87, 1)
+
+
 def test_per_word_records():
     doc = get("/download?edition=hafs&format=json&by=word&ayah=7:206").json()
     words = doc["words"]
@@ -202,8 +216,11 @@ def test_limit_previews():
     ("/download?edition=hafs&surah=3-2", "runs backwards"),
     ("/download?edition=hafs&page=605", "604 pages"),
     ("/download?edition=hafs&juz=31", "there are 30"),
+    ("/download?edition=hafs&hizb=61", "there are 60"),
+    ("/download?edition=hafs&hizb=0", "there are 60"),
     ("/download?edition=hafs&ayah=abc", "write surah:ayah"),
     ("/download?edition=hafs&surah=2&juz=1", "give one scope"),
+    ("/download?edition=hafs&juz=1&hizb=1", "give one scope"),
     ("/download?edition=nope", "unknown edition"),
     ("/download?edition=hafs&fields=colour", "fields="),
 ])
@@ -212,10 +229,42 @@ def test_bad_requests(url, fragment):
     assert fragment in r.json()["error"]
 
 
+@pytest.mark.parametrize("url,key", [
+    # The names #30's builder sent: neither exists, and both used to give a 200
+    # with every mark still on.
+    ("/download?edition=hafs&surah=1&script=plain", "script"),
+    ("/download?edition=hafs&surah=1&marks=0", "marks"),
+    ("/map?from=hafs&to=warsh&ayah=2:255&edition=warsh", "edition"),
+    ("/compare?ayah=2:255&marks=0", "marks"),
+])
+def test_an_unknown_parameter_is_refused_by_name(url, key):
+    error = get(url, expect=400).json()["error"]
+    assert f"unknown parameter {key!r}" in error
+    path = url.split("?")[0]
+    assert "takes:" in error
+    # The message lists what the endpoint does take, aliases as written.
+    if path == "/map":
+        assert "from" in error.split("takes:")[1]
+
+
+def test_every_declared_parameter_is_still_accepted():
+    get("/download?edition=hafs&text=plain&markers=sign&waqf=0&sajdah=0&sajdah_line=0"
+        "&division=0&sah=0&raised_dot=0&lines=1&pages=1&surah=1&by=ayah&format=txt"
+        "&prefix=0&nested=0&header=0&limit=2&inline=1")
+    get("/map?from=hafs&to=warsh&ayah=2:255&by=word&text=plain&format=csv&header=0&limit=2&inline=1")
+    get("/compare?ayah=2:255&waqf=1")
+
+
 def test_bazzi_has_no_juz():
     assert "no juz layer" in get("/download?edition=bazzi&juz=1", 400).json()["error"]
     assert "no juz layer" in get("/download?edition=bazzi&fields=surah,ayah,juz", 400).json()["error"]
     assert get("/download?edition=bazzi&page=1").status_code == 200
+
+
+def test_bazzi_has_no_hizb():
+    assert "no hizb layer" in get("/download?edition=bazzi&hizb=1", 400).json()["error"]
+    assert "no hizb layer" in get("/download?edition=bazzi&fields=surah,ayah,hizb", 400).json()["error"]
+    assert "no hizb layer" in get("/map?from=bazzi&hizb=1", 400).json()["error"]
 
 
 def test_rasm_imlai_only_for_hafs():
@@ -241,10 +290,22 @@ def test_page_and_docs():
     assert all(p["description"] for p in paths["/download"]["get"]["parameters"])
 
 
+def test_analytics_tag_on_html_pages():
+    for path in ("/", "/docs"):
+        head = get(path).text.split("</head>")[0]
+        assert "googletagmanager.com/gtag/js?id=G-TP57T88PFY" in head, path
+        assert "gtag('config','G-TP57T88PFY')" in head, path
+
+
 def test_editions():
     e = {x["key"]: x for x in get("/editions").json()}
     assert e["bazzi"]["has"]["juz"] is False and e["hafs"]["has"]["rasm_imlai"] is True
     assert e["warsh"]["ayah_count"] == 6214
+    assert e["bazzi"]["has"]["hizb"] is False and e["bazzi"]["hizb_count"] == 0
+    assert e["hafs"]["hizb_count"] == 60
+    assert [k for k in e if e[k]["has"]["hizb"]] == ["hafs", "shubah", "warsh", "qalun", "duri", "susi"]
+    assert [k for k in e if e[k]["has"]["rubu_al_hizb"]] == ["hafs", "shubah"]
+    assert [k for k in e if e[k]["has"]["thumn"]] == ["warsh", "qalun", "duri", "susi"]
 
 
 def test_compare():
@@ -345,3 +406,58 @@ def test_head_is_accepted_on_the_read_endpoints():
         # stood in for the endpoint's own, so HEAD contradicted GET.
         assert head.headers["content-type"] == get.headers["content-type"], path
         assert head.headers["content-length"] == get.headers["content-length"], path
+
+
+def test_a_font_is_served_as_a_font_without_a_mime_database(monkeypatch):
+    """The deploy image has no /etc/mime.types, so a guess from it sent the fonts
+    as text/plain.  Empty the guess and the answer must not change."""
+    import starlette.responses
+    monkeypatch.setattr(starlette.responses, "guess_type", lambda *a, **k: (None, None))
+    r = get("/files/fonts/UthmanicWarsh-v-3.0.ttf")
+    assert r.headers["content-type"] == "font/ttf"
+    assert get("/files/catalog.json").headers["content-type"].startswith("application/json")
+    assert get("/files/ayah-map.csv").headers["content-type"].startswith("text/csv")
+
+
+# --- every response is readable from a browser on another site ---------------
+#
+# The service is a public data API: a reader app on any origin fetches it
+# directly. Each route used to set Access-Control-Allow-Origin by hand, and
+# /editions and /compare never did, so a browser refused to hand their JSON to
+# the page. Error bodies were unreadable too, so an app saw "failed to fetch"
+# instead of the message that says what to fix.
+
+CORS_URLS = [
+    ("/editions", 200),
+    ("/compare?ayah=1:1", 200),
+    ("/compare?ayah=2:999", 400),
+    ("/download?edition=hafs&format=txt&surah=1", 200),
+    ("/download?edition=nobody", 400),
+    ("/map?from=hafs&surah=1&limit=2", 200),
+    ("/version", 200),
+    ("/files", 200),
+    ("/files/catalog.json", 200),
+    ("/files/nothing.json", 404),
+    ("/openapi.json", 200),
+]
+
+
+@pytest.mark.parametrize("url,status", CORS_URLS)
+def test_every_response_allows_any_origin_once(url, status):
+    for headers in ({"Origin": "https://example.org"}, {}):   # a CDN may cache either
+        r = client.get(url, headers=headers)
+        assert r.status_code == status, r.text[:200]
+        assert r.headers.get_list("access-control-allow-origin") == ["*"]
+
+
+def test_checksum_and_filename_headers_are_exposed_to_scripts():
+    r = client.get("/download?edition=hafs&format=txt&surah=1", headers={"Origin": "https://example.org"})
+    exposed = {h.strip().lower() for h in r.headers["access-control-expose-headers"].split(",")}
+    assert {"x-checksum-sha256", "content-disposition"} <= exposed
+
+
+def test_preflight_is_answered():
+    r = client.options("/compare?ayah=1:1", headers={
+        "Origin": "https://example.org", "Access-Control-Request-Method": "GET"})
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == "*"

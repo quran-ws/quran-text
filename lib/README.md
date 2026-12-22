@@ -40,11 +40,15 @@ Mushaf
  ├─ page(n)             Page  — lines, line(n), ayahs, surahs, next(), previous()
  ├─ line(page, n)       Line  — page, number within the page, ayahs
  ├─ juz(n)              Juz   — ayahs, pages, firstAyah, lastAyah
+ ├─ hizb(n)             Hizb  — one of the 60, as the printed muṣḥaf marks them
+ ├─ rubuAlHizb(n)       RubuAlHizb — one of 240, in Ḥafṣ and Shuʿbah; hizb, numberInHizb
+ ├─ thumn(n)            Thumn — one of 480, in Warsh, Qālūn, Dūrī and Sūsī; hizb, numberInHizb
  ├─ word(surah, ayah, i) Word  — text, rasm_imlai, number, marks, page, line, juz, render()
  ├─ span(start, end)    Span  — any run of positions
- ├─ wordAt / ayahAt / surahAt / pageAt / lineAt / juzAt (position)
+ ├─ wordAt / ayahAt / surahAt / pageAt / lineAt / juzAt / hizbAt / rubuAlHizbAt / thumnAt (position)
  ├─ sajdat(), divisionMarks(), search(text)
- ├─ numberAt(position), wordByNumber(number)   — the numbering shared by all seven riwāyāt
+ ├─ numberAt(position), wordByNumber(number), numberingTotal, missingNumbers
+ │                       — the numbering shared by all seven riwāyāt
  └─ has("juz"), layers, counting, provenance, ayahCount, pageCount …
 ```
 
@@ -113,6 +117,9 @@ things:
 2. **The basmalah of al-Fātiḥah is unnumbered in Warsh, Qālūn, Dūrī and Sūsī.**
    There `surah(1).basmalah` holds it, `ayah(1, 1)` starts at الحمد, and
    `wordAt(0).ayah` is null. `basmalahCounted` says which case you are in.
+   The basmalah heading over sūrahs 2–114 is printed but is **not in `words`**:
+   `hasBasmalah` says the sūrah has one, and `basmalah` is null there. Draw the
+   heading yourself if you render whole sūrahs.
 3. **Bazzī has no juz layer and only Ḥafṣ has imlāʾī.** Check `has("juz")` /
    `has("rasm_imlai")` first; `juz(n)` on Bazzī fails with the reason from the file.
 
@@ -135,12 +142,15 @@ result is computed from the shared numbering, so the two always agree.
 (The method is `to`, not `in`, because `in` is a reserved word in four of the
 six languages.)
 
-`Word.number` is the numbering shared by all seven. `WordIndex`
-(`data/word-index.json`, 50 MB, for servers and build steps rather than phones)
-says what a number is everywhere:
+`Word.number` is the numbering shared by all of them. `WordIndex`
+(`data/word-index.json`, 20 MB, for servers and build steps rather than phones)
+says what a number is. The spellings are in the muṣḥaf files, so attach the ones to
+compare; asking for one that is not attached is an error:
 
 ```python
-idx.word(11).forms            # {'hafs': 'مَٰلِكِ', 'warsh': 'مَلِكِ', …}
+idx.attach(hafs, warsh)       # Dart takes a list: attach([hafs, warsh])
+idx.word(11).forms            # {'hafs': 'مَٰلِكِ', 'warsh': 'مَلِكِ'}
+idx.word(11).differs          # True: not every muṣḥaf spells it alike
 idx.find(2, 255, 3)           # by Ḥafṣ coordinates
 idx.search("مالك")            # by plain spelling
 ```

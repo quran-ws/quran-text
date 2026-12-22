@@ -9,11 +9,12 @@
 /// m.ayah(2, 255).render(marks: true, ayahMarks: true);
 /// m.page(3).lines;
 /// m.juz(30).firstAyah!.key;        // "78:1"
+/// m.hizb(60).firstAyah!.key;       // "87:1"; m.rubuAlHizb(n) or m.thumn(n) for its parts
 /// ```
 ///
 /// Everything is a slice of one `words` list.  A [Span] is a slice with
-/// [Span.text] and [Span.render]; [Surah], [Ayah], [Page], [Line] and [Juz]
-/// are spans that know their place.  Positions are 0-based indices into
+/// [Span.text] and [Span.render]; [Surah], [Ayah], [Page], [Line], [Juz],
+/// [Hizb], [RubuAlHizb] and [Thumn] are spans that know their place.  Positions are 0-based indices into
 /// `words`; sūrah, āyah, page, line and juz numbers are 1-based, as printed.
 /// Āyah numbers are in this edition's own count; use [AyahMap] to convert
 /// between editions.
@@ -276,6 +277,9 @@ class Word {
   Page get page => _m.pageAt(position);
   Line? get line => _m.lineAt(position);
   Juz? get juz => _m.juzAt(position);
+  Hizb? get hizb => _m.hizbAt(position);
+  RubuAlHizb? get rubuAlHizb => _m.rubuAlHizbAt(position);
+  Thumn? get thumn => _m.thumnAt(position);
 
   /// The shared number: the same word in every riwāyah.
   int get number => _m._numbers[position].$1;
@@ -406,6 +410,11 @@ class Span extends Iterable<Word> {
   Page get page => _m.pageAt(start);
   Juz? get juz => _m.juzAt(start);
 
+  /// The ḥizb the span starts in, as the printed muṣḥaf marks it.
+  Hizb? get hizb => _m.hizbAt(start);
+  RubuAlHizb? get rubuAlHizb => _m.rubuAlHizbAt(start);
+  Thumn? get thumn => _m.thumnAt(start);
+
   /// Every sign inside the span, with the word it is printed on.
   List<(Word, Mark)> get marks => [
         for (var p = start; p < end; p++)
@@ -531,6 +540,9 @@ class Surah extends Span {
   final String nameAr;
   final String nameEn;
   final String revelation;
+  /// Printed under a basmalah: all but Tawbah. Over sūrahs 2–114 that
+  /// heading is not one of words; basmalah covers only a basmalah the
+  /// file carries as words.
   final bool hasBasmalah;
   final int ayahCount;
   final int _firstAyah;
@@ -548,8 +560,10 @@ class Surah extends Span {
   List<Ayah> get ayahs => [for (var n = 1; n <= ayahCount; n++) Ayah(_m, number, n)];
   Ayah ayah(int number) => Ayah(_m, this.number, number);
 
-  /// The basmalah where it is printed unnumbered before āyah 1 (Warsh,
-  /// Qālūn, Dūrī, Sūsī at al-Fātiḥah); null otherwise.
+  /// The basmalah words printed unnumbered before āyah 1: al-Fātiḥah in
+  /// Warsh, Qālūn, Dūrī and Sūsī. Null everywhere else: Ḥafṣ, Shuʿbah and
+  /// Bazzī number it as āyah 1:1, and the basmalah heading over sūrahs
+  /// 2–114 is not in words (see [hasBasmalah]).
   Span? get basmalah {
     final first = _m._ayahStarts[_firstAyah];
     return first > start ? Span(_m, start, first) : null;
@@ -635,6 +649,76 @@ class Juz extends Span {
   String toString() => 'juz $number';
 }
 
+// The ḥizb and its parts are read from the margin of the print, not from the
+// release (`layers.derived.divisions`).  A muṣḥaf divides the ḥizb into four
+// rubu_al_hizbs or into eight thumns, never both, and one whose print was not
+// read carries none of the three.
+
+List<int> _divisionStarts(Mushaf m, String layer, List<int>? starts, int number) {
+  if (starts == null) throw StateError(m._absent(layer));
+  if (number < 1 || number > starts.length) {
+    throw RangeError('$layer $number: there are ${starts.length}');
+  }
+  return starts;
+}
+
+/// One of the 60 ḥizbs.  `Hizb(2k-1)` starts where the print starts juz `k`,
+/// which is not always where `juz_starts` does (docs/known-issues.md §11).
+class Hizb extends Span {
+  final int number;
+
+  Hizb._(Mushaf m, List<int> starts, this.number)
+      : super(m, starts[number - 1], number < starts.length ? starts[number] : m.words.length);
+
+  factory Hizb(Mushaf m, int number) =>
+      Hizb._(m, _divisionStarts(m, 'hizb', m._hizbStarts, number), number);
+
+  @override
+  String toString() => 'hizb $number';
+}
+
+/// One of the 240 quarters of a muṣḥaf that divides the ḥizb into four.
+class RubuAlHizb extends Span {
+  final int number;
+
+  RubuAlHizb._(Mushaf m, List<int> starts, this.number)
+      : super(m, starts[number - 1], number < starts.length ? starts[number] : m.words.length);
+
+  factory RubuAlHizb(Mushaf m, int number) =>
+      RubuAlHizb._(m, _divisionStarts(m, 'rubu_al_hizb', m._rubuAlHizbStarts, number), number);
+
+  /// The ḥizb it sits in.
+  @override
+  Hizb get hizb => _m.hizbAt(start)!;
+
+  /// 1-based place inside its ḥizb: 1–4.
+  int get numberInHizb => (number - 1) % (_m._rubuAlHizbStarts!.length ~/ 60) + 1;
+
+  @override
+  String toString() => 'rubu_al_hizb $number';
+}
+
+/// One of the 480 eighths of a muṣḥaf that divides the ḥizb into eight.
+class Thumn extends Span {
+  final int number;
+
+  Thumn._(Mushaf m, List<int> starts, this.number)
+      : super(m, starts[number - 1], number < starts.length ? starts[number] : m.words.length);
+
+  factory Thumn(Mushaf m, int number) =>
+      Thumn._(m, _divisionStarts(m, 'thumn', m._thumnStarts, number), number);
+
+  /// The ḥizb it sits in.
+  @override
+  Hizb get hizb => _m.hizbAt(start)!;
+
+  /// 1-based place inside its ḥizb: 1–8.
+  int get numberInHizb => (number - 1) % (_m._thumnStarts!.length ~/ 60) + 1;
+
+  @override
+  String toString() => 'thumn $number';
+}
+
 /// One muṣḥaf file, `data/mushaf/<key>.json`.
 class Mushaf {
   final Map<String, dynamic> _doc;
@@ -659,6 +743,9 @@ class Mushaf {
   final List<int> _pageStarts;
   final List<int>? _lineStarts;
   final List<int>? _juzStarts;
+  final List<int>? _hizbStarts;
+  final List<int>? _rubuAlHizbStarts;
+  final List<int>? _thumnStarts;
   late final List<int> _surahFirstAyah;
   final Map<int, int> _ayahEnds = {};
   final Map<int, List<Mark>> _marksAt = {};
@@ -696,7 +783,11 @@ class Mushaf {
         _ayahStarts = List<int>.from(_doc['ayah_starts'] as List),
         _pageStarts = List<int>.from(_doc['page_starts'] as List),
         _lineStarts = _doc['line_starts'] == null ? null : List<int>.from(_doc['line_starts'] as List),
-        _juzStarts = _doc['juz_starts'] == null ? null : List<int>.from(_doc['juz_starts'] as List) {
+        _juzStarts = _doc['juz_starts'] == null ? null : List<int>.from(_doc['juz_starts'] as List),
+        _hizbStarts = _doc['hizb_starts'] == null ? null : List<int>.from(_doc['hizb_starts'] as List),
+        _rubuAlHizbStarts =
+            _doc['rubu_al_hizb_starts'] == null ? null : List<int>.from(_doc['rubu_al_hizb_starts'] as List),
+        _thumnStarts = _doc['thumn_starts'] == null ? null : List<int>.from(_doc['thumn_starts'] as List) {
     surahs = [for (var n = 1; n <= 114; n++) Surah._(this, n, (_doc['surahs'] as List)[n - 1])];
     _surahFirstAyah = [for (final s in surahs) s._firstAyah];
     for (var k = 0; k < _ayahStarts.length; k++) {
@@ -757,6 +848,9 @@ class Mushaf {
   int get pageCount => _pageStarts.length;
   int get lineCount => _lineStarts?.length ?? 0;
   int get juzCount => _juzStarts?.length ?? 0;
+  int get hizbCount => _hizbStarts?.length ?? 0;
+  int get rubuAlHizbCount => _rubuAlHizbStarts?.length ?? 0;
+  int get thumnCount => _thumnStarts?.length ?? 0;
 
   // -- units by number --
 
@@ -769,6 +863,9 @@ class Mushaf {
   Ayah ayah(int surah, int number) => Ayah(this, surah, number);
   Page page(int number) => Page(this, number);
   Juz juz(int number) => Juz(this, number);
+  Hizb hizb(int number) => Hizb(this, number);
+  RubuAlHizb rubuAlHizb(int number) => RubuAlHizb(this, number);
+  Thumn thumn(int number) => Thumn(this, number);
   Line line(int page, int number) => Page(this, page).line(number);
 
   /// Word [index] (1-based) of an āyah.
@@ -786,6 +883,10 @@ class Mushaf {
   List<Ayah> get ayahs => [for (var k = 0; k < ayahCount; k++) Ayah._fromIndex(this, k)];
   List<Page> get pages => [for (var n = 1; n <= pageCount; n++) Page(this, n)];
   List<Juz> get ajza => [for (var n = 1; n <= juzCount; n++) Juz(this, n)];
+  List<Hizb> get hizbs => [for (var n = 1; n <= hizbCount; n++) Hizb(this, n)];
+  List<RubuAlHizb> get rubuAlHizbs =>
+      [for (var n = 1; n <= rubuAlHizbCount; n++) RubuAlHizb(this, n)];
+  List<Thumn> get thumns => [for (var n = 1; n <= thumnCount; n++) Thumn(this, n)];
 
   // -- units by position --
 
@@ -801,6 +902,13 @@ class Mushaf {
       _lineStarts == null ? null : Line._fromIndex(this, _indexOf(_lineStarts!, position));
   Juz? juzAt(int position) =>
       _juzStarts == null ? null : Juz(this, _indexOf(_juzStarts!, position) + 1);
+  Hizb? hizbAt(int position) =>
+      _hizbStarts == null ? null : Hizb(this, _indexOf(_hizbStarts!, position) + 1);
+  RubuAlHizb? rubuAlHizbAt(int position) => _rubuAlHizbStarts == null
+      ? null
+      : RubuAlHizb(this, _indexOf(_rubuAlHizbStarts!, position) + 1);
+  Thumn? thumnAt(int position) =>
+      _thumnStarts == null ? null : Thumn(this, _indexOf(_thumnStarts!, position) + 1);
 
   List<Line> _linesBetween(int start, int end) {
     final starts = _lineStarts;
@@ -835,6 +943,9 @@ class Mushaf {
     }
     return _numbersCache!;
   }
+
+  /// How many shared numbers there are; the same in all seven files.
+  int get numberingTotal => (_doc['numbering'] as Map)['total'] as int;
 
   /// The shared numbers this riwāyah does not read.
   late final Set<int> missingNumbers = Set<int>.from((_doc['numbering'] as Map)['missing'] as List);
@@ -953,7 +1064,8 @@ class AyahMap {
 /// One record of `data/word-index.json`: a shared number and what it is.
 class IndexedWord {
   final Map<String, dynamic> raw;
-  const IndexedWord(this.raw);
+  final WordIndex? _index;
+  const IndexedWord(this.raw, [this._index]);
 
   int get number => raw['number'] as int;
   int get surah => raw['surah'] as int;
@@ -968,27 +1080,57 @@ class IndexedWord {
   /// `{surah, ayah, position}` in the Kūfī count, or null where Ḥafṣ lacks the word.
   Map<String, dynamic>? get hafs => raw['hafs'] as Map<String, dynamic>?;
 
-  /// Āyah number per riwāyah.
-  Map<String, int> get ayah => Map<String, int>.from(raw['ayah'] as Map);
+  /// Whether the muṣḥafs do not all spell it alike, vowelling included.
+  bool get differs => raw['differs'] == true || raw.containsKey('groups');
 
-  /// Each riwāyah's own spelling; absent where it does not read the word.
-  Map<String, String> get forms => Map<String, String>.from(raw['forms'] as Map);
-  List<Map<String, dynamic>> get groups =>
-      List<Map<String, dynamic>>.from(raw['groups'] as List? ?? const []);
+  /// The printed word in each attached muṣḥaf that reads it.
+  Map<String, Word> get _printed => {
+        for (final e in (_index?._attached ?? const <String, Mushaf>{}).entries)
+          if (e.value.wordByNumber(number) case final Word w) e.key: w
+      };
+
+  /// Āyah number in each attached muṣḥaf; 0 for the unnumbered basmalah.
+  Map<String, int> get ayah => raw['ayah'] != null
+      ? Map<String, int>.from(raw['ayah'] as Map)
+      : _printed.map((k, w) => MapEntry(k, w.ayah?.number ?? 0));
+
+  /// The spelling in each attached muṣḥaf; absent where it does not read the word.
+  Map<String, String> get forms => raw['forms'] != null
+      ? Map<String, String>.from(raw['forms'] as Map)
+      : _printed.map((k, w) => MapEntry(k, w.text));
+
+  /// The distinct spellings of the attached muṣḥafs, each with who uses it;
+  /// empty where they are all alike.
+  List<Map<String, dynamic>> get groups {
+    if (raw['forms'] != null) return List<Map<String, dynamic>>.from(raw['groups'] as List? ?? const []);
+    final by = <String, List<String>>{};
+    forms.forEach((k, t) => by.putIfAbsent(t, () => []).add(k));
+    return by.length < 2 ? [] : [for (final e in by.entries) {'text': e.key, 'riwayahs': e.value}];
+  }
+
   List<String> get missing => List<String>.from(raw['missing'] as List? ?? const []);
   List<String> get writtenJoined => List<String>.from(raw['written_joined'] as List? ?? const []);
 
   /// How one riwāyah spells it; null where it does not read the word.
-  String? form(String riwayah) => (raw['forms'] as Map)[riwayah] as String?;
+  /// The spelling is in the muṣḥaf's own file: [WordIndex.attach] it first.
+  String? form(String riwayah) {
+    if (raw['forms'] != null) return (raw['forms'] as Map)[riwayah] as String?;
+    if (missing.contains(riwayah)) return null;
+    final m = _index?._attached[riwayah];
+    if (m == null) throw ArgumentError('"$riwayah" is not attached: WordIndex.attach the muṣḥaf of data/mushaf/$riwayah.json');
+    return m.wordByNumber(number)?.text;
+  }
   @override
   String toString() => '$number $rasm_uthmani';
 }
 
-/// `data/word-index.json`: the numbering shared by all seven muṣḥafs.
+/// `data/word-index.json`: the numbering shared by all the muṣḥafs.
+/// [attach] the muṣḥafs whose spellings to compare.
 class WordIndex extends Iterable<IndexedWord> {
   final List<String> mushafs;
   final int total;
   final List _words;
+  final Map<String, Mushaf> _attached = {};
   Map<String, Map<String, dynamic>>? _byHafs;
   Map<String, List<Map<String, dynamic>>>? _byPlain;
 
@@ -1002,9 +1144,18 @@ class WordIndex extends Iterable<IndexedWord> {
     return WordIndex._(List<String>.from(doc['mushafs'] as List), doc['total'] as int, doc['words'] as List);
   }
 
+  /// Give the index the muṣḥafs whose spellings and āyāt it should answer for.
+  WordIndex attach(Iterable<Mushaf> of) {
+    for (final m in of) {
+      if (!mushafs.contains(m.key)) throw ArgumentError('"${m.key}" is not in this index');
+      _attached[m.key] = m;
+    }
+    return this;
+  }
+
   IndexedWord word(int number) {
     if (number < 1 || number > total) throw RangeError('number $number: the numbering is 1 … $total');
-    return IndexedWord(_words[number - 1] as Map<String, dynamic>);
+    return IndexedWord(_words[number - 1] as Map<String, dynamic>, this);
   }
 
   /// By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word.
@@ -1014,7 +1165,7 @@ class WordIndex extends Iterable<IndexedWord> {
         if (r['hafs'] != null) '${r['hafs']['surah']}:${r['hafs']['ayah']}:${r['hafs']['position']}': r
     };
     final r = _byHafs!['$surah:$ayah:$index'];
-    return r == null ? null : IndexedWord(r);
+    return r == null ? null : IndexedWord(r, this);
   }
 
   /// Every number whose folded spelling equals [text], folded.
@@ -1026,18 +1177,22 @@ class WordIndex extends Iterable<IndexedWord> {
       }
       _byPlain = by;
     }
-    return [for (final r in _byPlain![fold(text)] ?? const []) IndexedWord(r)];
+    return [for (final r in _byPlain![fold(text)] ?? const []) IndexedWord(r, this)];
   }
 
-  /// Every number the riwāyāt spell in more than one way.
+  /// Every number whose spellings differ in any way, vowelling and pointing included.
+  /// This is not the set in `data/differences.json`. That file is chosen by status
+  /// (rasm_variant, alif_variant, word_boundary, partial), and a few of its words are
+  /// spelt alike wherever they are read, so they are not here: filter the whole index
+  /// on `status` for that set.
   List<IndexedWord> differing() => [
         for (final r in _words.cast<Map<String, dynamic>>())
-          if (r.containsKey('groups')) IndexedWord(r)
+          if (r['differs'] == true || r.containsKey('groups')) IndexedWord(r, this)
       ];
 
   @override
   int get length => total;
   @override
   Iterator<IndexedWord> get iterator =>
-      _words.map((r) => IndexedWord(r as Map<String, dynamic>)).iterator;
+      _words.map((r) => IndexedWord(r as Map<String, dynamic>, this)).iterator;
 }

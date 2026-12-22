@@ -5094,15 +5094,20 @@
    "answers": "the KFGQPC font each muṣḥaf's text is set in — the only one guaranteed to draw it; named in the file's `font` block"
   },
   {
+   "path": "data/font-glyphs/<key>.json",
+   "format": "quran-font-glyphs",
+   "answers": "which words the font draws with one glyph for several letters and their marks, where the codepoints alone do not describe the picture; and whether normalising the text changes what HarfBuzz draws"
+  },
+  {
    "path": "data/word-index.json",
    "format": "quran-word-index",
    "normative": true,
-   "answers": "what word is number n, who reads it and how, and where it is in Ḥafṣ"
+   "answers": "what word is number n, which muṣḥafs do not read it or write it joined, whether they all spell it alike, and where it is in Ḥafṣ; each muṣḥaf's own spelling is in its file"
   },
   {
    "path": "data/word-index.csv",
    "format": "csv",
-   "answers": "the word index as a table"
+   "answers": "the word index as a table, with every muṣḥaf's spelling and āyah number"
   },
   {
    "path": "data/differences.json",

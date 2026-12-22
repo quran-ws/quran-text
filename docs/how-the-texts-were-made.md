@@ -317,7 +317,8 @@ its release codepoint for codepoint. Where a release departs from its own print
 
 Every decision can be traced from the text back to its reason:
 
-1. Find the word's number in `data/word-index.json`.
+1. Find the word's number in `data/word-index.json`; the muṣḥaf file's `numbering`
+   says which of its words that is.
 2. Look it up in the muṣḥaf file's `corrections` for the printed form and the
    reason.
 3. For scan findings, look up the page in `sources/scan-audit/results.json` and

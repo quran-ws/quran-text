@@ -36,7 +36,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from . import chars, counting, fonts, rasm_imlai, sources
+from . import chars, counting, divisions, fonts, rasm_imlai, sources
 from . import paths, stamp
 from .build import DATA, Word
 from .word_index import boundary_events
@@ -760,7 +760,7 @@ def document(words: list[Word], r: Riwayah,
             "word_count": len(printed),
         },
         "counting": None,
-        "normalization": {"applied": "none", "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing."},
+        "normalization": {"applied": "none", "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing. If you record character offsets, compose without reordering instead: NFC's re-sort moves positions, and its compositions are four adjacent pairs (docs/known-issues.md §5c). Display words[i] as it is."},
         "provenance": _provenance(r),
         "font": fonts.describe(r.spec),
         "colors": colors,
@@ -841,6 +841,7 @@ def write_mushafs(words: list[Word], riwayahs: list[Riwayah]) -> dict[str, dict]
             doc["layers"]["present"].append("rasm_imlai")
             doc["layers"]["absent"].pop("rasm_imlai", None)
         doc["counting"] = counting.derive(doc, words)
+        divisions.apply(doc)
         _dump(MUSHAF_DIR / f"{r.key}.json", doc)
         docs[r.key] = doc
     for key in _carry_dabt(docs):

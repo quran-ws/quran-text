@@ -18,7 +18,8 @@ from pathlib import Path
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from dataset import EDITIONS, Dataset
@@ -37,9 +38,67 @@ app = FastAPI(
         "Bazzī — from the King Fahd Complex's own releases, in the format your app wants. "
         "Every option is a query parameter, so the URL you build here is the file forever.\n\n"
         "The common case is one URL: `/download?edition=hafs&format=txt`."),
-    docs_url="/docs", redoc_url=None,
+    docs_url=None, redoc_url=None,
 )
 data = Dataset.load()
+
+# A public data API: any site may read it from the browser. One middleware so
+# every response carries the header — errors and /openapi.json included — and a
+# route cannot forget it. The header is sent whether or not the request has an
+# Origin: a CDN that caches a response fetched without one (curl, a crawler)
+# must not then serve it to browsers without the header. The checksum and
+# filename are exposed because a page that downloads a file wants to verify and
+# name it.
+CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Disposition, X-Checksum-SHA256, Content-Length",
+}
+PREFLIGHT_HEADERS = {
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+    "Access-Control-Allow-Headers": "*",
+    "Access-Control-Max-Age": "86400",
+}
+
+
+@app.middleware("http")
+async def cors(request: Request, call_next):
+    if request.method == "OPTIONS" and "access-control-request-method" in request.headers:
+        response = Response(status_code=200, headers=PREFLIGHT_HEADERS)
+    else:
+        response = await call_next(request)
+    response.headers.update(CORS_HEADERS)
+    return response
+
+#: Media types by extension, for every kind of file under data/.  Not guessed
+#: from the host: the deploy image has no /etc/mime.types, and the guess then
+#: fell back to text/plain, so the fonts went out as text.
+MEDIA_TYPES = {
+    ".json": "application/json", ".csv": "text/csv; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8", ".html": "text/html; charset=utf-8",
+    ".gz": "application/gzip", ".ttf": "font/ttf", ".otf": "font/otf",
+    ".woff": "font/woff", ".woff2": "font/woff2",
+}
+
+
+def known_parameters_only(request: Request) -> None:
+    """Refuse a query key the endpoint does not declare.
+
+    FastAPI ignores one, so a wrong name was indistinguishable from a right
+    one: `marks=0` returned 200 with every mark still on (#30).  The file is a
+    pure function of its URL, which only holds if every part of the URL means
+    something.
+    """
+    route = request.scope.get("route")
+    declared = [p.alias for p in route.dependant.query_params] if route else []
+    unknown = [k for k in dict.fromkeys(request.query_params) if k not in declared]
+    if unknown:
+        path = request.url.path
+        raise BadRequest(f"unknown parameter {unknown[0]!r}; {path} takes: {', '.join(declared)}")
+
+
+#: The endpoints whose answer is built from the query.  Elsewhere a query is
+#: harmless, and a cache-busting `?t=` on /version or /files should still work.
+STRICT = [Depends(known_parameters_only)]
 
 
 @app.exception_handler(BadRequest)
@@ -52,11 +111,25 @@ def page() -> HTMLResponse:
     return HTMLResponse((HERE / "page.html").read_text(encoding="utf-8"))
 
 
+#: The Google Analytics 4 tag, as page.html carries it in its <head>.
+GA_TAG = (
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=G-TP57T88PFY"></script>\n'
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    "gtag('js',new Date());gtag('config','G-TP57T88PFY');</script>\n")
+
+
+@app.get("/docs", include_in_schema=False)
+def docs() -> HTMLResponse:
+    """FastAPI's own Swagger UI page, with the analytics tag that page.html has."""
+    html = get_swagger_ui_html(openapi_url=app.openapi_url, title=app.title + " - Swagger UI")
+    return HTMLResponse(html.body.decode("utf-8").replace("<head>", "<head>\n" + GA_TAG, 1))
+
+
 Edition = Annotated[str, Query(description="Riwāyah: " + ", ".join(EDITIONS), pattern="^[a-z]+(-[a-z]+)*$")]
 Flag = Annotated[bool, Query()]
 
 
-@app.get("/download", summary="Download the text with the options you choose")
+@app.get("/download", summary="Download the text with the options you choose", dependencies=STRICT)
 def download(
     request: Request,
     edition: Edition = "hafs",
@@ -86,6 +159,7 @@ def download(
         "plus `position,number` per word"))] = None,
     surah: Annotated[str | None, Query(description="Scope: one sūrah `2` or a range `2-3`")] = None,
     juz: Annotated[int | None, Query(description="Scope: one juz 1–30 (Bazzī has no juz layer)")] = None,
+    hizb: Annotated[int | None, Query(description="Scope: one ḥizb 1–60 (Bazzī has no hizb layer)")] = None,
     page: Annotated[str | None, Query(description="Scope: one page `3` or a range `1-10`")] = None,
     ayah: Annotated[str | None, Query(description=(
         "Scope: one āyah `2:255` or a range `2:255-2:286`, in this edition's own count"))] = None,
@@ -111,7 +185,7 @@ def download(
         sajdah_line=sajdah_line, division=division, sah=sah, raised_dot=raised_dot,
         lines=lines, pages=pages,
         fields=tuple(f.strip() for f in fields.split(",") if f.strip()) if fields is not None else None,
-        surah=surah, juz=juz, page=page, ayah=ayah, by=by, signs=signs, format=format,
+        surah=surah, juz=juz, hizb=hizb, page=page, ayah=ayah, by=by, signs=signs, format=format,
         prefix=prefix, nested=nested, header=header, limit=limit)
     try:
         data.mushaf(edition)
@@ -124,7 +198,6 @@ def download(
         headers={
             "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file.filename)}",
             "X-Checksum-SHA256": file.sha256,
-            "Access-Control-Allow-Origin": "*",
         })
 
 
@@ -134,13 +207,15 @@ def _canonical_url(request: Request) -> str:
     return base + ("?" + "&".join(f"{k}={quote(v, safe=':,-|')}" for k, v in params) if params else "")
 
 
-@app.get("/map", summary="Every āyah, or every word, of one riwāyah with its counterpart in the others")
+@app.get("/map", summary="Every āyah, or every word, of one riwāyah with its counterpart in the others",
+         dependencies=STRICT)
 def map_dataset(
     request: Request,
     source: Annotated[Edition, Query(alias="from", description="The riwāyah being mapped from; scope and references are in its own count")] = "hafs",
     to: Annotated[str | None, Query(description="Target riwāyāt, comma-separated; every other one when omitted")] = None,
     surah: Annotated[str | None, Query(description="Scope: one sūrah `2` or a range `2-3`")] = None,
     juz: Annotated[int | None, Query(description="Scope: one juz 1–30")] = None,
+    hizb: Annotated[int | None, Query(description="Scope: one ḥizb 1–60")] = None,
     page: Annotated[str | None, Query(description="Scope: one page `3` or a range `1-10`")] = None,
     ayah: Annotated[str | None, Query(description="Scope: one āyah `2:253` or a range `2:253-2:286`")] = None,
     by: Annotated[str, Query(description="One row per `ayah` (its counterpart āyāt and relation) or per `word` (its counterpart word)", enum=list(GRANULARITIES))] = "ayah",
@@ -156,7 +231,7 @@ def map_dataset(
     unnumbered or missing. Join your data on `number`, never on sūrah:āyah."""
     options = MapOptions(
         source=source, to=tuple(t.strip() for t in to.split(",") if t.strip()) if to else (),
-        surah=surah, juz=juz, page=page, ayah=ayah, by=by, text=text, format=format,
+        surah=surah, juz=juz, hizb=hizb, page=page, ayah=ayah, by=by, text=text, format=format,
         header=header, limit=limit)
     file = build_map(data, options, url=_canonical_url(request))
     disposition = "inline" if inline or limit or format == "json" else "attachment"
@@ -165,7 +240,6 @@ def map_dataset(
         headers={
             "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file.filename)}",
             "X-Checksum-SHA256": file.sha256,
-            "Access-Control-Allow-Origin": "*",
         })
 
 
@@ -177,7 +251,7 @@ def editions() -> list[dict]:
 _DIFF_KIND = {"identical": "notation", "diacritic_variant": "vowels"}
 
 
-@app.get("/compare", summary="One āyah in every riwāyah, differing words flagged")
+@app.get("/compare", summary="One āyah in every riwāyah, differing words flagged", dependencies=STRICT)
 def compare(
     ayah: Annotated[str, Query(description="A Kūfī (Ḥafṣ) reference like `2:255`")] = "1:4",
     waqf: Flag = False,
@@ -201,7 +275,7 @@ def compare(
         words = []
         for w in span:
             entry = index.word(w.number)
-            differs = bool(entry.groups) or w.number_last != w.number
+            differs = entry.differs or w.number_last != w.number
             words.append({
                 "text": w.render(marks={"waqf"} if waqf else set()),
                 "number": w.number, "ayah": w.ayah.number if w.ayah else 0,
@@ -221,13 +295,11 @@ def version(response: Response) -> dict:
     is stale.  Cached hard: a library polling this daily should almost always
     get a 304 or a CDN hit rather than touching the application."""
     response.headers["Cache-Control"] = "public, max-age=3600"
-    response.headers["Access-Control-Allow-Origin"] = "*"
     return data.versions()
 
 
 @app.get("/files", summary="Every dataset file with size, SHA-256 and what it answers")
-def files(request: Request, response: Response) -> list[dict]:
-    response.headers["Access-Control-Allow-Origin"] = "*"
+def files(request: Request) -> list[dict]:
     base = str(request.url.replace(query=None, path="/files/"))
     return [dict(f, url=base + f["path"]) for f in data.files()]
 
@@ -240,7 +312,7 @@ def file(path: str) -> FileResponse:
     # A browser reads these directly: a player fetches mushaf/hafs.json to show
     # the words it highlights.
     return FileResponse(target, filename=target.name,
-                        headers={"Access-Control-Allow-Origin": "*"})
+                        media_type=MEDIA_TYPES.get(target.suffix, "application/octet-stream"))
 
 
 # HEAD on every read endpoint.
@@ -271,4 +343,5 @@ for _route, _handler in (
     ("/files", files),
     ("/files/{path:path}", file),
 ):
-    app.add_api_route(_route, _handler, methods=["HEAD"], include_in_schema=False)
+    app.add_api_route(_route, _handler, methods=["HEAD"], include_in_schema=False,
+                      dependencies=STRICT if _route in ("/download", "/map", "/compare") else None)

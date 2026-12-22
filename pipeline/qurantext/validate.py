@@ -88,7 +88,7 @@ def check_alif_splits(words: list[Word]) -> list[dict]:
 
     This is the ground ``alif_variant`` stands on rather than a nicety.  Every
     one of these words puts {warsh, qālūn} on one side and the other five on the
-    other — in both directions, 198 times out of 198 — and a khilāf of the amṣār
+    other — in both directions, 197 times out of 197 — and a khilāf of the amṣār
     would not do that, since Bazzī is Makkī and Makkah sides with Madinah on
     ḥadhf al-alif as often as not.  One partition means the class tracks the
     publisher's hand, which is why it is reported apart from the letters the
@@ -499,7 +499,8 @@ def check_positions(docs: dict[str, dict]) -> list[dict]:
     for key, doc in docs.items():
         n = len(doc["words"])
         for layer in ("surah_starts", "ayah_starts", "page_starts",
-                      "line_starts", "juz_starts"):
+                      "line_starts", "juz_starts", "hizb_starts",
+                      "rubu_al_hizb_starts", "thumn_starts"):
             starts = doc.get(layer)
             if starts is None:
                 continue

@@ -85,8 +85,9 @@ class Dataset:
             "counting_differs_from_association": m.counting.get("differs_from_association"),
             "ayah_count": m.ayah_count, "word_count": m.word_count,
             "page_count": m.page_count, "juz_count": m.juz_count,
+            "hizb_count": m.hizb_count,
             "basmalah_counted": m.basmalah_counted,
-            "has": {layer: m.has(layer) for layer in ("rasm_imlai", "juz", "lines")},
+            "has": {layer: m.has(layer) for layer in ("rasm_imlai", "juz", "hizb", "rubu_al_hizb", "thumn", "lines")},
             "absent": m._doc["layers"]["absent"],
             "marks": marks,
             "surah_ayah_counts": [s.ayah_count for s in m.surahs],
@@ -116,7 +117,7 @@ class Dataset:
                         return {"ayah": f"{lo.key}-{hi.key}", "signs": sorted(kinds)}
         return {"ayah": "1:1-1:7", "signs": sorted(printed)}
 
-    # -- the word index, 50 MB, only when asked for --
+    # -- the word index, 20 MB, only when asked for --
 
     @property
     def word_index(self) -> WordIndex:

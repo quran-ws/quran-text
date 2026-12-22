@@ -108,6 +108,40 @@ What is settled is where 6,218 is attested in `sources/`: in Sūsī's 2026 relea
 and nowhere else. What the forum write-up was itself describing is not settled,
 and no figure has been adjusted on either side to make them agree.
 
+**The Dūrī package and the 1443 artwork are two different divisions (#70).**
+[quran-svg](https://github.com/quranpedia/quran-svg)'s `douri/kfqc` pages are
+traced from `Douri-1443.zip`, and they differ from `data/mushaf/duri.json` on
+page 562. That is the 67:9 split again, seen from the page:
+
+| page 562 | «قد جاءنا نذير» | page ends | line 10 opens |
+|---|---|---|---|
+| `UthmanicDouri V20.docx`, `DouriData_v2-0.csv` | not counted | ۝12 | قالوا بلى |
+| 1436 AH printing | not counted | ۝12 | قالوا بلى |
+| `Douri-1443.zip`, `douri-1.pdf` | counted, ۝9 | ۝13 | بلى |
+
+The package agrees with the 1436 printing word for word on that page, lines 8
+to 10 included, and the 1443 artwork starts lines 9 and 10 one word later. So the
+two are not one edition, though both are dated 2022, and neither is wrong.
+**`douri-1.pdf` is on the 1443 side**: the print read for Dūrī's thumns (§7)
+counts 67:9, and the text it is laid over does not. The only division it marks
+in sūrah 67 is at 67:1, before the split, so no thumn moves.
+
+At the other five Abū Jaʿfar/Shayba points the package, the 1436 printing and
+the 1443 artwork agree: 3:92, 37:167, 80:24 and 81:26 counted, 3:97 not. So the
+1443 artwork follows Shayba at all six, as Sūsī's 2026 release does, and holds
+**6,218** āyāt; the 6,214 in the table above is what its colophon states, not
+what its pages carry. The 1429 scan counts 67:9 too, but it is another setting
+altogether — al-Mulk opens on its page 477, not 562 — so it is the page source
+of neither.
+
+Page 531 is not the same case. The package ends line 3 at «ونهر في» (54:55,
+word 1), and so does its CSV, which puts 54:54 wholly on line 3. The 1436
+printing ends that line at «المتقين» and the 1443 artwork at «المتقين في».
+There the package's line follows no Dūrī printing that was checked; Sūsī's
+package breaks at the same word. `line_disagreements` does not list either
+page, and cannot: it scores the document against the package's own CSV, and
+the two agree. It says nothing about a print.
+
 ### 1b. ~~Bazzī counts 78:40 ﴿قريبًا﴾, and no source yet says the Makkī count does~~ — cited
 
 **This is now closed.** The entry recorded that the Bazzī edition counts an āyah
@@ -234,14 +268,21 @@ Deleting the seat did three things, and all three were happening:
 The handful that carry nothing are printed inside a word too — `لِّـجِبۡرِيلَ`
 (2:97), `إِبۡرَٰهِـيمَ`, `يُّحۡـۑِيَ` — so they stay as well. The kashida is ink,
 not a letter: `rasm` and `pointed` are unchanged in all 77,434 words, the
-alignment and the 277 published differences are unchanged, and the search fold
+alignment and the published differences are unchanged, and the search fold
 drops it, so a query typed without one still matches.
 
 The invisible controls are kept on the same principle: 14 right-to-left marks
 `U+200F` in Warsh, and one zero-width joiner `U+200D` each in Dūrī and Sūsī.
 Both joiners are in the same word, 17:7 `لِيَسُ‍ُٔواْ`, at the place where Ḥafṣ,
-Warsh, Qālūn and Bazzī write a kashida. A consumer comparing strings should
-fold the controls out; `docs/SEARCH-FOLD.md` already does.
+Warsh, Qālūn and Bazzī write a kashida. Like the kashida they are not letters:
+the rasm, pointed, plain and folded forms drop them, so they reach neither the
+alignment nor the differences. A consumer comparing strings should fold them
+out too; `docs/SEARCH-FOLD.md` already does.
+
+For two months they did reach the comparison. When the build stopped deleting
+them, the derived forms were taught to skip the kashida and the editorial signs
+but not the controls, and each of the 15 words became a `rasm_variant` of its
+own: the published count read 75 and 292 where it is 60 and 277 (#34).
 
 One dotless beh `U+066E` in Bazzī and one small low seen `U+06E3` in Ḥafṣ v3.0
 occur exactly once each; both are published and neither affects the rasm.
@@ -338,9 +379,26 @@ from the release without saying so.
 are one word: `fold_notation` normalises before comparing, so the cross-release
 report does not see it; `rasm`, `pointed` and `plain` are identical either way;
 and the search fold strips the hamzah. A consumer analysing letters — a tajwīd
-annotator deciding whether a yāʾ before a hamzah is a madd letter, say — should
-**normalise to NFC first**, exactly as every muṣḥaf file's `normalization` block
-says, or 35:43 will read as a yāʾ standing before a hamzah when it is a seat.
+annotator deciding whether a yāʾ before a hamzah is a madd letter, say — has to
+**compose** first, or 35:43 will read as a yāʾ standing before a hamzah when it
+is a seat.
+
+**If you record character offsets into `words`, compose but do not reorder.**
+NFC does two separable things: it composes a letter with the mark after it, and
+it re-sorts the marks on a letter by combining class. The composition is what
+resolves the spellings above. The re-sort is what breaks an offset map: it
+reorders the marks in 22,114 of Ḥafṣ's 77,432 words — almost all of them a
+shaddah written before its vowel — so a span recorded against the
+published text points somewhere else afterwards, and nothing errors.
+`quran-ws/quran-tajweed` measured it: 12,484 of 147,255 spans moved (#24).
+
+Composing alone keeps the order, so an offset map can follow it. In these seven
+files every composition NFC makes is of two adjacent characters, four pairs in
+all: `ا` + `ٓ` → `آ` (16,584 across the seven), `ي` + `ٔ` → `ئ` (46),
+`ے` + `ٔ` → `ۓ` (40), `ا` + `ٔ` → `أ` (1). Replace those, leave every other
+character where it is, and the result differs from NFC only in mark order.
+To compare two strings, NFC both: order does not matter there. To show the text,
+do neither (`docs/format.md`, *The text is the release's*).
 
 ---
 
@@ -472,7 +530,47 @@ holds 8 rubu_al_hizbs, so the grid is countable rather than estimated. For Ḥaf
 | medallions read from the printed muṣḥaf | 13 |
 | **total** | **240**, and every juz holds exactly 8 |
 
-**The assembled 240 are recorded** in `sources/divisions/hafs-rubu-al-hizb.json`, each with the source that fixes it — a printed ۞, a juz start, a count that leaves one candidate, or a margin medallion read from the print. It is evidence, not a published layer: `data/` still carries no `rubu_al_hizb_starts`.
+**The divisions of six muṣḥafs are now assembled and published.** Each print
+was read in full: every page was rendered, every label in the outer margin was
+located by its position, and its page and row were matched to the data. In all
+six, every label fell on an inline ۞ or on a sūrah opening (in Qālūn, also on
+the five places below), and none was left over.
+
+| muṣḥaf | inline ۞ | margin only | total | print |
+|---|---|---|---|---|
+| Ḥafṣ | 199 | 40 | 240 | `standard39-2.pdf` |
+| Shuʿbah | 199 | 40 | 240 | `shuba-1.pdf` |
+| Warsh | 435 | 44 | 480 | `warsh39-1.pdf` |
+| Qālūn | 436 | 43 | 480 | `qaloun-1.pdf` |
+| Dūrī | 433 | 46 | 480 | `douri-1.pdf` |
+| Sūsī | 433 | 46 | 480 | `sousi-1.pdf` |
+
+Each total counts the opening at 1:1, which no muṣḥaf marks. The margin
+readings are recorded in `sources/divisions/`, one file per muṣḥaf, keyed by
+āyah, with the label as printed. The build adds them to the inline ۞ and
+publishes `hizb_starts` with `rubu_al_hizb_starts` or `thumn_starts`
+(`docs/format.md`, *Divisions*); it fails unless each grid closes.
+
+What reading all six showed:
+
+- **Ḥafṣ and Shuʿbah divide at the same 240 words**, and **Dūrī and Sūsī at
+  the same 480**. Warsh shares 337 of its 480 with Qālūn and 295 with Dūrī.
+- **The prints word their labels differently.** Ḥafṣ and Shuʿbah print «الحزب
+  N» and «ربع / نصف / ثلاثة أرباع الحزب N». Dūrī and Sūsī print «الحزب N» and
+  «ثمن ٢» to «ثمن ٨». Warsh prints «حزب», «ثمن», «ربع», «نصف الحزب», and Qālūn
+  the same without numbers anywhere. All but Qālūn print «الجزء N الحزب M»
+  where a juz starts. In Warsh and Qālūn the third quarter reads «ربع».
+- **Not every margin label is a division.** The sajdah has a smaller label of
+  its own, and Ḥafṣ and Shuʿbah print a note at each saktah. One of those, at
+  18:1 in Ḥafṣ, stands beside a sūrah opening and is not a rubu_al_hizb.
+- **The Sūsī print puts a sūrah heading at the foot of the preceding page** in
+  at least seventeen places, with the basmalah at the top of the next. The
+  line reconstruction (§6) assumes the heading and the basmalah share a page,
+  so on those pages its rows are one off the print's.
+
+**Bazzī is not assembled.** No printed Bazzī muṣḥaf was available, and the
+release prints 199 of the 240. Its ۞ stand at the same 199 words as Ḥafṣ's, so
+the Ḥafṣ grid is the likely answer, but it is not published as one.
 
 The absences concentrate where sūrahs are short: juz 28 is missing 4 of 8, juz
 29 5, and juz 30 prints **one** mark for its eight divisions.
@@ -500,6 +598,22 @@ be wrong, and that is what this entry exists to say.
 *A naming note: `mark_types` calls the ۞ kind `hizb`. The symbol is the
 **rubu_al_hizb** sign, and the ḥizb proper is the marginal label these files do
 not carry. The name is imprecise and predates this entry.*
+
+**Qālūn: five inline ۞ the docx does not carry where the print does.** Found
+by haythemgataa (#53) and checked here against the docx data and against the
+KFGQPC 1440 AH Qālūn print, `qaloun-1.pdf` (SHA-256 `57386a90…06cc`, as listed
+by the Quran.ws mirror of KFGQPC files; the PDF page is the muṣḥaf page + 3):
+
+| āyah (Qālūn) | `qalun.json` | the print | page |
+|---|---|---|---|
+| 39:50 | ۞ on 39:51 instead | ۞ before قُلۡ يَٰعِبَادِيَ, «ربع» | 464 |
+| 44:48 | none | ۞ before إِنَّ ٱلۡمُتَّقِينَ, «ثمن» | 498 |
+| 80:33 | none | ۞ before فَإِذَا جَآءَتِ, «ثمن» | 585 |
+| 81:15 | none | ۞ before فَلَآ أُقۡسِمُ, «نصف» | 586 |
+| 83:7 | none | ۞ before كَلَّآ إِنَّ كِتَٰبَ, «ثمن» | 588 |
+
+Recorded, not corrected: `marks` holds the docx's ۞. `thumn_starts` follows
+the print: it has these five, and not the ۞ at 39:51.
 
 ### 8. Waqf-mark conventions are not comparable between muṣḥafs
 
@@ -565,6 +679,17 @@ glyph of the āyah number was counted as a word and the totals looked equal. A
 word that cannot be paired would get a `null` entry: an absent spelling is
 recoverable; a guessed one is not.
 
+**Not derived for the other six either** (#19). Two ways of borrowing Ḥafṣ's
+imlāʾī were weighed and neither is published. Inheriting it wherever the
+skeleton matches is wrong as a rule: 1:4 is `مَٰلِكِ` in Ḥafṣ, imlāʾī مالك,
+and `مَلِكِ` in Warsh, Qālūn, Dūrī, Sūsī and Bazzī — one skeleton, `ملك`, read
+two ways, which is exactly where the qirāʾāt differ, so the borrowed spelling
+would be the other reading's. Inheriting it only where the vowelled ʿUthmānī
+form is identical is far safer, but it is still a spelling made by rule rather
+than given by a release, and the rule here is that imlāʾī is published only
+where a release supplies it. A publisher's imlāʾī for any of the six would
+replace this gap outright.
+
 ### 11. The Ḥafṣ v2 CSV's juz column disagrees with the muṣḥaf's own printed marks
 
 Two of the thirty juz starts in `hafsData_v2-0.csv` do not fall where the
@@ -594,7 +719,35 @@ that the document is the one consistent with the division it prints. A consumer
 computing rubu_al_hizbs from `juz_starts` will be one out in juz 4 and juz 11; one
 reading `marks` will not.
 
-*The two are recorded here rather than in `open-findings.json`, which holds
+**Qālūn has the same disagreement, at juz 20 and 22.** Its v2 CSV starts them
+at 27:58 and 33:31; the docx prints its ۞ at **27:61** and **33:35**, and the
+KFGQPC Qālūn print (`qaloun-1.pdf`, §7) has the ۞ there with «حزب» in the
+margin, on pages 382 and 422. At 27:58 and 33:31 the print has no mark. Found by
+haythemgataa (#53), checked here against both. `juz_starts` is still read from
+the CSV, as for Ḥafṣ.
+
+**Dūrī and Sūsī have it too, at juz 11 and 26.** Their v2 CSVs start those
+juz at 9:93 and 45:32. The prints (`douri-1.pdf`, `sousi-1.pdf`) carry the
+label «الجزء ١١ الحزب ٢١» at **9:95**, on a ۞ the docx also prints, and
+«الجزء ٢٦ الحزب ٥١» at **46:1**, the opening of al-Aḥqāf. At 9:93 and 45:32
+neither print has a label. This settles the question §9 left open about juz
+26: the Dūrī and Sūsī prints start it at 46:1, with the other editions, and
+only their CSVs say 45:32.
+
+**Shuʿbah and Warsh have no such disagreement**: all thirty juz starts in their
+CSVs are where their prints put «الجزء N».
+
+| muṣḥaf | juz | the CSV's `jozz` | the print |
+|---|---|---|---|
+| Ḥafṣ | 4, 11 | 3:92, 9:94 | 3:93, 9:93 |
+| Qālūn | 20, 22 | 27:58, 33:31 | 27:61, 33:35 |
+| Dūrī, Sūsī | 11, 26 | 9:93, 45:32 | 9:95, 46:1 |
+
+`juz_starts` still follows the CSV in every file. `hizb_starts` follows the
+print, so `hizb_starts[2·(k−1)]` is where the print starts juz *k*, and each
+file lists its differences under `layers.derived.divisions.juz_differs_from_layout`.
+
+*These are recorded here rather than in `open-findings.json`, which holds
 disagreements about **āyah** counting. This is a disagreement about division.*
 
 ---
@@ -1025,8 +1178,8 @@ out.
 The single-sūrah files are not an independent witness: they share typing
 slips with the full files and are an earlier state of the same typing. The
 older ones number one font's glyphs one lower than the full files do, which
-accounts for nearly all of the 1,676 differences the Warsh comparison first
-showed. The folder kept as al-Dūrī ʿan al-Kisāʾī holds al-Dūrī ʿan Abī ʿAmr,
+accounts for nearly all of the 1,676 places where the Warsh comparison first
+showed a difference. The folder kept as al-Dūrī ʿan al-Kisāʾī holds al-Dūrī ʿan Abī ʿAmr,
 by its own page header; al-Kisāʾī's Dūrī has no single-sūrah files. The Rawḥ
 file for sūrah 29 is sūrah 28 again.
 

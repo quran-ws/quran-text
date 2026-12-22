@@ -43,7 +43,8 @@
     "sha256": "cdec7341b7c684e7b8dd469c4b68988914d2784e924c7e6cbb9cb4b57c24f013",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    },
    "layout": {
@@ -59,6 +60,15 @@
      "archive": "https://github.com/quran-ws/kfgqpc-resources",
      "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
     }
+   },
+   "divisions": {
+    "evidence": "sources/divisions/hafs-rubu-al-hizb.json",
+    "sha256": "851f54e36d9ab72909b0c77ae9116072f2a8f86ab428e74689d98935c3a37a3a",
+    "print": {
+     "file": "standard39-2.pdf",
+     "sha256": "5c4297de1fb6b654f641eed33242408d89432cbecf8a96ff5d297cb45fea7f07",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-hafs/standard39-2/standard39-2.pdf"
+    }
    }
   },
   "shubah": {
@@ -69,7 +79,8 @@
     "sha256": "28be7e6ac5b3af9b5064c1cb6fc733e7c0d120d453a8894db0ddb01a7f110396",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    },
    "layout": {
@@ -85,6 +96,15 @@
      "archive": "https://github.com/quran-ws/kfgqpc-resources",
      "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
     }
+   },
+   "divisions": {
+    "evidence": "sources/divisions/shubah-rubu-al-hizb.json",
+    "sha256": "9119646bc9a0203074fb73e53c5087da0dde555bee55da3ceb5f9ca0ac15e21e",
+    "print": {
+     "file": "shuba-1.pdf",
+     "sha256": "51cc438eb199ee3fa379dbd1ca35b4abcf2d1a4ad778f52dfdcdc9df1a564d05",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/shuba-1/shuba-1.pdf"
+    }
    }
   },
   "warsh": {
@@ -95,7 +115,8 @@
     "sha256": "68e2f1c7a504a8dde797346fd63054c744e073917380f9c56360306b28907e37",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    },
    "layout": {
@@ -111,6 +132,15 @@
      "archive": "https://github.com/quran-ws/kfgqpc-resources",
      "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
     }
+   },
+   "divisions": {
+    "evidence": "sources/divisions/warsh-thumn.json",
+    "sha256": "685eb6d9c6da4ea4819437e8412ca7adffc4f662497dec5f218942024e679b1c",
+    "print": {
+     "file": "warsh39-1.pdf",
+     "sha256": "f33a6e55530548d9cbf7e0ab6d8154ba46eea12d227208ce849915b808850074",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/warsh39-1/warsh39-1.pdf"
+    }
    }
   },
   "qalun": {
@@ -121,7 +151,8 @@
     "sha256": "d55082f903ec3975469da187c20f21f09bc9921530c17041a2638ab2ee23850a",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    },
    "layout": {
@@ -137,6 +168,15 @@
      "archive": "https://github.com/quran-ws/kfgqpc-resources",
      "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
     }
+   },
+   "divisions": {
+    "evidence": "sources/divisions/qalun-thumn.json",
+    "sha256": "e788f189b825bf30e8f9006438be74194128078079753438685b9d0e0ea9733c",
+    "print": {
+     "file": "qaloun-1.pdf",
+     "sha256": "57386a907a400bbad0cbc16002acb314db08350b5c5aabd43a6362085fb306cc",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/qaloun-1/qaloun-1.pdf"
+    }
    }
   },
   "duri": {
@@ -147,7 +187,8 @@
     "sha256": "89fe6773ada1a8c153d24005453fa8c183bc33919887664c102e5a9c9c2c5e67",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    },
    "layout": {
@@ -163,6 +204,15 @@
      "archive": "https://github.com/quran-ws/kfgqpc-resources",
      "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
     }
+   },
+   "divisions": {
+    "evidence": "sources/divisions/duri-thumn.json",
+    "sha256": "d95c2350c9b6b2375d9aaeea9e80954c4d6df0140d9781dce866af5e595902b8",
+    "print": {
+     "file": "douri-1.pdf",
+     "sha256": "918f24f92104407712224ebb0f3172f8c18f33dbddd1db85d16c3705e4644ea0",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/douri-1/douri-1.pdf"
+    }
    }
   },
   "susi": {
@@ -173,7 +223,8 @@
     "sha256": "1fe37644546506715cb81eb2e3154567c4df9f256a77e9d523bb12d836b06e0d",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    },
    "layout": {
@@ -189,6 +240,15 @@
      "archive": "https://github.com/quran-ws/kfgqpc-resources",
      "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
     }
+   },
+   "divisions": {
+    "evidence": "sources/divisions/susi-thumn.json",
+    "sha256": "b6e0408682e0df8fee4b0ca2247c81c962d46247d21f54dd17ffc9fd22621e99",
+    "print": {
+     "file": "sousi-1.pdf",
+     "sha256": "265b50e718bedec3df1a9ece77480baeec22f73137fa3a01ab6efc071a65005a",
+     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/sousi-1/sousi-1.pdf"
+    }
    }
   },
   "bazzi": {
@@ -199,7 +259,8 @@
     "sha256": "63083df98ed0015a6e44b3a5e8f67b1b3d84246ebc69d04c9eabe8982314030c",
     "origin": {
      "recorded": false,
-     "note": "No source URL is recorded for this package — not here, not in this repository's history, and not in the KFGQPC archive, which does not hold it. The file is verifiable against the SHA-256 above but cannot be obtained again or checked against the publisher. No URL is guessed: the archive's /quran-dev/ page does not serve this package. See docs/sources.md."
+     "portal": "https://qurancomplex.gov.sa",
+     "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
     }
    }
   },
@@ -1388,8 +1449,8 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 110979,
-   "sha256": "eab76e835e25dc46b75b2046bf764480d6b36cddb0cd28bf6c52a7eb9d1b2fc9"
+   "bytes": 111438,
+   "sha256": "85d72df0b86ccf4d1299daaac15996696fdff5b36056a049883b4123ab2a1b53"
   },
   {
    "path": "data/counting.json",
@@ -1398,13 +1459,48 @@
   },
   {
    "path": "data/differences.csv",
-   "bytes": 152436,
-   "sha256": "6bfba2c6535c94a4160251810850fc669a4392b54b15f20bdfc464554892ab51"
+   "bytes": 145524,
+   "sha256": "f4adbc0018d02970d05f4e285cb6ffa3e49cdea58594945763da8197bfa8656a"
   },
   {
    "path": "data/differences.json",
-   "bytes": 768596,
-   "sha256": "c94a609223eb504a48dda9e41f38b89f4bccd9034b69ca3553b678fca6bc95e6"
+   "bytes": 735633,
+   "sha256": "0507c7eaa5fa987c5103793baf8e580105abe8f924a6caa7a3f556e85343a0bc"
+  },
+  {
+   "path": "data/font-glyphs/bazzi.json",
+   "bytes": 15879,
+   "sha256": "cdd7ba81a08c0e031a1e1f4a358021c21e742a4ab3821e3b855d2ba4c58a082a"
+  },
+  {
+   "path": "data/font-glyphs/duri.json",
+   "bytes": 21673,
+   "sha256": "43b5b02758008d56e442d0b9a67b8c63af209719e14db3647b7c00dc24953831"
+  },
+  {
+   "path": "data/font-glyphs/hafs.json",
+   "bytes": 10001,
+   "sha256": "d8501274e41a99a5e12f33e73c92fd8b1bf2cfe251c5823cb92736c7291c2658"
+  },
+  {
+   "path": "data/font-glyphs/qalun.json",
+   "bytes": 15317,
+   "sha256": "76bbc9036b8284658516e7f2a4265b57599feaa145843663316efe2a7deec3ab"
+  },
+  {
+   "path": "data/font-glyphs/shubah.json",
+   "bytes": 14340,
+   "sha256": "7a00a4c69750597850df43ef15db5337bafe006382fd9a0ddba6dc82918944f0"
+  },
+  {
+   "path": "data/font-glyphs/susi.json",
+   "bytes": 21282,
+   "sha256": "cd0f49d34c2da88606646eef8d3168968024be1c2f00f409e00e22ef1dd8b940"
+  },
+  {
+   "path": "data/font-glyphs/warsh.json",
+   "bytes": 9377,
+   "sha256": "5fe540d9085cfdfaf289d05ca15794af50e893c720e2bdc1b650ef8f117b9eb4"
   },
   {
    "path": "data/fonts/UthmanicBazzi-v-3.0.ttf",
@@ -1448,8 +1544,8 @@
   },
   {
    "path": "data/mushaf/abu-al-harith.json",
-   "bytes": 2481336,
-   "sha256": "c00188792b3646d21209fc637e617b5d1ae9ac346cdc596510e4272f09fd6652"
+   "bytes": 2481789,
+   "sha256": "37b9949b0ebc94a27a535f735a0798f98aee2a12efad2f525b8171d4438aa0d7"
   },
   {
    "path": "data/mushaf/abu-al-harith.nested.json.gz",
@@ -1463,8 +1559,8 @@
   },
   {
    "path": "data/mushaf/bazzi-islamweb.json",
-   "bytes": 3070962,
-   "sha256": "f7cf8a842eb8216bbbf21707cce29954f20d9d5fee635da8011872ffd761bc8b"
+   "bytes": 3071415,
+   "sha256": "ab71ecf7e3fb96c58e15f2af58ae3577209ce774ad517df35e5b40293205503a"
   },
   {
    "path": "data/mushaf/bazzi-islamweb.nested.json.gz",
@@ -1478,13 +1574,13 @@
   },
   {
    "path": "data/mushaf/bazzi.json",
-   "bytes": 2004188,
-   "sha256": "b5448e0736856ed9e8132ecd70d7c720077768cd0e7e8e51401555cc1b399aa1"
+   "bytes": 2004934,
+   "sha256": "b7049f8ffd63dcf21fa1eaf0e8df3564a16e650a61daba4b410b5958b0139e5e"
   },
   {
    "path": "data/mushaf/bazzi.nested.json.gz",
-   "bytes": 1273821,
-   "sha256": "43b4aebc3f68dbe09504833cc32dd384a16b63a3fa6dfd30160685e752c438ea"
+   "bytes": 1273917,
+   "sha256": "517c8f1256fb33bc52f45441b56da4d061a47c91c2b82c7046543b6cce5707df"
   },
   {
    "path": "data/mushaf/duri-islamweb.csv.gz",
@@ -1493,8 +1589,8 @@
   },
   {
    "path": "data/mushaf/duri-islamweb.json",
-   "bytes": 2396068,
-   "sha256": "e053abf2bec2e486b5439afca54e78ae55a5246ab8911adb9693c42e1520d6dc"
+   "bytes": 2396521,
+   "sha256": "ad194429efcc172168088c4d08c914b9b0db12ca3e75473ae4c527cc6ed9e7ed"
   },
   {
    "path": "data/mushaf/duri-islamweb.nested.json.gz",
@@ -1508,8 +1604,8 @@
   },
   {
    "path": "data/mushaf/duri-kisai.json",
-   "bytes": 2675533,
-   "sha256": "900ff7019d6b382293ab679d35fedf240af55a66bb149d6d1fef867841b37dd0"
+   "bytes": 2675986,
+   "sha256": "e7ce9ec39bdf89fdbd8510f6f1e7c5833f7cb9b11df3ce29202dcd8d93cdbe75"
   },
   {
    "path": "data/mushaf/duri-kisai.nested.json.gz",
@@ -1523,13 +1619,13 @@
   },
   {
    "path": "data/mushaf/duri.json",
-   "bytes": 2047711,
-   "sha256": "b44a8795c0ba29fe5f56474ccaf604b3ae6f183f5242f13d479ec05314856859"
+   "bytes": 2054186,
+   "sha256": "7a13a4f06e461bd7a4359330f88ba4e87994e67f1e9b9104935eb34e0e853ffe"
   },
   {
    "path": "data/mushaf/duri.nested.json.gz",
-   "bytes": 1322118,
-   "sha256": "a6ecd1731329241fda3e3a3c6fb1a2265454fe0d6adbed52396669fe3d84fa62"
+   "bytes": 1322398,
+   "sha256": "1609b0c6b8a50167fe6a7dd36f747923b0a9163289190e0785cafd4712504413"
   },
   {
    "path": "data/mushaf/hafs-islamweb.csv.gz",
@@ -1538,8 +1634,8 @@
   },
   {
    "path": "data/mushaf/hafs-islamweb.json",
-   "bytes": 2005521,
-   "sha256": "245e610e84ec92b4868677052b672fcd6990f9dacc4f16f55f8ba7535381edf6"
+   "bytes": 2005974,
+   "sha256": "81ab653347505e1226f5b4bbd4efc248518adedbf5feafb2e207b09d5188f897"
   },
   {
    "path": "data/mushaf/hafs-islamweb.nested.json.gz",
@@ -1553,13 +1649,13 @@
   },
   {
    "path": "data/mushaf/hafs.json",
-   "bytes": 3121431,
-   "sha256": "d447a0f0a8c2442dd770004650986cdbc7159824cde9f9291288faaeef919614"
+   "bytes": 3125820,
+   "sha256": "da343cd7745d01f69e797ad161101df32150ee4ea4a3b0a389093163d01fed4b"
   },
   {
    "path": "data/mushaf/hafs.nested.json.gz",
-   "bytes": 1753791,
-   "sha256": "8b98ef58455f60cc3725783a364c8171c6c6507399793dcce2390e94b0768736"
+   "bytes": 1754069,
+   "sha256": "2bdd2a69199e19c00e16325e8835f6fa4207fd24651079498b815471130de3a0"
   },
   {
    "path": "data/mushaf/hisham.csv.gz",
@@ -1568,8 +1664,8 @@
   },
   {
    "path": "data/mushaf/hisham.json",
-   "bytes": 2153828,
-   "sha256": "ce2de1fae15c201b32f3d7989be787ab7def3bb53043097450c818f1b8d77896"
+   "bytes": 2154281,
+   "sha256": "63169fe7fda362047f83c5e749ff56b9c9bce38ea9e1385583777f8ccd9c0f8f"
   },
   {
    "path": "data/mushaf/hisham.nested.json.gz",
@@ -1583,8 +1679,8 @@
   },
   {
    "path": "data/mushaf/ibn-dhakwan.json",
-   "bytes": 2151643,
-   "sha256": "077ec7aed713059b032704916845a7ac4b4cbe20740d6d3fb12e5aa41865ba8f"
+   "bytes": 2152096,
+   "sha256": "c49d753e877243876ac62bfb238e60e1722e1e966710a32587405bb0c712cbb9"
   },
   {
    "path": "data/mushaf/ibn-dhakwan.nested.json.gz",
@@ -1598,8 +1694,8 @@
   },
   {
    "path": "data/mushaf/ibn-jammaz.json",
-   "bytes": 3185822,
-   "sha256": "f79e415489f6c7e026ef080622a3acef9c02206323bfb22efaa31c8cd7e85553"
+   "bytes": 3186275,
+   "sha256": "2d060d0e6b0079391824381594ed66cb7e1f448af0a23f2227658252838cf191"
   },
   {
    "path": "data/mushaf/ibn-jammaz.nested.json.gz",
@@ -1613,8 +1709,8 @@
   },
   {
    "path": "data/mushaf/ibn-wardan.json",
-   "bytes": 3185290,
-   "sha256": "20cf9fb345dad3563d629bc67e9eb724a6c9b6b686d2ee38c6c0913a8e6306bf"
+   "bytes": 3185743,
+   "sha256": "f1d1e02aae5f461eb8819adafe3edf82c9aa48b3106951ff4ab91b83876cd9c3"
   },
   {
    "path": "data/mushaf/ibn-wardan.nested.json.gz",
@@ -1628,8 +1724,8 @@
   },
   {
    "path": "data/mushaf/idris.json",
-   "bytes": 2353398,
-   "sha256": "dbf9803fe85d1445eb275fae98697d4b6499e08d77abb352ab50b700ba5c9861"
+   "bytes": 2353851,
+   "sha256": "46ff5524f1d3a7a16bb3fc5c05e85eb14a99ae4f8c2eccbc8af8aaa05a198e04"
   },
   {
    "path": "data/mushaf/idris.nested.json.gz",
@@ -1643,8 +1739,8 @@
   },
   {
    "path": "data/mushaf/ishaq.json",
-   "bytes": 2353060,
-   "sha256": "d33bc4fcf2252bd428dea84e7d605c68eb52a212b57e60f95992e0e9f0155b52"
+   "bytes": 2353513,
+   "sha256": "efabaf57a8951a7f5f12b967b9e33384c364c384d8a7c0dcd141ca3c0a552f8e"
   },
   {
    "path": "data/mushaf/ishaq.nested.json.gz",
@@ -1658,8 +1754,8 @@
   },
   {
    "path": "data/mushaf/khalaf.json",
-   "bytes": 3687793,
-   "sha256": "dc1cfeeb57d12064aaeac41300be87106d5cd78230836b38cba37e0f55c2ae8d"
+   "bytes": 3688246,
+   "sha256": "351038f9352e1a895f3f0ff58bacaa3cc8cb20a5b584911415ef25890243b6ac"
   },
   {
    "path": "data/mushaf/khalaf.nested.json.gz",
@@ -1673,8 +1769,8 @@
   },
   {
    "path": "data/mushaf/khallad.json",
-   "bytes": 2583210,
-   "sha256": "238b19b2512880beadaa3ad2e645134bda61cd4ae96d60fdae0ceafd6258f7e3"
+   "bytes": 2583663,
+   "sha256": "1ff15dc05a3bc4de0362059e9c3175a6185f468423175e36e96fb26ad21fcd55"
   },
   {
    "path": "data/mushaf/khallad.nested.json.gz",
@@ -1688,8 +1784,8 @@
   },
   {
    "path": "data/mushaf/qalun-islamweb.json",
-   "bytes": 2177953,
-   "sha256": "69c11f8720f36bc556d8eeb43750b66db76df595d029b30dc90add44b4edf3d0"
+   "bytes": 2178406,
+   "sha256": "2723922bd3edd6ea5d1b83062650f9275f7432f4e24a7973c726a9accbf71101"
   },
   {
    "path": "data/mushaf/qalun-islamweb.nested.json.gz",
@@ -1703,13 +1799,13 @@
   },
   {
    "path": "data/mushaf/qalun.json",
-   "bytes": 2158260,
-   "sha256": "21a2e442ae3a35797a0fc72782145fea256b55c35b96b81ad364d3e8e24e6ec3"
+   "bytes": 2164760,
+   "sha256": "bb3c5b733151a18d8f2ef5f4c8f52acee99f1c23fe95be94df62a3d4c8c5a0af"
   },
   {
    "path": "data/mushaf/qalun.nested.json.gz",
-   "bytes": 1326002,
-   "sha256": "ce46fb86beeb5b5b83638734dc85a41ad871f0d05fcaba90e713fe2e8561f096"
+   "bytes": 1326260,
+   "sha256": "cf8681851f93d932fb74ddab000b8121efa9bb7a96a57877445a7809b5f6924a"
   },
   {
    "path": "data/mushaf/qunbul.csv.gz",
@@ -1718,8 +1814,8 @@
   },
   {
    "path": "data/mushaf/qunbul.json",
-   "bytes": 3061599,
-   "sha256": "9ac615af5fa16faea1da0a5275eb9776d81eda30ee3465d05f5bd3a67bec5da2"
+   "bytes": 3062052,
+   "sha256": "6f24715507e315feeb590b4ec84617c2401aa86ab23955589692d5e2728789c5"
   },
   {
    "path": "data/mushaf/qunbul.nested.json.gz",
@@ -1733,8 +1829,8 @@
   },
   {
    "path": "data/mushaf/rawh.json",
-   "bytes": 2176988,
-   "sha256": "daf880aca0aae7dd140b9f2541ea3dcc1a45da6d7a148fab9151ef3219c51b75"
+   "bytes": 2177441,
+   "sha256": "07b41f9e36aac60632fa9bb24d9a3483ba670e40d9efa92e40c7ea3fab2a4359"
   },
   {
    "path": "data/mushaf/rawh.nested.json.gz",
@@ -1748,8 +1844,8 @@
   },
   {
    "path": "data/mushaf/ruways.json",
-   "bytes": 2229483,
-   "sha256": "f07e2df9d2011fb073864a49326f93f240bafecf72eb2d42c6d1ef53f67c5ba0"
+   "bytes": 2229936,
+   "sha256": "ec68ef3e390b848a17348feb4cbd55087c1632053be673500689d3397957d0fd"
   },
   {
    "path": "data/mushaf/ruways.nested.json.gz",
@@ -1763,8 +1859,8 @@
   },
   {
    "path": "data/mushaf/shubah-islamweb.json",
-   "bytes": 2058870,
-   "sha256": "1042a10e4e73ec93435831cc34feca70f31d5349b3f62d95db3e796a3b3e6fc2"
+   "bytes": 2059323,
+   "sha256": "d330dae16417440aa83809b188ab5c961d17ab9eab9293b11779e6d354eb8ca4"
   },
   {
    "path": "data/mushaf/shubah-islamweb.nested.json.gz",
@@ -1778,13 +1874,13 @@
   },
   {
    "path": "data/mushaf/shubah.json",
-   "bytes": 1995375,
-   "sha256": "9cdfaeb612a1507d7b2bebe14d17496f3a7ac8ae9827ff67c939413ae303423c"
+   "bytes": 1999360,
+   "sha256": "4cdf70d15af52a0b8838d142e0af6e99e9067814b91e93aa907814f5970d6e97"
   },
   {
    "path": "data/mushaf/shubah.nested.json.gz",
-   "bytes": 1306400,
-   "sha256": "5b3216c6ccc20dd56b05529e630777d46025ac4172a38c6a4dec4fdd5d2c5a88"
+   "bytes": 1306695,
+   "sha256": "487af7c6226b75883a267ebcdcb42d74565dfd5e1068684f3c24d95e1837a9c7"
   },
   {
    "path": "data/mushaf/susi-islamweb.csv.gz",
@@ -1793,8 +1889,8 @@
   },
   {
    "path": "data/mushaf/susi-islamweb.json",
-   "bytes": 2805180,
-   "sha256": "f8724199242e4133f3d2dbc084711a75320e3c1b10dab84e5ba7aed64927ff22"
+   "bytes": 2805633,
+   "sha256": "2d4d21bd2db988db8d181c105a83ef1014801e15feaea66ff286b0d5351868ba"
   },
   {
    "path": "data/mushaf/susi-islamweb.nested.json.gz",
@@ -1808,13 +1904,13 @@
   },
   {
    "path": "data/mushaf/susi.json",
-   "bytes": 2034415,
-   "sha256": "a21fe123cda9de95f0c9ac5006191e5d91f737bfea4923a3b3f63b29c1a0452f"
+   "bytes": 2040890,
+   "sha256": "97bc430185e815b595440bc1cef7281a12a2f940d6578aa2737ee2c8e0bc13d5"
   },
   {
    "path": "data/mushaf/susi.nested.json.gz",
-   "bytes": 1320526,
-   "sha256": "3d36117f33139c8540e05589c95862233c43ea4d1daabb0ae21172de276569a9"
+   "bytes": 1320804,
+   "sha256": "f2a1e605cfd94b9f74dc2c991c144fdee4fdb5a4740a9bebbf9bf5dd5cbbb0a2"
   },
   {
    "path": "data/mushaf/warsh-islamweb.csv.gz",
@@ -1823,8 +1919,8 @@
   },
   {
    "path": "data/mushaf/warsh-islamweb.json",
-   "bytes": 3710447,
-   "sha256": "23813ae4734d9b6656839111ff433fb2f9c0f2e5d1ed93fb6613965cffc45329"
+   "bytes": 3710900,
+   "sha256": "acf867990e15de961020fa161248b5f6305f9e125f76c551df20581ec0388672"
   },
   {
    "path": "data/mushaf/warsh-islamweb.nested.json.gz",
@@ -1838,13 +1934,13 @@
   },
   {
    "path": "data/mushaf/warsh.json",
-   "bytes": 2161199,
-   "sha256": "8e5e89061ad4a292afd0890536d5a2e9021448086c3ec752b17e54c7d3f57ac2"
+   "bytes": 2167287,
+   "sha256": "697fe7699fa302d184baaee358fa52d71a81af2be8d2b6ccc9ba864b44b9f6b1"
   },
   {
    "path": "data/mushaf/warsh.nested.json.gz",
-   "bytes": 1338233,
-   "sha256": "0313f5ece11b8af51042d5b60c4b132fab6a8dafe3683b7cd35c8c09d4007e15"
+   "bytes": 1338547,
+   "sha256": "0d4ee1db74fc454f9dd585e3e6f545a24d9a3f7aa8ec24db39c101b89b0b9768"
   },
   {
    "path": "data/print-layers/alharith-damra.json",
@@ -1903,28 +1999,28 @@
   },
   {
    "path": "data/quran.sqlite.gz",
-   "bytes": 73587675,
-   "sha256": "dcc0cbeb620ec5ad22a742475ad9367ea3d3b10ace534b2e1767c0a147b02fac"
+   "bytes": 73585104,
+   "sha256": "12e86189df473b2be11eda0d1883a0b68723a584e04536d9f58271339bc017c1"
   },
   {
    "path": "data/reports/COMPARISON.md",
-   "bytes": 170245,
-   "sha256": "6a9a2cbcf092543e5686038612096ee06e9e17c6798818834f35759063269d8c"
+   "bytes": 159221,
+   "sha256": "ccbce1439b13758d741d0c42e0bd3a16564f61e7e24f2632eaf652d9d70dd488"
   },
   {
    "path": "data/reports/agreement-matrix.csv",
    "bytes": 17594,
-   "sha256": "04a6854cd4335da1f8c0c26cfe5c638c073ebf0f66711fbf7094e2be36ebbdb6"
+   "sha256": "b4b92f3be1c4075c65b85942400db8d007b08cdd83e2bd38462e76622ea9aab7"
   },
   {
    "path": "data/reports/compare.html",
-   "bytes": 2580665,
-   "sha256": "b05e2dc8687a9d2473a1726adc6734c8eec58abc4858fe24f0f222a943330586"
+   "bytes": 2579129,
+   "sha256": "c64316d27a4a5d7c38014ac750794fbf1a68dc706f06c580b1c5441f06839a0e"
   },
   {
    "path": "data/reports/rasm-variants.md",
-   "bytes": 223330,
-   "sha256": "d3b63a1a4b5b13f4b5b79739978d91da47cd5ac85d47263aa45b970f627ff8a9"
+   "bytes": 212231,
+   "sha256": "9fb5b7e6aab3b231037abe0177131ea1ab2ab95475ab962f6713d7f5f91f2a69"
   },
   {
    "path": "data/reports/resegmentation.csv",
@@ -1933,8 +2029,8 @@
   },
   {
    "path": "data/reports/variants.csv",
-   "bytes": 55034508,
-   "sha256": "aa30464d8f1efd3d72e68f5ca7ac092a230c10e47ce4e709e040f82e53839f0d"
+   "bytes": 54882620,
+   "sha256": "3d20c0c287b33179bb4db6b661152aebc90dc914540212db0a003949f68b2f65"
   },
   {
    "path": "data/styles/dar-al-muhajir-hamzah.json",
@@ -1968,13 +2064,13 @@
   },
   {
    "path": "data/word-index.csv",
-   "bytes": 50112824,
-   "sha256": "d1de6ed5145590ae89f61ffd95eb48257b98f179c5041f488bb715ceeaf079a4"
+   "bytes": 50083185,
+   "sha256": "494cab4dbefff6069adc026617d9cb15268df4af5022ecc815c0d17889e51f19"
   },
   {
    "path": "data/word-index.json",
-   "bytes": 144374685,
-   "sha256": "72c6f4488e6c9ab4684c752a82c63f8566351c055cf7ce909af2aaf3decaf313"
+   "bytes": 20926716,
+   "sha256": "7bf16b004c6d16cb4b2ec8ec7b02f2c2f2b065c51b6828de1e6362485525f913"
   }
  ]
 }

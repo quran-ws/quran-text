@@ -6,10 +6,11 @@
 //     m.ayah(2, 255).render(marks = MarkKind.all, ayahMarks = true)
 //     m.page(3).lines
 //     m.juz(30).firstAyah?.key          // "78:1"
+//     m.hizb(60).firstAyah?.key         // "87:1"; m.rubuAlHizb(n) or m.thumn(n) for its parts
 //
 // Everything is a slice of one `words` list.  A Span is a slice with `text`
-// and `render()`; Surah, Ayah, Page, Line and Juz are spans that know their
-// place.  Positions are 0-based indices into `words`; sūrah, āyah, page,
+// and `render()`; Surah, Ayah, Page, Line, Juz, Hizb, RubuAlHizb and Thumn
+// are spans that know their place.  Positions are 0-based indices into `words`; sūrah, āyah, page,
 // line and juz numbers are 1-based, as printed.  Āyah numbers are in this
 // edition's own count; use AyahMap to convert between editions.
 //
@@ -230,6 +231,9 @@ class Word internal constructor(private val m: Mushaf, val position: Int) {
     val page: Page get() = m.pageAt(position)
     val line: Line? get() = m.lineAt(position)
     val juz: Juz? get() = m.juzAt(position)
+    val hizb: Hizb? get() = m.hizbAt(position)
+    val rubuAlHizb: RubuAlHizb? get() = m.rubuAlHizbAt(position)
+    val thumn: Thumn? get() = m.thumnAt(position)
     /** The shared number: the same word in every riwāyah. */
     val number: Int get() = m.numbers[position].first
     /** Equal to [number] except where this muṣḥaf writes two numbers as one word. */
@@ -321,6 +325,10 @@ open class Span internal constructor(internal val m: Mushaf, val start: Int, val
     /** The page the span starts on. */
     open val page: Page get() = m.pageAt(start)
     val juz: Juz? get() = m.juzAt(start)
+    /** The ḥizb the span starts in, as the printed muṣḥaf marks it. */
+    open val hizb: Hizb? get() = m.hizbAt(start)
+    val rubuAlHizb: RubuAlHizb? get() = m.rubuAlHizbAt(start)
+    val thumn: Thumn? get() = m.thumnAt(start)
 
     /** Every sign inside the span, with the word it is printed on. */
     val marks: List<Pair<Word, Mark>>
@@ -418,6 +426,11 @@ class Surah internal constructor(m: Mushaf, val number: Int, info: JSONObject) :
     val nameAr: String = info.getString("name_ar")
     val nameEn: String = info.getString("name_en")
     val revelation: String = info.getString("revelation")
+    /**
+     * Printed under a basmalah: all but Tawbah. Over sūrahs 2–114 that
+     * heading is not one of words; basmalah covers only a basmalah the
+     * file carries as words.
+     */
     val hasBasmalah: Boolean = info.getBoolean("has_basmalah")
     val ayahCount: Int = info.getInt("ayah_count")
     internal val firstAyahIndex: Int = info.getInt("first_ayah")
@@ -426,8 +439,10 @@ class Surah internal constructor(m: Mushaf, val number: Int, info: JSONObject) :
     fun ayah(number: Int): Ayah = Ayah(m, this.number, number)
 
     /**
-     * The basmalah where it is printed unnumbered before āyah 1 (Warsh,
-     * Qālūn, Dūrī, Sūsī at al-Fātiḥah); null otherwise.
+     * The basmalah words printed unnumbered before āyah 1: al-Fātiḥah in
+     * Warsh, Qālūn, Dūrī and Sūsī. Null everywhere else: Ḥafṣ, Shuʿbah and
+     * Bazzī number it as āyah 1:1, and the basmalah heading over sūrahs
+     * 2–114 is not in words (see [hasBasmalah]).
      */
     val basmalah: Span?
         get() {
@@ -479,6 +494,46 @@ class Juz internal constructor(m: Mushaf, val number: Int, starts: IntArray) :
     override fun toString() = "juz $number"
 }
 
+private fun checkDivision(layer: String, number: Int, starts: IntArray): Int {
+    require(number in 1..starts.size) { "$layer $number: there are ${starts.size}" }
+    return number
+}
+
+/**
+ * One unit of a division layer the printed muṣḥaf marks: a ḥizb or a part of one.
+ *
+ * The layer is read from the margin of the print, not from the release
+ * (`layers.derived.divisions`).  A muṣḥaf divides the ḥizb into four
+ * rubu_al_hizbs or into eight thumns, never both, and one whose print was
+ * not read carries none of the three.
+ */
+abstract class Division internal constructor(m: Mushaf, val number: Int, starts: IntArray, private val layer: String) :
+    Span(m, starts[checkDivision(layer, number, starts) - 1], if (number < starts.size) starts[number] else m.words.size) {
+    override fun toString() = "$layer $number"
+}
+
+/**
+ * One of the 60 ḥizbs.  `hizb(2k-1)` starts where the print starts juz `k`,
+ * which is not always where `juz_starts` does (docs/known-issues.md §11).
+ */
+class Hizb internal constructor(m: Mushaf, number: Int, starts: IntArray) : Division(m, number, starts, "hizb")
+
+/** A part of a ḥizb: a [RubuAlHizb] or a [Thumn]. */
+abstract class HizbPart internal constructor(m: Mushaf, number: Int, starts: IntArray, layer: String) :
+    Division(m, number, starts, layer) {
+    private val perHizb = starts.size / 60
+    /** The ḥizb it sits in. */
+    override val hizb: Hizb get() = m.hizbAt(start)!!
+    /** 1-based place inside its ḥizb: 1–4 for a rubu_al_hizb, 1–8 for a thumn. */
+    val numberInHizb: Int get() = (number - 1) % perHizb + 1
+}
+
+/** One of the 240 quarters of a muṣḥaf that divides the ḥizb into four. */
+class RubuAlHizb internal constructor(m: Mushaf, number: Int, starts: IntArray) : HizbPart(m, number, starts, "rubu_al_hizb")
+
+/** One of the 480 eighths of a muṣḥaf that divides the ḥizb into eight. */
+class Thumn internal constructor(m: Mushaf, number: Int, starts: IntArray) : HizbPart(m, number, starts, "thumn")
+
 // --- the muṣḥaf ---------------------------------------------------------------
 
 /** One muṣḥaf file, `data/mushaf/<key>.json`. */
@@ -516,6 +571,9 @@ class Mushaf(private val doc: JSONObject) {
     internal val pageStarts = doc.getJSONArray("page_starts").toIntArray()
     internal val lineStarts: IntArray? = doc.optJSONArray("line_starts")?.toIntArray()
     internal val juzStarts: IntArray? = doc.optJSONArray("juz_starts")?.toIntArray()
+    internal val hizbStarts: IntArray? = doc.optJSONArray("hizb_starts")?.toIntArray()
+    internal val rubuAlHizbStarts: IntArray? = doc.optJSONArray("rubu_al_hizb_starts")?.toIntArray()
+    internal val thumnStarts: IntArray? = doc.optJSONArray("thumn_starts")?.toIntArray()
     internal val lineStartSet: Set<Int> = lineStarts?.toSet() ?: emptySet()
     val surahs: List<Surah> = (1..114).map { Surah(this, it, doc.getJSONArray("surahs").getJSONObject(it - 1)) }
     private val surahFirstAyah = IntArray(114) { surahs[it].firstAyahIndex }
@@ -582,6 +640,9 @@ class Mushaf(private val doc: JSONObject) {
     val pageCount: Int get() = pageStarts.size
     val lineCount: Int get() = lineStarts?.size ?: 0
     val juzCount: Int get() = juzStarts?.size ?: 0
+    val hizbCount: Int get() = hizbStarts?.size ?: 0
+    val rubuAlHizbCount: Int get() = rubuAlHizbStarts?.size ?: 0
+    val thumnCount: Int get() = thumnStarts?.size ?: 0
 
     // -- units by number --
 
@@ -594,6 +655,13 @@ class Mushaf(private val doc: JSONObject) {
     fun page(number: Int): Page = Page(this, number)
     /** Throws [IllegalStateException] when the file has no juz layer (Bazzī); see [whyAbsent]. */
     fun juz(number: Int): Juz = Juz(this, number, juzStarts ?: throw IllegalStateException(absent("juz")))
+    /** Throws [IllegalStateException] when the file has no hizb layer (Bazzī); see [whyAbsent]. */
+    fun hizb(number: Int): Hizb = Hizb(this, number, hizbStarts ?: throw IllegalStateException(absent("hizb")))
+    /** Throws [IllegalStateException] when this muṣḥaf does not divide the ḥizb into four; see [whyAbsent]. */
+    fun rubuAlHizb(number: Int): RubuAlHizb =
+        RubuAlHizb(this, number, rubuAlHizbStarts ?: throw IllegalStateException(absent("rubu_al_hizb")))
+    /** Throws [IllegalStateException] when this muṣḥaf does not divide the ḥizb into eight; see [whyAbsent]. */
+    fun thumn(number: Int): Thumn = Thumn(this, number, thumnStarts ?: throw IllegalStateException(absent("thumn")))
     fun line(page: Int, number: Int): Line = Page(this, page).line(number)
     /** Word [index] (1-based) of an āyah. */
     fun word(surah: Int, ayah: Int, index: Int): Word = Ayah(this, surah, ayah).word(index)
@@ -606,6 +674,10 @@ class Mushaf(private val doc: JSONObject) {
     val ayahs: List<Ayah> get() = (0 until ayahCount).map { Ayah.fromIndex(this, it) }
     val pages: List<Page> get() = (1..pageCount).map { Page(this, it) }
     val ajza: List<Juz> get() = juzStarts?.let { s -> (1..s.size).map { Juz(this, it, s) } } ?: emptyList()
+    val hizbs: List<Hizb> get() = hizbStarts?.let { s -> (1..s.size).map { Hizb(this, it, s) } } ?: emptyList()
+    val rubuAlHizbs: List<RubuAlHizb>
+        get() = rubuAlHizbStarts?.let { s -> (1..s.size).map { RubuAlHizb(this, it, s) } } ?: emptyList()
+    val thumns: List<Thumn> get() = thumnStarts?.let { s -> (1..s.size).map { Thumn(this, it, s) } } ?: emptyList()
 
     private fun absent(layer: String) = "$nameEn has no $layer layer: ${whyAbsent(layer) ?: "not in this file"}"
 
@@ -617,6 +689,9 @@ class Mushaf(private val doc: JSONObject) {
     fun pageAt(position: Int): Page = Page(this, indexOf(pageStarts, position) + 1)
     fun lineAt(position: Int): Line? = lineStarts?.let { Line(this, indexOf(it, position)) }
     fun juzAt(position: Int): Juz? = juzStarts?.let { Juz(this, indexOf(it, position) + 1, it) }
+    fun hizbAt(position: Int): Hizb? = hizbStarts?.let { Hizb(this, indexOf(it, position) + 1, it) }
+    fun rubuAlHizbAt(position: Int): RubuAlHizb? = rubuAlHizbStarts?.let { RubuAlHizb(this, indexOf(it, position) + 1, it) }
+    fun thumnAt(position: Int): Thumn? = thumnStarts?.let { Thumn(this, indexOf(it, position) + 1, it) }
     internal fun linesBetween(start: Int, end: Int): List<Line> {
         val starts = lineStarts ?: return emptyList()
         return (indexOf(starts, start)..indexOf(starts, end - 1)).map { Line(this, it) }
@@ -646,6 +721,8 @@ class Mushaf(private val doc: JSONObject) {
             numbersCache = runs
             return runs
         }
+    /** How many shared numbers there are; the same in all seven files. */
+    val numberingTotal: Int get() = numberingBlock.getInt("total")
     /** The shared numbers this riwāyah does not read. */
     val missingNumbers: Set<Int> by lazy { numberingBlock.getJSONArray("missing").toIntArray().toHashSet() }
     /** The shared number of the word at [position]. */
@@ -735,7 +812,7 @@ class AyahMap(doc: JSONObject) {
 // --- word index --------------------------------------------------------------
 
 /** One record of `data/word-index.json`: a shared number and what it is. */
-class IndexedWord(val raw: JSONObject) {
+class IndexedWord(val raw: JSONObject, private val from: WordIndex? = null) {
     val number: Int get() = raw.getInt("number")
     val surah: Int get() = raw.getInt("surah")
     val index: Int get() = raw.getInt("index")
@@ -747,19 +824,42 @@ class IndexedWord(val raw: JSONObject) {
     val status: String get() = raw.getString("status")
     /** `(surah, ayah, position)` in the Kūfī count, or null where Ḥafṣ lacks the word. */
     val hafs: Triple<Int, Int, Int>? get() = raw.optJSONObject("hafs")?.let { Triple(it.getInt("surah"), it.getInt("ayah"), it.getInt("position")) }
-    /** Āyah number per riwāyah. */
-    val ayah: Map<String, Int> get() = raw.getJSONObject("ayah").let { o -> o.keySet().associateWith { o.getInt(it) } }
-    /** Each riwāyah's own spelling; absent where it does not read the word. */
-    val forms: Map<String, String> get() = raw.getJSONObject("forms").let { o -> o.keySet().associateWith { o.getString(it) } }
-    val groups: List<JSONObject> get() = raw.optJSONArray("groups")?.let { a -> List(a.length()) { a.getJSONObject(it) } } ?: emptyList()
+    /** Whether the muṣḥafs do not all spell it alike, vowelling included. */
+    val differs: Boolean get() = raw.optBoolean("differs") || raw.has("groups")
+    /** The printed word in each attached muṣḥaf that reads it. */
+    private val printed: Map<String, Word> get() {
+        val out = LinkedHashMap<String, Word>()
+        from?.attached?.forEach { (k, m) -> m.wordByNumber(number)?.let { out[k] = it } }
+        return out
+    }
+    /** Āyah number in each attached muṣḥaf; 0 for the unnumbered basmalah. */
+    val ayah: Map<String, Int> get() = raw.optJSONObject("ayah")?.let { o -> o.keySet().associateWith { o.getInt(it) } }
+        ?: printed.mapValues { it.value.ayah?.number ?: 0 }
+    /** The spelling in each attached muṣḥaf; absent where it does not read the word. */
+    val forms: Map<String, String> get() = raw.optJSONObject("forms")?.let { o -> o.keySet().associateWith { o.getString(it) } }
+        ?: printed.mapValues { it.value.text }
+    /** The distinct spellings of the attached muṣḥafs, each with who uses it; empty where they are all alike. */
+    val groups: List<JSONObject> get() {
+        if (raw.has("forms")) return raw.optJSONArray("groups")?.let { a -> List(a.length()) { a.getJSONObject(it) } } ?: emptyList()
+        val by = forms.entries.groupBy({ it.value }, { it.key })
+        return if (by.size < 2) emptyList() else by.map { (t, ks) -> JSONObject().put("text", t).put("riwayahs", JSONArray(ks)) }
+    }
     val missing: List<String> get() = raw.optJSONArray("missing")?.toStringList() ?: emptyList()
     val writtenJoined: List<String> get() = raw.optJSONArray("written_joined")?.toStringList() ?: emptyList()
-    /** How one riwāyah spells it; null where it does not read the word. */
-    fun form(riwayah: String): String? = raw.getJSONObject("forms").optString(riwayah, null)
+    /**
+     * How one riwāyah spells it; null where it does not read the word.
+     * The spelling is in the muṣḥaf's own file: [WordIndex.attach] it first.
+     */
+    fun form(riwayah: String): String? {
+        raw.optJSONObject("forms")?.let { return it.optString(riwayah, null) }
+        if (riwayah in missing) return null
+        val m = requireNotNull(from?.attached?.get(riwayah)) { "\"$riwayah\" is not attached: WordIndex.attach the muṣḥaf of data/mushaf/$riwayah.json" }
+        return m.wordByNumber(number)?.text
+    }
     override fun toString() = "$number $rasm_uthmani"
 }
 
-/** `data/word-index.json`: the numbering shared by all seven muṣḥafs. */
+/** `data/word-index.json`: the numbering shared by all the muṣḥafs. [attach] the muṣḥafs whose spellings to compare. */
 class WordIndex(doc: JSONObject) : Iterable<IndexedWord> {
     init {
         require(doc.optString("format") == "quran-word-index") { "not a quran-word-index file" }
@@ -768,6 +868,7 @@ class WordIndex(doc: JSONObject) : Iterable<IndexedWord> {
     val mushafs: List<String> = doc.getJSONArray("mushafs").toStringList()
     val total: Int = doc.getInt("total")
     private val records: JSONArray = doc.getJSONArray("words")
+    internal val attached = LinkedHashMap<String, Mushaf>()
     private var byHafs: Map<String, JSONObject>? = null
     private var byPlain: Map<String, List<JSONObject>>? = null
 
@@ -778,9 +879,18 @@ class WordIndex(doc: JSONObject) : Iterable<IndexedWord> {
 
     private fun record(i: Int): JSONObject = records.getJSONObject(i)
 
+    /** Give the index the muṣḥafs whose spellings and āyāt it should answer for. */
+    fun attach(vararg of: Mushaf): WordIndex {
+        for (m in of) {
+            require(m.key in mushafs) { "\"${m.key}\" is not in this index" }
+            attached[m.key] = m
+        }
+        return this
+    }
+
     fun word(number: Int): IndexedWord {
         require(number in 1..total) { "number $number: the numbering is 1 … $total" }
-        return IndexedWord(record(number - 1))
+        return IndexedWord(record(number - 1), this)
     }
 
     /** By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word. */
@@ -792,7 +902,7 @@ class WordIndex(doc: JSONObject) : Iterable<IndexedWord> {
             }
             byHafs = map
         }
-        return by["$surah:$ayah:$index"]?.let { IndexedWord(it) }
+        return by["$surah:$ayah:$index"]?.let { IndexedWord(it, this) }
     }
 
     /** Every number whose folded spelling equals [text], folded. */
@@ -804,12 +914,18 @@ class WordIndex(doc: JSONObject) : Iterable<IndexedWord> {
             }
             byPlain = map
         }
-        return by[fold(text)]?.map { IndexedWord(it) } ?: emptyList()
+        return by[fold(text)]?.map { IndexedWord(it, this) } ?: emptyList()
     }
 
-    /** Every number the riwāyāt spell in more than one way. */
-    fun differing(): List<IndexedWord> = (0 until records.length()).map { record(it) }.filter { it.has("groups") }.map { IndexedWord(it) }
+    /**
+     * Every number whose spellings differ in any way, vowelling and pointing included.
+     * This is not the set in `data/differences.json`. That file is chosen by status
+     * (rasm_variant, alif_variant, word_boundary, partial), and a few of its words
+     * are spelt alike wherever they are read, so they are not here: filter the whole
+     * index on `status` for that set.
+     */
+    fun differing(): List<IndexedWord> = (0 until records.length()).map { record(it) }.filter { it.optBoolean("differs") || it.has("groups") }.map { IndexedWord(it, this) }
 
     val size: Int get() = total
-    override fun iterator(): Iterator<IndexedWord> = (0 until records.length()).asSequence().map { IndexedWord(record(it)) }.iterator()
+    override fun iterator(): Iterator<IndexedWord> = (0 until records.length()).asSequence().map { IndexedWord(record(it), this) }.iterator()
 }

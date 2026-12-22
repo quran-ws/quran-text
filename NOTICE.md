@@ -57,6 +57,20 @@ Complex's published usage rights, reproduced in full in Arabic and English in
 `LICENSE`. Nothing in `LICENSE` grants any right in them beyond what the
 Complex itself grants there.
 
+**What those terms allow.** The Complex makes its digital muṣḥaf free to use
+"in all personal, individual businesses, in works of governmental departments &
+agencies, in the publications of both private and national institutions", for
+"Qur'an printing, digital publishing, & for media use", and "in websites,
+software, and other similar intermediates", inside Saudi Arabia and outside it.
+It states one restriction: printing muṣḥafs inside the Kingdom anywhere other
+than the Complex, and importing them into the Kingdom for commercial sale, are
+prohibited by Royal Decree No. 136/8 (1/2/1406 AH), reiterated by Royal Decree
+No. 9/B/46356 (28/9/1424 AH). Building the text into an application, a website
+or a service, redistributing the files, and commercial use are all within what
+the Complex grants. The other Quran.ws repositories that carry KFGQPC material
+rest on the same statement. The wording in `LICENSE` is the authority; this
+paragraph only summarises it.
+
 **The islamweb documents** behind the tier-2 muṣḥafs (`docs/sources.md`,
 *Tier 2*) are hosted by islamweb.net without stated terms and do not name
 their author. The PDFs are not redistributed here; `sources/islamweb/*/SOURCE.json`

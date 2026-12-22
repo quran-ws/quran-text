@@ -7,6 +7,19 @@ This project has not had a tagged release yet; everything below is unreleased.
 
 ## Unreleased
 
+### Word index 2.0
+
+- **`data/word-index.json` no longer repeats every muṣḥaf's text.** `forms`, `groups`
+  and `ayah` are gone, and the file is 20 MB where it would have been 144 MB. A
+  muṣḥaf's spelling and āyah are in its own file, joined by its `numbering` block;
+  `data/word-index.csv`, `data/differences.json` and the SQLite file still carry them.
+  A new field `differs` is `true` where the muṣḥafs do not all spell the word alike.
+  **This breaks code that reads `forms` from the JSON.** Schema:
+  `schema/word-index-2.0.json`.
+- The six libraries take the muṣḥafs to compare: `index.attach(hafs, warsh)`, then
+  `forms`, `form(key)`, `groups` and `ayah` answer for those. `form` of a muṣḥaf that
+  is not attached is an error, not a null. They still read a 1.0 file.
+
 ### Decoded texts
 
 - **The audit of the decoded muṣḥafs is accounted for.** `pipeline/tools/hqpb_audit.py`
@@ -155,6 +168,38 @@ This project has not had a tagged release yet; everything below is unreleased.
   (`layers.derived.text.vowels_moved`), and a run of words the glyphs alone
   get wrong is read off the page as a `word` entry of `inspected.json`.
 
+- **What the font draws beyond the codepoints is published, and normalisation
+  is measured.** New `data/font-glyphs/<key>.json`, one per muṣḥaf
+  (`quran-font-glyphs 1.0`, `schema/font-glyphs-1.0.json`). It lists every
+  glyph the muṣḥaf's own font substitutes for two or more letters with their
+  marks, and the words it draws: 29 glyphs and 469 words in Ḥafṣ. In such a
+  word the picture is the glyph's and need not be the signs the codepoints
+  name; the word of 17:7 in Ḥafṣ that holds a kashida is drawn with a small
+  wāw and a maddah it does not contain. The same pass shapes every word as
+  published, after NFC and after NFD: HarfBuzz draws no word of any of the
+  seven muṣḥafs differently. Both are derived from the font and the text by
+  `pipeline/font_glyphs.py`, and `conformance/display_test.py` holds them in
+  CI, the layer against a second implementation of its rule. The build itself
+  still needs only the standard library; shaping has its own pinned
+  `conformance/requirements.txt`. Additive: no existing file or key changes.
+- **The ḥizb and its parts are published as layers.** A muṣḥaf file gains
+  `hizb_starts`, the 60 ḥizbs, and the subdivision its printed muṣḥaf uses:
+  `rubu_al_hizb_starts` (240) in Ḥafṣ and Shuʿbah, `thumn_starts` (480) in
+  Warsh, Qālūn, Dūrī and Sūsī. A file carries one subdivision, never both, and
+  `layers.absent` names the other with the reason. The releases alone cannot
+  supply the layer, because a division at a sūrah opening is printed in the
+  margin and the `.docx` has no margin, so the margin of each printed muṣḥaf
+  was read and recorded in `sources/divisions/`, keyed by āyah. The build adds
+  those readings to the inline ۞ and fails unless each grid closes.
+  `provenance.divisions` names the evidence file and the print, each with its
+  SHA-256, and `layers.derived.divisions` gives the counts. **Bazzī has none of
+  the three**: no printed Bazzī muṣḥaf was available. `juz_starts` is unchanged
+  and still follows the v2 CSV; it differs from the print at six juz starts,
+  which each file lists under
+  `layers.derived.divisions.juz_differs_from_layout` (#53, #61, #63). The six
+  client libraries expose `hizb`, `rubu_al_hizb` and `thumn` beside `juz`, and
+  `/download` takes a `hizb` scope and field. Additive: no existing key
+  changes.
 - **The two counting questions are spelled the same way in both repositories,
   and a printed count names the release it was measured from.** The `counting`
   block gains `system_printed` — `system` again, under the name that says which
@@ -256,6 +301,18 @@ This project has not had a tagged release yet; everything below is unreleased.
 
 ### Data
 
+- **Dūrī's open tanwīn folds the right way round.** The 2022 (V20) file writes
+  open tanwīn al-fatḥ as `U+0657` and al-ḍamm as `U+065E`; `NOTATION_FOLD` had
+  the two swapped, so `folded` turned هُدٗى into هُدࣱى, a spelling no riwāyah
+  has. Against the other six riwāyāt on the same words, `U+0657` stands where
+  they write `U+08F0` 17,389 times, and `U+065E` where they write `U+08F1`
+  10,791 times. **4,252 words move from `diacritic_variant` to `identical`**
+  (40,626 → 44,878). Same-qiraah agreement rises by about six points for every
+  pair that includes Dūrī, and the cross-release check now finds 2 āyāt of
+  Ḥafṣ with a difference in marks or vowels, down from 2,819. Changed: `folded`
+  and `status` in the word index, `variants.csv`, the reports and
+  `quran.sqlite.gz`. The muṣḥaf files and `words` are untouched (#67, reported
+  by a contributor aligning the seven riwāyāt for a speech dataset).
 - **Warsh's 13 sajdah words re-attach to what the release prints.** The release
   writes the ṣaḥḥa before ۩ (`يَسْجُدُونَ࣌۩`); `marks` listed ۩ first, so
   following the file's own re-attaching rule gave a token the release never
