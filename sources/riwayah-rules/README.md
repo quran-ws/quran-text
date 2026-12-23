@@ -1,0 +1,33 @@
+# Every riwāyah from Ḥafṣ, by rules
+
+The twenty riwāyāt written as what they change in Ḥafṣ, in the way
+[qiraat-ayah-map](https://github.com/quran-ws/qiraat-ayah-map) writes the āyah
+counts: one reference, and only the disputed points.
+
+| file | what it holds |
+|---|---|
+| `rules.json` | the general rules (uṣūl and repeated words), written by hand: who reads by the rule, the pattern, and the verses of the Shāṭibiyyah and the Durrah that state it |
+| `points.json` | every word the rules do not give (farsh, and exceptions to a rule), generated: the word in Ḥafṣ, its word-index numbers, and who reads it how |
+
+A point wins over the rules. A qirāʾah's name stands for both of its rāwīs, and
+`qiraahs` in `rules.json` says which. What Ḥafṣ reads is never repeated.
+
+    python3 pipeline/tools/riwayah_rules.py show ruways 1     # a surah in a riwāyah
+    python3 pipeline/tools/riwayah_rules.py why warsh 2 4     # which rule changed each word
+    python3 pipeline/tools/riwayah_rules.py build             # after editing rules.json
+    python3 pipeline/tools/riwayah_rules.py check             # rebuild all and compare
+
+## What is checked, and what is not
+
+The tests rebuild all twenty texts from Ḥafṣ, the rules and the points, and
+compare every word. They match exactly. The rules alone give 81% of the
+differences.
+
+- The texts are the decoded islamweb documents, because they share one notation.
+  The KFGQPC releases spell and mark some words differently and are not rebuilt.
+- The tests show that the files reproduce our texts. They do not show that a
+  text is right.
+- The patterns and the choice of verses are AI work. No scholar has confirmed them.
+- A pattern describes the written word, so it can be narrower or wider than the
+  scholars' rule. Where the two part, a point corrects the word.
+- Points do not carry verses yet.

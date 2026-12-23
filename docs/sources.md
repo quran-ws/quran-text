@@ -273,6 +273,29 @@ of 2015 on archive.org. **Idrīs is therefore absent**, and the dataset covers
 nineteen of the twenty riwāyāt. Qunbul is published from the islamweb document
 until the KFGQPC package of 2021 is archived with a recorded origin.
 
+## The two poems of the ten readings
+
+Rulings on a reading cite its text in the ṭarīq, so the two poems are kept verse by verse in `sources/mutun/`:
+
+| file | poem | readers | verses |
+|---|---|---|---|
+| `shatibiyyah.json` | الشاطبية (حرز الأماني), al-Shāṭibī, d. 590 AH | the seven | 1,173 |
+| `durrah.json` | الدرة المضية, Ibn al-Jazarī, d. 833 AH | Abū Jaʿfar, Yaʿqūb, Khalaf al-ʿĀshir | 241 |
+
+Both are Muḥammad Tamīm al-Zuʿbī's edition as Turath serves it (books [7754](https://app.turath.io/book/7754) and
+[7749](https://app.turath.io/book/7749)). Each verse has its number, chapter and printed page. The wording is not
+changed. `pipeline/tools/mutun.py` makes the files and handles three slips of Turath's copy: verses 107 and 444 of the
+Shāṭibiyyah have no mark between their halves, and verse 239 of the Durrah is numbered 238.
+
+`python3 pipeline/tools/check_matn_citations.py` checks that each verse a ruling quotes is where the ruling says. It
+checks the quotation, not whether the verse supports the ruling: that needs a scholar. The build does not read
+these files.
+
+`sources/scan-audit/matn-links.json` gives each of the 179 AI rulings the verses that
+bear on it, or says that none was found. `sources/riwayah-rules/` names the verses
+behind each general rule. Both choices were made by an AI, and no scholar has
+confirmed them.
+
 ## Counting-system boundaries
 
 `sources/counting/` holds two files copied verbatim from
