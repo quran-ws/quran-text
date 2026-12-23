@@ -8,6 +8,7 @@ counts: one reference, and only the disputed points.
 |---|---|
 | `rules.json` | the general rules (uṣūl and repeated words), written by hand: who reads by the rule, the pattern, and the verses of the Shāṭibiyyah and the Durrah that state it |
 | `points.json` | every word the rules do not give (farsh, and exceptions to a rule), generated: the word in Ḥafṣ, its word-index numbers, and who reads it how |
+| `point-verses.json` | the verses of the two poems behind each point, reader by reader, with what each verse does for the reading |
 
 A point wins over the rules. A qirāʾah's name stands for both of its rāwīs, and
 `qiraahs` in `rules.json` says which. What Ḥafṣ reads is never repeated.
@@ -30,4 +31,6 @@ differences.
 - The patterns and the choice of verses are AI work. No scholar has confirmed them.
 - A pattern describes the written word, so it can be narrower or wider than the
   scholars' rule. Where the two part, a point corrects the word.
-- Points do not carry verses yet.
+- `follows_asl` means that the Durrah is silent, so the reader follows his asl
+  (Durrah 7–8). The verse given is the one for the asl.
+- One verse is often given for a whole chapter's rule, not for the word itself.

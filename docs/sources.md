@@ -293,7 +293,7 @@ these files.
 
 `sources/scan-audit/matn-links.json` gives each of the 179 AI rulings the verses that
 bear on it, or says that none was found. `sources/riwayah-rules/` names the verses
-behind each general rule. Both choices were made by an AI, and no scholar has
+behind each general rule and each point. These choices were made by an AI, and no scholar has
 confirmed them.
 
 ## Counting-system boundaries

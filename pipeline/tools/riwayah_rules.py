@@ -143,6 +143,22 @@ def rebuild(rules, points, riwayah, hafs):
     return out
 
 
+def cite(verses):
+    return '، '.join(f"{v['matn']} {v['n']}" for v in verses)
+
+
+def point_verses(rules, points):
+    """(riwayah, word number) -> the links of its point."""
+    linked = {p['number']: p['links'] for p in json.loads((HERE / 'point-verses.json').read_text())['points']}
+    out = collections.defaultdict(list)
+    for point in points:
+        for link in linked[point['numbers'][0]]:
+            for riwayah in rules.expand(link['by']):
+                for n in point['numbers']:
+                    out[riwayah, n].append(link)
+    return out
+
+
 def places():
     """Word number -> (surah, ayah) as Ḥafṣ counts."""
     index = json.loads((ROOT / 'data/word-index.json').read_text())
@@ -190,14 +206,16 @@ def main(argv):
         if where.get(n, (0, 0))[0] == surah and ayah in (None, where[n][1]):
             ayahs.setdefault(where[n][1], []).append((n, written(word), used))
     names = {r['id']: r for r in rules.document['rules']}
+    linked = point_verses(rules, points) if command == 'why' else {}
     for number, words in ayahs.items():
         print(number, ' '.join(w for _, w, _ in words))
         for n, w, used in words if command == 'why' else ():
             for u in used:
                 rule = names.get(u)
                 print('   ', written(hafs[n]) if n in hafs else '-', '→', w, ':',
-                      rule['name_ar'] + ' (' + '، '.join(f"{v['matn']} {v['n']}" for v in rule['verses']) + ')'
-                      if rule else 'فرش')
+                      f"{rule['name_ar']} ({cite(rule['verses'])})" if rule else 'point: ' + '; '.join(
+                          ' '.join(filter(None, (link['relation'], cite(link.get('verses', [])))))
+                          for link in linked[riwayah, n]))
     return 0
 
 

@@ -55,3 +55,36 @@ def test_every_ruling_has_a_verse_or_says_it_has_none():
         assert x['relation'] in links['relations']
         assert bool(x['verses']) == (x['relation'] != 'no_verse'), x['id']
         assert all(v['n'] in VERSES[v['matn']] for v in x['verses']), x['id']
+
+
+LINKS = json.loads((tool.HERE / 'point-verses.json').read_text())
+THE_THREE = {r for q in ('abu-jafar', 'yaqub', 'khalaf-al-ashir') for r in RULES.qiraahs[q]}
+
+
+def test_every_reading_of_a_point_is_linked_or_says_why_not():
+    assert [p['number'] for p in LINKS['points']] == [p['numbers'][0] for p in POINTS]
+    for point, linked in zip(POINTS, LINKS['points']):
+        read = {r for x in point['read'] for r in RULES.expand(x['by'])}
+        assert {r for x in linked['links'] for r in RULES.expand(x['by'])} == read, linked['number']
+        for link in linked['links']:
+            assert link['relation'] in LINKS['relations']
+            assert bool(link.get('verses')) == (link['relation'] not in ('writing', 'no_verse')), linked['number']
+            assert all(v['n'] in VERSES[v['matn']] for v in link.get('verses', [])), linked['number']
+
+
+def test_a_reader_is_linked_to_the_poem_of_his_qiraah():
+    for linked in LINKS['points']:
+        for link in linked['links']:
+            readers, poems = RULES.expand(link['by']), {v['matn'] for v in link.get('verses', [])}
+            if link['relation'] == 'states':
+                assert poems == {'durrah'} if readers <= THE_THREE else poems == {'shatibiyyah'}, linked['number']
+                assert readers <= THE_THREE or not readers & THE_THREE, linked['number']
+            if link['relation'] == 'follows_asl':
+                assert readers <= THE_THREE and poems == {'shatibiyyah'}, linked['number']
+
+
+def test_a_rule_names_a_verse_of_each_poem_it_needs():
+    for rule in RULES.document['rules']:
+        readers, poems = RULES.expand(rule['readers']), {v['matn'] for v in rule['verses']}
+        assert ('durrah' in poems) == bool(readers & THE_THREE), rule['id']
+        assert ('shatibiyyah' in poems) or readers <= THE_THREE, rule['id']
