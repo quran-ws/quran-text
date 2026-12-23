@@ -22,12 +22,12 @@
    "tashil": "وَضْعُ نقطة مطموسة الوسط مكان الهمزة من غير حركة يدل على تسهيل الهمزة بين بين — carried by the text itself"
   },
   "colors_measured": {
-   "differs": "#9f3134, median of the coloured pixels of PDF p. 162"
+   "ink": "#d53e32, the median colour inside the coloured letters (their edges and the page frame left out) on 11 pages of the scan; the print has this one coloured ink"
   }
  },
  "rules": {
   "differs": {
-   "word_color": "#9f3134"
+   "word_color": "#d53e32"
   }
  }
 }

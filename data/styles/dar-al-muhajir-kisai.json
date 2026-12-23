@@ -23,24 +23,24 @@
    "ishmam": "وَضْعُ النقطة السابقة فوق الحرف … يدل على الإشمام"
   },
   "colors_measured": {
-   "blue": "#1595d9, median of the coloured pixels of PDF p. 162"
+   "ink": "#0f96df, the median colour inside the coloured letters (their edges and the page frame left out) on 10 pages of the scan; the print has this one coloured ink"
   }
  },
  "rules": {
   "imalah": {
-   "word_color": "#1595d9",
+   "word_color": "#0f96df",
    "note": "the legend colours a word whose imālah is in pause only; the pages colour words with imālah in waṣl too (لَنَرَىٰكَ 7:60), and the layer does not tell the two apart"
   },
   "imalat_ha_waqf": {
-   "word_color": "#1595d9",
+   "word_color": "#0f96df",
    "note": "the Abū al-Ḥārith text carries this type from the al-Dūrī ʿan al-Kisāʾī document (dabt.carried)"
   },
   "differs": {
-   "word_color": "#1595d9",
+   "word_color": "#0f96df",
    "note": "observed on the pages (كُفُؤًا 112:4, غَيۡرِهِۦ 7:59); the legend does not state it"
   },
   "idgham": {
-   "word_color": "#1595d9",
+   "word_color": "#0f96df",
    "note": "observed on the pages (قَدۡ جَآءَتۡكُم 7:85); the legend does not state it"
   }
  }

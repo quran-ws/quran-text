@@ -22,13 +22,17 @@
    "imalah": "وَضْعُ نقطة كبيرة مسدودة الوسط تحت الحرف مع تعريته من الحركة يدل على الإمالة — carried by the text itself"
   },
   "colors_measured": {
-   "differs": "#e43c3b, median of the coloured pixels of PDF p. 162"
+   "ink": "#f44e48, the median colour inside the coloured letters (their edges and the page frame left out) on 10 pages of the scan; the print has this one coloured ink"
   }
  },
  "rules": {
   "differs": {
-   "word_color": "#e43c3b",
+   "word_color": "#f44e48",
    "note": "observed on the pages (كُفُؤًا 112:4, جَآءَكُمۡ 7:63); the legend does not state it"
+  },
+  "idgham": {
+   "word_color": "#f44e48",
+   "note": "observed on the read pages, on both words of the idghām: 7 of 7 (قَد صَّدَّقۡتَ 37:105); the legend does not state it"
   }
  }
 }

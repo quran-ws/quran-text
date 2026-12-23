@@ -22,12 +22,16 @@
    "sin_over_sad": "وَضْعُ السين فوق الصاد … يدل على قراءتها بالسين لا بالصاد — carried by the text itself"
   },
   "colors_measured": {
-   "differs": "#c43a55, median of the coloured pixels of PDF p. 162"
+   "ink": "#e0394b, the median colour inside the coloured letters (their edges and the page frame left out) on 11 pages of the scan; the print has this one coloured ink"
   }
  },
  "rules": {
   "differs": {
-   "word_color": "#c43a55"
+   "word_color": "#e0394b"
+  },
+  "idgham": {
+   "word_color": "#e0394b",
+   "note": "observed on the read pages, on both words of the idghām: 2 of 2 (قُل رَّبِّي), so on little evidence; the legend does not state it"
   }
  }
 }
