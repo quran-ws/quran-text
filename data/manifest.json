@@ -1468,9 +1468,29 @@
    "sha256": "0507c7eaa5fa987c5103793baf8e580105abe8f924a6caa7a3f556e85343a0bc"
   },
   {
+   "path": "data/font-glyphs/abu-al-harith.json",
+   "bytes": 13757,
+   "sha256": "776d625ed902aadf5513b3e538fbd50f6fab46cdfa9bedecc68aa375a824fd66"
+  },
+  {
+   "path": "data/font-glyphs/bazzi-islamweb.json",
+   "bytes": 12169,
+   "sha256": "352bce8e8e8cb921707c6622b1bc94863103b97823cd7d89706d0b39d926db51"
+  },
+  {
    "path": "data/font-glyphs/bazzi.json",
    "bytes": 15879,
    "sha256": "cdd7ba81a08c0e031a1e1f4a358021c21e742a4ab3821e3b855d2ba4c58a082a"
+  },
+  {
+   "path": "data/font-glyphs/duri-islamweb.json",
+   "bytes": 12223,
+   "sha256": "bc8cf7b2982700f9c497bb7f41aa5a82a55fff39f8e35bfcd78ab024b90609b2"
+  },
+  {
+   "path": "data/font-glyphs/duri-kisai.json",
+   "bytes": 13754,
+   "sha256": "131499c5df503548c481a2a21231f8f6d28c3e129399058e00a6577a5729dbba"
   },
   {
    "path": "data/font-glyphs/duri.json",
@@ -1478,9 +1498,59 @@
    "sha256": "43b5b02758008d56e442d0b9a67b8c63af209719e14db3647b7c00dc24953831"
   },
   {
+   "path": "data/font-glyphs/hafs-islamweb.json",
+   "bytes": 13588,
+   "sha256": "b5251e28307d14e633876a9466f48658939aad92b57c92907391909cee0399eb"
+  },
+  {
    "path": "data/font-glyphs/hafs.json",
    "bytes": 10001,
    "sha256": "d8501274e41a99a5e12f33e73c92fd8b1bf2cfe251c5823cb92736c7291c2658"
+  },
+  {
+   "path": "data/font-glyphs/hisham.json",
+   "bytes": 13733,
+   "sha256": "59bbcf1602907bef3a79627672815f6a3cec5fb97cb7d95ee7ed13ad89fe4ce5"
+  },
+  {
+   "path": "data/font-glyphs/ibn-dhakwan.json",
+   "bytes": 13738,
+   "sha256": "b8efa17d6975c7101b4ebc6949b52d7842188787ceb14f9e1c662ee026b68d1b"
+  },
+  {
+   "path": "data/font-glyphs/ibn-jammaz.json",
+   "bytes": 11785,
+   "sha256": "2ea16fdeb7096aa4bb9867756f7cb6789e4a8a9afce749ffd8801565717b7ff6"
+  },
+  {
+   "path": "data/font-glyphs/ibn-wardan.json",
+   "bytes": 11785,
+   "sha256": "0ad9b403e6b530b6000667e068123fbb9a13035b6ab6da07f5cb7732991a267b"
+  },
+  {
+   "path": "data/font-glyphs/idris.json",
+   "bytes": 13750,
+   "sha256": "9e3f2718a0bf8d7ed4047a788f6425caf7b37735ec0dc50ef94128416b3a0ec0"
+  },
+  {
+   "path": "data/font-glyphs/ishaq.json",
+   "bytes": 13750,
+   "sha256": "775de2bdf97e02f17e3b828fe311f64e04c2c1602ce29140b3de7ed12abf691a"
+  },
+  {
+   "path": "data/font-glyphs/khalaf.json",
+   "bytes": 13581,
+   "sha256": "f98364626728a76fef6ec162f37c13b868b34cf6d2c343e15acf66ac02ece96f"
+  },
+  {
+   "path": "data/font-glyphs/khallad.json",
+   "bytes": 13422,
+   "sha256": "44ba10f9f2aa6cf258220d637f59353ac98d4916eed8545b3b5c582b864c3f73"
+  },
+  {
+   "path": "data/font-glyphs/qalun-islamweb.json",
+   "bytes": 11965,
+   "sha256": "7e933c8ea0c2bf55d4ebd306231cfe76fa1745c17fbd6c9c6068588f561444f0"
   },
   {
    "path": "data/font-glyphs/qalun.json",
@@ -1488,14 +1558,44 @@
    "sha256": "76bbc9036b8284658516e7f2a4265b57599feaa145843663316efe2a7deec3ab"
   },
   {
+   "path": "data/font-glyphs/qunbul.json",
+   "bytes": 12103,
+   "sha256": "dd2b7cfd780bc0d4a070d2f7e16a5919b303e598ea4c826d1dc86e86801029be"
+  },
+  {
+   "path": "data/font-glyphs/rawh.json",
+   "bytes": 12112,
+   "sha256": "330f0fbeadfcf520f6c2d43a13a14e17e817638e06c397b9d6a0740651fcb2fa"
+  },
+  {
+   "path": "data/font-glyphs/ruways.json",
+   "bytes": 12108,
+   "sha256": "77b3fc639de3f72119e00ff18d1235afcdd7a0a1bacef3b7b320de5050daee46"
+  },
+  {
+   "path": "data/font-glyphs/shubah-islamweb.json",
+   "bytes": 13680,
+   "sha256": "aa0200b94082a56234e34e45b93cda017b27f753cebf34536f636e4a0942590e"
+  },
+  {
    "path": "data/font-glyphs/shubah.json",
    "bytes": 14340,
    "sha256": "7a00a4c69750597850df43ef15db5337bafe006382fd9a0ddba6dc82918944f0"
   },
   {
+   "path": "data/font-glyphs/susi-islamweb.json",
+   "bytes": 11901,
+   "sha256": "658db60956f8b599674272d626732fe7d85429395cc0073d1e5cf03f9aa137e2"
+  },
+  {
    "path": "data/font-glyphs/susi.json",
    "bytes": 21282,
    "sha256": "cd0f49d34c2da88606646eef8d3168968024be1c2f00f409e00e22ef1dd8b940"
+  },
+  {
+   "path": "data/font-glyphs/warsh-islamweb.json",
+   "bytes": 12172,
+   "sha256": "41d8f13d036b8e684e31fbebb1ddc7ed9daf13e1e7529462480a1dff72ff3026"
   },
   {
    "path": "data/font-glyphs/warsh.json",
