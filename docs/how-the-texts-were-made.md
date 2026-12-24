@@ -312,7 +312,7 @@ its release codepoint for codepoint. Where a release departs from its own print
   published file spells its document exactly (corrected words compared as
   printed), every decided correction is applied once, and no codepoint the
   source wrote is dropped. The current build has 0 findings.
-- The pipeline's tests (149) and the reader libraries' tests in Python,
+- The pipeline's tests and the reader libraries' tests in Python,
   JavaScript, Dart, PHP, Kotlin and Swift pass.
 
 ## Reproducing a decision
