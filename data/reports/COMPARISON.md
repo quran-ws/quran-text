@@ -48,8 +48,8 @@ The two skeletons are separate on purpose. `تَعۡمَلُونَ` and `يَع�
 | bazzi-islamweb | Bazzī (islamweb document) | البزي (وثيقة إسلام ويب) | Ibn Kathīr al-Makkī | `makki` | 6,220 | 77,432 |
 | qalun-islamweb | Qālūn (islamweb document) | قالون (وثيقة إسلام ويب) | Nāfiʿ al-Madanī | `madani-first` | 6,214 | 77,430 |
 | warsh-islamweb | Warsh (islamweb document) | ورش (وثيقة إسلام ويب) | Nāfiʿ al-Madanī | `madani-last` | 6,213 | 77,430 |
-| duri-islamweb | Dūrī (islamweb document) | الدوري (وثيقة إسلام ويب) | Abū ʿAmr al-Baṣrī | `basri` | 6,204 | 77,432 |
-| susi-islamweb | Sūsī (islamweb document) | السوسي (وثيقة إسلام ويب) | Abū ʿAmr al-Baṣrī | `basri` | 6,204 | 77,432 |
+| duri-islamweb | Dūrī (islamweb document) | الدوري (وثيقة إسلام ويب) | Abū ʿAmr al-Baṣrī | `basri` | 6,204 | 77,431 |
+| susi-islamweb | Sūsī (islamweb document) | السوسي (وثيقة إسلام ويب) | Abū ʿAmr al-Baṣrī | `basri` | 6,204 | 77,431 |
 
 The āyah totals are not errors and not deducible from the qāriʾ. Many fawāṣil are مختلف فيها, so every printed edition chooses, and the counting system above is **derived** from what this package prints, not assumed from the riwāyah. That is exactly why the index is flat, and why the āyah boundaries are read off each muṣḥaf: see [the fawāṣil](#fawāṣil-where-the-āyāt-end) below.
 
@@ -57,13 +57,13 @@ The āyah totals are not errors and not deducible from the qāriʾ. Many fawā�
 
 | status | words | share | meaning |
 |---|---|---|---|
-| `identical` | 41,807 | 53.99% | one qiraah, one spelling, in every riwāyah |
-| `diacritic_variant` | 34,712 | 44.83% | same letters and same dots — the vowelling differs |
+| `identical` | 41,803 | 53.99% | one qiraah, one spelling, in every riwāyah |
+| `diacritic_variant` | 34,716 | 44.83% | same letters and same dots — the vowelling differs |
 | `dotting_variant` | 573 | 0.74% | one rasm, pointed differently: تَعۡمَلُونَ against يَعۡمَلُونَ |
 | `alif_variant` | 197 | 0.25% | one skeleton, one ā: on the line in one hand, above it in the other |
-| `rasm_variant` | 105 | 0.14% | the codices disagree about the letters on the line |
+| `rasm_variant` | 104 | 0.13% | the codices disagree about the letters on the line |
 | `word_boundary` | 38 | 0.05% | a source prints the word joined to its neighbour |
-| `partial` | 2 | 0.00% | the word is absent from at least one riwāyah |
+| `partial` | 3 | 0.00% | the word is absent from at least one riwāyah |
 
 Each word gets the *strongest* label that applies, tested in this order: rasm, ā, absence, boundary, dotting, vowelling. So a `dotting_variant` is guaranteed to share one rasm across all riwāyāt, an `alif_variant` to share one skeleton once every ā is spelled out, and an `identical` word is identical after notation folding — the raw spelling of every riwāyah is always kept in `forms`, whatever the label.
 
@@ -78,15 +78,15 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | khalaf–khallad | 77,433 | 95.7% | 95.7% | 100.00% | 100.00% |
 | ibn-wardan–ibn-jammaz | 77,431 | 100.0% | 100.0% | 100.00% | 100.00% |
 | ishaq–idris | 77,433 | 100.0% | 100.0% | 100.00% | 100.00% |
-| duri-islamweb–susi-islamweb | 77,433 | 95.1% | 95.1% | 99.97% | 100.00% |
+| duri-islamweb–susi-islamweb | 77,432 | 95.1% | 95.1% | 99.97% | 100.00% |
 | qunbul–bazzi-islamweb | 77,433 | 99.7% | 99.7% | 99.99% | 100.00% |
 | ruways–rawh | 77,433 | 99.3% | 99.3% | 99.96% | 100.00% |
 | duri–susi | 77,432 | 66.7% | 88.7% | 99.97% | 100.00% |
 | shubah–shubah-islamweb | 77,433 | 71.4% | 99.6% | 100.00% | 100.00% |
-| bazzi–bazzi-islamweb | 77,433 | 72.4% | 99.4% | 99.99% | 100.00% |
+| bazzi–bazzi-islamweb | 77,433 | 72.4% | 99.5% | 99.99% | 100.00% |
 | shubah–duri-kisai | 77,433 | 68.1% | 95.1% | 99.74% | 100.00% |
 | shubah–abu-al-harith | 77,433 | 68.3% | 95.5% | 99.74% | 100.00% |
-| bazzi–qunbul | 77,433 | 72.2% | 99.1% | 99.99% | 100.00% |
+| bazzi–qunbul | 77,433 | 72.2% | 99.2% | 99.99% | 100.00% |
 | duri-kisai–khalaf | 77,433 | 93.5% | 93.5% | 99.93% | 100.00% |
 | duri-kisai–khallad | 77,433 | 97.7% | 97.7% | 99.92% | 100.00% |
 | khalaf–abu-al-harith | 77,433 | 93.9% | 93.9% | 99.93% | 100.00% |
@@ -116,20 +116,20 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | ishaq–hafs-islamweb | 77,433 | 96.3% | 96.3% | 99.77% | 99.99% |
 | idris–hafs-islamweb | 77,433 | 96.3% | 96.3% | 99.77% | 99.99% |
 | warsh–qalun | 77,431 | 85.2% | 87.5% | 99.95% | 99.99% |
-| shubah–khalaf | 77,433 | 65.0% | 91.4% | 99.71% | 99.99% |
+| shubah–khalaf | 77,433 | 64.9% | 91.4% | 99.71% | 99.99% |
 | shubah–khallad | 77,433 | 68.2% | 95.5% | 99.71% | 99.99% |
 | khalaf–shubah-islamweb | 77,433 | 91.8% | 91.8% | 99.71% | 99.99% |
 | khallad–shubah-islamweb | 77,433 | 95.9% | 95.9% | 99.71% | 99.99% |
-| ruways–duri-islamweb | 77,433 | 95.4% | 95.5% | 99.79% | 99.99% |
-| ruways–susi-islamweb | 77,433 | 91.4% | 91.4% | 99.76% | 99.99% |
+| ruways–duri-islamweb | 77,432 | 95.5% | 95.5% | 99.79% | 99.99% |
+| ruways–susi-islamweb | 77,432 | 91.4% | 91.4% | 99.76% | 99.99% |
 | ishaq–shubah-islamweb | 77,433 | 96.4% | 96.4% | 99.77% | 99.99% |
 | idris–shubah-islamweb | 77,433 | 96.4% | 96.4% | 99.77% | 99.99% |
+| rawh–duri-islamweb | 77,432 | 95.6% | 95.6% | 99.80% | 99.99% |
+| rawh–susi-islamweb | 77,432 | 91.4% | 91.4% | 99.77% | 99.99% |
 | hafs–shubah | 77,433 | 99.2% | 99.2% | 99.86% | 99.99% |
 | shubah–hafs-islamweb | 77,433 | 70.9% | 98.8% | 99.86% | 99.99% |
-| ruways–ishaq | 77,433 | 90.9% | 91.0% | 99.64% | 99.99% |
-| ruways–idris | 77,433 | 90.9% | 91.0% | 99.64% | 99.99% |
-| rawh–duri-islamweb | 77,433 | 95.5% | 95.6% | 99.80% | 99.99% |
-| rawh–susi-islamweb | 77,433 | 91.4% | 91.4% | 99.77% | 99.99% |
+| ruways–ishaq | 77,433 | 90.9% | 90.9% | 99.64% | 99.99% |
+| ruways–idris | 77,433 | 90.9% | 90.9% | 99.64% | 99.99% |
 | hafs–ruways | 77,433 | 66.7% | 93.1% | 99.76% | 99.99% |
 | shubah–ruways | 77,433 | 66.5% | 93.0% | 99.74% | 99.99% |
 | khalaf–ruways | 77,433 | 87.1% | 87.2% | 99.59% | 99.99% |
@@ -148,48 +148,49 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | hafs-islamweb–shubah-islamweb | 77,433 | 99.2% | 99.2% | 99.86% | 99.99% |
 | duri–duri-islamweb | 77,432 | 53.3% | 78.1% | 99.98% | 99.99% |
 | duri–susi-islamweb | 77,432 | 50.2% | 74.2% | 99.95% | 99.99% |
+| duri-kisai–duri-islamweb | 77,432 | 92.1% | 92.1% | 99.63% | 99.99% |
+| duri-kisai–susi-islamweb | 77,432 | 87.9% | 88.0% | 99.61% | 99.99% |
+| abu-al-harith–duri-islamweb | 77,432 | 91.8% | 91.8% | 99.63% | 99.99% |
+| abu-al-harith–susi-islamweb | 77,432 | 87.6% | 87.6% | 99.61% | 99.99% |
 | duri-kisai–rawh | 77,433 | 90.8% | 90.8% | 99.62% | 99.99% |
-| duri-kisai–duri-islamweb | 77,433 | 92.1% | 92.1% | 99.63% | 99.99% |
-| duri-kisai–susi-islamweb | 77,433 | 87.9% | 88.0% | 99.61% | 99.99% |
 | abu-al-harith–rawh | 77,433 | 91.2% | 91.2% | 99.62% | 99.99% |
-| abu-al-harith–duri-islamweb | 77,433 | 91.8% | 91.8% | 99.63% | 99.99% |
-| abu-al-harith–susi-islamweb | 77,433 | 87.6% | 87.6% | 99.61% | 99.99% |
 | ruways–shubah-islamweb | 77,433 | 93.4% | 93.4% | 99.74% | 99.99% |
+| shubah–duri-islamweb | 77,432 | 65.8% | 91.6% | 99.76% | 99.99% |
+| shubah–susi-islamweb | 77,432 | 62.2% | 87.4% | 99.73% | 99.99% |
 | susi–duri-islamweb | 77,432 | 60.1% | 78.7% | 99.95% | 99.99% |
 | susi–susi-islamweb | 77,432 | 62.2% | 82.8% | 99.98% | 99.99% |
-| shubah–duri-islamweb | 77,433 | 65.8% | 91.6% | 99.76% | 99.98% |
-| shubah–susi-islamweb | 77,433 | 62.2% | 87.4% | 99.73% | 99.98% |
 | rawh–shubah-islamweb | 77,433 | 94.0% | 94.0% | 99.75% | 99.98% |
-| hafs–duri-islamweb | 77,433 | 65.8% | 91.5% | 99.74% | 99.98% |
-| hafs–susi-islamweb | 77,433 | 62.2% | 87.4% | 99.71% | 99.98% |
-| khalaf–duri-islamweb | 77,433 | 87.0% | 87.0% | 99.60% | 99.98% |
-| khalaf–susi-islamweb | 77,433 | 83.0% | 83.0% | 99.57% | 99.98% |
-| khallad–duri-islamweb | 77,433 | 90.8% | 90.8% | 99.60% | 99.98% |
-| khallad–susi-islamweb | 77,433 | 86.6% | 86.7% | 99.57% | 99.98% |
-| hafs-islamweb–duri-islamweb | 77,433 | 91.9% | 91.9% | 99.74% | 99.98% |
-| hafs-islamweb–susi-islamweb | 77,433 | 87.7% | 87.8% | 99.71% | 99.98% |
-| shubah-islamweb–duri-islamweb | 77,433 | 92.0% | 92.0% | 99.75% | 99.98% |
-| shubah-islamweb–susi-islamweb | 77,433 | 87.8% | 87.9% | 99.73% | 99.98% |
+| hafs–duri-islamweb | 77,432 | 65.8% | 91.5% | 99.74% | 99.98% |
+| hafs–susi-islamweb | 77,432 | 62.2% | 87.4% | 99.71% | 99.98% |
+| khalaf–duri-islamweb | 77,432 | 87.0% | 87.0% | 99.60% | 99.98% |
+| khalaf–susi-islamweb | 77,432 | 83.0% | 83.0% | 99.57% | 99.98% |
+| khallad–duri-islamweb | 77,432 | 90.8% | 90.8% | 99.60% | 99.98% |
+| khallad–susi-islamweb | 77,432 | 86.6% | 86.7% | 99.57% | 99.98% |
+| hafs-islamweb–duri-islamweb | 77,432 | 91.9% | 91.9% | 99.74% | 99.98% |
+| hafs-islamweb–susi-islamweb | 77,432 | 87.7% | 87.8% | 99.71% | 99.98% |
+| shubah-islamweb–duri-islamweb | 77,432 | 92.0% | 92.0% | 99.76% | 99.98% |
+| shubah-islamweb–susi-islamweb | 77,432 | 87.8% | 87.8% | 99.73% | 99.98% |
+| warsh–warsh-islamweb | 77,431 | 33.6% | 82.1% | 99.96% | 99.98% |
 | qunbul–duri-islamweb | 77,432 | 86.1% | 86.1% | 99.85% | 99.98% |
 | qunbul–susi-islamweb | 77,432 | 82.3% | 82.3% | 99.82% | 99.98% |
-| warsh–warsh-islamweb | 77,431 | 33.6% | 82.1% | 99.96% | 99.98% |
-| ishaq–duri-islamweb | 77,433 | 91.4% | 91.4% | 99.65% | 99.98% |
-| ishaq–susi-islamweb | 77,433 | 87.2% | 87.2% | 99.63% | 99.98% |
-| idris–duri-islamweb | 77,433 | 91.4% | 91.4% | 99.65% | 99.98% |
-| idris–susi-islamweb | 77,433 | 87.2% | 87.2% | 99.63% | 99.98% |
+| ishaq–duri-islamweb | 77,432 | 91.4% | 91.4% | 99.66% | 99.98% |
+| ishaq–susi-islamweb | 77,432 | 87.2% | 87.2% | 99.63% | 99.98% |
+| idris–duri-islamweb | 77,432 | 91.4% | 91.4% | 99.66% | 99.98% |
+| idris–susi-islamweb | 77,432 | 87.2% | 87.2% | 99.63% | 99.98% |
 | bazzi–duri-islamweb | 77,432 | 61.5% | 85.7% | 99.84% | 99.98% |
-| bazzi–susi-islamweb | 77,432 | 58.3% | 81.9% | 99.81% | 99.98% |
+| bazzi–susi-islamweb | 77,432 | 58.3% | 82.0% | 99.81% | 99.98% |
 | bazzi-islamweb–duri-islamweb | 77,432 | 86.2% | 86.2% | 99.84% | 99.98% |
 | bazzi-islamweb–susi-islamweb | 77,432 | 82.4% | 82.4% | 99.81% | 99.98% |
 | duri–ruways | 77,432 | 51.5% | 75.5% | 99.78% | 99.98% |
 | duri–rawh | 77,432 | 51.7% | 75.8% | 99.79% | 99.98% |
 | susi–ruways | 77,432 | 57.8% | 75.7% | 99.75% | 99.98% |
+| warsh–ibn-wardan | 77,431 | 27.5% | 65.1% | 99.86% | 99.98% |
+| warsh–ibn-jammaz | 77,431 | 27.5% | 65.1% | 99.86% | 99.98% |
 | rawh–qalun-islamweb | 77,431 | 97.4% | 97.4% | 99.79% | 99.98% |
 | susi–rawh | 77,432 | 57.9% | 75.8% | 99.76% | 99.98% |
 | bazzi–rawh | 77,432 | 62.9% | 87.6% | 99.75% | 99.98% |
 | rawh–bazzi-islamweb | 77,432 | 88.0% | 88.0% | 99.75% | 99.98% |
-| warsh–ibn-wardan | 77,431 | 27.5% | 65.1% | 99.86% | 99.98% |
-| warsh–ibn-jammaz | 77,431 | 27.5% | 65.1% | 99.86% | 99.98% |
+| qalun–warsh-islamweb | 77,431 | 27.7% | 72.6% | 99.95% | 99.98% |
 | ibn-dhakwan–hisham | 77,431 | 98.9% | 98.9% | 99.94% | 99.98% |
 | ruways–qalun-islamweb | 77,431 | 97.0% | 97.0% | 99.77% | 99.98% |
 | qalun-islamweb–duri-islamweb | 77,431 | 96.3% | 96.3% | 99.78% | 99.98% |
@@ -197,8 +198,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | shubah–duri | 77,432 | 70.8% | 80.1% | 99.75% | 99.98% |
 | bazzi–ruways | 77,432 | 62.6% | 87.3% | 99.75% | 99.98% |
 | qunbul–rawh | 77,432 | 88.0% | 88.0% | 99.75% | 99.98% |
-| ruways–bazzi-islamweb | 77,432 | 87.7% | 87.7% | 99.75% | 99.98% |
-| qalun–warsh-islamweb | 77,431 | 27.7% | 72.5% | 99.95% | 99.98% |
+| ruways–bazzi-islamweb | 77,432 | 87.8% | 87.8% | 99.75% | 99.98% |
 | shubah–susi | 77,432 | 72.1% | 72.9% | 99.72% | 99.97% |
 | shubah–bazzi | 77,432 | 84.1% | 84.1% | 99.75% | 99.97% |
 | shubah–bazzi-islamweb | 77,432 | 60.0% | 83.7% | 99.75% | 99.97% |
@@ -217,7 +217,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | bazzi–duri-kisai | 77,432 | 57.9% | 80.8% | 99.64% | 99.97% |
 | bazzi–abu-al-harith | 77,432 | 58.0% | 81.2% | 99.64% | 99.97% |
 | qunbul–hafs-islamweb | 77,432 | 84.0% | 84.0% | 99.73% | 99.97% |
-| duri-kisai–bazzi-islamweb | 77,432 | 81.2% | 81.2% | 99.63% | 99.97% |
+| duri-kisai–bazzi-islamweb | 77,432 | 81.1% | 81.2% | 99.63% | 99.97% |
 | abu-al-harith–bazzi-islamweb | 77,432 | 81.5% | 81.5% | 99.63% | 99.97% |
 | hafs–qalun-islamweb | 77,431 | 67.2% | 93.7% | 99.77% | 99.97% |
 | bazzi–qalun-islamweb | 77,431 | 62.9% | 87.7% | 99.78% | 99.97% |
@@ -230,6 +230,8 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | bazzi–shubah-islamweb | 77,432 | 60.1% | 83.7% | 99.75% | 99.97% |
 | hafs-islamweb–bazzi-islamweb | 77,432 | 84.0% | 84.0% | 99.72% | 99.97% |
 | shubah-islamweb–bazzi-islamweb | 77,432 | 84.1% | 84.1% | 99.75% | 99.97% |
+| qalun–ibn-wardan | 77,431 | 29.9% | 71.2% | 99.84% | 99.97% |
+| qalun–ibn-jammaz | 77,431 | 29.9% | 71.2% | 99.85% | 99.97% |
 | qunbul–qalun-islamweb | 77,431 | 88.0% | 88.0% | 99.78% | 99.97% |
 | ishaq–qalun-islamweb | 77,431 | 91.5% | 91.6% | 99.67% | 99.97% |
 | idris–qalun-islamweb | 77,431 | 91.5% | 91.6% | 99.67% | 99.97% |
@@ -240,14 +242,12 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | duri–hafs-islamweb | 77,432 | 54.7% | 79.6% | 99.73% | 99.97% |
 | bazzi–ishaq | 77,432 | 58.3% | 81.5% | 99.65% | 99.97% |
 | bazzi–idris | 77,432 | 58.3% | 81.5% | 99.65% | 99.97% |
-| qunbul–khalaf | 77,432 | 77.9% | 78.0% | 99.60% | 99.97% |
-| qunbul–khallad | 77,432 | 81.5% | 81.5% | 99.60% | 99.97% |
+| qunbul–khalaf | 77,432 | 77.9% | 77.9% | 99.60% | 99.97% |
+| qunbul–khallad | 77,432 | 81.4% | 81.5% | 99.60% | 99.97% |
 | qunbul–shubah-islamweb | 77,432 | 84.1% | 84.1% | 99.75% | 99.97% |
 | ishaq–bazzi-islamweb | 77,432 | 81.9% | 81.9% | 99.65% | 99.97% |
 | idris–bazzi-islamweb | 77,432 | 81.9% | 81.9% | 99.65% | 99.97% |
 | shubah–qalun-islamweb | 77,431 | 67.2% | 93.7% | 99.78% | 99.97% |
-| qalun–ibn-wardan | 77,431 | 29.9% | 71.2% | 99.84% | 99.97% |
-| qalun–ibn-jammaz | 77,431 | 29.9% | 71.2% | 99.84% | 99.97% |
 | khalaf–qalun-islamweb | 77,431 | 87.1% | 87.1% | 99.61% | 99.97% |
 | khallad–qalun-islamweb | 77,431 | 90.8% | 90.8% | 99.61% | 99.97% |
 | hafs–susi | 77,432 | 72.0% | 72.8% | 99.70% | 99.97% |
@@ -258,7 +258,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | susi–khalaf | 77,432 | 51.8% | 68.1% | 99.56% | 99.97% |
 | susi–khallad | 77,432 | 54.6% | 71.4% | 99.56% | 99.97% |
 | susi–hafs-islamweb | 77,432 | 55.5% | 72.4% | 99.70% | 99.97% |
-| bazzi–khalaf | 77,432 | 55.2% | 77.7% | 99.60% | 99.97% |
+| bazzi–khalaf | 77,432 | 55.2% | 77.6% | 99.60% | 99.97% |
 | bazzi–khallad | 77,432 | 58.1% | 81.2% | 99.60% | 99.97% |
 | qunbul–ishaq | 77,432 | 81.8% | 81.8% | 99.65% | 99.97% |
 | qunbul–idris | 77,432 | 81.8% | 81.8% | 99.65% | 99.97% |
@@ -281,7 +281,7 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | ibn-dhakwan–duri-islamweb | 77,431 | 91.8% | 91.8% | 99.71% | 99.96% |
 | ibn-dhakwan–susi-islamweb | 77,431 | 87.6% | 87.6% | 99.69% | 99.96% |
 | hafs–ibn-dhakwan | 77,431 | 70.2% | 97.9% | 99.74% | 99.95% |
-| ibn-dhakwan–hafs-islamweb | 77,431 | 98.4% | 98.4% | 99.74% | 99.95% |
+| ibn-dhakwan–hafs-islamweb | 77,431 | 98.3% | 98.3% | 99.74% | 99.95% |
 | ibn-dhakwan–shubah-islamweb | 77,431 | 98.5% | 98.5% | 99.76% | 99.95% |
 | ibn-dhakwan–ruways | 77,431 | 92.8% | 92.9% | 99.74% | 99.95% |
 | ibn-dhakwan–khalaf | 77,431 | 91.9% | 91.9% | 99.61% | 99.95% |
@@ -311,60 +311,64 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | hisham–ishaq | 77,431 | 96.0% | 96.0% | 99.60% | 99.93% |
 | hisham–idris | 77,431 | 96.0% | 96.0% | 99.60% | 99.93% |
 | bazzi–hisham | 77,431 | 59.7% | 83.4% | 99.71% | 99.93% |
-| hisham–bazzi-islamweb | 77,431 | 83.7% | 83.8% | 99.71% | 99.93% |
+| hisham–bazzi-islamweb | 77,431 | 83.7% | 83.7% | 99.71% | 99.93% |
 | duri–hisham | 77,431 | 54.7% | 79.9% | 99.67% | 99.92% |
 | susi–hisham | 77,431 | 55.6% | 72.8% | 99.64% | 99.92% |
-| qalun-islamweb–warsh-islamweb | 77,431 | 85.1% | 87.3% | 99.95% | 99.74% |
-| rawh–warsh-islamweb | 77,431 | 83.8% | 86.0% | 99.76% | 99.72% |
+| qalun-islamweb–warsh-islamweb | 77,431 | 85.0% | 87.3% | 99.95% | 99.73% |
 | warsh–qalun-islamweb | 77,431 | 27.6% | 72.3% | 99.93% | 99.72% |
-| ruways–warsh-islamweb | 77,431 | 83.8% | 86.0% | 99.75% | 99.72% |
+| rawh–warsh-islamweb | 77,431 | 83.7% | 86.0% | 99.76% | 99.72% |
+| ruways–warsh-islamweb | 77,431 | 83.7% | 86.0% | 99.74% | 99.72% |
 | warsh-islamweb–duri-islamweb | 77,431 | 84.1% | 86.3% | 99.74% | 99.72% |
 | warsh-islamweb–susi-islamweb | 77,431 | 82.3% | 84.5% | 99.77% | 99.72% |
-| bazzi-islamweb–warsh-islamweb | 77,431 | 76.0% | 78.0% | 99.75% | 99.72% |
-| qunbul–warsh-islamweb | 77,431 | 76.1% | 78.1% | 99.75% | 99.71% |
+| bazzi-islamweb–warsh-islamweb | 77,431 | 76.0% | 78.0% | 99.75% | 99.71% |
+| qunbul–warsh-islamweb | 77,431 | 76.0% | 78.0% | 99.74% | 99.71% |
 | ibn-wardan–qalun-islamweb | 77,431 | 88.1% | 88.1% | 99.84% | 99.71% |
 | ibn-jammaz–qalun-islamweb | 77,431 | 88.1% | 88.1% | 99.84% | 99.71% |
-| ishaq–warsh-islamweb | 77,431 | 88.7% | 91.1% | 99.66% | 99.71% |
-| idris–warsh-islamweb | 77,431 | 88.7% | 91.1% | 99.66% | 99.71% |
+| ishaq–warsh-islamweb | 77,431 | 88.7% | 91.1% | 99.65% | 99.71% |
+| idris–warsh-islamweb | 77,431 | 88.7% | 91.1% | 99.65% | 99.71% |
 | hafs–warsh-islamweb | 77,431 | 61.9% | 89.7% | 99.75% | 99.71% |
 | shubah–warsh-islamweb | 77,431 | 61.9% | 89.8% | 99.77% | 99.71% |
 | bazzi–warsh-islamweb | 77,431 | 53.4% | 77.6% | 99.75% | 99.71% |
 | hafs-islamweb–warsh-islamweb | 77,431 | 87.8% | 90.1% | 99.75% | 99.71% |
-| ibn-dhakwan–warsh-islamweb | 77,431 | 87.6% | 90.0% | 99.81% | 99.71% |
 | qalun–qalun-islamweb | 77,431 | 30.7% | 81.8% | 99.96% | 99.71% |
-| khalaf–warsh-islamweb | 77,431 | 84.2% | 86.6% | 99.60% | 99.71% |
-| khallad–warsh-islamweb | 77,431 | 88.1% | 90.5% | 99.59% | 99.71% |
+| ibn-dhakwan–warsh-islamweb | 77,431 | 87.6% | 90.0% | 99.81% | 99.71% |
+| khalaf–warsh-islamweb | 77,431 | 84.2% | 86.6% | 99.59% | 99.71% |
+| khallad–warsh-islamweb | 77,431 | 88.0% | 90.4% | 99.59% | 99.71% |
 | shubah-islamweb–warsh-islamweb | 77,431 | 87.8% | 90.2% | 99.76% | 99.71% |
 | duri-kisai–warsh-islamweb | 77,431 | 88.8% | 91.3% | 99.63% | 99.71% |
 | abu-al-harith–warsh-islamweb | 77,431 | 88.5% | 90.9% | 99.63% | 99.71% |
 | duri–warsh-islamweb | 77,431 | 49.3% | 75.1% | 99.74% | 99.71% |
-| susi–warsh-islamweb | 77,431 | 52.2% | 70.3% | 99.76% | 99.71% |
+| susi–warsh-islamweb | 77,431 | 52.2% | 70.3% | 99.76% | 99.70% |
+| warsh–rawh | 77,431 | 27.7% | 71.2% | 99.73% | 99.70% |
 | ibn-dhakwan–ibn-wardan | 77,431 | 83.0% | 83.1% | 99.77% | 99.70% |
-| ibn-dhakwan–ibn-jammaz | 77,431 | 83.1% | 83.1% | 99.77% | 99.70% |
+| ibn-dhakwan–ibn-jammaz | 77,431 | 83.0% | 83.1% | 99.77% | 99.70% |
 | ibn-wardan–duri-islamweb | 77,431 | 85.5% | 85.5% | 99.68% | 99.70% |
 | ibn-wardan–susi-islamweb | 77,431 | 84.1% | 84.1% | 99.71% | 99.70% |
-| ibn-jammaz–duri-islamweb | 77,431 | 85.5% | 85.5% | 99.69% | 99.70% |
+| ibn-jammaz–duri-islamweb | 77,431 | 85.5% | 85.5% | 99.68% | 99.70% |
 | ibn-jammaz–susi-islamweb | 77,431 | 84.1% | 84.1% | 99.71% | 99.70% |
 | shubah–ibn-wardan | 77,431 | 59.1% | 82.8% | 99.70% | 99.70% |
-| shubah–ibn-jammaz | 77,431 | 59.1% | 82.8% | 99.70% | 99.70% |
-| warsh–rawh | 77,431 | 27.7% | 71.3% | 99.73% | 99.70% |
-| ibn-wardan–bazzi-islamweb | 77,431 | 94.7% | 94.7% | 99.71% | 99.70% |
-| ibn-jammaz–bazzi-islamweb | 77,431 | 94.7% | 94.7% | 99.71% | 99.70% |
+| shubah–ibn-jammaz | 77,431 | 59.1% | 82.8% | 99.69% | 99.70% |
 | warsh–ruways | 77,431 | 27.6% | 71.1% | 99.72% | 99.70% |
 | warsh–duri-islamweb | 77,431 | 27.4% | 71.3% | 99.72% | 99.70% |
 | warsh–susi-islamweb | 77,431 | 26.8% | 69.5% | 99.74% | 99.70% |
+| ibn-wardan–bazzi-islamweb | 77,431 | 94.7% | 94.7% | 99.71% | 99.70% |
+| ibn-jammaz–bazzi-islamweb | 77,431 | 94.7% | 94.7% | 99.71% | 99.70% |
+| warsh–bazzi-islamweb | 77,431 | 26.8% | 63.4% | 99.72% | 99.70% |
 | qunbul–ibn-wardan | 77,431 | 94.8% | 94.8% | 99.71% | 99.70% |
 | qunbul–ibn-jammaz | 77,431 | 94.8% | 94.8% | 99.71% | 99.70% |
-| warsh–bazzi-islamweb | 77,431 | 26.8% | 63.4% | 99.72% | 99.70% |
+| warsh–qunbul | 77,431 | 26.8% | 63.5% | 99.72% | 99.70% |
+| warsh–ishaq | 77,431 | 29.7% | 75.5% | 99.62% | 99.70% |
+| warsh–idris | 77,431 | 29.7% | 75.5% | 99.62% | 99.70% |
 | bazzi–ibn-wardan | 77,431 | 68.1% | 94.2% | 99.71% | 99.70% |
 | bazzi–ibn-jammaz | 77,431 | 68.1% | 94.2% | 99.71% | 99.70% |
 | ibn-wardan–rawh | 77,431 | 86.9% | 86.9% | 99.72% | 99.70% |
 | ibn-wardan–shubah-islamweb | 77,431 | 83.2% | 83.2% | 99.69% | 99.70% |
 | ibn-jammaz–rawh | 77,431 | 86.9% | 86.9% | 99.72% | 99.70% |
 | ibn-jammaz–shubah-islamweb | 77,431 | 83.2% | 83.2% | 99.69% | 99.70% |
-| warsh–qunbul | 77,431 | 26.8% | 63.5% | 99.72% | 99.70% |
-| warsh–ishaq | 77,431 | 29.6% | 75.5% | 99.62% | 99.70% |
-| warsh–idris | 77,431 | 29.6% | 75.5% | 99.62% | 99.70% |
+| hafs–warsh | 77,431 | 41.3% | 75.6% | 99.72% | 99.70% |
+| shubah–warsh | 77,431 | 41.4% | 75.6% | 99.73% | 99.70% |
+| warsh–bazzi | 77,431 | 37.2% | 63.9% | 99.72% | 99.70% |
+| warsh–hafs-islamweb | 77,431 | 29.4% | 75.2% | 99.72% | 99.70% |
 | duri–ibn-wardan | 77,431 | 45.0% | 66.2% | 99.68% | 99.70% |
 | duri–ibn-jammaz | 77,431 | 45.0% | 66.2% | 99.68% | 99.70% |
 | duri-kisai–ibn-wardan | 77,431 | 80.8% | 80.8% | 99.56% | 99.70% |
@@ -377,19 +381,15 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | ibn-jammaz–ruways | 77,431 | 86.7% | 86.7% | 99.71% | 99.70% |
 | ibn-jammaz–ishaq | 77,431 | 80.8% | 80.9% | 99.58% | 99.70% |
 | ibn-jammaz–idris | 77,431 | 80.8% | 80.9% | 99.58% | 99.70% |
-| hafs–warsh | 77,431 | 41.3% | 75.6% | 99.72% | 99.70% |
-| hafs–ibn-wardan | 77,431 | 59.2% | 82.8% | 99.68% | 99.70% |
-| hafs–ibn-jammaz | 77,431 | 59.2% | 82.9% | 99.68% | 99.70% |
-| shubah–warsh | 77,431 | 41.4% | 75.6% | 99.73% | 99.70% |
-| warsh–bazzi | 77,431 | 37.2% | 63.9% | 99.72% | 99.70% |
-| warsh–hafs-islamweb | 77,431 | 29.4% | 75.2% | 99.72% | 99.70% |
-| susi–ibn-wardan | 77,431 | 53.1% | 68.4% | 99.71% | 99.70% |
-| susi–ibn-jammaz | 77,431 | 53.1% | 68.4% | 99.71% | 99.70% |
-| ibn-wardan–hafs-islamweb | 77,431 | 83.2% | 83.2% | 99.68% | 99.70% |
-| ibn-jammaz–hafs-islamweb | 77,431 | 83.2% | 83.3% | 99.68% | 99.70% |
+| hafs–ibn-wardan | 77,431 | 59.2% | 82.8% | 99.68% | 99.69% |
+| hafs–ibn-jammaz | 77,431 | 59.2% | 82.9% | 99.68% | 99.69% |
 | warsh–duri | 77,431 | 37.8% | 82.2% | 99.72% | 99.69% |
 | warsh–ibn-dhakwan | 77,431 | 29.2% | 75.0% | 99.77% | 99.69% |
 | qalun–rawh | 77,431 | 30.3% | 79.7% | 99.77% | 99.69% |
+| susi–ibn-wardan | 77,431 | 53.1% | 68.4% | 99.71% | 99.69% |
+| susi–ibn-jammaz | 77,431 | 53.1% | 68.4% | 99.71% | 99.69% |
+| ibn-wardan–hafs-islamweb | 77,431 | 83.2% | 83.2% | 99.68% | 99.69% |
+| ibn-jammaz–hafs-islamweb | 77,431 | 83.2% | 83.3% | 99.68% | 99.69% |
 | warsh–susi | 77,431 | 39.2% | 78.2% | 99.74% | 99.69% |
 | warsh–khalaf | 77,431 | 28.3% | 72.8% | 99.56% | 99.69% |
 | warsh–khallad | 77,431 | 29.5% | 74.9% | 99.56% | 99.69% |
@@ -397,13 +397,13 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | qalun–ruways | 77,431 | 30.1% | 79.3% | 99.76% | 99.69% |
 | qalun–duri-islamweb | 77,431 | 30.0% | 79.4% | 99.75% | 99.69% |
 | qalun–susi-islamweb | 77,431 | 28.7% | 75.7% | 99.72% | 99.69% |
-| khalaf–ibn-wardan | 77,431 | 77.2% | 77.2% | 99.53% | 99.69% |
-| khalaf–ibn-jammaz | 77,431 | 77.2% | 77.2% | 99.53% | 99.69% |
-| khallad–ibn-wardan | 77,431 | 80.6% | 80.6% | 99.53% | 99.69% |
-| khallad–ibn-jammaz | 77,431 | 80.6% | 80.6% | 99.53% | 99.69% |
 | warsh–duri-kisai | 77,431 | 29.5% | 75.3% | 99.60% | 99.69% |
 | warsh–abu-al-harith | 77,431 | 29.5% | 75.2% | 99.60% | 99.69% |
 | qalun–bazzi-islamweb | 77,431 | 29.5% | 70.7% | 99.76% | 99.69% |
+| khalaf–ibn-wardan | 77,431 | 77.2% | 77.2% | 99.53% | 99.69% |
+| khalaf–ibn-jammaz | 77,431 | 77.2% | 77.2% | 99.53% | 99.69% |
+| khallad–ibn-wardan | 77,431 | 80.5% | 80.6% | 99.53% | 99.69% |
+| khallad–ibn-jammaz | 77,431 | 80.6% | 80.6% | 99.53% | 99.69% |
 | qalun–qunbul | 77,431 | 29.4% | 70.6% | 99.76% | 99.69% |
 | qalun–ishaq | 77,431 | 27.9% | 75.0% | 99.66% | 99.69% |
 | qalun–idris | 77,431 | 27.9% | 75.0% | 99.66% | 99.69% |
@@ -411,9 +411,9 @@ Share of the words two riwāyāt both have, where they agree at each level.
 | shubah–qalun | 77,431 | 40.5% | 77.0% | 99.77% | 99.69% |
 | qalun–bazzi | 77,431 | 41.5% | 71.2% | 99.76% | 99.69% |
 | qalun–hafs-islamweb | 77,431 | 28.6% | 76.6% | 99.76% | 99.69% |
-| hisham–warsh-islamweb | 77,431 | 87.5% | 89.9% | 99.76% | 99.69% |
 | qalun–duri | 77,431 | 36.8% | 84.4% | 99.75% | 99.69% |
 | qalun–ibn-dhakwan | 77,431 | 28.4% | 76.4% | 99.81% | 99.69% |
+| hisham–warsh-islamweb | 77,431 | 87.5% | 89.9% | 99.76% | 99.69% |
 | qalun–susi | 77,431 | 42.6% | 84.8% | 99.72% | 99.69% |
 | qalun–khalaf | 77,431 | 26.7% | 72.4% | 99.60% | 99.69% |
 | qalun–khallad | 77,431 | 27.8% | 74.3% | 99.60% | 99.69% |
@@ -433,18 +433,18 @@ Three things can differ once spelling, vowelling and pointing are set aside: the
 
 | kind | count | status | what it means |
 |---|---|---|---|
-| letters differ | 105 | `rasm_variant` | a letter one codex has on the line and another does not — 96 of them one letter more, 9 one letter for another |
+| letters differ | 104 | `rasm_variant` | a letter one codex has on the line and another does not — 95 of them one letter more, 9 one letter for another |
 | the ā is placed differently | 197 | `alif_variant` | one skeleton once every ā is spelled out; the two hands disagree about which ā to write on the line |
 | boundaries differ | 20 events | `word_boundary` | one source prints two words as one |
-| word absent | 2 | `partial` | a riwāyah does not have the word at all |
+| word absent | 3 | `partial` | a riwāyah does not have the word at all |
 
 ### Letters — rasm disagreements
 
-105 words where the riwāyāt disagree about the letters on the line, after dots, hamzah, vowelling and the ā have all been set aside. These are the differences the sources can be trusted on: they split the riwāyāt 33 different ways — by miṣr, not by publisher — and they are the khilāf the rasm literature names. All 105 are listed below, grouped by what the difference *is*. Machine-readable: [`rasm-variants.md`](rasm-variants.md), [`differences.csv`](../differences.csv).
+104 words where the riwāyāt disagree about the letters on the line, after dots, hamzah, vowelling and the ā have all been set aside. These are the differences the sources can be trusted on: they split the riwāyāt 32 different ways — by miṣr, not by publisher — and they are the khilāf the rasm literature names. All 104 are listed below, grouped by what the difference *is*. Machine-readable: [`rasm-variants.md`](rasm-variants.md), [`differences.csv`](../differences.csv).
 
 #### One skeleton, one letter more
 
-96 of the 105. Both sides write the same letters in the same order and one side writes a letter the other does not: `ٮرٮد`/`ٮرٮدد` — يَرۡتَدَّ against يَرۡتَدِدۡ at 5:54 — or `ٮسٮهى`/`ٮسٮهٮه`, تَشۡتَهِي against تَشۡتَهِيهِ at 43:71. Nothing is replaced; the skeletons nest.
+95 of the 104. Both sides write the same letters in the same order and one side writes a letter the other does not: `ٮرٮد`/`ٮرٮدد` — يَرۡتَدَّ against يَرۡتَدِدۡ at 5:54 — or `ٮسٮهى`/`ٮسٮهٮه`, تَشۡتَهِي against تَشۡتَهِيهِ at 43:71. Nothing is replaced; the skeletons nest.
 
 | word id | sūrah:āyah | rasm on each side | as printed |
 |---|---|---|---|
@@ -520,7 +520,6 @@ Three things can differ once spelling, vowelling and pointing are set aside: the
 | 59548 | 39:34 | `حرا` hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,duri-islamweb,susi-islamweb  ·  `حروا` qalun,warsh,ibn-wardan,ibn-jammaz,warsh-islamweb | **جَزَآءُ** hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,duri-islamweb,susi-islamweb  ·  **جَزَٰٓؤُاْ** qalun,warsh,ibn-wardan,ibn-jammaz,warsh-islamweb |
 | 59987 | 39:64 | `ٮامروٮى` hafs,shubah,bazzi,qalun,warsh,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ibn-wardan,ibn-jammaz,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `ٮامروٮٮى` ibn-dhakwan,hisham | **تَأۡمُرُوٓنِّيٓ** hafs,shubah,duri  ·  **تَأۡمُرُوٓنِّيَ** bazzi  ·  **تَأْمُرُونِيَ** qalun  ·  **تَامُرُونِيَ** warsh,ibn-wardan,ibn-jammaz,warsh-islamweb  ·  **تَامُرُوٓنِّي** susi  ·  **تَأۡمُرُوٓنِّيَ** qunbul,bazzi-islamweb  ·  **تَأۡمُرُونَنِيٓ** ibn-dhakwan,hisham  ·  **تَأۡمُرُوٓنِّيٓ** duri-kisai,khalaf,khallad,abu-al-harith,ishaq,idris,hafs-islamweb,shubah-islamweb  ·  **تَأۡمُرُوٓنِّي** ruways,rawh,duri-islamweb  ·  **تَأۡمُرُونِيَ** qalun-islamweb  ·  **تَامُرُوٓنِّي** susi-islamweb |
 | 60056 | 39:69 | `وحاى` hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `وحى` qalun,warsh,ibn-wardan,ibn-jammaz | **وَجِاْيٓءَ** hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,khalaf,khallad,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  **وَجِےٓءَ** qalun,warsh  ·  **وَج۬اْيٓءَ** duri-kisai,hisham,abu-al-harith  ·  **وَجِيٓءَ** ibn-wardan,ibn-jammaz  ·  **وَج۬ايٓءَ** ruways |
-| 60522 | 40:26 | `او` hafs,shubah,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb  ·  `و` duri-islamweb,susi-islamweb | **أَوۡ** hafs,shubah,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb  ·  **وَ** duri-islamweb,susi-islamweb |
 | 60523 | 40:26 | `اں` hafs,shubah,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb  ·  `واں` bazzi,qalun,warsh,duri,susi,qunbul,ibn-dhakwan,hisham,ibn-wardan,ibn-jammaz,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb | **أَن** hafs,shubah,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb  ·  **وَأَن** bazzi,duri,susi,qunbul,ibn-dhakwan,hisham,ibn-wardan,ibn-jammaz,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  **وَأَنْ** qalun,warsh |
 | 61496 | 41:11 | `اٮٮٮا` hafs,shubah,bazzi,qalun,warsh,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `اٮٮٮٮا` ibn-wardan,ibn-jammaz | **ٱئۡتِيَا** hafs,shubah,bazzi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,duri-islamweb  ·  **ࡴٜئْتِيَا** qalun  ·  **ࡴٜيتِيَا** warsh  ·  **اِ۪ئۡتِيَا** duri  ·  **ࡵٜيتِيَا** susi  ·  **ٱٜيۧتِيَا** ibn-wardan,ibn-jammaz  ·  **ٱيتِيَا** warsh-islamweb,susi-islamweb |
 | 62695 | 42:30 | `ڡٮما` hafs,shubah,bazzi,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,duri-islamweb,susi-islamweb  ·  `ٮما` qalun,warsh,ibn-dhakwan,hisham,ibn-wardan,ibn-jammaz,qalun-islamweb,warsh-islamweb | **فَبِمَا** hafs,shubah,bazzi,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,duri-islamweb,susi-islamweb  ·  **بِمَا** qalun,warsh,ibn-dhakwan,hisham,ibn-wardan,ibn-jammaz,qalun-islamweb,warsh-islamweb |
@@ -547,12 +546,12 @@ Three things can differ once spelling, vowelling and pointing are set aside: the
 
 #### One letter for another
 
-9 of the 105, where a letter is not added but exchanged — `ولا`/`ڡلا` (وَلَا against فَلَا, 91:15), `كلمٮ`/`كلمه` (the open against the tied tāʾ, 7:137).
+9 of the 104, where a letter is not added but exchanged — `ولا`/`ڡلا` (وَلَا against فَلَا, 91:15), `كلمٮ`/`كلمه` (the open against the tied tāʾ, 7:137).
 
 | word id | sūrah:āyah | rasm on each side | as printed |
 |---|---|---|---|
 | 18563 | 6:137 | `سركاوهم` hafs,shubah,bazzi,qalun,warsh,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ibn-wardan,ibn-jammaz,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `سركاٮهم` ibn-dhakwan,hisham | **شُرَكَآؤُهُمۡ** hafs,shubah,duri,susi,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  **شُرَكَآؤُهُمُۥ** bazzi,qunbul,ibn-wardan,ibn-jammaz,bazzi-islamweb  ·  **شُرَكَآؤُهُمْ** qalun,warsh  ·  **شُرَكَآئِهِمۡ** ibn-dhakwan,hisham |
-| 21269 | 7:137 | `كلمٮ` hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ibn-wardan,ibn-jammaz,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `كلمه` qalun,warsh | **كَلِمَتُ** hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ibn-wardan,ibn-jammaz,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  **كَلِمَةُ** qalun,warsh |
+| 21269 | 7:137 | `كلمٮ` hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,duri-islamweb,susi-islamweb  ·  `كلمه` qalun,warsh,ibn-wardan,ibn-jammaz,warsh-islamweb | **كَلِمَتُ** hafs,shubah,bazzi,duri,susi,qunbul,ibn-dhakwan,duri-kisai,hisham,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,duri-islamweb,susi-islamweb  ·  **كَلِمَةُ** qalun,warsh,ibn-wardan,ibn-jammaz,warsh-islamweb |
 | 21329 | 7:141 | `اٮحٮٮكم` hafs,shubah,bazzi,qalun,warsh,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ibn-wardan,ibn-jammaz,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `اٮحاكم` ibn-dhakwan,hisham | **أَنجَيۡنَٰكُم** hafs,shubah,duri,susi,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,qalun-islamweb,duri-islamweb,susi-islamweb  ·  **أَنجَيۡنَٰكُمُۥ** bazzi,qunbul,ibn-wardan,ibn-jammaz,bazzi-islamweb  ·  **أَنجَيْنَٰكُم** qalun  ·  **ࡰنجَيْنَٰكُم** warsh  ·  **أَنجَاكُم** ibn-dhakwan,hisham  ·  **ࡰنجَيۡنَٰكُم** warsh-islamweb |
 | 48378 | 26:217 | `وٮوكل` hafs,shubah,bazzi,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,duri-islamweb,susi-islamweb  ·  `ڡٮوكل` qalun,warsh,ibn-dhakwan,hisham,ibn-wardan,ibn-jammaz,qalun-islamweb,warsh-islamweb | **وَتَوَكَّلۡ** hafs,shubah,bazzi,duri,susi  ·  **فَتَوَكَّلْ** qalun,warsh  ·  **وَتَوَكَّلۡ** qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,duri-islamweb,susi-islamweb  ·  **فَتَوَكَّلۡ** ibn-dhakwan,hisham,ibn-wardan,ibn-jammaz,qalun-islamweb,warsh-islamweb |
 | 60450 | 40:21 | `مٮهم` hafs,shubah,bazzi,qalun,warsh,duri,susi,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ibn-wardan,ibn-jammaz,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  `مٮكم` ibn-dhakwan,hisham | **مِنۡهُمۡ** hafs,shubah,duri,susi,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,qalun-islamweb,warsh-islamweb,duri-islamweb,susi-islamweb  ·  **مِنۡهُمُۥ** bazzi,qunbul,ibn-wardan,ibn-jammaz,bazzi-islamweb  ·  **مِنْهُمْ** qalun,warsh  ·  **مِنكُمۡ** ibn-dhakwan,hisham |
@@ -565,7 +564,7 @@ Three things can differ once spelling, vowelling and pointing are set aside: the
 
 197 words whose skeletons agree once every ā is spelled out, and differ only because one hand wrote that ā on the line and the other wrote it above: the Warsh/Qālūn set prints `هَارُوتَ` and `مُبَٰرَك` where the Kūfī set prints `هَٰرُوتَ` and `مُبَارَك`.
 
-They are not counted as the codices disagreeing, and the reason is in the data rather than in a judgement about it. **All 197 split the riwāyāt 6 different ways.** The 105 real letter differences split them 33 different ways. Ḥadhf and ithbāt al-alif do vary between the codices of the amṣār, but they do not put Makkah with Madinah 197 times out of 197 and never once apart; a publisher's house style does. Bazzī goes its own way 0 times among the 105 and not once among these.
+They are not counted as the codices disagreeing, and the reason is in the data rather than in a judgement about it. **All 197 split the riwāyāt 6 different ways.** The 104 real letter differences split them 32 different ways. Ḥadhf and ithbāt al-alif do vary between the codices of the amṣār, but they do not put Makkah with Madinah 197 times out of 197 and never once apart; a publisher's house style does. Bazzī goes its own way 0 times among the 104 and not once among these.
 
 The distinction is still kept in `rasm`, because inside any one muṣḥaf it is that muṣḥaf's own ḥadhf, carried consistently: Ḥafṣ writes قال plene 412 times and defective 4, سبحان defective 12 and plene once, and 132 of these 197 words show the identical split at *every* occurrence of the word in the corpus. What the sources cannot answer is which of the two hands is the codex's. A sample:
 
@@ -815,6 +814,7 @@ Each is well attested: Ibn Kathīr's `مِن` at 9:101; Nāfiʿ reciting `فإن
 | number | sūrah:āyah | rasm | present in | absent from | as printed |
 |---|---|---|---|---|---|
 | 25685 | 9:101 | `مں` | bazzi, qunbul, bazzi-islamweb | hafs, shubah, warsh, qalun, duri, susi, ibn-dhakwan, duri-kisai, hisham, khalaf, khallad, abu-al-harith, ibn-wardan, ibn-jammaz, ruways, rawh, ishaq, idris, hafs-islamweb, shubah-islamweb, qalun-islamweb, warsh-islamweb, duri-islamweb, susi-islamweb | **مِن** bazzi,qunbul  ·  **مِنۡ** bazzi-islamweb |
+| 60522 | 40:26 | `او` | hafs, shubah, duri-kisai, khalaf, khallad, abu-al-harith, ruways, rawh, ishaq, idris, hafs-islamweb, shubah-islamweb | warsh, qalun, duri, susi, bazzi, qunbul, ibn-dhakwan, hisham, ibn-wardan, ibn-jammaz, bazzi-islamweb, qalun-islamweb, warsh-islamweb, duri-islamweb, susi-islamweb | **أَوۡ** hafs,shubah,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb |
 | 69720 | 57:24 | `هو` | hafs, shubah, duri, susi, bazzi, qunbul, duri-kisai, khalaf, khallad, abu-al-harith, ruways, rawh, ishaq, idris, hafs-islamweb, shubah-islamweb, bazzi-islamweb, duri-islamweb, susi-islamweb | warsh, qalun, ibn-dhakwan, hisham, ibn-wardan, ibn-jammaz, qalun-islamweb, warsh-islamweb | **هُوَ** hafs,shubah,bazzi,duri,qunbul,duri-kisai,khalaf,khallad,abu-al-harith,ruways,rawh,ishaq,idris,hafs-islamweb,shubah-islamweb,bazzi-islamweb,duri-islamweb  ·  **هُّوَ** susi  ·  **هُّوَ** susi-islamweb |
 
 ### Written joined — two words some muṣḥafs print as one
@@ -924,12 +924,12 @@ All checks pass.
 | sūrah | name | words | identical | diacritic | dotting | ā | rasm | boundary/absent | per 1000 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Al-Fātiḥah | 29 | 9 | 17 | 1 | 0 | 0 | 2 | 69.0 |
-| 2 | Al-Baqarah | 6,117 | 3277 | 2757 | 37 | 24 | 19 | 3 | 3.6 |
+| 2 | Al-Baqarah | 6,117 | 3278 | 2756 | 37 | 24 | 19 | 3 | 3.6 |
 | 3 | Āl-‘Imrān | 3,481 | 1831 | 1602 | 31 | 9 | 4 | 4 | 2.3 |
 | 4 | An-Nisā’ | 3,747 | 1985 | 1723 | 26 | 8 | 1 | 4 | 1.3 |
 | 5 | Al-Mā’idah | 2,804 | 1416 | 1356 | 11 | 19 | 2 | 0 | 0.7 |
-| 6 | Al-An‘ām | 3,050 | 1650 | 1361 | 30 | 5 | 4 | 0 | 1.3 |
-| 7 | Al-A‘rāf | 3,320 | 1826 | 1460 | 19 | 7 | 7 | 1 | 2.4 |
+| 6 | Al-An‘ām | 3,050 | 1651 | 1360 | 30 | 5 | 4 | 0 | 1.3 |
+| 7 | Al-A‘rāf | 3,320 | 1825 | 1461 | 19 | 7 | 7 | 1 | 2.4 |
 | 8 | Al-Anfāl | 1,234 | 628 | 592 | 9 | 3 | 2 | 0 | 1.6 |
 | 9 | At-Taubah | 2,499 | 1246 | 1236 | 14 | 0 | 2 | 1 | 1.2 |
 | 10 | Yūnus | 1,833 | 999 | 810 | 15 | 4 | 1 | 4 | 2.7 |
@@ -939,7 +939,7 @@ All checks pass.
 | 14 | Ibrāhīm | 830 | 428 | 397 | 2 | 1 | 2 | 0 | 2.4 |
 | 15 | Al-Ḥijr | 654 | 405 | 244 | 4 | 0 | 0 | 1 | 1.5 |
 | 16 | An-Naḥl | 1,844 | 1001 | 821 | 21 | 1 | 0 | 0 | 0.0 |
-| 17 | Al-Isrā’ | 1,556 | 890 | 644 | 15 | 6 | 1 | 0 | 0.6 |
+| 17 | Al-Isrā’ | 1,556 | 889 | 645 | 15 | 6 | 1 | 0 | 0.6 |
 | 18 | Al-Kahf | 1,579 | 859 | 698 | 13 | 5 | 4 | 0 | 2.5 |
 | 19 | Maryam | 961 | 496 | 455 | 7 | 2 | 1 | 0 | 1.0 |
 | 20 | Ṭā-Hā | 1,335 | 751 | 560 | 16 | 7 | 1 | 0 | 0.7 |
@@ -951,7 +951,7 @@ All checks pass.
 | 26 | Ash-Shu‘arā’ | 1,318 | 723 | 583 | 4 | 5 | 3 | 0 | 2.3 |
 | 27 | An-Naml | 1,151 | 647 | 483 | 14 | 3 | 2 | 2 | 3.5 |
 | 28 | Al-Qaṣaṣ | 1,430 | 819 | 594 | 6 | 9 | 2 | 0 | 1.4 |
-| 29 | Al-‘Ankabūt | 976 | 514 | 452 | 7 | 3 | 0 | 0 | 0.0 |
+| 29 | Al-‘Ankabūt | 976 | 513 | 453 | 7 | 3 | 0 | 0 | 0.0 |
 | 30 | Ar-Rūm | 817 | 421 | 384 | 10 | 0 | 2 | 0 | 2.4 |
 | 31 | Luqmān | 546 | 293 | 250 | 2 | 1 | 0 | 0 | 0.0 |
 | 32 | As-Sajdah | 372 | 208 | 162 | 1 | 1 | 0 | 0 | 0.0 |
@@ -961,14 +961,14 @@ All checks pass.
 | 36 | Yā-Sīn | 725 | 369 | 346 | 7 | 0 | 1 | 2 | 4.1 |
 | 37 | Aṣ-Ṣāffāt | 861 | 497 | 357 | 4 | 1 | 1 | 1 | 2.3 |
 | 38 | Ṣād | 733 | 441 | 287 | 4 | 1 | 0 | 0 | 0.0 |
-| 39 | Az-Zumar | 1,172 | 640 | 520 | 6 | 1 | 3 | 2 | 4.3 |
-| 40 | Ghāfir | 1,219 | 647 | 558 | 4 | 7 | 3 | 0 | 2.5 |
+| 39 | Az-Zumar | 1,172 | 639 | 521 | 6 | 1 | 3 | 2 | 4.3 |
+| 40 | Ghāfir | 1,219 | 647 | 558 | 4 | 7 | 2 | 1 | 2.5 |
 | 41 | Fuṣṣilat | 794 | 428 | 362 | 2 | 1 | 1 | 0 | 1.3 |
 | 42 | Ash-Shūra | 860 | 437 | 415 | 7 | 0 | 1 | 0 | 1.2 |
 | 43 | Az-Zukhruf | 830 | 451 | 366 | 9 | 2 | 2 | 0 | 2.4 |
 | 44 | Ad-Dukhān | 346 | 196 | 147 | 2 | 1 | 0 | 0 | 0.0 |
 | 45 | Al-Jāthiyah | 488 | 255 | 228 | 4 | 1 | 0 | 0 | 0.0 |
-| 46 | Al-Aḥqāf | 643 | 358 | 273 | 7 | 3 | 2 | 0 | 3.1 |
+| 46 | Al-Aḥqāf | 643 | 357 | 274 | 7 | 3 | 2 | 0 | 3.1 |
 | 47 | Muḥammad | 539 | 249 | 285 | 5 | 0 | 0 | 0 | 0.0 |
 | 48 | Al-Fatḥ | 560 | 287 | 264 | 9 | 0 | 0 | 0 | 0.0 |
 | 49 | Al-Ḥujurāt | 347 | 180 | 162 | 4 | 1 | 0 | 0 | 0.0 |
@@ -976,7 +976,7 @@ All checks pass.
 | 51 | Adh-Dhāriyāt | 360 | 199 | 157 | 4 | 0 | 0 | 0 | 0.0 |
 | 52 | Aṭ-Ṭūr | 312 | 177 | 130 | 5 | 0 | 0 | 0 | 0.0 |
 | 53 | An-Najm | 360 | 174 | 181 | 3 | 1 | 1 | 0 | 2.8 |
-| 54 | Al-Qamar | 342 | 208 | 131 | 2 | 1 | 0 | 0 | 0.0 |
+| 54 | Al-Qamar | 342 | 207 | 132 | 2 | 1 | 0 | 0 | 0.0 |
 | 55 | Ar-Raḥmān | 351 | 237 | 96 | 1 | 13 | 4 | 0 | 11.4 |
 | 56 | Al-Wāqi‘ah | 379 | 216 | 160 | 1 | 1 | 0 | 1 | 2.6 |
 | 57 | Al-Ḥadīd | 574 | 286 | 280 | 5 | 0 | 1 | 2 | 5.2 |

@@ -84,21 +84,21 @@ and each concept means one thing. Specified in
 
 | status | words | share | meaning |
 |---|---|---|---|
-| `identical` | 41,807 | 54.0% | one qiraah, one spelling, everywhere |
-| `diacritic_variant` | 34,712 | 44.8% | same letters and dots — the vowelling differs |
+| `identical` | 41,803 | 54.0% | one qiraah, one spelling, everywhere |
+| `diacritic_variant` | 34,716 | 44.8% | same letters and dots — the vowelling differs |
 | `dotting_variant` | 573 | 0.74% | one rasm, pointed two ways |
 | `alif_variant` | 197 | 0.25% | one ā, on the line in one hand and above it in the other |
-| `rasm_variant` | 105 | 0.14% | the riwāyāt disagree about the letters |
+| `rasm_variant` | 104 | 0.13% | the riwāyāt disagree about the letters |
 | `word_boundary` | 38 | 0.05% | a source joins the word to its neighbour, or a muṣḥaf really prints it joined |
-| `partial` | 2 | 0.003% | the word is absent from some riwāyah |
+| `partial` | 3 | 0.004% | the word is absent from some riwāyah |
 
 So **915 words in 77,434** — one in 85 — are anything more than a difference
-of vowelling, and only **105** of those are a letter one codex has and another
+of vowelling, and only **104** of those are a letter one codex has and another
 does not. The other 197 letter-level differences are an ā the two typesettings
 place differently, on the line in one hand and above it in the other. They are
 counted apart because the corpus says they belong apart: all 197 divide the
 seven KFGQPC muṣḥafs along one line, Warsh+Qālūn against the rest, in both directions
-and without an exception, while the 105, over all the texts, divide them 33 different ways.
+and without an exception, while the 104, over all the texts, divide them 32 different ways.
 Ḥadhf/ithbāt al-alif does vary between the codices of the amṣār — but not by
 publisher. Rasm agreement between any two riwāyāt is **99.5 %–100 %**.
 

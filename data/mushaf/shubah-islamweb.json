@@ -86,7 +86,7 @@
   "decoder": {
    "table": "table-v1.json",
    "version": 1,
-   "sha256": "4762a68576db070ebfcb14cb0be78df1c47e55f0fbb8582cf2cfa93dd6f2800d",
+   "sha256": "53b6b18b4c9ab9b603abf6f5753efd31dabb1d529604702db31453ff1c35f435",
    "learned_from": [
     "qaloon",
     "shuaba",
@@ -54418,7 +54418,7 @@
   "فِي",
   "ٱلۡأَنۡعَٰمِ",
   "لَعِبۡرَةࣰ",
-  "نَسۡقِيكُم",
+  "نَّسۡقِيكُم",
   "مِّمَّا",
   "فِي",
   "بُطُونِهَا",
@@ -120801,6 +120801,20 @@
    "confidence": "high",
    "kfgqpc_check": "no KFGQPC text",
    "reading": "يَا صَاحِبَيِ في القراءات العشر، بلا خلاف في nquran ولا في الموسوعة.",
+   "matched_by": "word and both neighbours"
+  },
+  {
+   "position": 44014,
+   "number": 44016,
+   "ref_hafs": "23:21:6",
+   "printed": "نَسۡقِيكُم",
+   "corrected": "نَّسۡقِيكُم",
+   "kind": "document_slip",
+   "layer": "text",
+   "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)",
+   "confidence": "high",
+   "kfgqpc_check": "not used",
+   "reading": "Shubah: nun with fathah (al-Budur, al-Nahl; Shatibiyya 812); tanwin of لعبرةً merges into nun for all.",
    "matched_by": "word and both neighbours"
   }
  ],

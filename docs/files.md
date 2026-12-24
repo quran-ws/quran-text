@@ -107,7 +107,7 @@ whole run. The libraries do it: `index.attach(hafs, warsh)`, then
 | `surah` | ✓ | the sūrah |
 | `index` | ✓ | 1-based position within the sūrah |
 | `key` | ✓ | `sūrah:pointed#occurrence` — content-derived, stable across rebuilds |
-| `rasm` | ✓ | bare ʿUthmānic skeleton — undotted, unvowelled, no hamzah, no dagger alif. The alignment key: every riwāyah sharing a number shares this exactly, except in the 105 `rasm_variant` and 197 `alif_variant` words |
+| `rasm` | ✓ | bare ʿUthmānic skeleton — undotted, unvowelled, no hamzah, no dagger alif. The alignment key: every riwāyah sharing a number shares this exactly, except in the 104 `rasm_variant` and 197 `alif_variant` words |
 | `pointed` | ✓ | the same skeleton with its dots, from the canonical spelling |
 | `rasm_uthmani` | ✓ | canonical display form of this one word — Ḥafṣ's spelling where Ḥafṣ writes the word apart, else the most common |
 | `plain` | ✓ | plain spelling for search: no harakah, superscript alif written out |
@@ -143,13 +143,13 @@ ayah_hafs … ayah_susi, form_hafs … form_susi
 
 | value | words | meaning |
 |---|---|---|
-| `identical` | 41,807 | same qiraah and spelling in every text, after notation folding |
-| `diacritic_variant` | 34,712 | same letters *and* dots — the vowelling differs |
+| `identical` | 41,803 | same qiraah and spelling in every text, after notation folding |
+| `diacritic_variant` | 34,716 | same letters *and* dots — the vowelling differs |
 | `dotting_variant` | 573 | one rasm, pointed differently: `تَعۡمَلُونَ` against `يَعۡمَلُونَ` |
 | `alif_variant` | 197 | one skeleton once every ā is spelled out; the hands disagree about where the ā was written |
-| `rasm_variant` | 105 | the riwāyāt disagree about the letters on the line |
+| `rasm_variant` | 104 | the riwāyāt disagree about the letters on the line |
 | `word_boundary` | 38 | a source prints the word joined to its neighbour (34), or a muṣḥaf really writes it joined (4: 72:16, 73:20) |
-| `partial` | 2 | the word is absent from at least one riwāyah: 9:101 `مِن`, 57:24 `هُوَ`. The `أَوۡ` of 40:26 is absent from some too, but where it is read the letters differ, so it is a `rasm_variant` |
+| `partial` | 3 | the word is absent from at least one riwāyah: 9:101 `مِن`, 40:26 `أَوۡ`, 57:24 `هُوَ` |
 
 Each word gets the *strongest* label that applies, tested in this order: rasm,
 ā, absence, boundary, dotting, vowelling. So a `dotting_variant` is guaranteed
@@ -163,7 +163,7 @@ word with the alef on the line in one hand and above it in the other. It is not
 counted as the codices disagreeing, and the reason is empirical rather than
 editorial: **all 197 of these words divide the seven KFGQPC muṣḥafs along exactly one
 line — `qalun,warsh` against the other five — in both directions and without an
-exception, while the 105 `rasm_variant` words, over all the texts, divide them 33 different
+exception, while the 104 `rasm_variant` words, over all the texts, divide them 32 different
 ways.** Ḥadhf and ithbāt al-alif do vary between the codices of the amṣār, but
 they do not keep Makkah and Madinah apart 197 times out of 197; a publisher's house
 style does. `validate.check_alif_splits` asserts the one-partition fact, so a
@@ -175,7 +175,7 @@ times and defective 4. `reports/COMPARISON.md` lists them under *The ā on the
 line or above it*.
 
 `rasm_variant` is the residue: a letter one codex has on the line and another
-does not. 96 of the 105 are one skeleton with one letter more — `ٮرٮد`/`ٮرٮدد`
+does not. 95 of the 104 are one skeleton with one letter more — `ٮرٮد`/`ٮرٮدد`
 (يَرۡتَدَّ/يَرۡتَدِدۡ, 5:54), `ٮسٮهى`/`ٮسٮهٮه` (تَشۡتَهِي/تَشۡتَهِيهِ, 43:71) — and 9 are
 one letter exchanged for another, `ولا`/`ڡلا` and `كلمٮ`/`كلمه`. The report
 tables them separately.
@@ -297,7 +297,7 @@ For people to read, not to load.
 | file | what |
 |---|---|
 | `COMPARISON.md` | the cross-riwāyah report: what is compared at each level, each edition's derived counting system, the status distribution, pairwise agreement, every rasm disagreement, every boundary event with each riwāyah's own text, the absent and written-joined words, the fawāṣil and how far apart the editions are, source-integrity cross-checks, a per-sūrah density table |
-| `rasm-variants.md` | every letter-level disagreement in full: the 105 `rasm_variant` words, then the 197 `alif_variant` ones |
+| `rasm-variants.md` | every letter-level disagreement in full: the 104 `rasm_variant` words, then the 197 `alif_variant` ones |
 | `compare.html` | a self-contained page: pick a sūrah, see every word with each riwāyah's spelling side by side, filter to one kind of disagreement, search |
 | `agreement-matrix.csv` | `riwayah_a, riwayah_b, shared_words, same_spelling, same_qiraah, same_pointed, same_rasm` |
 | `variants.csv` | one row per riwāyah form that differs from the canonical spelling: `number, surah, index, riwayah, ayah, canonical_rasm_rasm_uthmani, riwayah_rasm_uthmani, same_rasm, status` |

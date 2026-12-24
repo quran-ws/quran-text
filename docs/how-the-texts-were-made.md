@@ -288,9 +288,11 @@ corrections.
 | Sweeps | 58 |
 | Checks after the recall test (yāʾ/tāʾ table check, hidden margin places) | 3 |
 | Review of the open cases | 78 |
-| **All** | **748** |
+| Check against the two poems | 118 |
+| Withdrawn in that check | −5 |
+| **All** | **861** |
 
-613 are slips of the documents and 135 are decoder errors.
+726 are slips of the documents and 135 are decoder errors.
 
 A blind test then measured the scan read: 48 errors planted on 24 pages, 38
 reported. It missed every yāʾ/tāʾ swap, which led to the two checks in the

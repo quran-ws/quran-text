@@ -86,7 +86,7 @@
   "decoder": {
    "table": "table-v1.json",
    "version": 1,
-   "sha256": "4762a68576db070ebfcb14cb0be78df1c47e55f0fbb8582cf2cfa93dd6f2800d",
+   "sha256": "53b6b18b4c9ab9b603abf6f5753efd31dabb1d529604702db31453ff1c35f435",
    "learned_from": [
     "qaloon",
     "shuaba",
@@ -22309,8 +22309,8 @@
   ],
   [
    38669,
-   4,
    5,
+   6,
    "#0000ff"
   ],
   [
@@ -47511,8 +47511,8 @@
    ],
    [
     38669,
-    4,
     5,
+    6,
     "idgham"
    ],
    [
@@ -102316,7 +102316,7 @@
   "زَكِيَّةَۢ",
   "بِغَيۡرِ",
   "نَفۡسࣲ",
-  "لَقَد",
+  "لَّقَد",
   "جِّئۡتَ",
   "شَيۡـࣰٔا",
   "نُّكۡرࣰا",
@@ -127591,7 +127591,7 @@
   "لَهُمُ",
   "ٱلذِّكۡرٜىٰ",
   "وَقَد",
-  "جَّآءَهُمۡ",
+  "جَّآءَهُمۡ",
   "رَسُولࣱ",
   "مُّبِينࣱ",
   "ثُمَّ",
@@ -174189,7 +174189,7 @@
    "number": 63946,
    "ref_hafs": "44:13:5",
    "printed": "جّآءَهُمۡ",
-   "corrected": "جَّآءَهُمۡ",
+   "corrected": "جَّآءَهُمۡ",
    "kind": "document_slip",
    "layer": "text",
    "decided_by": "chair",
@@ -174420,6 +174420,20 @@
    "confidence": "high",
    "kfgqpc_check": "no KFGQPC text",
    "reading": "الإمالة أو التقليل للحرف الذي قبل الألف",
+   "matched_by": "word and both neighbours"
+  },
+  {
+   "position": 38669,
+   "number": 38671,
+   "ref_hafs": "18:74:13",
+   "printed": "لَقَد",
+   "corrected": "لَّقَد",
+   "kind": "document_slip",
+   "layer": "text",
+   "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)",
+   "confidence": "high",
+   "kfgqpc_check": "not used",
+   "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
    "matched_by": "word and both neighbours"
   }
  ],

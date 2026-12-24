@@ -1231,8 +1231,10 @@ mīm its print has (72 of 73 such places carry it), and the Qālūn text writes
 the Warsh text drops the fatḥa and small alif of the rāʾ in فَادَّٰرَٰءْتُمْ at 2:72
 and the small yāʾ its print sets over the alif of لِيَهَبَ at 19:19; the Dūrī
 text omits the small wāw of Abū ʿAmr's وَأَكُونَ at 63:10, which is in its print;
-the Sūsī text omits the same wāw at 63:10 and the imāla of ٱلۡكُبۡرَىٰ at 20:23 and
-of أَرَى at 27:20. (The imāla mark of الٓر at 10:1 was listed here as a Dūrī slip.
+the Sūsī text omits the same wāw at 63:10. It also has no imāla mark on ٱلۡكُبۡرَىٰ
+at 20:23 and أَرَى at 27:20, where its print has one and the text marks the other 28
+such words; that is an omission, not a wrong reading, because fatḥ in waṣl is
+also a sound way for al-Sūsī (Shāṭibiyyah 335; al-Nashr 2/78). (The imāla mark of الٓر at 10:1 was listed here as a Dūrī slip.
 The release has it: our tokenizer took the U+06EA at the end of a word for a
 waqf sign, there and in 11:1, 12:1, 13:1, 14:1, 15:1 and 20:1. Fixed.)
 A tier-1 text is published as released, so these are left, and noted here.
@@ -1335,9 +1337,23 @@ dot one letter late, and single words such as أَرَهۡطِيٓ for Hishām (
 also found that the decoder's rule for a doubled vowel gave Qunbul بِأَنَّهِمُۥ at
 17:98, which no one reads; that is fixed in the rule.
 
-In all, `corrections.json` holds 748 corrections over the twenty documents —
+On 2026-12-24 the texts were checked against the Shāṭibiyyah and the Durrah:
+where a verse asked for a change that a text lacks, or a text had one that no
+verse supports, the page was looked at. One AI agent proposed 118 changes and a
+second judged each from the page and the books before it read the proposal. They
+are marks the typist forgot (the shaddah of Khalaf's idghām, the dot of
+ٱلدُّنۡيٜا at 59:3), marks left from the Ḥafṣ text (the madd sign on a separated
+madd, the shaddah of مَّرِيضًا at Warsh 2:185), and Warsh's naql at 13 places. Five
+earlier corrections are withdrawn: كَلِمَةُ at 7:137 is what the pages of Warsh,
+Ibn Wardān and Ibn Jammāz print, and at 40:26 the correction left the wāw twice
+in Dūrī and Sūsī, where the space typed after it is now joined by the decoder's
+table. No scholar has confirmed these changes. Left as printed: 24 words of
+Qālūn and Dūrī that have the rāwī's less common way.
+
+In all, `corrections.json` holds 861 corrections over the twenty documents —
 505 decided by the panel, 66 carried to identical words in other documents, 38
 from the scans (6 in the first pass, 32 in the full read), 58 from the sweeps,
-3 from the checks above and 78 from the open cases; 613 slips of the documents
-and 135 decoder errors.
+3 from the checks above, 78 from the open cases and 118 from the check against
+the poems, less the five withdrawn; 726 slips of the documents and 135 decoder
+errors.
 

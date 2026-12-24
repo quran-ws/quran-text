@@ -213,7 +213,7 @@
   "decoder": {
    "table": "table-v1.json",
    "version": 1,
-   "sha256": "4762a68576db070ebfcb14cb0be78df1c47e55f0fbb8582cf2cfa93dd6f2800d",
+   "sha256": "53b6b18b4c9ab9b603abf6f5753efd31dabb1d529604702db31453ff1c35f435",
    "learned_from": [
     "qaloon",
     "shuaba",
@@ -81427,7 +81427,7 @@
   [
    57272,
    2,
-   4,
+   5,
    "#ff00ff"
   ],
   [
@@ -139043,7 +139043,7 @@
    [
     57272,
     2,
-    4,
+    5,
     "differs"
    ],
    [
@@ -174568,7 +174568,7 @@
   "بَٰرَكۡنَا",
   "فِيهَا",
   "وَتَمَّتۡ",
-  "كَلِمَتُ",
+  "كَلِمَةُ",
   "رَبِّكَ",
   "ٱلۡحُسۡنَىٰ",
   "عَلَىٰ",
@@ -210572,7 +210572,7 @@
   "ذِكۡرࣱ",
   "وَقُرۡءَانࣱ",
   "مُّبِينࣱ",
-  "لِتُنذِرَ",
+  "لِّتُنذِرَ",
   "مَن",
   "كَانَ",
   "حَيࣰّا",
@@ -218293,7 +218293,7 @@
   "قَالَ",
   "لِوَٰلِدَيۡهِ",
   "أُفࣲّ",
-  "لَكُمَا",
+  "لَّكُمَا",
   "أَتَعِدَٰنِنِيَ",
   "أَنۡ",
   "أُخۡرَجَ",
@@ -266232,20 +266232,6 @@
    "matched_by": "word and both neighbours"
   },
   {
-   "position": 21268,
-   "number": 21269,
-   "ref_hafs": "7:137:13",
-   "printed": "كَلِمَةُ",
-   "corrected": "كَلِمَتُ",
-   "kind": "document_slip",
-   "layer": "text",
-   "decided_by": "expert",
-   "confidence": "medium",
-   "kfgqpc_check": "no KFGQPC text",
-   "reading": "كَلِمَتُ بالتاء المفتوحة، ويقف عليها بالتاء — nquran: ابن وردان وابن جماز «قرؤوا بفتح هاء التأنيث مع الوقف عليها بالتاء»",
-   "matched_by": "word and both neighbours"
-  },
-  {
    "position": 25911,
    "number": 25913,
    "ref_hafs": "9:111:32",
@@ -266551,6 +266537,34 @@
    "confidence": "high",
    "kfgqpc_check": "no KFGQPC text",
    "reading": "بقصر المنفصل، وهو قراءته قولًا واحدًا من الطريق",
+   "matched_by": "word and both neighbours"
+  },
+  {
+   "position": 57272,
+   "number": 57274,
+   "ref_hafs": "36:70:1",
+   "printed": "لِتُنذِرَ",
+   "corrected": "لِّتُنذِرَ",
+   "kind": "document_slip",
+   "layer": "text",
+   "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)",
+   "confidence": "high",
+   "kfgqpc_check": "not used",
+   "reading": "Reads with ta (المدنيان والشامي ويعقوب, al-Budur, Ya-Sin). Tanwin of مبينٌ merges into the lam for all when joining (Shatibiyya 286).",
+   "matched_by": "word and both neighbours"
+  },
+  {
+   "position": 64993,
+   "number": 64996,
+   "ref_hafs": "46:17:5",
+   "printed": "لَكُمَا",
+   "corrected": "لَّكُمَا",
+   "kind": "document_slip",
+   "layer": "text",
+   "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)",
+   "confidence": "high",
+   "kfgqpc_check": "not used",
+   "reading": "Abu Jafar reads أفٍّ with tanwin; tanwin merges into lam for all (Shatibiyya 286).",
    "matched_by": "word and both neighbours"
   }
  ],

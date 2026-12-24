@@ -2679,6 +2679,7 @@
    "ruling": "لابن وردان إثبات الياء وصلًا وحذفها وقفًا من طريق الدرة قولًا واحدًا، لقوله «تلاق التنادي بن».",
    "sources": [
     "Rājiḥ print p. 468",
+    "الدرة المضية البيت 56 (الإثبات في الوصل: «والحبر موصلا»)",
     "الدرة المضية البيت 60",
     "البدور الزاهرة ص278–279",
     "تحبير التيسير ص540",
@@ -2700,6 +2701,7 @@
    "ruling": "لابن وردان إثبات الياء وصلًا وحذفها وقفًا من طريق الدرة قولًا واحدًا، لقوله «تلاق التنادي بن».",
    "sources": [
     "Rājiḥ print p. 470",
+    "الدرة المضية البيت 56 (الإثبات في الوصل: «والحبر موصلا»)",
     "الدرة المضية البيت 60",
     "البدور الزاهرة ص278–279",
     "تحبير التيسير ص540",
@@ -2878,12 +2880,19 @@
    "print_shows": "Every print seen has the right form at the places in §22",
    "reading_source": "See release-* entries, doc-warsh-43-58, doc-susi-27-20",
    "our_form": "Published as released, slips noted in known-issues §22",
-   "ruling": "هذه المواضع أخطاء في الكتابة الرقمية لا أوجه في الرواية، والمطبوع والمصادر على الصواب فيها؛ والأولى تصحيحها مع إثبات أصل الإصدار، والقرار لصاحب المشروع.",
+   "ruling": "هذه المواضع أخطاء في الكتابة الرقمية والمطبوع والمصادر على الصواب فيها، إلا موضعي السوسي 20:23 و27:20: فترك الإمالة فيهما وصلًا وجه صحيح عنه أيضًا. والإصدارات تبقى كما نُشرت، والمواضع مذكورة في الوثائق.",
    "sources": [
-    "The entries release-qalun-36845, release-warsh-1142, release-warsh-39298, release-duri-71674, release-susi-71674, release-susi-40251, release-duri-26282, doc-warsh-43-58, doc-susi-27-20"
+    "The entries release-qalun-36845, release-warsh-1142, release-warsh-39298, release-duri-71674, release-susi-71674, release-susi-40251, release-duri-26282, doc-warsh-43-58, doc-susi-27-20",
+    "الشاطبية 335؛ النشر 2/78 (في موضعي السوسي)"
    ],
    "confidence": "high",
-   "note": "Verdict \"agree\" = the current policy is consistent and the slips are rightly named, except Dūrī 10:1. RECOMMENDATION: correct them in the reading text, and record for each the position, the released string, the corrected string, the print page and the reason. Users of a riwāyah text take it as the riwāyah, and the publisher's own print is the authority for the correction. If the edition must stay a verbatim copy, keep them and flag each word in the data, not only in the docs. Order: first those that change the reading (Qālūn 17:62; Dūrī and Sūsī 63:10; Warsh 19:19, 2:72), then the marks (Sūsī 20:23, 27:20; Warsh 43:58). Dūrī 10:1 is outside the choice: the release is right and our tokenizer loses the mark, so fix it either way. The publishing choice is the maintainer's."
+   "note": "Verdict \"agree\" = the current policy is consistent and the slips are rightly named, except Dūrī 10:1. The first version of this ruling recommended correcting the releases; the maintainer decided that they stay as published. Dūrī 10:1 is a loss of our own tokenizer, not of the release.",
+   "amended": {
+    "date": "2026-12-24",
+    "by": "AI agents (Claude); no human scholar has confirmed it",
+    "was": "هذه المواضع أخطاء في الكتابة الرقمية لا أوجه في الرواية، والمطبوع والمصادر على الصواب فيها؛ والأولى تصحيحها مع إثبات أصل الإصدار، والقرار لصاحب المشروع.",
+    "why": "Two of the places it lists, Sūsī 20:23 and 27:20, are not mistakes: fatḥ in waṣl is also a sound way for al-Sūsī (Shāṭibiyyah 335, «وذو الراء فيه الخلف في الوصل يجتلا»; al-Nashr 2/78). And the releases stay as published, as the maintainer decided on 2026-12-22."
+   }
   }
  ]
 }

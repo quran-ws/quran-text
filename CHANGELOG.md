@@ -52,8 +52,14 @@ This project has not had a tagged release yet; everything below is unreleased.
   questions left open in the docs were ruled on by AI agents from the books of
   the ṭarīq (no scholar has confirmed them): 78 new corrections, and one
   withdrawn in six texts (the imālah dot of بِٱلۡحُسۡنَى at 53:31, where it is for
-  pause only). 748 corrections in all. See `docs/known-issues.md` §22 and
+  pause only). See `docs/known-issues.md` §22 and
   `sources/scan-audit/open-cases.json`.
+- **The texts are checked against the two poems.** 118 new corrections of the
+  documents' slips, two amended (لِّيُنذِرَ, 36:70 in Dūrī and Sūsī) and five
+  withdrawn (كَلِمَةُ at 7:137 in three texts; the doubled wāw at 40:26 in Dūrī and
+  Sūsī). 861 corrections in all, decided by AI agents; no scholar has confirmed
+  them. 24 corrected words that held U+0622 are written U+0627 U+0653, as in the
+  rest of the text.
 - Qunbul 17:98 reads بِأَنَّهُمُۥ; the decoder had kept the wrong one of two vowels.
 - The Dūrī release keeps its imālah mark at the end of a word (الٓر۪, طه۪: seven
   words); it had been listed as a waqf sign.

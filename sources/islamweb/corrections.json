@@ -147,7 +147,7 @@
     "prev": "مُّبِينࣱ",
     "printed": "ليُنذِرَ",
     "next": "مَن",
-    "corrected": "لِيُنذِرَ",
+    "corrected": "لِّيُنذِرَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -155,13 +155,13 @@
     "confidence": "high",
     "print_shows": "ليُنذِرَ: اللام بلا كسرة",
     "reading": "لِيُنذِرَ بالياء (nquran وQuranpedia)",
-    "reasoning": "سقطت كسرة اللام من الطبعة. أما غياب الشدة فاختيار ضبط في أول الآية.",
+    "reasoning": "سقطت كسرة اللام من الطبعة. أما غياب الشدة فاختيار ضبط في أول الآية. ثم أُثبتت شدة اللام لإدغام التنوين قبلها (الشاطبية 286).",
     "sources": [
      "nquran",
      "quranpedia",
      "printed_line_image"
     ],
-    "decided_by": "expert"
+    "decided_by": "expert; amended by the review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    },
    {
     "number": 5666,
@@ -691,29 +691,6 @@
     "decided_by": "chair"
    },
    {
-    "number": 60523,
-    "ref": "40:26:14",
-    "surah": 40,
-    "prev": "وَ",
-    "printed": "أَن",
-    "next": "يُظۡهِرَ",
-    "corrected": "وَأَن",
-    "kind": "document_slip",
-    "layer": "text",
-    "kfgqpc_check": "agrees with KFGQPC",
-    "family": "335cb53647",
-    "confidence": "high",
-    "print_shows": "«وَ أَن» مفصولة بفراغ",
-    "reading": "وَأَن يُظْهِرَ (Quranpedia)",
-    "reasoning": "القراءة صحيحة، لكن الواو منفصلة عن «أن» في المطبوع، فيجب ضمهما في كلمة واحدة.",
-    "sources": [
-     "printed line susi-islamweb-60523.jpg",
-     "quranpedia.this_rawi",
-     "kfgqpc_same_riwayah"
-    ],
-    "decided_by": "chair"
-   },
-   {
     "number": 77083,
     "ref": "100:1:1",
     "surah": 100,
@@ -855,7 +832,7 @@
     "prev": "وَقَتۡلِهِمِ",
     "printed": "ٱلأنۢبِيَآءَ",
     "next": "بِغَيۡرِ",
-    "corrected": "ٱلۡأَنۢبِيَآءَ",
+    "corrected": "ٱلۡأَنۢبِيَآءَ",
     "kind": "document_slip",
     "layer": "dabt",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -1165,6 +1142,50 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 54208,
+    "ref": "33:28:1",
+    "surah": 33,
+    "prev": "قَدِيرࣰا",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-54208",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 421",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 63511,
+    "ref": "43:49:2",
+    "surah": 43,
+    "prev": "وَقَالُواْ",
+    "printed": "يَٰٓأَيُّهَ",
+    "next": "ٱلسَّاحِرُ",
+    "corrected": "يَٰأَيُّهَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-63511",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 493",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "duri-islamweb": [
@@ -1245,7 +1266,7 @@
     "prev": "مُّبِينࣱ",
     "printed": "ليُنذِرَ",
     "next": "مَن",
-    "corrected": "لِيُنذِرَ",
+    "corrected": "لِّيُنذِرَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -1253,13 +1274,13 @@
     "confidence": "high",
     "print_shows": "ليُنذِرَ في أول السطر وأول الآية: اللام بلا كسرة وبلا شدة",
     "reading": "لِيُنذِرَ بالياء (nquran: «قرؤوا بالغيب»؛ Quranpedia: «بالياء وتفخيم الراء»)",
-    "reasoning": "الياء صحيحة لأبي عمرو. أما الشدة فهي ضبط الوصل بما قبلها، وتركها في أول الآية اختيار ضبط. لكن كسرة اللام ساقطة من الطبعة، ونصنا يطابقها.",
+    "reasoning": "الياء صحيحة لأبي عمرو. أما الشدة فهي ضبط الوصل بما قبلها، وتركها في أول الآية اختيار ضبط. لكن كسرة اللام ساقطة من الطبعة، ونصنا يطابقها. ثم أُثبتت شدة اللام لإدغام التنوين قبلها (الشاطبية 286).",
     "sources": [
      "nquran",
      "quranpedia",
      "printed_line_image"
     ],
-    "decided_by": "expert"
+    "decided_by": "expert; amended by the review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    },
    {
     "number": 5666,
@@ -1871,29 +1892,6 @@
     "decided_by": "chair"
    },
    {
-    "number": 60523,
-    "ref": "40:26:14",
-    "surah": 40,
-    "prev": "وَ",
-    "printed": "أَن",
-    "next": "يُظۡهِرَ",
-    "corrected": "وَأَن",
-    "kind": "document_slip",
-    "layer": "text",
-    "kfgqpc_check": "agrees with KFGQPC",
-    "family": "335cb53647",
-    "confidence": "high",
-    "print_shows": "«وَ أَن» بالرمادي، وبين الواو وأن فراغ",
-    "reading": "دِينَكُمْ وَأَن يُظْهِرَ بواو مفتوحة بلا همزة قبلها (Quranpedia)",
-    "reasoning": "الحروف والحركات صحيحة لقراءة الدوري. لكن المطبوع فصل واو العطف عن «أن» بفراغ، فصارت في نصنا كلمتين (وَ / أَن)، والصواب كلمة واحدة كما في مصحف المجمع. الخلل في الفصل بين الكلمتين لا في القراءة.",
-    "sources": [
-     "printed line duri-islamweb-60523.jpg",
-     "quranpedia.this_rawi",
-     "kfgqpc_same_riwayah وَأَن"
-    ],
-    "decided_by": "chair"
-   },
-   {
     "number": 63788,
     "ref": "43:80:9",
     "surah": 43,
@@ -2083,7 +2081,7 @@
     "prev": "وَقَتۡلِهِمِ",
     "printed": "ٱلأنۢبِيَآءَ",
     "next": "بِغَيۡرِ",
-    "corrected": "ٱلۡأَنۢبِيَآءَ",
+    "corrected": "ٱلۡأَنۢبِيَآءَ",
     "kind": "document_slip",
     "layer": "dabt",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -2219,6 +2217,28 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 30180,
+    "ref": "12:12:4",
+    "surah": 12,
+    "prev": "غَدࣰا",
+    "printed": "نَرۡتَعۡ",
+    "next": "وَنَلۡعَبۡ",
+    "corrected": "نَّرۡتَعۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-30180",
+    "confidence": "high",
+    "print_shows": "nun magenta with fathah, no shaddah",
+    "reading": "Abu Amr: nun, ain sakin (Shatibiyya 774); tanwin of غدًا merges into nun for all.",
+    "reasoning": "Not in any list; found by sweep. KFGQPC Duri and the Susi, Bazzi and Hisham documents have the shaddah after غدًا.",
+    "sources": [
+     "the document, PDF page 236",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "ibn-jammaz": [
@@ -2868,29 +2888,6 @@
     "decided_by": "expert"
    },
    {
-    "number": 21269,
-    "ref": "7:137:13",
-    "surah": 7,
-    "prev": "وَتَمَّتۡ",
-    "printed": "كَلِمَةُ",
-    "next": "رَبِّكَ",
-    "corrected": "كَلِمَتُ",
-    "kind": "document_slip",
-    "layer": "text",
-    "kfgqpc_check": "no KFGQPC text",
-    "family": "cbd796fcde",
-    "confidence": "medium",
-    "print_shows": "«كَلِمَةُ» بتاء مربوطة",
-    "reading": "كَلِمَتُ بالتاء المفتوحة، ويقف عليها بالتاء — nquran: ابن وردان وابن جماز «قرؤوا بفتح هاء التأنيث مع الوقف عليها بالتاء»",
-    "reasoning": "الخلاف في الوقف بالتاء أو الهاء لا يقع إلا في التاء المرسومة مفتوحة، ونص nquran على وقف أبي جعفر بالتاء، وهي «كَلِمَتُ» في حفص؛ فالتاء المربوطة في المطبوع خطأ في الرسم. ولم أجد نصًا صريحًا على رسمها في الكتب المحلية.",
-    "sources": [
-     "nquran",
-     "hafs (KFGQPC)",
-     "printed_line_image"
-    ],
-    "decided_by": "expert"
-   },
-   {
     "number": 25913,
     "ref": "9:111:32",
     "surah": 9,
@@ -3308,6 +3305,72 @@
      "البدور الزاهرة ص17"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 57274,
+    "ref": "36:70:1",
+    "surah": 36,
+    "prev": "مُّبِينࣱ",
+    "printed": "لِتُنذِرَ",
+    "next": "مَن",
+    "corrected": "لِّتُنذِرَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-57274",
+    "confidence": "high",
+    "print_shows": "kasrah, no shaddah",
+    "reading": "Reads with ta (المدنيان والشامي ويعقوب, al-Budur, Ya-Sin). Tanwin of مبينٌ merges into the lam for all when joining (Shatibiyya 286).",
+    "reasoning": "After مبينٌ. Every other lam after tanwin at an ayah opening has the shaddah; Hafs page prints لِّيُنذِرَ.",
+    "sources": [
+     "the document, PDF page 444",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 64996,
+    "ref": "46:17:5",
+    "surah": 46,
+    "prev": "أُفࣲّ",
+    "printed": "لَكُمَا",
+    "next": "أَتَعِدَٰنِنِيَ",
+    "corrected": "لَّكُمَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-64996",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after أفٍّ",
+    "reading": "Abu Jafar reads أفٍّ with tanwin; tanwin merges into lam for all (Shatibiyya 286).",
+    "reasoning": "Not in any list; found by sweep. Same phrase at 21:67 has the shaddah (viewed on the Ibn Wardan page); Qalun page has the shaddah here.",
+    "sources": [
+     "the document, PDF page 504",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 7695,
+    "ref": "3:91:11",
+    "surah": 3,
+    "prev": "أَحَدِهِمُۥ",
+    "printed": "مِّلۡءُ",
+    "next": "ٱلۡأَرۡضِ",
+    "corrected": "مِلۡءُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-7695",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges. Naql in ملء is for Ibn Wardan only (al-Budur, Durrah 36), so the hamzah stays for Ibn Jammaz.",
+    "reasoning": "Same as above; bare in 823 other places and in Ibn Wardan here.",
+    "sources": [
+     "the document, PDF page 61",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "ibn-wardan": [
@@ -3905,29 +3968,6 @@
     "decided_by": "expert"
    },
    {
-    "number": 21269,
-    "ref": "7:137:13",
-    "surah": 7,
-    "prev": "وَتَمَّتۡ",
-    "printed": "كَلِمَةُ",
-    "next": "رَبِّكَ",
-    "corrected": "كَلِمَتُ",
-    "kind": "document_slip",
-    "layer": "text",
-    "kfgqpc_check": "no KFGQPC text",
-    "family": "cbd796fcde",
-    "confidence": "medium",
-    "print_shows": "«كَلِمَةُ» بتاء مربوطة",
-    "reading": "كَلِمَتُ بالتاء المفتوحة، ويقف عليها بالتاء — nquran: ابن وردان وابن جماز «قرؤوا بفتح هاء التأنيث مع الوقف عليها بالتاء»",
-    "reasoning": "الخلاف في الوقف بالتاء أو الهاء لا يقع إلا في التاء المرسومة مفتوحة، ونص nquran على وقف أبي جعفر بالتاء، وهي «كَلِمَتُ» في حفص؛ فالتاء المربوطة في المطبوع خطأ في الرسم. ولم أجد نصًا صريحًا على رسمها في الكتب المحلية.",
-    "sources": [
-     "nquran",
-     "hafs (KFGQPC)",
-     "printed_line_image"
-    ],
-    "decided_by": "expert"
-   },
-   {
     "number": 25913,
     "ref": "9:111:32",
     "surah": 9,
@@ -4360,6 +4400,50 @@
      "البدور الزاهرة ص17"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 57274,
+    "ref": "36:70:1",
+    "surah": 36,
+    "prev": "مُّبِينࣱ",
+    "printed": "لِتُنذِرَ",
+    "next": "مَن",
+    "corrected": "لِّتُنذِرَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-57274",
+    "confidence": "high",
+    "print_shows": "kasrah, no shaddah",
+    "reading": "Reads with ta (المدنيان والشامي ويعقوب, al-Budur, Ya-Sin). Tanwin of مبينٌ merges into the lam for all when joining (Shatibiyya 286).",
+    "reasoning": "After مبينٌ. Every other lam after tanwin at an ayah opening has the shaddah; Hafs page prints لِّيُنذِرَ.",
+    "sources": [
+     "the document, PDF page 444",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 64996,
+    "ref": "46:17:5",
+    "surah": 46,
+    "prev": "أُفࣲّ",
+    "printed": "لَكُمَا",
+    "next": "أَتَعِدَٰنِنِيَ",
+    "corrected": "لَّكُمَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-64996",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after أفٍّ",
+    "reading": "Abu Jafar reads أفٍّ with tanwin; tanwin merges into lam for all (Shatibiyya 286).",
+    "reasoning": "Not in any list; found by sweep. Same phrase at 21:67 has the shaddah (viewed on the Ibn Wardan page); Qalun page has the shaddah here.",
+    "sources": [
+     "the document, PDF page 504",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "hafs-islamweb": [
@@ -4793,6 +4877,28 @@
      "printed_line_image qunbul-30674 (مكبَّرة)"
     ],
     "decided_by": "extends the panel's decoder_error decision for this glyph sequence (8 documents) to the documents with the same sequence; the Ḍamra Rawḥ scan, p. 244, prints يَٰصَٰحِبَيِ with no seat"
+   },
+   {
+    "number": 44016,
+    "ref": "23:21:6",
+    "surah": 23,
+    "prev": "لَعِبۡرَةࣰ",
+    "printed": "نَسۡقِيكُم",
+    "next": "مِّمَّا",
+    "corrected": "نَّسۡقِيكُم",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-44016",
+    "confidence": "high",
+    "print_shows": "nun magenta with fathah, no shaddah",
+    "reading": "Shubah: nun with fathah (al-Budur, al-Nahl; Shatibiyya 812); tanwin of لعبرةً merges into nun for all.",
+    "reasoning": "Not in any list; found by sweep. The same document prints نَّسۡقِيكُم at 16:66 after the same لعبرةً and pause sign; KFGQPC Shubah has it here.",
+    "sources": [
+     "the document, PDF page 343",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "khalaf": [
@@ -4983,7 +5089,7 @@
     "prev": "إِن",
     "printed": "شٜآء",
     "next": "ٱللَّهُ",
-    "corrected": "شٜآءَ",
+    "corrected": "شٜآءَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -5353,6 +5459,402 @@
      "the same word elsewhere in the document"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 20189,
+    "ref": "7:58:17",
+    "surah": 7,
+    "prev": "لِقَوۡمࣲ",
+    "printed": "يَشۡكُرُونَ",
+    "next": "لَقَدۡ",
+    "corrected": "يَّشۡكُرُونَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-20189",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 158",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 21944,
+    "ref": "7:167:10",
+    "surah": 7,
+    "prev": "مَن",
+    "printed": "يَسُومُهُمۡ",
+    "next": "سُوٓءَ",
+    "corrected": "يَّسُومُهُمۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-21944",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 172",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 26181,
+    "ref": "9:123:12",
+    "surah": 9,
+    "prev": "غِلۡظَةࣰ",
+    "printed": "وَٱعۡلَمُوٓاْ",
+    "next": "أَنَّ",
+    "corrected": "وَّٱعۡلَمُوٓاْ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-26181",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 207",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 37044,
+    "ref": "17:76:1",
+    "surah": 17,
+    "prev": "نَصِيرࣰا",
+    "printed": "وَإِن",
+    "next": "كَادُواْ",
+    "corrected": "وَّإِن",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-37044",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 290",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 45629,
+    "ref": "24:39:1",
+    "surah": 24,
+    "prev": "حِسَابࣲ",
+    "printed": "وَٱلَّذِينَ",
+    "next": "كَفَرُوٓاْ",
+    "corrected": "وَّٱلَّذِينَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-45629",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 355",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 51224,
+    "ref": "29:17:7",
+    "surah": 29,
+    "prev": "أَوۡثَٰنࣰا",
+    "printed": "وَتَخۡلُقُونَ",
+    "next": "إِفۡكًا",
+    "corrected": "وَّتَخۡلُقُونَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-51224",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 398",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 54143,
+    "ref": "33:23:15",
+    "surah": 33,
+    "prev": "مَّن",
+    "printed": "يَنتَظِرُ",
+    "next": "وَمَا",
+    "corrected": "يَّنتَظِرُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-54143",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 421",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 57928,
+    "ref": "37:104:3",
+    "surah": 37,
+    "prev": "أَن",
+    "printed": "يَٰٓإِبۡرَٰهِيمُ",
+    "next": "قَد",
+    "corrected": "يَّٰٓإِبۡرَٰهِيمُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-57928",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 450",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 59194,
+    "ref": "39:9:8",
+    "surah": 39,
+    "prev": "وَّقَآئِمࣰا",
+    "printed": "يَحۡذَرُ",
+    "next": "ٱلۡأٓخِرَةَ",
+    "corrected": "يَّحۡذَرُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-59194",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 459",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65164,
+    "ref": "46:26:10",
+    "surah": 46,
+    "prev": "سَمۡعࣰا",
+    "printed": "وَأَبۡصَٰرࣰا",
+    "next": "وَّأَفۡـِٔدَةࣰ",
+    "corrected": "وَّأَبۡصَٰرࣰا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65164",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 505",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65610,
+    "ref": "47:17:5",
+    "surah": 47,
+    "prev": "هُدࣰى",
+    "printed": "وَءَاتٜىٰهُمۡ",
+    "next": "تَقۡوٜىٰهُمۡ",
+    "corrected": "وَّءَاتٜىٰهُمۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65610",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 508",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 67535,
+    "ref": "52:4:1",
+    "surah": 52,
+    "prev": "مَّنشُورࣲ",
+    "printed": "وَٱلۡبَيۡتِ",
+    "next": "ٱلۡمَعۡمُورِ",
+    "corrected": "وَّٱلۡبَيۡتِ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-67535",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 523",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 68523,
+    "ref": "54:52:1",
+    "surah": 54,
+    "prev": "مُّدَّكِرࣲ",
+    "printed": "وَكُلُّ",
+    "next": "شَيۡءࣲ",
+    "corrected": "وَّكُلُّ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-68523",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 531",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 68553,
+    "ref": "55:6:1",
+    "surah": 55,
+    "prev": "بِحُسۡبَانࣲ",
+    "printed": "وَٱلنَّجۡمُ",
+    "next": "وَٱلشَّجَرُ",
+    "corrected": "وَّٱلنَّجۡمُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-68553",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 531",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 76493,
+    "ref": "89:20:1",
+    "surah": 89,
+    "prev": "لَّمࣰّا",
+    "printed": "وَتُحِبُّونَ",
+    "next": "ٱلۡمَالَ",
+    "corrected": "وَّتُحِبُّونَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-76493",
+    "confidence": "high",
+    "print_shows": "waw/ya all black, no shaddah",
+    "reading": "Khalaf merges nun sakinah and tanwin into waw and ya without ghunnah, no khilaf (Shatibiyya 287; al-Budur, usul of al-Baqarah: \"قرأ خلف عن حمزة بإدغام التنوين في الواو وإدغام النون الساكنة في الياء من غير غنة\").",
+    "reasoning": "The same document prints the shaddah in 3,330 other places, coloured blue where I viewed them; also at ayah openings. Khalaf has no other way (Shatibiyya 287).",
+    "sources": [
+     "the document, PDF page 593",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 18650,
+    "ref": "6:141:7",
+    "surah": 6,
+    "prev": "وَّغَيۡرَ",
+    "printed": "مَّعۡرُوشَٰتࣲ",
+    "next": "وَّٱلنَّخۡلَ",
+    "corrected": "مَعۡرُوشَٰتࣲ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-18650",
+    "confidence": "high",
+    "print_shows": "shaddah on the mim, black",
+    "reading": "After وغيرَ (fathah) nothing merges.",
+    "reasoning": "Word before ends in a fathah (وغيرَ); the shaddah belongs to the first معروشات of the verse (after جناتٍ). Khallad page has none.",
+    "sources": [
+     "the document, PDF page 146",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 70378,
+    "ref": "59:3:9",
+    "surah": 59,
+    "prev": "فِي",
+    "printed": "ٱلدُّنۡيا",
+    "next": "وَلَهُمۡ",
+    "corrected": "ٱلدُّنۡيٜا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-70378",
+    "confidence": "high",
+    "print_shows": "يا in the red of imalah, but no dot below",
+    "reading": "Full imalah for Hamzah, al-Kisai and Khalaf (al-Budur: الدنيا بالإمالة للأصحاب).",
+    "reasoning": "Colour set, dot forgotten; dot present in the 114 others and in Abu al-Harith at this place. The same slip is already corrected in warsh-islamweb.",
+    "sources": [
+     "the document, PDF page 545",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38671,
+    "ref": "18:74:13",
+    "surah": 18,
+    "prev": "نَفۡسࣲ",
+    "printed": "لَقَد",
+    "next": "جِّئۡتَ",
+    "corrected": "لَّقَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38671",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after نفسٍ",
+    "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
+    "reasoning": "Not in any list; found by sweep. The only place (besides surah joins) where this document leaves lam bare after tanwin; Hafs, Khallad and Rawh print لَّقَد. Every reader merges here (Shatibiyya 286).",
+    "sources": [
+     "the document, PDF page 301",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "khallad": [
@@ -5409,7 +5911,7 @@
     "prev": "لَقَد",
     "printed": "جّآءَتۡ",
     "next": "رُسُلُ",
-    "corrected": "جّٜآءَتۡ",
+    "corrected": "جّٜآءَتۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -5433,7 +5935,7 @@
     "prev": "إِذۡ",
     "printed": "جآءَ",
     "next": "رَبَّهُۥ",
-    "corrected": "جٜآءَ",
+    "corrected": "جٜآءَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -5618,7 +6120,7 @@
     "prev": "فَمَن",
     "printed": "شآءَ",
     "next": "ٱتَّخَذَ",
-    "corrected": "شٜآءَ",
+    "corrected": "شٜآءَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -5641,7 +6143,7 @@
     "prev": "دَكࣰّا",
     "printed": "وَجآءَ",
     "next": "رَبُّكَ",
-    "corrected": "وَجٜآءَ",
+    "corrected": "وَجٜآءَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -5782,7 +6284,7 @@
     "prev": "قَد",
     "printed": "جَّآءَكُمُ",
     "next": "ٱلرَّسُولُ",
-    "corrected": "جّٜآءَكُمُ",
+    "corrected": "جّٜآءَكُمُ",
     "kind": "document_slip",
     "layer": "text",
     "confidence": "high",
@@ -5797,7 +6299,7 @@
     "prev": "فَإِذَا",
     "printed": "جَآءَتِ",
     "next": "ٱلطَّآمَّةُ",
-    "corrected": "جٜآءَتِ",
+    "corrected": "جٜآءَتِ",
     "kind": "document_slip",
     "layer": "text",
     "confidence": "high",
@@ -6555,6 +7057,94 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 53903,
+    "ref": "33:10:8",
+    "surah": 33,
+    "prev": "مِنكُمۡ",
+    "printed": "وَإِذۡ",
+    "next": "زَاغَتِ",
+    "corrected": "وَإِذ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-53903",
+    "confidence": "high",
+    "print_shows": "black sukun on the dhal, no shaddah",
+    "reading": "Khallad merges the dhal of idh in all its letters except jim; al-Budur names him at both: \"وإذ زاغت للبصري وهشام وخلاد والكسائي\", \"وإذ صرفنا للبصري وهشام وخلاد والكسائي\". No imalah in زاغت.",
+    "reasoning": "Khallad merges here (al-Budur names him at both). Same slip as 8:48, already corrected; 24:12 is printed merged in blue.",
+    "sources": [
+     "the document, PDF page 419",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 53904,
+    "ref": "33:10:9",
+    "surah": 33,
+    "prev": "وَإِذۡ",
+    "printed": "زَاغَتِ",
+    "next": "ٱلۡأَبۡصَٰرُ",
+    "corrected": "زَّاغَتِ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-53904",
+    "confidence": "high",
+    "print_shows": "black sukun on the dhal, no shaddah",
+    "reading": "Khallad merges the dhal of idh in all its letters except jim; al-Budur names him at both: \"وإذ زاغت للبصري وهشام وخلاد والكسائي\", \"وإذ صرفنا للبصري وهشام وخلاد والكسائي\". No imalah in زاغت.",
+    "reasoning": "Khallad merges here (al-Budur names him at both). Same slip as 8:48, already corrected; 24:12 is printed merged in blue.",
+    "sources": [
+     "the document, PDF page 419",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65214,
+    "ref": "46:29:1",
+    "surah": 46,
+    "prev": "يَفۡتَرُونَ",
+    "printed": "وَإِذۡ",
+    "next": "صَرَفۡنَآ",
+    "corrected": "وَإِذ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65214",
+    "confidence": "high",
+    "print_shows": "black sukun on the dhal, no shaddah",
+    "reading": "Khallad merges the dhal of idh in all its letters except jim; al-Budur names him at both: \"وإذ زاغت للبصري وهشام وخلاد والكسائي\", \"وإذ صرفنا للبصري وهشام وخلاد والكسائي\". No imalah in زاغت.",
+    "reasoning": "Khallad merges here (al-Budur names him at both). Same slip as 8:48, already corrected; 24:12 is printed merged in blue.",
+    "sources": [
+     "the document, PDF page 506",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65215,
+    "ref": "46:29:2",
+    "surah": 46,
+    "prev": "وَإِذۡ",
+    "printed": "صَرَفۡنَآ",
+    "next": "إِلَيۡكَ",
+    "corrected": "صَّرَفۡنَآ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65215",
+    "confidence": "high",
+    "print_shows": "black sukun on the dhal, no shaddah",
+    "reading": "Khallad merges the dhal of idh in all its letters except jim; al-Budur names him at both: \"وإذ زاغت للبصري وهشام وخلاد والكسائي\", \"وإذ صرفنا للبصري وهشام وخلاد والكسائي\". No imalah in زاغت.",
+    "reasoning": "Khallad merges here (al-Budur names him at both). Same slip as 8:48, already corrected; 24:12 is printed merged in blue.",
+    "sources": [
+     "the document, PDF page 506",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "ibn-dhakwan": [
@@ -6880,7 +7470,7 @@
     "prev": "فَلَمَّا",
     "printed": "جَآءَ",
     "next": "أَمۡرُنَا",
-    "corrected": "جٜآءَ",
+    "corrected": "جٜآءَ",
     "kind": "document_slip",
     "layer": "text",
     "confidence": "high",
@@ -6946,6 +7536,72 @@
      "Dār al-Muhājir Hishām print p. 280 of the PDF"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 26509,
+    "ref": "10:13:8",
+    "surah": 10,
+    "prev": "ظَلَمُواْ",
+    "printed": "وَجَآءَتۡهُمۡ",
+    "next": "رُسُلُهُم",
+    "corrected": "وَجٜآءَتۡهُمۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-26509",
+    "confidence": "high",
+    "print_shows": "black, fathah, no dot",
+    "reading": "Ibn Dhakwan has imalah of جاء and شاء, no khilaf (Shatibiyya 319; al-Budur throughout).",
+    "reasoning": "290 of 293 words of جاء/شاء carry the red dot in this document (e.g. 10:22, 10:47, 2:20). No other way for him (Shatibiyya 319).",
+    "sources": [
+     "the document, PDF page 209",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 27631,
+    "ref": "10:77:6",
+    "surah": 10,
+    "prev": "لَمَّا",
+    "printed": "جَآءَكُمۡ",
+    "next": "أَسِحۡرٌ",
+    "corrected": "جٜآءَكُمۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-27631",
+    "confidence": "high",
+    "print_shows": "black, fathah, no dot",
+    "reading": "Ibn Dhakwan has imalah of جاء and شاء, no khilaf (Shatibiyya 319; al-Budur throughout).",
+    "reasoning": "290 of 293 words of جاء/شاء carry the red dot in this document (e.g. 10:22, 10:47, 2:20). No other way for him (Shatibiyya 319).",
+    "sources": [
+     "the document, PDF page 217",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 75515,
+    "ref": "80:12:2",
+    "surah": 80,
+    "prev": "فَمَن",
+    "printed": "شَآءَ",
+    "next": "ذَكَرَهُۥ",
+    "corrected": "شٜآءَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-75515",
+    "confidence": "high",
+    "print_shows": "black, fathah, no dot",
+    "reading": "Ibn Dhakwan has imalah of جاء and شاء, no khilaf (Shatibiyya 319; al-Budur throughout).",
+    "reasoning": "290 of 293 words of جاء/شاء carry the red dot in this document (e.g. 10:22, 10:47, 2:20). No other way for him (Shatibiyya 319).",
+    "sources": [
+     "the document, PDF page 585",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "hisham": [
@@ -7959,7 +8615,7 @@
     "prev": "ٱلۡبَرِيَّةِ",
     "printed": "جَزَآؤُهُمۡ",
     "next": "عِندَ",
-    "corrected": "جَزَآؤُهُمُۥ",
+    "corrected": "جَزَآؤُهُمُۥ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -8121,7 +8777,7 @@
     "prev": "إِذَا",
     "printed": "جآ",
     "next": "أَجَلُهَا",
-    "corrected": "جَآ",
+    "corrected": "جَآ",
     "kind": "document_slip",
     "layer": "dabt",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -8661,7 +9317,7 @@
     "prev": "ٱلشَّٰكِرِينَ",
     "printed": "وَكَآئِنࣲ",
     "next": "مِّن",
-    "corrected": "وَكَآئِن",
+    "corrected": "وَكَآئِن",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -8995,7 +9651,7 @@
     "prev": "بِهِۦ",
     "printed": "ءَآلٰۡنَ",
     "next": "وَقَدۡ",
-    "corrected": "ءَآلۡـَٰٔنَ",
+    "corrected": "ءَآلۡـَٰٔنَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -9019,7 +9675,7 @@
     "prev": "ٱلۡمُسۡلِمِينَ",
     "printed": "ءَآلٰۡنَ",
     "next": "وَقَدۡ",
-    "corrected": "ءَآلۡـَٰٔنَ",
+    "corrected": "ءَآلۡـَٰٔنَ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -9166,6 +9822,380 @@
      "the document’s own usage: over 2,600 such places without the sign"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 57274,
+    "ref": "36:70:1",
+    "surah": 36,
+    "prev": "مُّبِينࣱ",
+    "printed": "لِيُنذِرَ",
+    "next": "مَن",
+    "corrected": "لِّيُنذِرَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-57274",
+    "confidence": "high",
+    "print_shows": "kasrah, no shaddah",
+    "reading": "Reads with ya (\"والباقون بياء الغيبة\", al-Budur, Ya-Sin; Shatibiyya 992 gives al-Bazzi ta in al-Ahqaf only). Tanwin of مبينٌ merges into the lam for all when joining (Shatibiyya 286).",
+    "reasoning": "After مبينٌ. Every other lam after tanwin at an ayah opening has the shaddah; Hafs page prints لِّيُنذِرَ.",
+    "sources": [
+     "the document, PDF page 444",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 1827,
+    "ref": "2:105:13",
+    "surah": 2,
+    "prev": "عَلَيۡكُمُۥ",
+    "printed": "مِّنۡ",
+    "next": "خَيۡرࣲ",
+    "corrected": "مِنۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-1827",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 16",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 3740,
+    "ref": "2:198:11",
+    "surah": 2,
+    "prev": "أَفَضۡتُمُۥ",
+    "printed": "مِّنۡ",
+    "next": "عَرَفَٰتࣲ",
+    "corrected": "مِنۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-3740",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah. Not in the reviewer list.",
+    "sources": [
+     "the document, PDF page 31",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 47148,
+    "ref": "26:5:3",
+    "surah": 26,
+    "prev": "يَأۡتِيهِمُۥ",
+    "printed": "مِّن",
+    "next": "ذِكۡرࣲ",
+    "corrected": "مِن",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-47148",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 367",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 59599,
+    "ref": "39:38:11",
+    "surah": 39,
+    "prev": "أَفَرَءَيۡتُمُۥ",
+    "printed": "مَّا",
+    "next": "تَدۡعُونَ",
+    "corrected": "مَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-59599",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 462",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65538,
+    "ref": "47:15:1",
+    "surah": 47,
+    "prev": "أَهۡوَآءَهُمُۥ",
+    "printed": "مَّثَلُ",
+    "next": "ٱلۡجَنَّةِ",
+    "corrected": "مَثَلُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65538",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 508",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38719,
+    "ref": "18:77:23",
+    "surah": 18,
+    "prev": "لَتَخِذۡتَ",
+    "printed": "عَّلَيۡهِۦ",
+    "next": "أَجۡرࣰا",
+    "corrected": "عَلَيۡهِۦ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38719",
+    "confidence": "high",
+    "print_shows": "black shaddah on the ain of عّليه",
+    "reading": "Ibn Kathir: لَتَخِذْتَ عَلَيْهِ with silah of the ha; no reader has a shaddah on the ayn.",
+    "reasoning": "Not in any list; found by sweep. No reader has it; KFGQPC Bazzi عَلَيۡهِۦ.",
+    "sources": [
+     "the document, PDF page 302",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 7252,
+    "ref": "3:66:1",
+    "surah": 3,
+    "prev": "تَعۡقِلُونَ",
+    "printed": "هَٰٓأَنتُمُۥ",
+    "next": "هَٰؤُلَآءِ",
+    "corrected": "هَٰأَنتُمُۥ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-7252",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "al-Bazzi: alif after the ha, full hamzah, qasr only (al-Budur: \"وللبزي إثبات الألف وتحقيق الهمزة مع القصر فقط\"); al-Budur treats it as separated madd (\"وهم على مراتبهم في المنفصل\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep. al-Budur: للبزي ... القصر فقط; the document itself has no maddah at 4:109.",
+    "sources": [
+     "the document, PDF page 58",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 8168,
+    "ref": "3:119:1",
+    "surah": 3,
+    "prev": "تَعۡقِلُونَ",
+    "printed": "هَٰٓأَنتُمُۥ",
+    "next": "أُوْلَآءِ",
+    "corrected": "هَٰأَنتُمُۥ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-8168",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "al-Bazzi: alif after the ha, full hamzah, qasr only (al-Budur: \"وللبزي إثبات الألف وتحقيق الهمزة مع القصر فقط\"); al-Budur treats it as separated madd (\"وهم على مراتبهم في المنفصل\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep. al-Budur: للبزي ... القصر فقط; the document itself has no maddah at 4:109.",
+    "sources": [
+     "the document, PDF page 65",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65860,
+    "ref": "47:38:1",
+    "surah": 47,
+    "prev": "أَضۡغَٰنَكُمُۥ",
+    "printed": "هَٰٓأَنتُمُۥ",
+    "next": "هَٰؤُلَآءِ",
+    "corrected": "هَٰأَنتُمُۥ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65860",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "al-Bazzi: alif after the ha, full hamzah, qasr only (al-Budur: \"وللبزي إثبات الألف وتحقيق الهمزة مع القصر فقط\"); al-Budur treats it as separated madd (\"وهم على مراتبهم في المنفصل\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep. al-Budur: للبزي ... القصر فقط; the document itself has no maddah at 4:109.",
+    "sources": [
+     "the document, PDF page 510",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 25163,
+    "ref": "9:73:1",
+    "surah": 9,
+    "prev": "ٱلۡعَظِيمُ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-25163",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 199",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 54510,
+    "ref": "33:45:1",
+    "surah": 33,
+    "prev": "كَرِيمࣰا",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-54510",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 424",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 63511,
+    "ref": "43:49:2",
+    "surah": 43,
+    "prev": "وَقَالُواْ",
+    "printed": "يَٰٓأَيُّهَ",
+    "next": "ٱلسَّاحِرُ",
+    "corrected": "يَٰأَيُّهَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-63511",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 493",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 71055,
+    "ref": "60:12:1",
+    "surah": 60,
+    "prev": "مُؤۡمِنُونَ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-71055",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 551",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 71929,
+    "ref": "65:1:1",
+    "surah": 65,
+    "prev": "",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-71929",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 558",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 72386,
+    "ref": "66:9:1",
+    "surah": 66,
+    "prev": "قَدِيرࣱ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-72386",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 561",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 72216,
+    "ref": "66:1:1",
+    "surah": 66,
+    "prev": "",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-72216",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 560",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "qunbul": [
@@ -9646,7 +10676,7 @@
     "prev": "إِذَا",
     "printed": "جآءَ",
     "next": "ا۬جَلُهَا",
-    "corrected": "جَآءَ",
+    "corrected": "جَآءَ",
     "kind": "document_slip",
     "layer": "dabt",
     "kfgqpc_check": "no KFGQPC text",
@@ -10634,6 +11664,358 @@
      "the document’s own usage: over 2,600 such places without the sign"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 57274,
+    "ref": "36:70:1",
+    "surah": 36,
+    "prev": "مُّبِينࣱ",
+    "printed": "لِيُنذِرَ",
+    "next": "مَن",
+    "corrected": "لِّيُنذِرَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-57274",
+    "confidence": "high",
+    "print_shows": "kasrah, no shaddah",
+    "reading": "Reads with ya (\"والباقون بياء الغيبة\", al-Budur, Ya-Sin; Shatibiyya 992 gives al-Bazzi ta in al-Ahqaf only). Tanwin of مبينٌ merges into the lam for all when joining (Shatibiyya 286).",
+    "reasoning": "After مبينٌ. Every other lam after tanwin at an ayah opening has the shaddah; Hafs page prints لِّيُنذِرَ.",
+    "sources": [
+     "the document, PDF page 444",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 1827,
+    "ref": "2:105:13",
+    "surah": 2,
+    "prev": "عَلَيۡكُمُۥ",
+    "printed": "مِّنۡ",
+    "next": "خَيۡرࣲ",
+    "corrected": "مِنۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-1827",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 16",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 3740,
+    "ref": "2:198:11",
+    "surah": 2,
+    "prev": "أَفَضۡتُمُۥ",
+    "printed": "مِّنۡ",
+    "next": "عَرَفَٰتࣲ",
+    "corrected": "مِنۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-3740",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah. Not in the reviewer list.",
+    "sources": [
+     "the document, PDF page 31",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 47148,
+    "ref": "26:5:3",
+    "surah": 26,
+    "prev": "يَأۡتِيهِمُۥ",
+    "printed": "مِّن",
+    "next": "ذِكۡرࣲ",
+    "corrected": "مِن",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-47148",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 367",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 59599,
+    "ref": "39:38:11",
+    "surah": 39,
+    "prev": "أَفَرَءَيۡتُمُۥ",
+    "printed": "مَّا",
+    "next": "تَدۡعُونَ",
+    "corrected": "مَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-59599",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 462",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 65538,
+    "ref": "47:15:1",
+    "surah": 47,
+    "prev": "أَهۡوَآءَهُمُۥ",
+    "printed": "مَّثَلُ",
+    "next": "ٱلۡجَنَّةِ",
+    "corrected": "مَثَلُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-65538",
+    "confidence": "high",
+    "print_shows": "mim after a red silah waw, with a black shaddah",
+    "reading": "Joined mim has a waw between it and the next mim, so nothing merges.",
+    "reasoning": "A joined mim cannot merge; the document leaves the next mim bare in 819 other places. KFGQPC Bazzi has no shaddah.",
+    "sources": [
+     "the document, PDF page 508",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38719,
+    "ref": "18:77:23",
+    "surah": 18,
+    "prev": "لَتَخِذۡتَ",
+    "printed": "عَّلَيۡهِۦ",
+    "next": "أَجۡرࣰا",
+    "corrected": "عَلَيۡهِۦ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38719",
+    "confidence": "high",
+    "print_shows": "black shaddah on the ain of عّليه",
+    "reading": "Ibn Kathir: لَتَخِذْتَ عَلَيْهِ with silah of the ha; no reader has a shaddah on the ayn.",
+    "reasoning": "Not in any list; found by sweep. No reader has it; KFGQPC Bazzi عَلَيۡهِۦ.",
+    "sources": [
+     "the document, PDF page 302",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 25163,
+    "ref": "9:73:1",
+    "surah": 9,
+    "prev": "ٱلۡعَظِيمُ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-25163",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 199",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 45197,
+    "ref": "24:21:1",
+    "surah": 24,
+    "prev": "رَّحِيمࣱ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلَّذِينَ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-45197",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 352",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 54510,
+    "ref": "33:45:1",
+    "surah": 33,
+    "prev": "كَرِيمࣰا",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-54510",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 424",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 58387,
+    "ref": "38:15:3",
+    "surah": 38,
+    "prev": "يَنظُرُ",
+    "printed": "هَٰٓؤُلَآءِ",
+    "next": "اٜلَّا",
+    "corrected": "هَٰؤُلَآءِ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-58387",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 453",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 63511,
+    "ref": "43:49:2",
+    "surah": 43,
+    "prev": "وَقَالُواْ",
+    "printed": "يَٰٓأَيُّهَ",
+    "next": "ٱلسَّاحِرُ",
+    "corrected": "يَٰأَيُّهَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-63511",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 493",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 71055,
+    "ref": "60:12:1",
+    "surah": 60,
+    "prev": "مُؤۡمِنُونَ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-71055",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 551",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 71929,
+    "ref": "65:1:1",
+    "surah": 65,
+    "prev": "",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-71929",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 558",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 72386,
+    "ref": "66:9:1",
+    "surah": 66,
+    "prev": "قَدِيرࣱ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-72386",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 561",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 72216,
+    "ref": "66:1:1",
+    "surah": 66,
+    "prev": "",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلنَّبِيُّ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-72216",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 560",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "ishaq": [
@@ -10688,7 +12070,7 @@
     "prev": "لَقَد",
     "printed": "جّآءَتۡ",
     "next": "رُسُلُ",
-    "corrected": "جّٜآءَتۡ",
+    "corrected": "جّٜآءَتۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -10918,6 +12300,292 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38671,
+    "ref": "18:74:13",
+    "surah": 18,
+    "prev": "نَفۡسࣲ",
+    "printed": "لَقَد",
+    "next": "جِّئۡتَ",
+    "corrected": "لَّقَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38671",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after نفسٍ",
+    "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
+    "reasoning": "Not in any list; found by sweep. The only place (besides surah joins) where this document leaves lam bare after tanwin; Hafs, Khallad and Rawh print لَّقَد. Every reader merges here (Shatibiyya 286).",
+    "sources": [
+     "the document, PDF page 301",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 21521,
+    "ref": "7:149:7",
+    "surah": 7,
+    "prev": "أَنَّهُمۡ",
+    "printed": "قَدۡ",
+    "next": "ضَلُّواْ",
+    "corrected": "قَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-21521",
+    "confidence": "high",
+    "print_shows": "black قَدۡ ضَلُّواْ",
+    "reading": "Khalaf al-Ashir merges qad in dad (al-Budur: \"قد ضلوا لورش والبصري والشامي والأخوين وخلف\").",
+    "reasoning": "Khalaf al-Ashir merges (al-Budur); printed merged in blue at 4:167 (viewed); the decoded text has the shaddah in all 13 other places of qad before dad.",
+    "sources": [
+     "the document, PDF page 168",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 21522,
+    "ref": "7:149:8",
+    "surah": 7,
+    "prev": "قَدۡ",
+    "printed": "ضَلُّواْ",
+    "next": "قَالُواْ",
+    "corrected": "ضَّلُّواْ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-21522",
+    "confidence": "high",
+    "print_shows": "black قَدۡ ضَلُّواْ",
+    "reading": "Khalaf al-Ashir merges qad in dad (al-Budur: \"قد ضلوا لورش والبصري والشامي والأخوين وخلف\").",
+    "reasoning": "Khalaf al-Ashir merges (al-Budur); printed merged in blue at 4:167 (viewed); the decoded text has the shaddah in all 13 other places of qad before dad.",
+    "sources": [
+     "the document, PDF page 168",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38180,
+    "ref": "18:40:1",
+    "surah": 18,
+    "prev": "وَوَلَدࣰا",
+    "printed": "فَعَس۪ىٰ",
+    "next": "رَبِّيٓ",
+    "corrected": "فَعَسٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38180",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 298",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39230,
+    "ref": "19:11:6",
+    "surah": 19,
+    "prev": "ٱلۡمِحۡرَابِ",
+    "printed": "فَأَوۡح۪ىٰٓ",
+    "next": "إِلَيۡهِمۡ",
+    "corrected": "فَأَوۡحٜىٰٓ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39230",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 305",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39236,
+    "ref": "19:12:1",
+    "surah": 19,
+    "prev": "وَعَشِيࣰّا",
+    "printed": "يَٰيَحۡي۪ىٰ",
+    "next": "خُذِ",
+    "corrected": "يَٰيَحۡيٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39236",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 306",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 40256,
+    "ref": "20:24:5",
+    "surah": 20,
+    "prev": "إِنَّهُۥ",
+    "printed": "طَغ۪ىٰ",
+    "next": "قَالَ",
+    "corrected": "طَغٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-40256",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 313",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 40297,
+    "ref": "20:36:5",
+    "surah": 20,
+    "prev": "سُؤۡلَكَ",
+    "printed": "يَٰمُوس۪ىٰ",
+    "next": "وَلَقَدۡ",
+    "corrected": "يَٰمُوسٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-40297",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 313",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 40807,
+    "ref": "20:82:9",
+    "surah": 20,
+    "prev": "ثُمَّ",
+    "printed": "ٱهۡتَد۪ىٰ",
+    "next": "وَمَآ",
+    "corrected": "ٱهۡتَدٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-40807",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 317",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 49593,
+    "ref": "28:1:1",
+    "surah": 28,
+    "prev": "",
+    "printed": "ط۪سٓمٓ",
+    "next": "تِلۡكَ",
+    "corrected": "طٜسٓمٓ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-49593",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 385",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 50092,
+    "ref": "28:31:5",
+    "surah": 28,
+    "prev": "فَلَمَّا",
+    "printed": "رٜء۪اهَا",
+    "next": "تَهۡتَزُّ",
+    "corrected": "رٜءٜاهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-50092",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 389",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 68145,
+    "ref": "53:48:3",
+    "surah": 53,
+    "prev": "هُوَ",
+    "printed": "أَغۡن۪ىٰ",
+    "next": "وَأَقۡن۪ىٰ",
+    "corrected": "أَغۡنٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-68145",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 528",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 68146,
+    "ref": "53:48:4",
+    "surah": 53,
+    "prev": "أَغۡن۪ىٰ",
+    "printed": "وَأَقۡن۪ىٰ",
+    "next": "وَأَنَّهُۥ",
+    "corrected": "وَأَقۡنٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-68146",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 528",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "abu-al-harith": [
@@ -10974,7 +12642,7 @@
     "prev": "وَقَد",
     "printed": "جّآءَهُمۡ",
     "next": "رَسُولࣱ",
-    "corrected": "جَّآءَهُمۡ",
+    "corrected": "جَّآءَهُمۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -11289,6 +12957,28 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38671,
+    "ref": "18:74:13",
+    "surah": 18,
+    "prev": "نَفۡسࣲ",
+    "printed": "لَقَد",
+    "next": "جِّئۡتَ",
+    "corrected": "لَّقَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38671",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after نفسٍ",
+    "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
+    "reasoning": "Not in any list; found by sweep. The only place (besides surah joins) where this document leaves lam bare after tanwin; Hafs, Khallad and Rawh print لَّقَد. Every reader merges here (Shatibiyya 286).",
+    "sources": [
+     "the document, PDF page 301",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "duri-kisai": [
@@ -11321,7 +13011,7 @@
     "prev": "وَقَد",
     "printed": "جّآءَهُمۡ",
     "next": "رَسُولࣱ",
-    "corrected": "جَّآءَهُمۡ",
+    "corrected": "جَّآءَهُمۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -11632,6 +13322,50 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 70378,
+    "ref": "59:3:9",
+    "surah": 59,
+    "prev": "فِي",
+    "printed": "ٱلدُّنۡيا",
+    "next": "وَلَهُمۡ",
+    "corrected": "ٱلدُّنۡيٜا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-70378",
+    "confidence": "high",
+    "print_shows": "يا in the red of imalah, but no dot below",
+    "reading": "Full imalah for Hamzah, al-Kisai and Khalaf (al-Budur: الدنيا بالإمالة للأصحاب).",
+    "reasoning": "Colour set, dot forgotten; dot present in the 114 others and in Abu al-Harith at this place. The same slip is already corrected in warsh-islamweb.",
+    "sources": [
+     "the document, PDF page 545",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38671,
+    "ref": "18:74:13",
+    "surah": 18,
+    "prev": "نَفۡسࣲ",
+    "printed": "لَقَد",
+    "next": "جِّئۡتَ",
+    "corrected": "لَّقَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38671",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after نفسٍ",
+    "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
+    "reasoning": "Not in any list; found by sweep. The only place (besides surah joins) where this document leaves lam bare after tanwin; Hafs, Khallad and Rawh print لَّقَد. Every reader merges here (Shatibiyya 286).",
+    "sources": [
+     "the document, PDF page 301",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "warsh-islamweb": [
@@ -12070,7 +13804,7 @@
     "prev": "تَعۡقِلُونَ",
     "printed": "هآنتُمۡ",
     "next": "هَٰٓؤُلَآءِ",
-    "corrected": "هَآنتُمۡ",
+    "corrected": "هَآنتُمۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -12093,7 +13827,7 @@
     "prev": "تَعۡقِلُونَ",
     "printed": "هآنتُمُۥٓ",
     "next": "أُوْلَآءِ",
-    "corrected": "هَآنتُمُۥٓ",
+    "corrected": "هَآنتُمُۥٓ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -12116,7 +13850,7 @@
     "prev": "مُحِيطًا",
     "printed": "هآنتُمۡ",
     "next": "هَٰٓؤُلَآءِ",
-    "corrected": "هَآنتُمۡ",
+    "corrected": "هَآنتُمۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "agrees with KFGQPC",
@@ -12243,30 +13977,6 @@
      "nquran",
      "kfgqpc_same_riwayah",
      "printed_line_image"
-    ],
-    "decided_by": "expert"
-   },
-   {
-    "number": 21269,
-    "ref": "7:137:13",
-    "surah": 7,
-    "prev": "وَتَمَّتۡ",
-    "printed": "كَلِمَةُ",
-    "next": "رَبِّكَ",
-    "corrected": "كَلِمَتُ",
-    "kind": "document_slip",
-    "layer": "text",
-    "kfgqpc_check": "differs from KFGQPC",
-    "family": "cbd796fcde",
-    "confidence": "medium",
-    "print_shows": "كَلِمَةُ بتاء مربوطة",
-    "reading": "كَلِمَتُ بالإفراد، ورسمها بالتاء المفتوحة؛ ويقف نافع بالتاء (نون: «بفتح هاء التأنيث، مع الوقف عليها بالتاء»؛ الإتحاف في الأعراف: «ووقف على كلمت ربك بالهاء ابن كثير وأبو عمرو والكسائي»، أي أنها مرسومة بالتاء)",
-    "reasoning": "موضع الأعراف 137 مرسوم بالتاء المفتوحة، ولذلك ذُكر وقف من يقف بالهاء، ونافع يقف بالتاء. والتاء المربوطة في المطبوع حرف مخالف للرسم ولوقف الراوي. خطأ في الوثيقة، ومثله في وثيقة قالون.",
-    "sources": [
-     "nquran",
-     "book 191 إتحاف (سورة الأعراف)",
-     "printed_line_image",
-     "hafs"
     ],
     "decided_by": "expert"
    },
@@ -12958,7 +14668,7 @@
     "prev": "لَا",
     "printed": "تُوَاخِذۡنَآ",
     "next": "إِن",
-    "corrected": "تُوَ۬اخِذۡنَآ",
+    "corrected": "تُوَ۬اخِذۡنَآ",
     "kind": "decoder_error",
     "layer": "dabt",
     "kfgqpc_check": "differs from KFGQPC",
@@ -14047,6 +15757,336 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38671,
+    "ref": "18:74:13",
+    "surah": 18,
+    "prev": "نَفۡسࣲ",
+    "printed": "لَقَدۡ",
+    "next": "جِئۡتَ",
+    "corrected": "لَّقَدۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38671",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after نفسٍ",
+    "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
+    "reasoning": "Not in any list; found by sweep. The only place (besides surah joins) where this document leaves lam bare after tanwin; Hafs, Khallad and Rawh print لَّقَد. Every reader merges here (Shatibiyya 286).",
+    "sources": [
+     "the document, PDF page 301",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 14932,
+    "ref": "5:64:7",
+    "surah": 5,
+    "prev": "غُلَّتَ",
+    "printed": "أَيۡدِيهِمۡ",
+    "next": "وَلُعِنُواْ",
+    "corrected": "ࡰيۡدِيهِمۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-14932",
+    "confidence": "high",
+    "print_shows": "moved vowel in magenta on the word before; hamzah still drawn in black",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Half-done edit: the document itself marks the naql. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 118",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 59233,
+    "ref": "39:11:2",
+    "surah": 39,
+    "prev": "قُلِ",
+    "printed": "إِنِّيَ",
+    "next": "أُمِرۡتُ",
+    "corrected": "ࡴنِّيَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-59233",
+    "confidence": "high",
+    "print_shows": "moved vowel in magenta on the word before; hamzah still drawn in black",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Half-done edit: the document itself marks the naql. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 460",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 59247,
+    "ref": "39:13:2",
+    "surah": 39,
+    "prev": "قُلِ",
+    "printed": "إِنِّيَ",
+    "next": "أَخَافُ",
+    "corrected": "ࡴنِّيَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-59247",
+    "confidence": "high",
+    "print_shows": "moved vowel in magenta on the word before; hamzah still drawn in black",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Half-done edit: the document itself marks the naql. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 460",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 47143,
+    "ref": "26:4:9",
+    "surah": 26,
+    "prev": "فَظَلَّتَ",
+    "printed": "أَعۡنَٰقُهُمۡ",
+    "next": "لَهَا",
+    "corrected": "ࡰعۡنَٰقُهُمۡ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-47143",
+    "confidence": "high",
+    "print_shows": "no naql at all: word before has a black sukun, hamzah kept",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "The published moved vowel comes from an existing correction that changed only the first word; the second word must change with it. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 367",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 48537,
+    "ref": "27:10:15",
+    "surah": 27,
+    "prev": "تَخَفِ",
+    "printed": "إِنِّي",
+    "next": "لَا",
+    "corrected": "ࡴنِّي",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-48537",
+    "confidence": "high",
+    "print_shows": "no naql at all: word before has a black sukun, hamzah kept",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "The published moved vowel comes from an existing correction that changed only the first word; the second word must change with it. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 377",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 50996,
+    "ref": "28:87:9",
+    "surah": 28,
+    "prev": "ࡳنزِلَتِ",
+    "printed": "إِلَيۡكَ",
+    "next": "وَٱدۡعُ",
+    "corrected": "ࡴلَيۡكَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-50996",
+    "confidence": "high",
+    "print_shows": "no naql at all: word before has a black sukun, hamzah kept",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "The published moved vowel comes from an existing correction that changed only the first word; the second word must change with it. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 396",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 10401,
+    "ref": "4:31:1",
+    "surah": 4,
+    "prev": "يَسِيرًا",
+    "printed": "إِن",
+    "next": "تَجۡتَنِبُواْ",
+    "corrected": "ࡴن",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-10401",
+    "confidence": "high",
+    "print_shows": "hamzah kept, nothing coloured for naql",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Ayah end does not explain it: the document drops the hamzah at over 300 other openings after tanwin (e.g. 4:17, 4:40, 4:44, 4:49), and no pause sign is printed. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 83",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 11814,
+    "ref": "4:97:1",
+    "surah": 4,
+    "prev": "رَّحِيمًا",
+    "printed": "إِنَّ",
+    "next": "ٱلَّذِينَ",
+    "corrected": "ࡴنَّ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-11814",
+    "confidence": "high",
+    "print_shows": "hamzah kept, nothing coloured for naql",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Ayah end does not explain it: the document drops the hamzah at over 300 other openings after tanwin (e.g. 4:17, 4:40, 4:44, 4:49), and no pause sign is printed. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 94",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 12780,
+    "ref": "4:146:1",
+    "surah": 4,
+    "prev": "نَصِيرًا",
+    "printed": "إِلَّا",
+    "next": "ٱلَّذِينَ",
+    "corrected": "ࡴلَّا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-12780",
+    "confidence": "high",
+    "print_shows": "hamzah kept, nothing coloured for naql",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Ayah end does not explain it: the document drops the hamzah at over 300 other openings after tanwin (e.g. 4:17, 4:40, 4:44, 4:49), and no pause sign is printed. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 101",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38733,
+    "ref": "18:79:1",
+    "surah": 18,
+    "prev": "صَبۡرًا",
+    "printed": "أَمَّا",
+    "next": "ٱلسَّفِينَةُ",
+    "corrected": "ࡰمَّا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38733",
+    "confidence": "high",
+    "print_shows": "hamzah kept, nothing coloured for naql",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Ayah end does not explain it: the document drops the hamzah at over 300 other openings after tanwin (e.g. 4:17, 4:40, 4:44, 4:49), and no pause sign is printed. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 302",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 44599,
+    "ref": "23:82:7",
+    "surah": 23,
+    "prev": "وَعِظَٰمًا",
+    "printed": "إِنَّا",
+    "next": "لَمَبۡعُوثُونَ",
+    "corrected": "ࡴنَّا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-44599",
+    "confidence": "high",
+    "print_shows": "tanwin and the whole إِ in magenta, but the hamzah is drawn",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Colour marks the naql, the hamzah was not removed. Mid-verse, no pause sign. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 347",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 46385,
+    "ref": "25:12:1",
+    "surah": 25,
+    "prev": "سَعِيرًا",
+    "printed": "إِذَا",
+    "next": "رَأَتۡهُم",
+    "corrected": "ࡴذَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-46385",
+    "confidence": "high",
+    "print_shows": "hamzah kept, nothing coloured for naql",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Ayah end does not explain it: the document drops the hamzah at over 300 other openings after tanwin (e.g. 4:17, 4:40, 4:44, 4:49), and no pause sign is printed. KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 361",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 46739,
+    "ref": "25:43:1",
+    "surah": 25,
+    "prev": "سَبِيلًا",
+    "printed": "أَرَٰٓيۡتَ",
+    "next": "مَنِ",
+    "corrected": "ࡰرَٰٓيۡتَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-46739",
+    "confidence": "high",
+    "print_shows": "tanwin magenta, hamzah black",
+    "reading": "Warsh moves the vowel of the hamzah to the preceding sound sakin or tanwin when joining (Shatibiyya 226, bab al-naql); only كتابيه إني has khilaf.",
+    "reasoning": "Half-done edit. Ayah end does not explain it (see 4:31). KFGQPC Warsh has the naql here; Shatibiyya 226.",
+    "sources": [
+     "the document, PDF page 363",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 3382,
+    "ref": "2:185:20",
+    "surah": 2,
+    "prev": "كَانَ",
+    "printed": "مَّرِيضًا",
+    "next": "ࡰوۡ",
+    "corrected": "مَرِيضًا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-3382",
+    "confidence": "high",
+    "print_shows": "shaddah on the mim, black",
+    "reading": "After كانَ (fathah) nothing merges.",
+    "reasoning": "Word before is كانَ; belongs to منكم مّريضا in 2:184. KFGQPC Warsh has none.",
+    "sources": [
+     "the document, PDF page 28",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "qalun-islamweb": [
@@ -15166,6 +17206,94 @@
      "البدور الزاهرة ص17"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39027,
+    "ref": "18:102:13",
+    "surah": 18,
+    "prev": "جَهَنَّمَ",
+    "printed": "لِّلۡكَٰفِرِينَ",
+    "next": "نُزُلࣰا",
+    "corrected": "لِلۡكَٰفِرِينَ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39027",
+    "confidence": "high",
+    "print_shows": "shaddah on the lam, black",
+    "reading": "After جهنمَ (fathah, no tanwin) nothing merges; Rawh has no idgham of mim in lam.",
+    "reasoning": "Word before ends in a fathah (جهنمَ); shaddah belongs to 18:100 يومئذٍ لّلكافرين. Ruways prints none.",
+    "sources": [
+     "the document, PDF page 304",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 8331,
+    "ref": "3:130:1",
+    "surah": 3,
+    "prev": "رَّحِيمࣱ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلَّذِينَ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-8331",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 66",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 9618,
+    "ref": "3:200:1",
+    "surah": 3,
+    "prev": "ٱلۡحِسَابِ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلَّذِينَ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-9618",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 76",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39583,
+    "ref": "19:46:6",
+    "surah": 19,
+    "prev": "ءَالِهَتِي",
+    "printed": "يَٰٓإِبۡرَٰهِيمُ",
+    "next": "لَئِن",
+    "corrected": "يَٰإِبۡرَٰهِيمُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39583",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 308",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "ruways": [
@@ -15696,6 +17824,72 @@
      "البدور الزاهرة ص17"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 8331,
+    "ref": "3:130:1",
+    "surah": 3,
+    "prev": "رَّحِيمࣱ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلَّذِينَ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-8331",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 66",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 9618,
+    "ref": "3:200:1",
+    "surah": 3,
+    "prev": "ٱلۡحِسَابِ",
+    "printed": "يَٰٓأَيُّهَا",
+    "next": "ٱلَّذِينَ",
+    "corrected": "يَٰأَيُّهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-9618",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22). Not in the reviewer list; found by sweep.",
+    "sources": [
+     "the document, PDF page 76",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39583,
+    "ref": "19:46:6",
+    "surah": 19,
+    "prev": "ءَالِهَتِي",
+    "printed": "يَٰٓإِبۡرَٰهِيمُ",
+    "next": "لَئِن",
+    "corrected": "يَٰإِبۡرَٰهِيمُ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39583",
+    "confidence": "high",
+    "print_shows": "black maddah over the small alif",
+    "reading": "Separated madd (vocative ya / ha of tanbih plus a hamzah of the next word): qasr only for Ibn Kathir, al-Susi and Yaqub (al-Budur: \"المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر\").",
+    "reasoning": "This reader has only qasr in the separated madd; the document leaves it off in over 3,000 other places. Left over from the Hafs text; the same slip is already corrected elsewhere (e.g. Susi 5:104, Qunbul 9:22).",
+    "sources": [
+     "the document, PDF page 308",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ],
   "idris": [
@@ -15870,7 +18064,7 @@
     "prev": "لَقَد",
     "printed": "جّآءَتۡ",
     "next": "رُسُلُ",
-    "corrected": "جّٜآءَتۡ",
+    "corrected": "جّٜآءَتۡ",
     "kind": "document_slip",
     "layer": "text",
     "kfgqpc_check": "no KFGQPC text",
@@ -15944,6 +18138,292 @@
      "the same words elsewhere in the documents"
     ],
     "decided_by": "review of the open cases, 2026-12-22 (AI agents ruling from the books of the ṭarīq, the tables and the prints; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38671,
+    "ref": "18:74:13",
+    "surah": 18,
+    "prev": "نَفۡسࣲ",
+    "printed": "لَقَد",
+    "next": "جِّئۡتَ",
+    "corrected": "لَّقَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38671",
+    "confidence": "high",
+    "print_shows": "lam without shaddah after نفسٍ",
+    "reading": "Tanwin merges into lam without ghunnah for all readers (Shatibiyya 286); the merging or not of qad in jim is separate.",
+    "reasoning": "Not in any list; found by sweep. The only place (besides surah joins) where this document leaves lam bare after tanwin; Hafs, Khallad and Rawh print لَّقَد. Every reader merges here (Shatibiyya 286).",
+    "sources": [
+     "the document, PDF page 301",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 21521,
+    "ref": "7:149:7",
+    "surah": 7,
+    "prev": "أَنَّهُمۡ",
+    "printed": "قَدۡ",
+    "next": "ضَلُّواْ",
+    "corrected": "قَد",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-21521",
+    "confidence": "high",
+    "print_shows": "black قَدۡ ضَلُّواْ",
+    "reading": "Khalaf al-Ashir merges qad in dad (al-Budur: \"قد ضلوا لورش والبصري والشامي والأخوين وخلف\").",
+    "reasoning": "Khalaf al-Ashir merges (al-Budur); printed merged in blue at 4:167 (viewed); the decoded text has the shaddah in all 13 other places of qad before dad.",
+    "sources": [
+     "the document, PDF page 168",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 21522,
+    "ref": "7:149:8",
+    "surah": 7,
+    "prev": "قَدۡ",
+    "printed": "ضَلُّواْ",
+    "next": "قَالُواْ",
+    "corrected": "ضَّلُّواْ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-21522",
+    "confidence": "high",
+    "print_shows": "black قَدۡ ضَلُّواْ",
+    "reading": "Khalaf al-Ashir merges qad in dad (al-Budur: \"قد ضلوا لورش والبصري والشامي والأخوين وخلف\").",
+    "reasoning": "Khalaf al-Ashir merges (al-Budur); printed merged in blue at 4:167 (viewed); the decoded text has the shaddah in all 13 other places of qad before dad.",
+    "sources": [
+     "the document, PDF page 168",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 38180,
+    "ref": "18:40:1",
+    "surah": 18,
+    "prev": "وَوَلَدࣰا",
+    "printed": "فَعَس۪ىٰ",
+    "next": "رَبِّيٓ",
+    "corrected": "فَعَسٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-38180",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 298",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39230,
+    "ref": "19:11:6",
+    "surah": 19,
+    "prev": "ٱلۡمِحۡرَابِ",
+    "printed": "فَأَوۡح۪ىٰٓ",
+    "next": "إِلَيۡهِمۡ",
+    "corrected": "فَأَوۡحٜىٰٓ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39230",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 305",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 39236,
+    "ref": "19:12:1",
+    "surah": 19,
+    "prev": "وَعَشِيࣰّا",
+    "printed": "يَٰيَحۡي۪ىٰ",
+    "next": "خُذِ",
+    "corrected": "يَٰيَحۡيٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-39236",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 306",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 40256,
+    "ref": "20:24:5",
+    "surah": 20,
+    "prev": "إِنَّهُۥ",
+    "printed": "طَغ۪ىٰ",
+    "next": "قَالَ",
+    "corrected": "طَغٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-40256",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 313",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 40297,
+    "ref": "20:36:5",
+    "surah": 20,
+    "prev": "سُؤۡلَكَ",
+    "printed": "يَٰمُوس۪ىٰ",
+    "next": "وَلَقَدۡ",
+    "corrected": "يَٰمُوسٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-40297",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 313",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 40807,
+    "ref": "20:82:9",
+    "surah": 20,
+    "prev": "ثُمَّ",
+    "printed": "ٱهۡتَد۪ىٰ",
+    "next": "وَمَآ",
+    "corrected": "ٱهۡتَدٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-40807",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 317",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 49593,
+    "ref": "28:1:1",
+    "surah": 28,
+    "prev": "",
+    "printed": "ط۪سٓمٓ",
+    "next": "تِلۡكَ",
+    "corrected": "طٜسٓمٓ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-49593",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 385",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 50092,
+    "ref": "28:31:5",
+    "surah": 28,
+    "prev": "فَلَمَّا",
+    "printed": "رٜء۪اهَا",
+    "next": "تَهۡتَزُّ",
+    "corrected": "رٜءٜاهَا",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-50092",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 389",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 68145,
+    "ref": "53:48:3",
+    "surah": 53,
+    "prev": "هُوَ",
+    "printed": "أَغۡن۪ىٰ",
+    "next": "وَأَقۡن۪ىٰ",
+    "corrected": "أَغۡنٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-68145",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 528",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
+   },
+   {
+    "number": 68146,
+    "ref": "53:48:4",
+    "surah": 53,
+    "prev": "أَغۡن۪ىٰ",
+    "printed": "وَأَقۡن۪ىٰ",
+    "next": "وَأَنَّهُۥ",
+    "corrected": "وَأَقۡنٜىٰ",
+    "kind": "document_slip",
+    "layer": "text",
+    "kfgqpc_check": "not used",
+    "family": "poems-68146",
+    "confidence": "high",
+    "print_shows": "hollow red diamond (taqlil sign) instead of the filled dot",
+    "reading": "Khalaf al-Ashir has full imalah here (al-Budur: \"بالإمالة للأصحاب\"; for طسم \"أمال الطاء شعبة والأخوان وخلف\"; for رآها \"بإمالة الراء والهمزة لشعبة والأخوين وخلف\"); no taqlil in these words.",
+    "reasoning": "He has full imalah and no taqlil in these words; the document uses the filled dot in about 1,848 words and the diamond only in these ten. The decoder read the sign correctly.",
+    "sources": [
+     "the document, PDF page 528",
+     "al-Budūr al-Zāhirah and the two poems, as quoted in the reasoning"
+    ],
+    "decided_by": "review of the texts against the two poems, 2026-12-24 (two AI agents, each on the rendered page and the books; no human scholar has confirmed it)"
    }
   ]
  }

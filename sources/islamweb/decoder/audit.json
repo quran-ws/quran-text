@@ -57,7 +57,7 @@
     "patterns": 12
    },
    "release": {
-    "words": 38,
+    "words": 28,
     "open": 0,
     "patterns": 9
    },
@@ -156,7 +156,7 @@
    "uncoloured": {
     "words": 3057,
     "open": 0,
-    "patterns": 10
+    "patterns": 11
    },
    "release": {
     "words": 0,
@@ -173,7 +173,7 @@
    "uncoloured": {
     "words": 3056,
     "open": 0,
-    "patterns": 10
+    "patterns": 11
    },
    "release": {
     "words": 0,
@@ -346,9 +346,9 @@
     "patterns": 9
    },
    "release": {
-    "words": 29,
+    "words": 27,
     "open": 0,
-    "patterns": 16
+    "patterns": 15
    },
    "signs": {
     "words": 0,
@@ -358,14 +358,14 @@
   },
   "warsh-islamweb": {
    "uncoloured": {
-    "words": 3,
+    "words": 4,
     "open": 0,
-    "patterns": 2
+    "patterns": 3
    },
    "release": {
-    "words": 255,
+    "words": 242,
     "open": 0,
-    "patterns": 55
+    "patterns": 54
    },
    "signs": {
     "words": 0,
@@ -428,15 +428,15 @@
   {
    "test": "uncoloured",
    "pattern": "آ→ا",
-   "words": 14021,
+   "words": 14019,
    "files": {
     "abu-al-harith": 1,
     "bazzi-islamweb": 1563,
     "duri-islamweb": 1543,
     "duri-kisai": 1,
     "ibn-dhakwan": 1,
-    "ibn-jammaz": 1556,
-    "ibn-wardan": 1556,
+    "ibn-jammaz": 1555,
+    "ibn-wardan": 1555,
     "ishaq": 1,
     "qalun-islamweb": 1571,
     "qunbul": 1562,
@@ -820,46 +820,6 @@
    "status": "accepted",
    "found": "typed so: every glyph of the 6 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. ishaq p597 فَٱرۡغَبۡ (tested against فَٱرۡغَب), glyphs H1:217 mH5:91 H1:7 mH5:7 H1:113 mH4:215 H1:206 mH5:96 H1:32 mH4:212; traced in the glyph stream, not read on the page; the tailed ring over the alef of ٱلرَّسُولَاْ (33:66, Dūrī p427), told from the oval of U+06E0 by its outline (known-issues §22)",
    "checked": "stream"
-  },
-  {
-   "test": "release",
-   "pattern": "ا→آ",
-   "words": 25,
-   "files": {
-    "bazzi-islamweb": 17,
-    "qalun-islamweb": 3,
-    "susi-islamweb": 2,
-    "warsh-islamweb": 3
-   },
-   "examples": [
-    {
-     "file": "bazzi-islamweb",
-     "page": 58,
-     "tested_against": "هَٰأَنتُمُۥ",
-     "decoded": "هَٰٓأَنتُمُۥ"
-    },
-    {
-     "file": "qalun-islamweb",
-     "page": 349,
-     "tested_against": "لَا",
-     "decoded": "لَآ"
-    },
-    {
-     "file": "susi-islamweb",
-     "page": 421,
-     "tested_against": "يَٰأَيُّهَا",
-     "decoded": "يَٰٓأَيُّهَا"
-    },
-    {
-     "file": "warsh-islamweb",
-     "page": 214,
-     "tested_against": "ءَالَٰنَ",
-     "decoded": "ءَآلَٰنَ"
-    }
-   ],
-   "status": "accepted",
-   "found": "the document prints the madd sign and the release does not (هَٰٓأَنتُمُۥ); checked on bazzi p58",
-   "checked": "page"
   },
   {
    "test": "release",
@@ -1307,6 +1267,39 @@
    "checked": "page"
   },
   {
+   "test": "release",
+   "pattern": "ا→آ",
+   "words": 13,
+   "files": {
+    "bazzi-islamweb": 7,
+    "qalun-islamweb": 3,
+    "warsh-islamweb": 3
+   },
+   "examples": [
+    {
+     "file": "bazzi-islamweb",
+     "page": 365,
+     "tested_against": "شَا",
+     "decoded": "شَآ"
+    },
+    {
+     "file": "qalun-islamweb",
+     "page": 349,
+     "tested_against": "لَا",
+     "decoded": "لَآ"
+    },
+    {
+     "file": "warsh-islamweb",
+     "page": 214,
+     "tested_against": "ءَالَٰنَ",
+     "decoded": "ءَآلَٰنَ"
+    }
+   ],
+   "status": "accepted",
+   "found": "the document prints the madd sign and the release does not (هَٰٓأَنتُمُۥ); checked on bazzi p58",
+   "checked": "page"
+  },
+  {
    "test": "uncoloured",
    "pattern": "ُۢ→ࣱ",
    "words": 13,
@@ -1635,6 +1628,39 @@
    "status": "accepted",
    "found": "no sign is typed on the letter; read on the page at alhareth p189 سِقَايَة, bazzi p46 ونُكَفِّرُ, dori p174 ويَذَرُهُمۡ, bazzi p173 مَثلًا, bazzi p14 ما, eshaq p434 تُؤۡفَكُون, bazzi p71 قُلتُمُۥ, bazzi p38 قَولࣰا, alhareth p74 قَد (before جَّآءَكُم, the dāl blue), shuaba p320 وإِنَّكَ; the words of the pattern are spread over the ordinary letter glyphs, a few each, and no one glyph accounts for them",
    "checked": "page"
+  },
+  {
+   "test": "uncoloured",
+   "pattern": "ت→ة",
+   "words": 3,
+   "files": {
+    "ibn-jammaz": 1,
+    "ibn-wardan": 1,
+    "warsh-islamweb": 1
+   },
+   "examples": [
+    {
+     "file": "ibn-jammaz",
+     "page": 166,
+     "tested_against": "كَلِمَتُ",
+     "decoded": "كَلِمَةُ"
+    },
+    {
+     "file": "ibn-wardan",
+     "page": 166,
+     "tested_against": "كَلِمَتُ",
+     "decoded": "كَلِمَةُ"
+    },
+    {
+     "file": "warsh-islamweb",
+     "page": 166,
+     "tested_against": "كَلِمَتُ",
+     "decoded": "كَلِمَةُ"
+    }
+   ],
+   "status": "accepted",
+   "found": "typed so: every glyph of the 3 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. ibn-jammaz p166 كَلِمَةُ (tested against كَلِمَتُ), glyphs H2:21 mH5:91 H2:32 mH4:175 H2:45 mH5:92 H2:82 mH4:201; traced in the glyph stream, not read on the page",
+   "checked": "stream"
   },
   {
    "test": "uncoloured",
@@ -2501,25 +2527,6 @@
   },
   {
    "test": "release",
-   "pattern": "ا→إ",
-   "words": 9,
-   "files": {
-    "warsh-islamweb": 9
-   },
-   "examples": [
-    {
-     "file": "warsh-islamweb",
-     "page": 83,
-     "tested_against": "اِن",
-     "decoded": "إِن"
-    }
-   ],
-   "status": "accepted",
-   "found": "typed so: every glyph of the 9 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. warsh-islamweb p83 إِن (tested against اِن), glyphs H1:12 mH4:175 H2:68; traced in the glyph stream, not read on the page",
-   "checked": "stream"
-  },
-  {
-   "test": "release",
    "pattern": "ࣰ→ً",
    "words": 8,
    "files": {
@@ -2535,25 +2542,6 @@
    ],
    "status": "accepted",
    "found": "the document prints the other form of the tanwīn than the Ḥafṣ text has: the two strokes one over the other (closed) or the upper set off (open) were measured in the rendered glyphs — Hamd2 93 and 92 closed, 91 and 90 open; bazzi p19 قَلِيلًا, p175 حَمۡلࣰا, p77 رِجَالًا; alhareth p44 حَبَّةٍ; khalaf p62 حِلًّا",
-   "checked": "page"
-  },
-  {
-   "test": "release",
-   "pattern": "ا→أ",
-   "words": 8,
-   "files": {
-    "warsh-islamweb": 8
-   },
-   "examples": [
-    {
-     "file": "warsh-islamweb",
-     "page": 118,
-     "tested_against": "اَيْدِيهِمْ",
-     "decoded": "أَيۡدِيهِمۡ"
-    }
-   ],
-   "status": "accepted",
-   "found": "the document prints the hamzah on the alef where the release has the bare alef of naql; warsh p118 أَيۡدِيهِمۡ",
    "checked": "page"
   },
   {
@@ -2840,6 +2828,25 @@
    "status": "accepted",
    "found": "typed so: every glyph of the 4 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. warsh-islamweb p434 مُّرِيبِۭ (tested against مُّرِيبٍ), glyphs H2:37 mH4:118 H1:109 mH4:173 H2:99 H1:32 mH5~1:134; traced in the glyph stream, not read on the page",
    "checked": "stream"
+  },
+  {
+   "test": "release",
+   "pattern": "ا→أ",
+   "words": 4,
+   "files": {
+    "warsh-islamweb": 4
+   },
+   "examples": [
+    {
+     "file": "warsh-islamweb",
+     "page": 596,
+     "tested_against": "اَلَمْ",
+     "decoded": "أَلَمۡ"
+    }
+   ],
+   "status": "accepted",
+   "found": "the document prints the hamzah on the alef where the release has the bare alef of naql; warsh p118 أَيۡدِيهِمۡ",
+   "checked": "page"
   },
   {
    "test": "release",
@@ -3489,25 +3496,6 @@
   },
   {
    "test": "release",
-   "pattern": "ا→إ | ∅→َّ",
-   "words": 1,
-   "files": {
-    "warsh-islamweb": 1
-   },
-   "examples": [
-    {
-     "file": "warsh-islamweb",
-     "page": 101,
-     "tested_against": "اِلَّا",
-     "decoded": "إِلَّا"
-    }
-   ],
-   "status": "accepted",
-   "found": "typed so: every glyph of the 9 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. warsh-islamweb p83 إِن (tested against اِن), glyphs H1:12 mH4:175 H2:68; traced in the glyph stream, not read on the page; typed so: every glyph of the 4 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. qalun-islamweb p58 لَلَّذِينَ (tested against لَلذِينَ), glyphs H2:28 mH5:86 H3:6 mH4:138 H3:8 mH4:176 H2:207 H2:219 mH5:87; traced in the glyph stream, not read on the page",
-   "checked": "stream"
-  },
-  {
-   "test": "release",
    "pattern": "َ→∅ | َ→∅ | ِّ→∅ | َ→∅",
    "words": 1,
    "files": {
@@ -3619,13 +3607,32 @@
    "status": "accepted",
    "found": "typed so: every glyph of the 3 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. warsh-islamweb p456 بِهِمۡ (tested against بِهِمُۥٓ), glyphs H1:24 mH4:174 H2:77 mH4:174 H2:49 mH4:215 mH4:22; traced in the glyph stream, not read on the page",
    "checked": "stream"
+  },
+  {
+   "test": "release",
+   "pattern": "ا→إ",
+   "words": 1,
+   "files": {
+    "warsh-islamweb": 1
+   },
+   "examples": [
+    {
+     "file": "warsh-islamweb",
+     "page": 598,
+     "tested_against": "اِنَّآ",
+     "decoded": "إِنَّآ"
+    }
+   ],
+   "status": "accepted",
+   "found": "typed so: every glyph of the 9 word(s) is one read the same way in fifteen or more other word forms, so the difference is in what was typed; e.g. warsh-islamweb p83 إِن (tested against اِن), glyphs H1:12 mH4:175 H2:68; traced in the glyph stream, not read on the page",
+   "checked": "stream"
   }
  ],
  "summary": {
   "patterns": 126,
   "open_patterns": 0,
   "open_words": 0,
-  "accepted_on_the_page": 31534,
-  "accepted_in_the_glyph_stream": 203
+  "accepted_on_the_page": 31516,
+  "accepted_in_the_glyph_stream": 197
  }
 }

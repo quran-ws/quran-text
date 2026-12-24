@@ -139,12 +139,12 @@ about that in both directions: the Warsh/Qālūn set prints `هَارُوتَ` w
 Kūfī set prints `هَٰرُوتَ`, and `مُبَٰرَك` where it prints `مُبَارَك`. A sixth form,
 `rasm_plene`, spells every ā out and so makes the two hands comparable. The 197
 words whose skeletons agree once it is applied get their own status,
-`alif_variant`; the 105 that remain are `rasm_variant`.
+`alif_variant`; the 104 that remain are `rasm_variant`.
 
 That split is drawn by the corpus, not chosen. **All 197 plene/defective words
 divide the seven KFGQPC muṣḥafs along exactly one line — Warsh+Qālūn against the other
-five — in both directions and without a single exception. The 105, over all the texts,
-divide them 33 different ways**: Hishām alone eighteen times, Hishām with Ibn Dhakwān
+five — in both directions and without a single exception. The 104, over all the texts,
+divide them 32 different ways**: Hishām alone eighteen times, Hishām with Ibn Dhakwān
 fourteen, Abū Jaʿfar's two rāwīs alone six. Ḥadhf and ithbāt al-alif genuinely do vary
 between the codices of the amṣār — but a khilāf of the amṣār would sometimes put
 Makkah with Madinah, and this one never does, 197 times out of 197. What
@@ -157,8 +157,8 @@ is that muṣḥaf's own ḥadhf and it is kept faithfully: Ḥafṣ writes قا
 times and defective 4, سبحان defective 12 and plene once. What no font can say is which of the two hands is the
 codex's.
 
-The 105 `rasm_variant` words are the received list, and the report tables them by
-what the difference is. 96 are one skeleton with one letter more —
+The 104 `rasm_variant` words are the received list, and the report tables them by
+what the difference is. 95 are one skeleton with one letter more —
 `ووصى`/`وأوصى` at 2:132, `ٮرٮد`/`ٮرٮدد` (يَرۡتَدَّ/يَرۡتَدِدۡ) at 5:54,
 `ٮسٮهى`/`ٮسٮهٮه` (تَشۡتَهِي/تَشۡتَهِيهِ) at 43:71, `قال`/`قل` at 21:4 and 23:112,
 `لله`/`الله` at 23:87. 9 are one letter exchanged for another:
