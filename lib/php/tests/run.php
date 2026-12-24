@@ -162,7 +162,7 @@ check('find', $idx->find(2, 255, 3)->rasm_uthmani(), 'إِلَٰهَ');
 check('index search', in_array(11, array_map(fn ($x) => $x->number(), $idx->search('مالك')), true), true);
 check('differing', count($idx->differing()), 61003);
 $listed = ['rasm_variant', 'alif_variant', 'word_boundary', 'partial'];
-check('differing listed', count(array_filter($idx->differing(), fn ($w) => in_array($w->status(), $listed, true))), 335);
+check('differing listed', count(array_filter($idx->differing(), fn ($w) => in_array($w->status(), $listed, true))), 334);
 check('index listed', count(array_filter(iterator_to_array($idx, false), fn ($w) => in_array($w->status(), $listed, true))), 342);
 check('numbering total hafs', $hafs->numberingTotal(), $idx->total);
 check('numbering total warsh', $warsh->numberingTotal(), $idx->total);

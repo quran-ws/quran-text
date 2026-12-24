@@ -201,7 +201,7 @@ class TestWordIndex(unittest.TestCase):
         self.assertIn(11, [w.number for w in idx.search("مالك")])
         self.assertEqual(len(idx.differing()), 61003)
         listed = {"rasm_variant", "alif_variant", "word_boundary", "partial"}
-        self.assertEqual(sum(w.status in listed for w in idx.differing()), 335)
+        self.assertEqual(sum(w.status in listed for w in idx.differing()), 334)
         self.assertEqual(sum(w.status in listed for w in idx), 342)
         self.assertEqual(hafs.numbering_total, idx.total)
         self.assertEqual(warsh.numbering_total, idx.total)

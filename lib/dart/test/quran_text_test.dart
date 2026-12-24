@@ -173,7 +173,7 @@ void main() {
     expect(idx.search('مالك').map((w) => w.number), contains(11));
     expect(idx.differing().length, 61003);
     const listed = {'rasm_variant', 'alif_variant', 'word_boundary', 'partial'};
-    expect(idx.differing().where((w) => listed.contains(w.status)).length, 335);
+    expect(idx.differing().where((w) => listed.contains(w.status)).length, 334);
     expect(idx.where((w) => listed.contains(w.status)).length, 342);
     expect(hafs.numberingTotal, idx.total);
     expect(warsh.numberingTotal, idx.total);

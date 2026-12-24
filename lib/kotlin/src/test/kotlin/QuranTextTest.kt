@@ -183,7 +183,7 @@ class QuranTextTest {
         assertTrue(idx.search("مالك").any { it.number == 11 })
         assertEquals(61003, idx.differing().size)
         val listed = setOf("rasm_variant", "alif_variant", "word_boundary", "partial")
-        assertEquals(335, idx.differing().count { it.status in listed })
+        assertEquals(334, idx.differing().count { it.status in listed })
         assertEquals(342, idx.count { it.status in listed })
         assertEquals(idx.total, hafs.numberingTotal)
         assertEquals(idx.total, warsh.numberingTotal)

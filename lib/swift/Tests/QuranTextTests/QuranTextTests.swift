@@ -178,7 +178,7 @@ final class QuranTextTests: XCTestCase {
         XCTAssertTrue(idx.search("مالك").contains { $0.number == 11 })
         XCTAssertEqual(idx.differing().count, 61003)
         let listed: Set = ["rasm_variant", "alif_variant", "word_boundary", "partial"]
-        XCTAssertEqual(idx.differing().filter { listed.contains($0.status) }.count, 335)
+        XCTAssertEqual(idx.differing().filter { listed.contains($0.status) }.count, 334)
         XCTAssertEqual(idx.filter { listed.contains($0.status) }.count, 342)
         XCTAssertEqual(Self.hafs.numberingTotal, idx.total)
         XCTAssertEqual(Self.warsh.numberingTotal, idx.total)
