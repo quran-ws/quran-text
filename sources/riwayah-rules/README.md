@@ -6,7 +6,7 @@ counts: one reference, and only the disputed points.
 
 | file | what it holds |
 |---|---|
-| `rules.json` | the general rules (uṣūl and repeated words), written by hand: who reads by the rule, the pattern, and the verses of the Shāṭibiyyah and the Durrah that state it |
+| `rules.json` | the general rules (uṣūl and repeated words), written by hand: who reads by the rule, the pattern, and the verses of the Shāṭibiyyah and the Durrah that state it, with its exceptions and its khilaf where the verses have them |
 | `points.json` | every word the rules do not give (farsh, and exceptions to a rule), generated: the word in Ḥafṣ, its word-index numbers, and who reads it how |
 | `point-verses.json` | the verses of the two poems behind each point, reader by reader, with what each verse does for the reading |
 
@@ -14,7 +14,7 @@ A point wins over the rules. A qirāʾah's name stands for both of its rāwīs, 
 `qiraahs` in `rules.json` says which. What Ḥafṣ reads is never repeated.
 
     python3 pipeline/tools/riwayah_rules.py show ruways 1     # a surah in a riwāyah
-    python3 pipeline/tools/riwayah_rules.py why warsh 2 4     # which rule changed each word
+    python3 pipeline/tools/riwayah_rules.py why warsh 2 4     # which rule or verse is behind each word
     python3 pipeline/tools/riwayah_rules.py build             # after editing rules.json
     python3 pipeline/tools/riwayah_rules.py check             # rebuild all and compare
 
@@ -31,6 +31,21 @@ differences.
 - The patterns and the choice of verses are AI work. No scholar has confirmed them.
 - A pattern describes the written word, so it can be narrower or wider than the
   scholars' rule. Where the two part, a point corrects the word.
+- In `rules.json`, `exceptions` are words the poem takes out of the rule, and
+  `khilaf` is a place where the poem gives a reader both ways or leaves the
+  choice open. Neither changes the pattern: the points hold those words.
+
+What a link in `point-verses.json` says:
+
+- `states` means that the verses, taken together, name the reader, the word or
+  its class, and the change. A verse can name the other readers and leave this
+  reading for the rest.
 - `follows_asl` means that the Durrah is silent, so the reader follows his asl
   (Durrah 7–8). The verse given is the one for the asl.
+- `exception` means that the reader leaves a rule at this word. `verses` name
+  the exception, and `rule_verses` give the rule.
+- `text_check` means that our text and the poem do not agree at this word, so the
+  text can have a slip. The `note` says what is wrong. The texts were not changed.
+- `writing` means that only the spelling or the marks differ.
+- `numbers` limits a link to some of the words of its point.
 - One verse is often given for a whole chapter's rule, not for the word itself.

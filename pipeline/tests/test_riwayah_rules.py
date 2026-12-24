@@ -44,6 +44,11 @@ class RiwayahRules(unittest.TestCase):
         assert not set(ids) - used
         for rule in RULES.document['rules']:
             assert rule['verses'] and all(v['n'] in VERSES[v['matn']] for v in rule['verses']), rule['id']
+            for field in ('exceptions', 'khilaf'):
+                for x in rule.get(field, []):
+                    assert set(x) == {'verses', 'note'} | ({'readers'} if field == 'khilaf' else set()), rule['id']
+                    assert x['note'] and x['verses'] and all(v['n'] in VERSES[v['matn']] for v in x['verses']), rule['id']
+                    assert field == 'exceptions' or RULES.expand(x['readers']) <= set(RULES.riwayahs), rule['id']
 
     def test_every_ruling_has_a_verse_or_says_it_has_none(self):
         links = json.loads((ROOT / 'sources/scan-audit/matn-links.json').read_text())
@@ -58,11 +63,27 @@ class RiwayahRules(unittest.TestCase):
         assert [p['number'] for p in LINKS['points']] == [p['numbers'][0] for p in POINTS]
         for point, linked in zip(POINTS, LINKS['points']):
             read = {r for x in point['read'] for r in RULES.expand(x['by'])}
-            assert {r for x in linked['links'] for r in RULES.expand(x['by'])} == read, linked['number']
+            for n in point['numbers']:
+                assert {r for x in linked['links'] if n in x.get('numbers', [n])
+                        for r in RULES.expand(x['by'])} == read, (linked['number'], n)
             for link in linked['links']:
                 assert link['relation'] in LINKS['relations']
-                assert bool(link.get('verses')) == (link['relation'] not in ('writing', 'no_verse')), linked['number']
-                assert all(v['n'] in VERSES[v['matn']] for v in link.get('verses', [])), linked['number']
+                assert set(link.get('numbers', [])) < set(point['numbers']), linked['number']
+                for v in link.get('verses', []) + link.get('rule_verses', []):
+                    assert v['n'] in VERSES[v['matn']], linked['number']
+
+    def test_a_link_has_the_fields_of_its_relation(self):
+        for linked in LINKS['points']:
+            for link in linked['links']:
+                relation = link['relation']
+                if relation == 'text_check':
+                    assert link['note'], linked['number']
+                else:
+                    assert 'note' not in link, linked['number']
+                    assert bool(link.get('verses')) == (relation != 'writing'), linked['number']
+                if 'rule_verses' in link:
+                    assert relation == 'exception' and link['rule_verses'], linked['number']
+                    assert link['rule_verses'] != link['verses'], linked['number']
 
     def test_a_reader_is_linked_to_the_poem_of_his_qiraah(self):
         for linked in LINKS['points']:

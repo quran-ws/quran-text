@@ -148,13 +148,13 @@ def cite(verses):
 
 
 def point_verses(rules, points):
-    """(riwayah, word number) -> the links of its point."""
+    """(riwayah, word number) -> the links of its point that are for this word."""
     linked = {p['number']: p['links'] for p in json.loads((HERE / 'point-verses.json').read_text())['points']}
     out = collections.defaultdict(list)
     for point in points:
         for link in linked[point['numbers'][0]]:
             for riwayah in rules.expand(link['by']):
-                for n in point['numbers']:
+                for n in link.get('numbers', point['numbers']):
                     out[riwayah, n].append(link)
     return out
 
@@ -214,7 +214,7 @@ def main(argv):
                 rule = names.get(u)
                 print('   ', written(hafs[n]) if n in hafs else '-', '→', w, ':',
                       f"{rule['name_ar']} ({cite(rule['verses'])})" if rule else 'point: ' + '; '.join(
-                          ' '.join(filter(None, (link['relation'], cite(link.get('verses', [])))))
+                          ' '.join(filter(None, (link['relation'], cite(link.get('verses', [])), link.get('note'))))
                           for link in linked[riwayah, n]))
     return 0
 
