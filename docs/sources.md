@@ -182,6 +182,120 @@ page (`docs/known-issues.md` §7).
 starts in the v2 CSVs are not where the prints put them. §11 records each, and
 `juz_starts` still follows the CSV.
 
+## Tier 2: riwāyāt decoded from the islamweb documents
+
+**Everything above this heading is tier 1**: a data release by the muṣḥaf's
+publisher, read as published. The riwāyāt this repository has no KFGQPC package
+for — Qunbul; Hishām and Ibn Dhakwān ʿan Ibn ʿĀmir; Khalaf and Khallād ʿan
+Ḥamzah; Abū al-Ḥārith and al-Dūrī ʿan al-Kisāʾī; Ibn Wardān and Ibn Jammāz ʿan
+Abī Jaʿfar; Ruways and Rawḥ ʿan Yaʿqūb; Isḥāq ʿan Khalaf al-ʿĀshir — come from
+somewhere else, and that somewhere is weaker. (The thirteenth, Idrīs, has a
+document that is the Isḥāq document under another name; see
+`docs/known-issues.md` §17.) The same source has a document for each of the
+seven riwāyāt KFGQPC does publish, and those are decoded too, as muṣḥafs of
+their own beside the KFGQPC ones: `hafs-islamweb`, `shubah-islamweb`,
+`bazzi-islamweb`, `qalun-islamweb`, `warsh-islamweb`, `duri-islamweb`,
+`susi-islamweb`, each naming its rāwī in `mushaf.rawi`. Every file derived from
+this source says so: `provenance.tier` is `2`,
+`provenance.authority` is `islamweb.net`, and the file carries what follows.
+
+**What the documents are.** islamweb hosts one PDF per riwāyah at
+`https://dl2.islamweb.net/Audio_Path/quran_list/<slug>/quran.pdf`. Each is a
+Word document, 604 pages in the Madinah pagination, set in the King Fahd
+Complex's 2005 "HQPB" symbol fonts and distilled to PDF between 2005 and 2018.
+The author is not named in the document; the running header names only the
+riwāyah. Words differing from Ḥafṣ are printed in colour, and the uṣūl of the
+riwāyah (idghām, imālah, ṣilah, …) in further colours; the Warsh and Hishām
+files print a legend for them, the others use the same palette unlabelled.
+`sources/islamweb/<slug>/SOURCE.json` records each document's URL, SHA-256,
+size, the PDF's own metadata and the date it was fetched. The PDFs themselves
+are not committed; see `sources/islamweb/README.md`.
+
+**Six documents come from archive.org.** islamweb's host no longer serves the
+Ḥafṣ, Dūrī, Sūsī, Ibn Dhakwān and al-Dūrī ʿan al-Kisāʾī documents as text — it
+replaced them with page scans in 2025–2026 — and has no file for al-Bazzī. All
+six exist on archive.org as items a third party uploaded in May 2023 under the
+title «… من مرفوعات الشبكة الإسلامية» ("from the uploads of islamweb"): Word
+documents by the same author field (`res_hezzat`), in the same fonts, distilled
+in 2005–2015. That they are islamweb's documents rests on the uploader's title
+and on one check: the archive.org copy of Hishām is byte for byte the file
+islamweb still serves. The six themselves cannot be checked that way.
+`sources/islamweb/ARCHIVE.json` lists the items, and each file derived from one
+carries `provenance.text.origin.host: "archive.org"` with the item id.
+
+**Why the documents are decoded and not read.** Their text layer is not text.
+The HQPB fonts are symbol fonts: a glyph is a letter form, a mark or a sign,
+addressed by a glyph id, and the PDF's ToUnicode map is unusable — missing in
+whole sections, and mapping two different glyphs to one character. So
+`pipeline/tools/hqpb_extract.py` recovers from each PDF a *glyph stream*
+(`glyphs.json.gz`: pages, lines, words, each glyph as *font, glyph id, colour*,
+with āyah medallions, the basmalah ligature and ۞ recognised by glyph id), and
+`pipeline/tools/hqpb_calibrate.py` learns a glyph → Unicode table from the
+three riwāyāt both sources carry — Qālūn, Shuʿbah and Warsh — by aligning
+their streams against the KFGQPC texts word by word. Signs those three never
+print (Abū Jaʿfar's ṣilah wāw, the imālah dot of Ḥamzah's readers) are
+identified the same way against the KFGQPC riwāyāt that do print them; what
+alignment cannot settle is settled by outline identity with a known glyph, and
+the last few dozen by the model reading boxed crops of the documents, each
+recorded in `decoder/inspected.json` with the page and the word. Every table
+entry records how it was identified and on how many distinct words.
+`sources/islamweb/decoder/calibration.json` holds the measured accuracy of the
+table on each calibration riwāyah, and `provenance.decoder` in every tier-2
+file repeats it. The method is in `docs/method.md`, *Decoding*.
+
+**What is and is not asserted.** A tier-2 word is a table lookup, glyph by
+glyph; nothing is inferred from Ḥafṣ or from another riwāyah into the text. A
+glyph the table does not know is emitted as U+FFFD and the build refuses to
+publish the file (`check_decoder`). The āyah divisions are the document's own
+medallions, numbered by position because the printed numbers carry typists'
+slips, which `layers.derived.text.printed_ayah_number_slips` lists. The colours
+are published as a layer (`colors`, `color_types`) with the legends' wording,
+and `check_colors` tests the one claim they make that the data can test: a word
+coloured as differing from Ḥafṣ must differ from Ḥafṣ.
+
+**Where this stands below tier 1.** *Where a tier-2 text contradicts a tier-1
+text it is not preferred* (`TIER_POLICY`): no tier-2 riwāyah duplicates a
+tier-1 one, only the tier-1 editions vote when a counting anchor is ambiguous,
+the plene/defective ā warrant is tested on tier 1 alone, and a tier-2 file's
+unexplained āyah ends are listed but do not fail the build. The notation is the
+2022 KFGQPC one, documented in the table file and in `layers.derived.text`.
+A document of a riwāyah that has a KFGQPC text never takes that text's key or
+its place: it is published under `<rāwī>-islamweb`, and `check_tier_precedence`
+fails the build otherwise. Three of those seven (Qālūn, Shuʿbah, Warsh) are the
+documents the table was learned on, so their agreement with the KFGQPC text is
+in-sample; the other four (Ḥafṣ, Bazzī, Dūrī, Sūsī) were never paired with a
+text while learning, and `calibration.json` gives their agreement under
+`compared`.
+
+**What this route cannot reach.** The Idrīs document is the Isḥāq document:
+islamweb's two files of 2017 are glyph for glyph the same, and so are the two
+of 2015 on archive.org. **Idrīs is therefore absent**, and the dataset covers
+nineteen of the twenty riwāyāt. Qunbul is published from the islamweb document
+until the KFGQPC package of 2021 is archived with a recorded origin.
+
+## The two poems of the ten readings
+
+Rulings on a reading cite its text in the ṭarīq, so the two poems are kept verse by verse in `sources/mutun/`:
+
+| file | poem | readers | verses |
+|---|---|---|---|
+| `shatibiyyah.json` | الشاطبية (حرز الأماني), al-Shāṭibī, d. 590 AH | the seven | 1,173 |
+| `durrah.json` | الدرة المضية, Ibn al-Jazarī, d. 833 AH | Abū Jaʿfar, Yaʿqūb, Khalaf al-ʿĀshir | 241 |
+
+Both are Muḥammad Tamīm al-Zuʿbī's edition as Turath serves it (books [7754](https://app.turath.io/book/7754) and
+[7749](https://app.turath.io/book/7749)). Each verse has its number, chapter and printed page. The wording is not
+changed. `pipeline/tools/mutun.py` makes the files and handles three slips of Turath's copy: verses 107 and 444 of the
+Shāṭibiyyah have no mark between their halves, and verse 239 of the Durrah is numbered 238.
+
+`python3 pipeline/tools/check_matn_citations.py` checks that each verse a ruling quotes is where the ruling says. It
+checks the quotation, not whether the verse supports the ruling: that needs a scholar. The build does not read
+these files.
+
+`sources/scan-audit/matn-links.json` gives each of the 179 AI rulings the verses that
+bear on it, or says that none was found. `sources/riwayah-rules/` names the verses
+behind each general rule and each point. These choices were made by an AI, and no scholar has
+confirmed them.
+
 ## Counting-system boundaries
 
 `sources/counting/` holds two files copied verbatim from

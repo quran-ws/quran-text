@@ -30,6 +30,8 @@ $m->sajdat();                                                    // every āyah 
 $m->search('مالك يوم الدين');                                    // [Span]
 
 $w = Mushaf::load('data/mushaf/warsh.json');                      // another riwāyah
+$s = Style::load('data/styles/dar-al-muhajir-hamzah.json');         // QuranText\Style
+Mushaf::load('data/mushaf/khalaf.json')->ayah(23, 1)->html($s);    // with that print's signs and colours
 AyahMap::load('data/ayah-map.json')->convert(2, 255, 'warsh');    // MappedAyah(2, 253, 'split', 254)
 ```
 
@@ -48,4 +50,4 @@ about 20 MB; the word index (`WordIndex`) needs a few hundred MB, so load it in
 a CLI or a queue worker, not a web request. The full API is in
 [the repository README](https://github.com/quran-ws/quran-text/blob/main/README.md).
 
-Test: `php -d memory_limit=1G tests/run.php` in this directory.
+Test: `php -d memory_limit=2G tests/run.php` in this directory.

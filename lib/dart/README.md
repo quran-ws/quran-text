@@ -23,6 +23,8 @@ m.sajdat();                                                       // every āyah
 m.search('مالك يوم الدين');                                       // [Span]
 
 final w = Mushaf.fromJson(await rootBundle.loadString('assets/warsh.json'));   // another riwāyah, your asset
+final s = Style.fromJson(await rootBundle.loadString('assets/dar-al-muhajir-hamzah.json'));
+khalaf.ayah(23, 1).html(s);                                       // with that print's signs and colours
 AyahMap.fromJson(json).convert(2, 255, 'warsh');                  // MappedAyah(2, 253, 'split', 254)
 ```
 

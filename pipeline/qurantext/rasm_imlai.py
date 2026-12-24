@@ -29,6 +29,7 @@ one is not.
 from __future__ import annotations
 
 import difflib
+import re
 from collections import defaultdict
 
 from . import chars
@@ -40,11 +41,16 @@ from .tokenize import tokenize_ayah
 #: Symbols that stand between words rather than being part of one.
 _STANDALONE = (chars.RUBU_AL_HIZB, chars.SAJDAH)
 
+#: The āyah number that closes each āyah of the CSV: one glyph of the Arabic
+#: presentation forms.  Counted as a word it makes an āyah whose imlāʾī writes one
+#: word as two (أو لم for أَوَلَمۡ) look paired, and shifts every word after it.
+_AYAH_NUMBER = re.compile("[\ufb50-\ufdff]+")
+
 
 def _rasm_uthmani_tokens(text: str) -> list[str]:
     for sym in _STANDALONE:
         text = text.replace(sym, " ")
-    return text.split()
+    return [t for t in text.split() if not _AYAH_NUMBER.fullmatch(t)]
 
 
 def _pair(uth: list[str], iml: list[str]) -> list[str] | None:
@@ -74,8 +80,26 @@ def _pair(uth: list[str], iml: list[str]) -> list[str] | None:
             for off in range(i2 - i1):
                 out[i1 + off] = iml[j1 + off]
         else:
-            return None
-    return None if any(x is None for x in out) else out
+            return _pair_one_split(uth, iml)
+    return _pair_one_split(uth, iml) if any(x is None for x in out) else out
+
+
+def _pair_one_split(uth: list[str], iml: list[str]) -> list[str] | None:
+    """The pairing when imlāʾī has one token too many and exactly one ʿUthmānī word is
+    the join of two of its tokens (هَٰٓأَنتُمۡ, «ها أنتم»), compared without alifs, which the
+    two spellings differ on.  ``None`` unless a single place fits."""
+    if len(iml) != len(uth) + 1:
+        return None
+
+    def bare(token: str) -> str:
+        return _skeleton(token).replace("ا", "")
+
+    fits = [k for k in range(len(uth)) if bare(uth[k]) == bare(iml[k] + iml[k + 1])
+            and all(bare(u)[:1] == bare(t)[:1] for u, t in zip(uth, iml[:k] + [""] + iml[k + 2:]) if t)]
+    if len(fits) != 1:
+        return None
+    k = fits[0]
+    return iml[:k] + [iml[k] + " " + iml[k + 1]] + iml[k + 2:]
 
 
 def _skeleton(token: str) -> str:
@@ -129,6 +153,14 @@ def derive(words: list[Word], riwayah: Riwayah) -> tuple[dict[int, str], dict]:
             autojunk=False)
         for tag, i1, i2, j1, j2 in matcher.get_opcodes():
             if tag != "equal":
+                # the CSV joins what the text of record writes as two words (مَالِيَ for
+                # مَا لِيَ), and the imlāʾī has the two
+                parts = paired[i1].split() if i2 - i1 == 1 else []
+                if len(parts) == j2 - j1 and csv_toks[i1].rasm == "".join(
+                        rasm(w.forms[key]) for w in target[j1:j2]):
+                    for off, part in enumerate(parts):
+                        out[target[j1 + off].id] = part
+                    continue
                 unaligned += 1
                 continue
             for off in range(i2 - i1):

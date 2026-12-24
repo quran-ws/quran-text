@@ -153,20 +153,53 @@ final class QuranTextTests: XCTestCase {
         XCTAssertThrowsError(try map.convert(2, 255, to: "nope"))
     }
 
+    /// 1.0 carried every spelling in the index itself.
+    func testWordIndexOneZero() throws {
+        let idx = try WordIndex(data: Data(#"{"format":"quran-word-index","format_version":"1.0","mushafs":["hafs","warsh"],"total":1,"words":[{"number":1,"rasm_uthmani":"مَٰلِكِ","hafs":null,"ayah":{"hafs":4,"warsh":3},"forms":{"hafs":"مَٰلِكِ","warsh":"مَلِكِ"},"groups":[{"text":"مَٰلِكِ","riwayahs":["hafs"]},{"text":"مَلِكِ","riwayahs":["warsh"]}]}]}"#.utf8))
+        let w = idx.word(1)
+        XCTAssertEqual(w.form("warsh"), "مَلِكِ")
+        XCTAssertEqual(w.ayah["warsh"], 3)
+        XCTAssertEqual(w.groups.count, 2)
+        XCTAssertEqual(idx.differing().count, 1)
+    }
+
     func testWordIndex() throws {
         let idx = try WordIndex.load(out.appendingPathComponent("word-index.json"))
-        XCTAssertEqual(idx.word(11).form("warsh"), "مَلِكِ")
+        let w = idx.word(11)
+        XCTAssertTrue(w.differs)
+        XCTAssertTrue(w.forms.isEmpty)   // nothing attached yet
+        XCTAssertNil(idx.word(25685).form("hafs"))   // Ḥafṣ lacks مِن: the index knows
+        idx.attach(Self.hafs, Self.warsh)
+        XCTAssertEqual(w.form("warsh"), "مَلِكِ")
+        XCTAssertEqual(w.forms, ["hafs": "مَٰلِكِ", "warsh": "مَلِكِ"])
+        XCTAssertEqual(w.ayah, ["hafs": 4, "warsh": 3])
+        XCTAssertEqual(w.groups.map { $0["riwayahs"] as! [String] }, [["hafs"], ["warsh"]])
         XCTAssertEqual(idx.find(2, 255, 3)?.rasm_uthmani, "إِلَٰهَ")
         XCTAssertTrue(idx.search("مالك").contains { $0.number == 11 })
-        XCTAssertEqual(idx.differing().count, 53128)
+        XCTAssertEqual(idx.differing().count, 61003)
         let listed: Set = ["rasm_variant", "alif_variant", "word_boundary", "partial"]
-        XCTAssertEqual(idx.differing().filter { listed.contains($0.status) }.count, 269)
-        XCTAssertEqual(idx.filter { listed.contains($0.status) }.count, 277)
+        XCTAssertEqual(idx.differing().filter { listed.contains($0.status) }.count, 334)
+        XCTAssertEqual(idx.filter { listed.contains($0.status) }.count, 342)
         XCTAssertEqual(Self.hafs.numberingTotal, idx.total)
         XCTAssertEqual(Self.warsh.numberingTotal, idx.total)
         // The heading over sūrahs 2–114 is printed but not in words.
         XCTAssertTrue(Self.hafs.surah(2).hasBasmalah)
         XCTAssertNil(Self.hafs.surah(2).basmalah)
         XCTAssertNil(Self.warsh.surah(2).basmalah)
+    }
+
+    func testDabtStyles() throws {
+        let khalaf = try mushaf("khalaf")
+        let muhajir = try Style.load(out.appendingPathComponent("styles/dar-al-muhajir-hamzah.json"))
+        let islamweb = try Style.load(out.appendingPathComponent("styles/islamweb.json"))
+        let qad = khalaf.ayah(23, 1).word(1)   // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+        XCTAssertTrue(qad.dabt.contains { $0.type == "sakt" })
+        XCTAssertEqual(qad.styled(.plain), qad.text)
+        XCTAssertEqual(qad.styled(muhajir), qad.text + "\u{06DC}")
+        XCTAssertEqual(qad.segments(muhajir).last?.color, "#000000")
+        XCTAssertEqual(qad.styled(islamweb), qad.text)
+        XCTAssertTrue(qad.segments(islamweb).contains { $0.color != nil })
+        XCTAssertTrue(khalaf.ayah(23, 1).html(muhajir).unicodeScalars.contains("\u{06DC}"))
+        XCTAssertEqual(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text)   // no layer, nothing drawn
     }
 }

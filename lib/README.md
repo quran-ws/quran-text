@@ -19,7 +19,7 @@ The same six lines in every language:
 |---|---|---|---|
 | Python 3.9+ | [`python/`](python/), no dependencies | `Mushaf.hafs()` | `python3 -m unittest lib/python/test_quran_text.py` |
 | JavaScript / TypeScript | [`js/`](js/), ESM with `.d.ts`, no dependencies | `await Mushaf.hafs()` | `cd lib/js && node --test` |
-| PHP 8.1+ | [`php/`](php/), Composer, `QuranText\` | `Mushaf::hafs()` | `cd lib/php && php -d memory_limit=1G tests/run.php` |
+| PHP 8.1+ | [`php/`](php/), Composer, `QuranText\` | `Mushaf::hafs()` | `cd lib/php && php -d memory_limit=2G tests/run.php` |
 | Dart / Flutter | [`dart/`](dart/), pub package `quran_text` | `await Mushaf.hafs(read: rootBundle.loadString)` | `cd lib/dart && dart test` |
 | Swift (iOS, macOS) | [`swift/`](swift/), Swift Package `QuranText` | `try Mushaf.hafs()` | `cd lib/swift && swift test` |
 | Kotlin (Android, JVM) | [`kotlin/`](kotlin/), Gradle, `org.json` only | `Mushaf.hafs()` | `cd lib/kotlin && gradle test` |
@@ -66,6 +66,27 @@ For Dūrī and Sūsī they differ, and the full `counting` block says where.
 
 Search matches on a fold that drops harakah and waqf marks and unifies
 alif and yāʾ forms, so `مالك يوم الدين` finds `مَٰلِكِ يَوۡمِ ٱلدِّينِ`.
+
+## Ḍabṭ styles
+
+A decoded muṣḥaf (`khalaf`, `ruways`, …) says where the sakt, idghām, imālah and
+the words that differ from Ḥafṣ are. A style from `data/styles/` draws them the
+way one print does:
+
+```python
+from quran_text import Mushaf, Style
+m = Mushaf.load("data/mushaf/khalaf.json")
+s = Style.load("data/styles/dar-al-muhajir-hamzah.json")
+m.ayah(23, 1).html(s)             # HTML with the print's signs and colours
+w = m.ayah(23, 1).word(1)
+w.styled(s)                       # قَدۡۜ, the text with the style's signs
+w.segments(s)                     # pieces with text, colour and types, to draw yourself
+w.dabt                            # the annotations: (start, end, type) over code points
+```
+
+The names are the same in every library. `Style.plain` (`Style.PLAIN` in Python
+and JavaScript) draws nothing, and `words` never changes. The styles are listed
+in [`docs/format.md`](../docs/format.md).
 
 ## The font
 
@@ -121,12 +142,15 @@ result is computed from the shared numbering, so the two always agree.
 (The method is `to`, not `in`, because `in` is a reserved word in four of the
 six languages.)
 
-`Word.number` is the numbering shared by all seven. `WordIndex`
-(`data/word-index.json`, 50 MB, for servers and build steps rather than phones)
-says what a number is everywhere:
+`Word.number` is the numbering shared by all of them. `WordIndex`
+(`data/word-index.json`, 20 MB, for servers and build steps rather than phones)
+says what a number is. The spellings are in the muṣḥaf files, so attach the ones to
+compare; asking for one that is not attached is an error:
 
 ```python
-idx.word(11).forms            # {'hafs': 'مَٰلِكِ', 'warsh': 'مَلِكِ', …}
+idx.attach(hafs, warsh)       # Dart takes a list: attach([hafs, warsh])
+idx.word(11).forms            # {'hafs': 'مَٰلِكِ', 'warsh': 'مَلِكِ'}
+idx.word(11).differs          # True: not every muṣḥaf spells it alike
 idx.find(2, 255, 3)           # by Ḥafṣ coordinates
 idx.search("مالك")            # by plain spelling
 ```

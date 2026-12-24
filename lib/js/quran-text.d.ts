@@ -25,6 +25,22 @@ export class Mark {
   readonly sign: string;
 }
 
+/** A run of a word drawn one way; color null is the default ink. */
+export interface Segment { text: string; color: string | null; types: string[] }
+
+/** How a print presents the ḍabṭ layer (data/styles/<key>.json). */
+export class Style {
+  constructor(doc: object);
+  static readonly PLAIN: Style;
+  readonly key: string;
+  readonly nameAr: string;
+  readonly nameEn: string;
+  readonly documentColors: boolean;
+  readonly rules: Record<string, object>;
+}
+export function segments(word: string, spans: [number, number, string][], runs: [number, number, string][], style: Style): Segment[];
+export function segmentsHtml(segs: Segment[]): string;
+
 export class Word {
   readonly position: number;
   readonly text: string;
@@ -46,6 +62,12 @@ export class Word {
   readonly numberLast: number;
   readonly marks: Mark[];
   hasMark(kind: MarkKind): boolean;
+  /** The ḍabṭ annotations: [start, end, type] over the word's code points. */
+  readonly dabt: [number, number, string][];
+  segments(style: Style): Segment[];
+  /** The word with the style's signs inserted. */
+  styled(style: Style): string;
+  html(style: Style): string;
   /** The same word in another riwāyah; null where it does not read it. */
   to(other: Mushaf): Word | null;
   /** The word with its signs: ۞ before, waqf and ۩ after. */
@@ -60,6 +82,8 @@ export class Span implements Iterable<Word> {
   readonly length: number;
   readonly words: string[];
   readonly wordList: Word[];
+  /** The span as HTML in a ḍabṭ style. */
+  html(style: Style, options?: { ayahMarks?: boolean }): string;
   /** The words joined with spaces, without any sign. */
   readonly text: string;
   render(options?: RenderOptions): string;
@@ -316,11 +340,17 @@ export class IndexedWord {
   readonly pointed: string;
   readonly status: "identical" | "diacritic_variant" | "dotting_variant" | "alif_variant" | "rasm_variant" | "word_boundary" | "partial";
   readonly hafs: HafsCoordinates | null;
+  /** Whether the muṣḥafs do not all spell it alike, vowelling included. */
+  readonly differs: boolean;
+  /** Āyah number in each attached muṣḥaf; 0 for the unnumbered basmalah. */
   readonly ayah: Record<string, number>;
+  /** The spelling in each attached muṣḥaf; absent where it does not read the word. */
   readonly forms: Record<string, string>;
+  /** The distinct spellings of the attached muṣḥafs; empty where they are all alike. */
   readonly groups: { text: string; riwayahs: string[] }[];
   readonly missing: string[];
   readonly writtenJoined: string[];
+  /** Null where the riwāyah does not read the word; throws where its muṣḥaf is not attached. */
   form(riwayah: string): string | null;
   readonly raw: Record<string, unknown>;
 }
@@ -332,11 +362,13 @@ export class WordIndex implements Iterable<IndexedWord> {
   readonly mushafs: string[];
   readonly total: number;
   readonly length: number;
+  /** Give the index the muṣḥafs whose spellings and āyāt it should answer for. */
+  attach(...mushafs: Mushaf[]): this;
   word(number: number): IndexedWord;
   /** By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word. */
   find(surah: number, ayah: number, index: number): IndexedWord | null;
   search(text: string): IndexedWord[];
-  /** Every number whose spellings differ in any way, vowelling and pointing included. This is not the set in `data/differences.json`. That file is chosen by status (rasm_variant, alif_variant, word_boundary, partial), and eight of its words are spelt alike wherever they are read, so they are not here: filter the whole index on `status` for that set. */
+  /** Every number whose spellings differ in any way, vowelling and pointing included. This is not the set in `data/differences.json`. That file is chosen by status (rasm_variant, alif_variant, word_boundary, partial), and a few of its words are spelt alike wherever they are read, so they are not here: filter the whole index on `status` for that set. */
   differing(): IndexedWord[];
   [Symbol.iterator](): Iterator<IndexedWord>;
 }

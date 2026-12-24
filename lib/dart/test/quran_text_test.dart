@@ -150,20 +150,51 @@ void main() {
     expect(() => map.convert(2, 255, 'nope'), throwsArgumentError);
   });
 
+  test('a 1.0 word index, with every spelling in it, still reads', () {
+    final idx = WordIndex.fromJson('{"format":"quran-word-index","format_version":"1.0","mushafs":["hafs","warsh"],"total":1,"words":[{"number":1,"rasm_uthmani":"مَٰلِكِ","hafs":null,"ayah":{"hafs":4,"warsh":3},"forms":{"hafs":"مَٰلِكِ","warsh":"مَلِكِ"},"groups":[{"text":"مَٰلِكِ","riwayahs":["hafs"]},{"text":"مَلِكِ","riwayahs":["warsh"]}]}]}');
+    final w = idx.word(1);
+    expect([w.form('warsh'), w.forms['hafs'], w.ayah['warsh']], ['مَلِكِ', 'مَٰلِكِ', 3]);
+    expect([w.groups.length, w.differs, idx.differing().length], [2, true, 1]);
+  });
+
   test('word index', () {
     final idx = WordIndex.fromJson(File('${out}word-index.json').readAsStringSync());
-    expect(idx.word(11).form('warsh'), 'مَلِكِ');
+    final w = idx.word(11);
+    expect(w.differs, isTrue);
+    expect(w.forms, isEmpty); // nothing attached yet
+    expect(() => w.form('warsh'), throwsArgumentError);
+    expect(idx.word(25685).form('hafs'), isNull); // Ḥafṣ lacks مِن: the index knows
+    expect(idx.attach([hafs, warsh]), same(idx));
+    expect(w.form('warsh'), 'مَلِكِ');
+    expect(w.forms, {'hafs': 'مَٰلِكِ', 'warsh': 'مَلِكِ'});
+    expect(w.ayah, {'hafs': 4, 'warsh': 3});
+    expect(w.groups.map((g) => g['riwayahs']), [['hafs'], ['warsh']]);
     expect(idx.find(2, 255, 3)!.rasm_uthmani, 'إِلَٰهَ');
     expect(idx.search('مالك').map((w) => w.number), contains(11));
-    expect(idx.differing().length, 53128);
+    expect(idx.differing().length, 61003);
     const listed = {'rasm_variant', 'alif_variant', 'word_boundary', 'partial'};
-    expect(idx.differing().where((w) => listed.contains(w.status)).length, 269);
-    expect(idx.where((w) => listed.contains(w.status)).length, 277);
+    expect(idx.differing().where((w) => listed.contains(w.status)).length, 334);
+    expect(idx.where((w) => listed.contains(w.status)).length, 342);
     expect(hafs.numberingTotal, idx.total);
     expect(warsh.numberingTotal, idx.total);
     // The heading over sūrahs 2–114 is printed but not in words.
     expect(hafs.surah(2).hasBasmalah, isTrue);
     expect(hafs.surah(2).basmalah, isNull);
     expect(warsh.surah(2).basmalah, isNull);
+  });
+
+  test('dabt styles draw the same annotations', () {
+    final khalaf = Mushaf.fromJson(File('${out}mushaf/khalaf.json').readAsStringSync());
+    Style style(String k) => Style.fromJson(File('${out}styles/$k.json').readAsStringSync());
+    final muhajir = style('dar-al-muhajir-hamzah'), islamweb = style('islamweb');
+    final qad = khalaf.ayah(23, 1).word(1); // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+    expect(qad.dabt.map((s) => s.type), contains('sakt'));
+    expect(qad.styled(Style.plain), qad.text);
+    expect(qad.styled(muhajir), '${qad.text}\u06dc');
+    expect(qad.segments(muhajir).last.color, '#000000');
+    expect(qad.styled(islamweb), qad.text);
+    expect(qad.segments(islamweb).any((s) => s.color != null), isTrue);
+    expect(khalaf.ayah(23, 1).html(muhajir), contains('\u06dc'));
+    expect(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text); // no layer, nothing drawn
   });
 }

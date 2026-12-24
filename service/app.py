@@ -125,7 +125,7 @@ def docs() -> HTMLResponse:
     return HTMLResponse(html.body.decode("utf-8").replace("<head>", "<head>\n" + GA_TAG, 1))
 
 
-Edition = Annotated[str, Query(description="Riwāyah: " + ", ".join(EDITIONS), pattern="^[a-z]+$")]
+Edition = Annotated[str, Query(description="Riwāyah: " + ", ".join(EDITIONS), pattern="^[a-z]+(-[a-z]+)*$")]
 Flag = Annotated[bool, Query()]
 
 
@@ -275,7 +275,7 @@ def compare(
         words = []
         for w in span:
             entry = index.word(w.number)
-            differs = bool(entry.groups) or w.number_last != w.number
+            differs = entry.differs or w.number_last != w.number
             words.append({
                 "text": w.render(marks={"waqf"} if waqf else set()),
                 "number": w.number, "ayah": w.ayah.number if w.ayah else 0,

@@ -42,6 +42,9 @@ class Token:
     page: int = 0            # printed page, read from the source typesetting
     line: int = 0            # printed line, *reconstructed* — see layout.py
     notes: list[str] = field(default_factory=list)
+    #: The source's own spelling, spaces kept, when the build re-segmented this
+    #: word to the quran-text segmentation (see ``align._join_split``); empty otherwise.
+    printed_as: str = ""
 
     @property
     def ref(self) -> str:
@@ -49,7 +52,7 @@ class Token:
 
 
 def tokenize_ayah(surah: int, ayah: int, text: str,
-                  places: list | None = None) -> list[Token]:
+                  places: list | None = None, letter_dots: bool = False) -> list[Token]:
     """Split one āyah into words.
 
     ``places`` is one :class:`qurantext.layout.Place` per whitespace-delimited
@@ -72,7 +75,7 @@ def tokenize_ayah(surah: int, ayah: int, text: str,
                 continue
             raw = stripped
 
-        word, waqf, sajdah_line, editorial = split_trailing_signs(raw)
+        word, waqf, sajdah_line, editorial = split_trailing_signs(raw, letter_dots)
         if not word:
             # A waqf mark separated from its word by a space: attach it back.
             if tokens:
@@ -110,7 +113,7 @@ def tokenize_ayah(surah: int, ayah: int, text: str,
     return tokens
 
 
-def tokenize(ayahs, places: list | None = None) -> list[Token]:
+def tokenize(ayahs, places: list | None = None, letter_dots: bool = False) -> list[Token]:
     """Tokenise a stream of āyāt, optionally placing every word on the page.
 
     ``places`` is the flat, document-order position list from
@@ -124,5 +127,5 @@ def tokenize(ayahs, places: list | None = None) -> list[Token]:
         n = len(strip_controls(a.text).split())
         window = places[at:at + n] if places else None
         at += n
-        out.extend(tokenize_ayah(a.surah, a.ayah, a.text, window))
+        out.extend(tokenize_ayah(a.surah, a.ayah, a.text, window, letter_dots))
     return out

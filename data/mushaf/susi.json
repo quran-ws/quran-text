@@ -1,9 +1,10 @@
 {
  "format": "quran-mushaf",
- "format_version": "1.0",
+ "format_version": "1.2",
  "generated": "2026-09-08",
  "mushaf": {
   "key": "susi",
+  "rawi": "susi",
   "name_en": "Sūsī",
   "name_ar": "السوسي",
   "qiraah_en": "Abū ʿAmr al-Baṣrī",
@@ -184,6 +185,8 @@
   "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing. If you record character offsets, compose without reordering instead: NFC's re-sort moves positions, and its compositions are four adjacent pairs (docs/known-issues.md §5c). Display words[i] as it is."
  },
  "provenance": {
+  "tier": 1,
+  "authority": "KFGQPC",
   "text": {
    "package": "UthmanicSousi-v-3.0.zip",
    "member": "UthmanicSousi-v-3.0.docx",
@@ -235,6 +238,7 @@
   "member": "UthmanicSousi-v-3.0.ttf",
   "sha256": "3b003447bcd36306d76997f07472efef582773f2de6f8615b81c2c46ea4d5d78",
   "publisher": "https://fonts.qurancomplex.gov.sa/",
+  "guaranteed": true,
   "note": "The text uses codepoints only this font is guaranteed to draw (Arabic Extended-B alefs, open tanwīn, the waqf signs). Ship it with the text; a general Arabic font will show gaps."
  },
  "layers": {

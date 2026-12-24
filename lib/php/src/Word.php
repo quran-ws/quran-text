@@ -102,6 +102,29 @@ final class Word
         return false;
     }
 
+    /** The ḍabṭ annotations on this word: [start, end, type] over its code points. @return list<array{int, int, string}> */
+    public function dabt(): array
+    {
+        return $this->mushaf->dabtAt($this->position);
+    }
+
+    /** The word cut into runs of one colour, as a style draws it. @return Segment[] */
+    public function segments(Style $style): array
+    {
+        return $style->segments($this->text(), $this->dabt(), $this->mushaf->colorRunsAt($this->position));
+    }
+
+    /** The word with the style's signs inserted (colour dropped). */
+    public function styled(Style $style): string
+    {
+        return implode('', array_map(fn (Segment $s) => $s->text, $this->segments($style)));
+    }
+
+    public function html(Style $style): string
+    {
+        return Segment::html($this->segments($style));
+    }
+
     /** The same word in another riwāyah, by the shared number; null where it does not read it. */
     public function to(Mushaf $other): ?Word
     {

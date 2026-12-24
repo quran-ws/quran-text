@@ -69,4 +69,8 @@ signing {
     sign(publishing.publications["maven"])
 }
 
-tasks.test { useJUnitPlatform() }
+tasks.test {
+    useJUnitPlatform()
+    // the tests load every published muṣḥaf (twenty-seven with the islamweb documents)
+    maxHeapSize = "2g"
+}

@@ -193,16 +193,14 @@ a file may set. Numbers are stable across rebuilds of the same sources and are
 
 Under this numbering the master is a division nobody prints, so it has a file
 of its own, normative alongside the seven: `data/word-index.json`, and
-`data/word-index.csv` with the same columns flattened. One record per number:
+`data/word-index.csv`, the same table with every muṣḥaf's spelling and āyah added. One record per number:
 
 ```json
 { "number": 73951, "surah": 72, "index": 153, "key": "72:لو#1",
   "rasm": "لو", "pointed": "لو", "rasm_uthmani": "لَّوِ", "plain": "لّو",
   "status": "word_boundary",
   "hafs": { "surah": 72, "ayah": 16, "position": 1 },
-  "forms": { "hafs": "وَأَلَّوِ", "shubah": "وَأَلَّوِ", "bazzi": "وَأَلَّوِ",
-             "qalun": "لَّوِ", "warsh": "لَّوِ", "duri": "لَّوِ", "susi": "لَّوِ" },
-  "ayah":  { "hafs": 16, "shubah": 16, "bazzi": 16, "qalun": 16, "warsh": 16, "duri": 16, "susi": 16 },
+  "differs": true,
   "written_joined": ["hafs", "shubah", "bazzi"] }
 ```
 
@@ -215,18 +213,19 @@ of its own, normative alongside the seven: `data/word-index.json`, and
   word audio segments, word by word translations — attach in one lookup. At
   72:16 two numbers carry the same coordinates, which is the honest statement
   that Ḥafṣ writes them as one word.
-- `forms[key]` is absent where that muṣḥaf lacks the number. Where a muṣḥaf
-  writes the number joined with its neighbour the form is the joined word,
-  repeated on both numbers, and `written_joined` names those muṣḥafs.
-- `ayah[key]` is absent in the same places; `0` is the unnumbered basmalah.
+- `written_joined` names the muṣḥafs that write the number joined with its
+  neighbour, `missing` those that do not read it, and `differs` is `true` where the
+  muṣḥafs do not all spell it alike.
+- A muṣḥaf's own spelling and āyah number are not repeated here: they are in its
+  file, joined by its `numbering` block. (Format 1.0 had them, as `forms`, `groups`
+  and `ayah`; `data/word-index.csv` still does.)
 - `status` keeps the vocabulary of `docs/files.md`, which also lists the
-  optional fields: `groups` (the distinct spellings and who uses each),
-  `missing`, `resegmented`, `waqf`, `division`, `sajdah`, `sajdah_line`.
+  optional fields.
 
 The word index is where a number gets a text. The muṣḥaf files are where a
 text gets a position. Neither is derivable from the other alone, so both are
-normative. `data/differences.json` is the same records filtered to the words
-where the riwāyāt disagree, and `data/ayah-map.json` answers what a Kūfī āyah
+normative. `data/differences.json` has the words where the riwāyāt
+disagree, with every spelling, and `data/ayah-map.json` answers what a Kūfī āyah
 reference is in each edition.
 
 ## Counting
@@ -528,6 +527,41 @@ words joined. The list is present even when empty, so silence is never
 ambiguous. In the current sources: **Dūrī 5, Bazzī 3, Qālūn 1**, and none for
 Ḥafṣ, Shuʿbah, Warsh or Sūsī.
 
+## Corrections (tier 2)
+
+A decoded document can print a word wrong — a vowel dropped, a letter missing —
+and the decoder can read a glyph wrong. Where the evidence settles it, the
+published word is corrected and the file says so in `corrections`, addressed by
+position:
+
+```json
+"corrections": [
+  { "position": 2210, "number": 2210, "ref_hafs": "2:211:5",
+    "printed": "…", "corrected": "…",
+    "kind": "document_slip", "layer": "text",
+    "decided_by": "…", "confidence": "high",
+    "kfgqpc_check": "…", "reading": "…", "matched_by": "word and both neighbours" }
+]
+```
+
+`printed` is the document's own form and `corrected` the published word.
+`kind` is `document_slip` (the page prints it wrong) or `decoder_error` (the
+page is right and the decoder read it wrong). The decisions are kept in
+`sources/islamweb/corrections.json`, one list per document, each with its
+evidence: a panel of specialists in each qirāʾah weighed the qirāʾāt tables
+(Quranpedia, nquran.com), the books of the riwāyah, the KFGQPC release where
+there is one and the printed page. Only the text is corrected — and decoder
+errors in the document's ḍabṭ; a place where the document follows its own ḍabṭ
+convention, waqf, counting or wajh of adāʾ is left as printed, since prints of
+one riwāyah legitimately differ there.
+
+A correction is applied only to a unique word: the word with both neighbours,
+else with one, else alone, else its skeleton with both neighbours; identical
+places corrected alike are applied together. A decision that matches no unique
+word is listed in `corrections_unapplied` and fails the build. The printed-text
+check compares a corrected word as the document prints it, so everything else
+in the file still matches the document character for character.
+
 ## Imlāʾī
 
 Published for **Ḥafṣ only**, because the Ḥafṣ v2 release is the only package with
@@ -596,9 +630,99 @@ its own, and reading its signs needs an eye or the printed page.
 
 ## Provenance
 
-Every file names the KFGQPC release it came from, with a SHA-256 — in the file
-itself, not only in the manifest, because a muṣḥaf file will be copied and
-vendored on its own and a text whose edition cannot be named is not citable.
+Every file names the source it came from, with a SHA-256 — in the file itself,
+not only in the manifest, because a muṣḥaf file will be copied and vendored on
+its own and a text whose edition cannot be named is not citable.
+
+`provenance.tier` says what kind of source that is, and `provenance.authority`
+who published it. **Tier 1** is a data release by the muṣḥaf's publisher, read
+as published: the seven KFGQPC riwāyāt. **Tier 2** is a document by someone
+else, decoded here: the ten riwāyāt KFGQPC does not publish, read from the
+islamweb PDFs (`docs/sources.md`, *Tier 2*). A tier-2 file carries, besides
+`text` (the document, its URL, size, checksum and metadata under `text.origin`),
+a `decoder` block naming the glyph table that read it, the table's checksum,
+the riwāyāt it was learned from and the accuracy measured on each. Its
+`normalization.applied` is `"decoded"` rather than `"none"`, its `font` block
+names a stand-in with `guaranteed: false`, and `layers.derived.text` states the
+notation, the unknown-glyph count (always zero in a published file), every
+place the document's printed āyah number disagrees with the āyah's position,
+`yeh_resolved`, the number of words whose dotless final yāʾ was written ى
+or ي as the tier-1 texts write that rasm, and `vowels_moved`, the words in
+which a vowel the document types on the letter beside its own was moved to
+that letter, each as typed and as read (`docs/method.md`, *Decoding*).
+Format 1.1 adds these fields; a 1.0 reader that ignores unknown fields reads a
+tier-1 file unchanged.
+
+### Colours (tier 2)
+
+The islamweb documents print the letter that differs from Ḥafṣ, and the uṣūl of
+the riwāyah, in colour. A tier-2 file carries them as `colors`, a list of
+`[position, type]` pairs, and `color_types`, each distinct set of colours with
+the meaning that document's own printed legend gives it. The legends differ
+from document to document, so each is read from its own pages; a colour the
+document's legend does not name is labelled "not in this document's printed
+legend" and is never given a meaning borrowed from another document. Colour is a property of
+the glyph in the document, so a word whose hamza alone is coloured is listed
+with that one colour. `color_runs` says which characters: each
+`[position, start, end, colour]` is the run `words[position][start:end]`, in
+code points, that the document draws in `colour`. A run follows the glyphs: the
+letter and its vowel when both are coloured, the vowel alone when only it is.
+The layer is the document's annotation, published as
+such, and checked once: a word coloured as differing from Ḥafṣ must differ
+from Ḥafṣ (`check_colors`).
+
+### Ḍabṭ annotations and styles (format 1.2)
+
+Prints show the same reading in different ways. Khalaf's sakt is a cyan
+letter in the islamweb document, a small red or black sīn over the letter in
+the Dār al-Muhājir print, and nothing at all in a plain text. So the format
+keeps three things apart:
+
+1. **`words`**: the text. It carries what the source writes as characters (the
+   shaddah of Khalaf's idghām, the imālah dot, ṣilah) and nothing a single print
+   chose to add.
+2. **`dabt`**: what is annotated, independent of any palette. `spans` lists
+   `[position, start, end, type]` over a word's code points; `types` names each
+   type in Arabic and English. In a tier-2 file it is read from `color_runs`
+   through the document's own legend (`check_dabt` holds every span to a run).
+   The types are `sakt`, `idgham`, `imalah`, `taqlil`, `ishmam`,
+   `imalat_ha_waqf`, `silat_mim`, `ha_damir`, `ghunnah`, `tarqiq_ra`,
+   `taghliz_lam`, `madd_badal`, `madd_lin` and `differs` (from Ḥafṣ).
+3. **A style** (`data/styles/<key>.json`, format `quran-dabt-style`): how one
+   print presents the annotations. A style either draws the document's own
+   colours (`"document_colors": true`) or gives, per type, a rule:
+
+   | Rule | Effect |
+   |---|---|
+   | `sign` | inserted after the span, e.g. U+06DC for sakt |
+   | `sign_color`, `sign_color_at_word_end` | the sign's colour; the second when the span ends the word |
+   | `color`, `color_chars` | colours the span, or only the listed characters in it |
+   | `word_color` | colours the whole word |
+   | `on` | where the sign goes: `"sakin"` puts it on the sākin letter of the span (the one with the sukūn or tanwīn), after its marks, even where the document also coloured the letter after it |
+
+   Each style quotes the print's own legend in `source.rules_quoted`. A rule
+   the legend does not state, but the print's pages show, says so in `note`.
+
+All six libraries render any span in any style, with the same result
+(`Word.segments`, `Word.styled`, `Word.html`, `Span.html`); the plain style
+(`Style.PLAIN`, `Style.plain`) draws nothing. Rendering never
+changes `words`, so search, the word index and the digests are unaffected.
+
+| Style | Print | Applies to |
+|---|---|---|
+| `islamweb` | the islamweb documents' colours | every decoded text |
+| `dar-al-muhajir-hamzah` | Dār al-Muhājir, Khalaf with Khallād in the margin (legend on pp. 608–611) | `khalaf`, `khallad` |
+| `dar-al-muhajir-hisham` | Dār al-Muhājir, Hishām with Ibn Dhakwān in the margin (pp. 610–611) | `hisham`, `ibn-dhakwan` |
+| `dar-al-muhajir-ibn-kathir` | Dār al-Muhājir, Bazzī with Qunbul in the margin (pp. 609–611) | `bazzi-islamweb`, `qunbul` |
+| `dar-al-muhajir-kisai` | Dār al-Muhājir, Abū al-Ḥārith with Dūrī ʿan al-Kisāʾī in the margin (pp. 609–613) | `abu-al-harith`, `duri-kisai` |
+| `dar-al-muhajir-yaqub` | Dār al-Muhājir, Rawḥ with Ruways in the margin (pp. 609–611) | `rawh`, `ruways` |
+
+What is not done yet: the tier-1 KFGQPC texts have no `dabt` (their releases
+carry no colour); the annotations come from one document per riwāyah and have
+not been checked against a print letter by letter; the sakt layer does not
+mark which sakt is bi-khulf, so the Dār al-Muhājir style chooses the sign's
+colour by place (inside the word or at its end), which is what the legend's
+examples show.
 
 `data/manifest.json` carries the same hashes for every source package,
 for the vendored qiraat-ayah-map data, and for every emitted file, and lists

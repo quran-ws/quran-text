@@ -1,0 +1,1449 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "hisham-damra",
+ "print_url": "https://archive.org/details/quran-hisham-hamesh-ibn-thakwan",
+ "main": "hisham",
+ "margin": "ibn-dhakwan",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 50,
+   "rawi": "hisham",
+   "first_n": 5639,
+   "last_n": 5748,
+   "words": [
+    {
+     "n": 5648,
+     "line_end": true
+    },
+    {
+     "n": 5649,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5653,
+     "ayah_end": 269
+    },
+    {
+     "n": 5655,
+     "line_end": true
+    },
+    {
+     "n": 5657,
+     "color": "red"
+    },
+    {
+     "n": 5658,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 5662,
+     "line_end": true
+    },
+    {
+     "n": 5665,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5669,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 5673,
+     "ayah_end": 270
+    },
+    {
+     "n": 5676,
+     "line_end": true
+    },
+    {
+     "n": 5681,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5685,
+     "line_end": true
+    },
+    {
+     "n": 5686,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 5692,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 5701,
+     "ayah_end": 271,
+     "line_end": true
+    },
+    {
+     "n": 5707,
+     "line_end": true
+    },
+    {
+     "n": 5713,
+     "line_end": true
+    },
+    {
+     "n": 5719,
+     "line_end": true
+    },
+    {
+     "n": 5723,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 5727,
+     "line_end": true
+    },
+    {
+     "n": 5731,
+     "ayah_end": 272
+    },
+    {
+     "n": 5734,
+     "line_end": true
+    },
+    {
+     "n": 5741,
+     "line_end": true
+    },
+    {
+     "n": 5748,
+     "ayah_end": 273,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 5674,
+     "text": "نصف الحزب ٥"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 63,
+   "rawi": "hisham",
+   "first_n": 7319,
+   "last_n": 7457,
+   "words": [
+    {
+     "n": 7326,
+     "line_end": true
+    },
+    {
+     "n": 7328,
+     "ayah_end": 69
+    },
+    {
+     "n": 7334,
+     "line_end": true
+    },
+    {
+     "n": 7343,
+     "line_end": true
+    },
+    {
+     "n": 7345,
+     "ayah_end": 70
+    },
+    {
+     "n": 7353,
+     "line_end": true
+    },
+    {
+     "n": 7364,
+     "line_end": true
+    },
+    {
+     "n": 7366,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7374,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7376,
+     "line_end": true
+    },
+    {
+     "n": 7377,
+     "ayah_end": 71
+    },
+    {
+     "n": 7381,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7384,
+     "line_end": true
+    },
+    {
+     "n": 7385,
+     "ayah_end": 72
+    },
+    {
+     "n": 7392,
+     "line_end": true
+    },
+    {
+     "n": 7393,
+     "color": "red"
+    },
+    {
+     "n": 7401,
+     "color": "red"
+    },
+    {
+     "n": 7403,
+     "line_end": true
+    },
+    {
+     "n": 7407,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 7414,
+     "line_end": true
+    },
+    {
+     "n": 7421,
+     "ayah_end": 73,
+     "line_end": true
+    },
+    {
+     "n": 7430,
+     "ayah_end": 74
+    },
+    {
+     "n": 7431,
+     "line_end": true
+    },
+    {
+     "n": 7440,
+     "line_end": true
+    },
+    {
+     "n": 7450,
+     "line_end": true
+    },
+    {
+     "n": 7457,
+     "ayah_end": 75,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 7386,
+     "text": "ثلاثة أرباع الحزب ٦"
+    },
+    {
+     "n": 7393,
+     "text": "يُؤَدِّهِۦ — هشام وجهان: ١. كسر الهاء دون صلة وهو المقدم ٢. كسر الهاء مع الصلة (الموضعين)"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 233,
+   "rawi": "hisham",
+   "first_n": 29163,
+   "last_n": 29292,
+   "words": [
+    {
+     "n": 29172,
+     "line_end": true
+    },
+    {
+     "n": 29180,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29182,
+     "line_end": true
+    },
+    {
+     "n": 29184,
+     "ayah_end": 63
+    },
+    {
+     "n": 29190,
+     "line_end": true
+    },
+    {
+     "n": 29199,
+     "line_end": true
+    },
+    {
+     "n": 29201,
+     "ayah_end": 64
+    },
+    {
+     "n": 29206,
+     "line_end": true
+    },
+    {
+     "n": 29208,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29212,
+     "ayah_end": 65
+    },
+    {
+     "n": 29214,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 29222,
+     "line_end": true
+    },
+    {
+     "n": 29225,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 29230,
+     "ayah_end": 66
+    },
+    {
+     "n": 29231,
+     "line_end": true
+    },
+    {
+     "n": 29238,
+     "ayah_end": 67,
+     "line_end": true
+    },
+    {
+     "n": 29242,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 29245,
+     "color": "red"
+    },
+    {
+     "n": 29247,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 29249,
+     "line_end": true
+    },
+    {
+     "n": 29250,
+     "ayah_end": 68
+    },
+    {
+     "n": 29251,
+     "color": "red"
+    },
+    {
+     "n": 29252,
+     "color": "red"
+    },
+    {
+     "n": 29256,
+     "line_end": true
+    },
+    {
+     "n": 29257,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29259,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29263,
+     "color": "red"
+    },
+    {
+     "n": 29265,
+     "ayah_end": 69
+    },
+    {
+     "n": 29266,
+     "line_end": true
+    },
+    {
+     "n": 29267,
+     "color": "red"
+    },
+    {
+     "n": 29275,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 29283,
+     "ayah_end": 70
+    },
+    {
+     "n": 29285,
+     "line_end": true
+    },
+    {
+     "n": 29292,
+     "ayah_end": 71,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 29214,
+     "text": "جَآءَ — ابن ذكوان: إمالة فتحة الجيم والألف (الموضعين)"
+    },
+    {
+     "n": 29252,
+     "text": "وَلَقَدْ جَآءَتْ — ابن ذكوان: إظهار وإمالة فتحة الجيم والألف"
+    },
+    {
+     "n": 29267,
+     "text": "رَءَا — ابن ذكوان: إمالة فتحة الراء والهمزة والألف"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 236,
+   "rawi": "hisham",
+   "first_n": 29567,
+   "last_n": 29693,
+   "words": [
+    {
+     "n": 29575,
+     "line_end": true
+    },
+    {
+     "n": 29583,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 29587,
+     "line_end": true
+    },
+    {
+     "n": 29588,
+     "ayah_end": 89
+    },
+    {
+     "n": 29593,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 29595,
+     "line_end": true
+    },
+    {
+     "n": 29597,
+     "ayah_end": 90
+    },
+    {
+     "n": 29604,
+     "line_end": true
+    },
+    {
+     "n": 29608,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29611,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29613,
+     "line_end": true
+    },
+    {
+     "n": 29615,
+     "ayah_end": 91
+    },
+    {
+     "n": 29618,
+     "color": "red"
+    },
+    {
+     "n": 29621,
+     "line_end": true
+    },
+    {
+     "n": 29623,
+     "color": "red"
+    },
+    {
+     "n": 29625,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29629,
+     "line_end": true
+    },
+    {
+     "n": 29630,
+     "ayah_end": 92
+    },
+    {
+     "n": 29636,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 29644,
+     "line_end": true
+    },
+    {
+     "n": 29645,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29649,
+     "ayah_end": 93
+    },
+    {
+     "n": 29651,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 29660,
+     "line_end": true
+    },
+    {
+     "n": 29667,
+     "ayah_end": 94,
+     "line_end": true
+    },
+    {
+     "n": 29671,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 29676,
+     "color": "red"
+    },
+    {
+     "n": 29677,
+     "ayah_end": 95,
+     "color": "red"
+    },
+    {
+     "n": 29678,
+     "line_end": true
+    },
+    {
+     "n": 29683,
+     "ayah_end": 96
+    },
+    {
+     "n": 29685,
+     "line_end": true
+    },
+    {
+     "n": 29689,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 29693,
+     "ayah_end": 97,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 29618,
+     "text": "أَرَهْطِيَ — ابن ذكوان: فتح الياء"
+    },
+    {
+     "n": 29651,
+     "text": "جَآءَ — ابن ذكوان: إمالة فتحة الجيم والألف"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 280,
+   "rawi": "hisham",
+   "first_n": 35260,
+   "last_n": 35376,
+   "words": [
+    {
+     "n": 35264,
+     "color": "red"
+    },
+    {
+     "n": 35269,
+     "line_end": true
+    },
+    {
+     "n": 35271,
+     "color": "red"
+    },
+    {
+     "n": 35276,
+     "waqf": "ۙ",
+     "line_end": true
+    },
+    {
+     "n": 35284,
+     "ayah_end": 80,
+     "line_end": true
+    },
+    {
+     "n": 35292,
+     "line_end": true
+    },
+    {
+     "n": 35299,
+     "line_end": true
+    },
+    {
+     "n": 35303,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 35306,
+     "line_end": true
+    },
+    {
+     "n": 35309,
+     "ayah_end": 81
+    },
+    {
+     "n": 35313,
+     "line_end": true
+    },
+    {
+     "n": 35315,
+     "ayah_end": 82
+    },
+    {
+     "n": 35320,
+     "line_end": true
+    },
+    {
+     "n": 35322,
+     "ayah_end": 83
+    },
+    {
+     "n": 35327,
+     "line_end": true
+    },
+    {
+     "n": 35336,
+     "ayah_end": 84,
+     "line_end": true
+    },
+    {
+     "n": 35338,
+     "color": "red"
+    },
+    {
+     "n": 35346,
+     "line_end": true
+    },
+    {
+     "n": 35347,
+     "ayah_end": 85
+    },
+    {
+     "n": 35349,
+     "color": "red"
+    },
+    {
+     "n": 35352,
+     "line_end": true
+    },
+    {
+     "n": 35361,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 35366,
+     "ayah_end": 86
+    },
+    {
+     "n": 35367,
+     "line_end": true
+    },
+    {
+     "n": 35371,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 35376,
+     "ayah_end": 87,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 35338,
+     "text": "رَءَا — ابن ذكوان وصلاً: كهشام وقفاً: إمالة فتحة الراء والهمزة والألف (الموضعين)"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 283,
+   "rawi": "hisham",
+   "first_n": 35623,
+   "last_n": 35734,
+   "words": [
+    {
+     "n": 35629,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 35630,
+     "line_end": true
+    },
+    {
+     "n": 35637,
+     "line_end": true
+    },
+    {
+     "n": 35638,
+     "ayah_end": 103
+    },
+    {
+     "n": 35646,
+     "line_end": true
+    },
+    {
+     "n": 35650,
+     "ayah_end": 104
+    },
+    {
+     "n": 35654,
+     "line_end": true
+    },
+    {
+     "n": 35658,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 35661,
+     "ayah_end": 105,
+     "line_end": true
+    },
+    {
+     "n": 35670,
+     "line_end": true
+    },
+    {
+     "n": 35678,
+     "line_end": true
+    },
+    {
+     "n": 35685,
+     "ayah_end": 106,
+     "line_end": true
+    },
+    {
+     "n": 35692,
+     "line_end": true
+    },
+    {
+     "n": 35698,
+     "ayah_end": 107
+    },
+    {
+     "n": 35699,
+     "line_end": true
+    },
+    {
+     "n": 35706,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 35709,
+     "ayah_end": 108
+    },
+    {
+     "n": 35713,
+     "line_end": true
+    },
+    {
+     "n": 35716,
+     "ayah_end": 109
+    },
+    {
+     "n": 35719,
+     "line_end": true
+    },
+    {
+     "n": 35725,
+     "color": "red"
+    },
+    {
+     "n": 35727,
+     "line_end": true
+    },
+    {
+     "n": 35734,
+     "ayah_end": 110,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 383,
+   "rawi": "hisham",
+   "first_n": 48711,
+   "last_n": 48844,
+   "words": [
+    {
+     "n": 48719,
+     "line_end": true
+    },
+    {
+     "n": 48721,
+     "ayah_end": 23
+    },
+    {
+     "n": 48726,
+     "line_end": true
+    },
+    {
+     "n": 48731,
+     "signs": [
+      "other:horizontal rule printed under the word (spans end of ٱلشَّيۡطَٰنُ and أَعۡمَٰلَهُمۡ)"
+     ]
+    },
+    {
+     "n": 48732,
+     "signs": [
+      "other:horizontal rule printed under the word (spans end of ٱلشَّيۡطَٰنُ and أَعۡمَٰلَهُمۡ)"
+     ]
+    },
+    {
+     "n": 48735,
+     "line_end": true
+    },
+    {
+     "n": 48738,
+     "ayah_end": 24
+    },
+    {
+     "n": 48744,
+     "line_end": true
+    },
+    {
+     "n": 48750,
+     "color": "red"
+    },
+    {
+     "n": 48752,
+     "ayah_end": 25,
+     "color": "red"
+    },
+    {
+     "n": 48753,
+     "line_end": true
+    },
+    {
+     "n": 48760,
+     "ayah_end": 26,
+     "signs": [
+      "other:sajdah mark (mihrab glyph) after the word, before āyah 26 marker"
+     ]
+    },
+    {
+     "n": 48762,
+     "line_end": true
+    },
+    {
+     "n": 48767,
+     "ayah_end": 27
+    },
+    {
+     "n": 48770,
+     "line_end": true
+    },
+    {
+     "n": 48771,
+     "color": "red"
+    },
+    {
+     "n": 48778,
+     "ayah_end": 28
+    },
+    {
+     "n": 48780,
+     "line_end": true
+    },
+    {
+     "n": 48786,
+     "ayah_end": 29
+    },
+    {
+     "n": 48791,
+     "line_end": true
+    },
+    {
+     "n": 48794,
+     "ayah_end": 30
+    },
+    {
+     "n": 48799,
+     "ayah_end": 31,
+     "line_end": true
+    },
+    {
+     "n": 48810,
+     "line_end": true
+    },
+    {
+     "n": 48811,
+     "ayah_end": 32
+    },
+    {
+     "n": 48820,
+     "line_end": true
+    },
+    {
+     "n": 48823,
+     "ayah_end": 33
+    },
+    {
+     "n": 48829,
+     "line_end": true
+    },
+    {
+     "n": 48834,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 48836,
+     "ayah_end": 34,
+     "line_end": true
+    },
+    {
+     "n": 48844,
+     "ayah_end": 35,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 48760,
+     "text": "سجدة"
+    },
+    {
+     "n": 48761,
+     "text": "ثلاثة أرباع الحزب ٣٨"
+    },
+    {
+     "n": 48771,
+     "text": "فَأَلْقِهِۦ — هشام وجهان: ١. كسر الهاء دون صلة وهو المقدم ٢. كسر الهاء مع الصلة"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 393,
+   "rawi": "hisham",
+   "first_n": 50042,
+   "last_n": 50169,
+   "words": [
+    {
+     "n": 50050,
+     "line_end": true
+    },
+    {
+     "n": 50059,
+     "color": "red"
+    },
+    {
+     "n": 50060,
+     "line_end": true
+    },
+    {
+     "n": 50064,
+     "color": "red"
+    },
+    {
+     "n": 50068,
+     "ayah_end": 29,
+     "line_end": true
+    },
+    {
+     "n": 50077,
+     "line_end": true
+    },
+    {
+     "n": 50086,
+     "line_end": true
+    },
+    {
+     "n": 50087,
+     "ayah_end": 30
+    },
+    {
+     "n": 50090,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 50092,
+     "color": "red"
+    },
+    {
+     "n": 50094,
+     "line_end": true
+    },
+    {
+     "n": 50099,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 50103,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 50104,
+     "line_end": true
+    },
+    {
+     "n": 50106,
+     "ayah_end": 31
+    },
+    {
+     "n": 50112,
+     "line_end": true
+    },
+    {
+     "n": 50120,
+     "waqf": "ۖ",
+     "color": "red"
+    },
+    {
+     "n": 50121,
+     "line_end": true
+    },
+    {
+     "n": 50127,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 50129,
+     "line_end": true
+    },
+    {
+     "n": 50131,
+     "ayah_end": 32
+    },
+    {
+     "n": 50138,
+     "line_end": true
+    },
+    {
+     "n": 50140,
+     "ayah_end": 33
+    },
+    {
+     "n": 50146,
+     "line_end": true
+    },
+    {
+     "n": 50148,
+     "color": "red"
+    },
+    {
+     "n": 50150,
+     "waqf": "ۖ",
+     "color": "red"
+    },
+    {
+     "n": 50154,
+     "ayah_end": 34,
+     "line_end": true
+    },
+    {
+     "n": 50162,
+     "line_end": true
+    },
+    {
+     "n": 50164,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 50169,
+     "ayah_end": 35,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 50042,
+     "text": "ثلاثة أرباع الحزب ٣٩"
+    },
+    {
+     "n": 50092,
+     "text": "رَءَاهَا — ابن ذكوان وجهان: ١. إمالة وهو المقدم ٢. فتح"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 413,
+   "rawi": "hisham",
+   "first_n": 52538,
+   "last_n": 52679,
+   "words": [
+    {
+     "n": 52548,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 52551,
+     "ayah_end": 42
+    },
+    {
+     "n": 52555,
+     "line_end": true
+    },
+    {
+     "n": 52563,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 52565,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 52567,
+     "ayah_end": 43
+    },
+    {
+     "n": 52568,
+     "line_end": true
+    },
+    {
+     "n": 52571,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 52576,
+     "ayah_end": 44,
+     "line_end": true
+    },
+    {
+     "n": 52583,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 52586,
+     "line_end": true
+    },
+    {
+     "n": 52587,
+     "ayah_end": 45
+    },
+    {
+     "n": 52594,
+     "line_end": true
+    },
+    {
+     "n": 52603,
+     "line_end": true
+    },
+    {
+     "n": 52604,
+     "ayah_end": 46
+    },
+    {
+     "n": 52612,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 52617,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 52621,
+     "line_end": true
+    },
+    {
+     "n": 52622,
+     "ayah_end": 47
+    },
+    {
+     "n": 52629,
+     "line_end": true
+    },
+    {
+     "n": 52635,
+     "color": "red"
+    },
+    {
+     "n": 52639,
+     "line_end": true
+    },
+    {
+     "n": 52640,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 52650,
+     "ayah_end": 48,
+     "line_end": true
+    },
+    {
+     "n": 52660,
+     "ayah_end": 49,
+     "line_end": true
+    },
+    {
+     "n": 52669,
+     "line_end": true
+    },
+    {
+     "n": 52670,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 52674,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 52679,
+     "ayah_end": 50,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 52612,
+     "text": "فَجَآءُوهُم — ابن ذكوان: إمالة فتحة الجيم والألف"
+    },
+    {
+     "n": 52635,
+     "text": "كِسْفًا — هشام وجهان: ١. فتح السين وهو المقدم ٢. إسكان السين"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 454,
+   "rawi": "hisham",
+   "first_n": 57922,
+   "last_n": 58027,
+   "words": [
+    {
+     "n": 57925,
+     "ayah_end": 103
+    },
+    {
+     "n": 57928,
+     "ayah_end": 104
+    },
+    {
+     "n": 57929,
+     "color": "red",
+     "line_end": true
+    },
+    {
+     "n": 57930,
+     "color": "red"
+    },
+    {
+     "n": 57931,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 57935,
+     "ayah_end": 105
+    },
+    {
+     "n": 57938,
+     "line_end": true
+    },
+    {
+     "n": 57940,
+     "ayah_end": 106
+    },
+    {
+     "n": 57943,
+     "ayah_end": 107
+    },
+    {
+     "n": 57946,
+     "line_end": true
+    },
+    {
+     "n": 57947,
+     "ayah_end": 108
+    },
+    {
+     "n": 57950,
+     "ayah_end": 109
+    },
+    {
+     "n": 57953,
+     "ayah_end": 110,
+     "line_end": true
+    },
+    {
+     "n": 57957,
+     "ayah_end": 111
+    },
+    {
+     "n": 57961,
+     "line_end": true
+    },
+    {
+     "n": 57962,
+     "ayah_end": 112
+    },
+    {
+     "n": 57966,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 57968,
+     "line_end": true
+    },
+    {
+     "n": 57972,
+     "ayah_end": 113
+    },
+    {
+     "n": 57976,
+     "line_end": true
+    },
+    {
+     "n": 57977,
+     "ayah_end": 114
+    },
+    {
+     "n": 57982,
+     "ayah_end": 115,
+     "line_end": true
+    },
+    {
+     "n": 57986,
+     "ayah_end": 116
+    },
+    {
+     "n": 57988,
+     "line_end": true
+    },
+    {
+     "n": 57989,
+     "ayah_end": 117
+    },
+    {
+     "n": 57992,
+     "ayah_end": 118
+    },
+    {
+     "n": 57993,
+     "line_end": true
+    },
+    {
+     "n": 57996,
+     "ayah_end": 119
+    },
+    {
+     "n": 58000,
+     "ayah_end": 120,
+     "line_end": true
+    },
+    {
+     "n": 58004,
+     "ayah_end": 121
+    },
+    {
+     "n": 58006,
+     "line_end": true
+    },
+    {
+     "n": 58008,
+     "ayah_end": 122
+    },
+    {
+     "n": 58009,
+     "color": "red"
+    },
+    {
+     "n": 58010,
+     "color": "red"
+    },
+    {
+     "n": 58012,
+     "ayah_end": 123,
+     "line_end": true
+    },
+    {
+     "n": 58017,
+     "ayah_end": 124
+    },
+    {
+     "n": 58021,
+     "line_end": true
+    },
+    {
+     "n": 58022,
+     "ayah_end": 125
+    },
+    {
+     "n": 58023,
+     "color": "red"
+    },
+    {
+     "n": 58024,
+     "color": "red"
+    },
+    {
+     "n": 58025,
+     "color": "red"
+    },
+    {
+     "n": 58027,
+     "ayah_end": 126,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 57929,
+     "text": "قَدْ صَدَّقْتَ — ابن ذكوان: إظهار"
+    },
+    {
+     "n": 58010,
+     "text": "وَإِنَّ الْيَاسَ — ابن ذكوان وجهان: ١. كهشام ٢. همزة وصل بدل همزة القطع وهو المقدم، وعند البدء بـ (أَلْيَاسَ) فإنه يبتدىء بها بهمزة مفتوحة"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

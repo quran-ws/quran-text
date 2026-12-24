@@ -1,0 +1,757 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "khalaf-ashir-bazzar",
+ "print_url": "https://archive.org/details/hafs___khalaf_5797969_albazzar4",
+ "main": "hafs",
+ "margin": "ishaq,idris",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 44,
+   "rawi": "hafs",
+   "first_n": 4616,
+   "last_n": 4747,
+   "words": [
+    {
+     "n": 4622,
+     "line_end": true
+    },
+    {
+     "n": 4625,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 4631,
+     "line_end": true
+    },
+    {
+     "n": 4636,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 4640,
+     "ayah_end": 234,
+     "line_end": true
+    },
+    {
+     "n": 4649,
+     "line_end": true
+    },
+    {
+     "n": 4653,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 4657,
+     "line_end": true
+    },
+    {
+     "n": 4666,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 4674,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 4682,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 4683,
+     "line_end": true
+    },
+    {
+     "n": 4687,
+     "ayah_end": 235
+    },
+    {
+     "n": 4693,
+     "line_end": true
+    },
+    {
+     "n": 4696,
+     "color": "blue"
+    },
+    {
+     "n": 4700,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 4703,
+     "line_end": true
+    },
+    {
+     "n": 4709,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 4712,
+     "ayah_end": 236,
+     "line_end": true
+    },
+    {
+     "n": 4718,
+     "color": "blue"
+    },
+    {
+     "n": 4720,
+     "line_end": true
+    },
+    {
+     "n": 4730,
+     "line_end": true
+    },
+    {
+     "n": 4734,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 4738,
+     "color": "blue",
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 4742,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 4747,
+     "ayah_end": 237,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 4696,
+     "text": "تَمَآسُّوهُنَّ — ضم التاء وألف بعد الميم مع المد اللازم (الموضعين)"
+    },
+    {
+     "n": 4738,
+     "text": "لِلتَّقْوَى — إمالة فتحة الواو والألف"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 125,
+   "rawi": "hafs",
+   "first_n": 14973,
+   "last_n": 15101,
+   "words": [
+    {
+     "n": 14980,
+     "line_end": true
+    },
+    {
+     "n": 14984,
+     "ayah_end": 65
+    },
+    {
+     "n": 14987,
+     "line_end": true
+    },
+    {
+     "n": 14988,
+     "color": "blue"
+    },
+    {
+     "n": 14996,
+     "line_end": true
+    },
+    {
+     "n": 15000,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 15003,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 15005,
+     "line_end": true
+    },
+    {
+     "n": 15008,
+     "ayah_end": 66
+    },
+    {
+     "n": 15014,
+     "line_end": true
+    },
+    {
+     "n": 15016,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 15022,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 15024,
+     "line_end": true
+    },
+    {
+     "n": 15026,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 15032,
+     "ayah_end": 67
+    },
+    {
+     "n": 15034,
+     "line_end": true
+    },
+    {
+     "n": 15041,
+     "color": "blue"
+    },
+    {
+     "n": 15042,
+     "line_end": true
+    },
+    {
+     "n": 15047,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 15052,
+     "line_end": true
+    },
+    {
+     "n": 15057,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 15062,
+     "ayah_end": 68,
+     "line_end": true
+    },
+    {
+     "n": 15069,
+     "color": "blue",
+     "line_end": true
+    },
+    {
+     "n": 15078,
+     "line_end": true
+    },
+    {
+     "n": 15082,
+     "ayah_end": 69
+    },
+    {
+     "n": 15086,
+     "line_end": true
+    },
+    {
+     "n": 15090,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 15092,
+     "color": "blue"
+    },
+    {
+     "n": 15094,
+     "line_end": true
+    },
+    {
+     "n": 15096,
+     "color": "blue"
+    },
+    {
+     "n": 15101,
+     "ayah_end": 70,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 14988,
+     "text": "التَّوْرَاةَ — إمالة فتحة الراء والألف (الموضعين)"
+    },
+    {
+     "n": 15009,
+     "text": "ثلاثة أرباع الحزب ١٢"
+    },
+    {
+     "n": 15069,
+     "text": "وَالنَّصَارَى — إمالة فتحة الراء والألف"
+    },
+    {
+     "n": 15092,
+     "text": "جَاءَهُمْ — إمالة فتحة الجيم والألف"
+    },
+    {
+     "n": 15096,
+     "text": "تَهْوَى — إمالة فتحة الواو والألف"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 300,
+   "rawi": "hafs",
+   "first_n": 37582,
+   "last_n": 37715,
+   "words": [
+    {
+     "n": 37588,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37592,
+     "line_end": true
+    },
+    {
+     "n": 37593,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 37597,
+     "ayah_end": 5
+    },
+    {
+     "n": 37600,
+     "line_end": true
+    },
+    {
+     "n": 37608,
+     "ayah_end": 6
+    },
+    {
+     "n": 37609,
+     "line_end": true
+    },
+    {
+     "n": 37619,
+     "ayah_end": 7,
+     "line_end": true
+    },
+    {
+     "n": 37625,
+     "ayah_end": 8
+    },
+    {
+     "n": 37627,
+     "line_end": true
+    },
+    {
+     "n": 37635,
+     "ayah_end": 9,
+     "line_end": true
+    },
+    {
+     "n": 37637,
+     "color": "blue"
+    },
+    {
+     "n": 37646,
+     "line_end": true
+    },
+    {
+     "n": 37651,
+     "ayah_end": 10
+    },
+    {
+     "n": 37655,
+     "line_end": true
+    },
+    {
+     "n": 37658,
+     "ayah_end": 11
+    },
+    {
+     "n": 37663,
+     "line_end": true
+    },
+    {
+     "n": 37664,
+     "color": "blue"
+    },
+    {
+     "n": 37667,
+     "ayah_end": 12
+    },
+    {
+     "n": 37672,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 37678,
+     "color": "blue",
+     "ayah_end": 13
+    },
+    {
+     "n": 37679,
+     "line_end": true
+    },
+    {
+     "n": 37688,
+     "line_end": true
+    },
+    {
+     "n": 37693,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37697,
+     "ayah_end": 14
+    },
+    {
+     "n": 37698,
+     "line_end": true
+    },
+    {
+     "n": 37703,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37706,
+     "line_end": true
+    },
+    {
+     "n": 37708,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 37712,
+     "color": "blue"
+    },
+    {
+     "n": 37715,
+     "ayah_end": 15,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 37637,
+     "text": "أَوَى — إمالة فتحة الواو والألف وقفاً"
+    },
+    {
+     "n": 37664,
+     "text": "أَحْصَى — إمالة فتحة الصاد والألف"
+    },
+    {
+     "n": 37678,
+     "text": "هُدًى — إمالة فتحة الدال والألف وقفاً"
+    },
+    {
+     "n": 37712,
+     "text": "افْتَرَى — إمالة فتحة الراء والألف"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 325,
+   "rawi": "hafs",
+   "first_n": 41010,
+   "last_n": 41148,
+   "words": [
+    {
+     "n": 41016,
+     "color": "blue"
+    },
+    {
+     "n": 41017,
+     "color": "blue",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 41021,
+     "line_end": true
+    },
+    {
+     "n": 41022,
+     "ayah_end": 99
+    },
+    {
+     "n": 41030,
+     "ayah_end": 100,
+     "line_end": true
+    },
+    {
+     "n": 41032,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 41037,
+     "ayah_end": 101
+    },
+    {
+     "n": 41039,
+     "line_end": true
+    },
+    {
+     "n": 41041,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 41045,
+     "ayah_end": 102
+    },
+    {
+     "n": 41046,
+     "line_end": true
+    },
+    {
+     "n": 41051,
+     "ayah_end": 103
+    },
+    {
+     "n": 41057,
+     "line_end": true
+    },
+    {
+     "n": 41063,
+     "ayah_end": 104
+    },
+    {
+     "n": 41066,
+     "line_end": true
+    },
+    {
+     "n": 41070,
+     "ayah_end": 105
+    },
+    {
+     "n": 41073,
+     "ayah_end": 106,
+     "line_end": true
+    },
+    {
+     "n": 41075,
+     "color": "blue"
+    },
+    {
+     "n": 41079,
+     "ayah_end": 107
+    },
+    {
+     "n": 41082,
+     "line_end": true
+    },
+    {
+     "n": 41085,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 41092,
+     "ayah_end": 108,
+     "line_end": true
+    },
+    {
+     "n": 41103,
+     "line_end": true
+    },
+    {
+     "n": 41104,
+     "ayah_end": 109
+    },
+    {
+     "n": 41113,
+     "line_end": true
+    },
+    {
+     "n": 41114,
+     "ayah_end": 110
+    },
+    {
+     "n": 41118,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 41121,
+     "line_end": true
+    },
+    {
+     "n": 41123,
+     "ayah_end": 111
+    },
+    {
+     "n": 41130,
+     "line_end": true
+    },
+    {
+     "n": 41134,
+     "ayah_end": 112
+    },
+    {
+     "n": 41138,
+     "line_end": true
+    },
+    {
+     "n": 41148,
+     "ayah_end": 113,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 41016,
+     "text": "قد سَّبق — إدغام الدال في السين"
+    },
+    {
+     "n": 41075,
+     "text": "تَرَى — إمالة فتحة الراء والألف"
+    },
+    {
+     "n": 41115,
+     "text": "ثلاثة أرباع الحزب ٣٢"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 495,
+   "rawi": "hafs",
+   "first_n": 63001,
+   "last_n": 63108,
+   "words": [
+    {
+     "n": 63006,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 63011,
+     "line_end": true
+    },
+    {
+     "n": 63022,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 63027,
+     "ayah_end": 52
+    },
+    {
+     "n": 63031,
+     "line_end": true
+    },
+    {
+     "n": 63037,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 63042,
+     "ayah_end": 53,
+     "line_end": true
+    },
+    {
+     "n": 63043,
+     "color": "blue",
+     "ayah_end": 1
+    },
+    {
+     "n": 63045,
+     "ayah_end": 2
+    },
+    {
+     "n": 63049,
+     "line_end": true
+    },
+    {
+     "n": 63051,
+     "ayah_end": 3
+    },
+    {
+     "n": 63056,
+     "line_end": true
+    },
+    {
+     "n": 63058,
+     "ayah_end": 4
+    },
+    {
+     "n": 63062,
+     "line_end": true
+    },
+    {
+     "n": 63063,
+     "color": "blue"
+    },
+    {
+     "n": 63066,
+     "ayah_end": 5
+    },
+    {
+     "n": 63071,
+     "line_end": true
+    },
+    {
+     "n": 63072,
+     "ayah_end": 6
+    },
+    {
+     "n": 63080,
+     "ayah_end": 7,
+     "line_end": true
+    },
+    {
+     "n": 63085,
+     "color": "blue"
+    },
+    {
+     "n": 63087,
+     "ayah_end": 8,
+     "line_end": true
+    },
+    {
+     "n": 63094,
+     "line_end": true
+    },
+    {
+     "n": 63097,
+     "ayah_end": 9
+    },
+    {
+     "n": 63101,
+     "line_end": true
+    },
+    {
+     "n": 63108,
+     "ayah_end": 10,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 63043,
+     "text": "حمٓ — إمالة فتحة الحاء والألف"
+    },
+    {
+     "n": 63063,
+     "text": "إن — كسر الهمزة"
+    },
+    {
+     "n": 63085,
+     "text": "وَمَضَى — إمالة فتحة الضاد والألف"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

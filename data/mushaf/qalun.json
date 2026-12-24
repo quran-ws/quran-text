@@ -1,9 +1,10 @@
 {
  "format": "quran-mushaf",
- "format_version": "1.0",
+ "format_version": "1.2",
  "generated": "2026-09-08",
  "mushaf": {
   "key": "qalun",
+  "rawi": "qalun",
   "name_en": "Qālūn",
   "name_ar": "قالون",
   "qiraah_en": "Nāfiʿ al-Madanī",
@@ -56,6 +57,8 @@
   "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing. If you record character offsets, compose without reordering instead: NFC's re-sort moves positions, and its compositions are four adjacent pairs (docs/known-issues.md §5c). Display words[i] as it is."
  },
  "provenance": {
+  "tier": 1,
+  "authority": "KFGQPC",
   "text": {
    "package": "UthmanicQaloun-v-3.0.zip",
    "member": "UthmanicQaloun-v-3.0.docx",
@@ -107,6 +110,7 @@
   "member": "UthmanicQaloun-v-3.0.ttf",
   "sha256": "3bf3432429f3bbde673982af2aab9b7a1a7329e295dce250bd96842c2a368ba9",
   "publisher": "https://fonts.qurancomplex.gov.sa/",
+  "guaranteed": true,
   "note": "The text uses codepoints only this font is guaranteed to draw (Arabic Extended-B alefs, open tanwīn, the waqf signs). Ship it with the text; a general Arabic font will show gaps."
  },
  "layers": {

@@ -136,6 +136,8 @@ ORTHOGRAPHIC_MARKS = {
     "ۭ",  # ۭ small low meem (iqlāb)
     "࢈",  # ࢈ raised round dot
     "࣌",  # small high word ṣaḥ
+    "\u08cd",  # small high zah: the ẓāʾ a reading puts for a ḍād (tier 2, بِضَ࣍نِينٍ)
+    "\u08f3",  # small high waw: the wāw over the line of لِيَسُـࣳٓـُٔواْ (tier 2)
 } | OPEN_TANWIN
 
 #: Everything that is a mark rather than a letter.

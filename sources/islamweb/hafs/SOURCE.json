@@ -1,0 +1,26 @@
+{
+  "slug": "hafs",
+  "url": "https://archive.org/download/20230519_20230519_1643/%D8%A7%D9%84%D9%82%D8%B1%D8%A1%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%AD%D9%81%D8%B5%20%D8%B9%D9%86%20%D8%B9%D8%A7%D8%B5%D9%85%20.pdf",
+  "host": "archive.org",
+  "item": "20230519_20230519_1643",
+  "uploaded": "2023-05-19",
+  "file": "quran.pdf",
+  "bytes": 3629744,
+  "sha256": "a46ba535915481113557c4631f4c66a04eefbd21e535b235487d21d8fed3a2fd",
+  "fetched": "2026-11-16",
+  "pdf": {
+    "format": "PDF 1.5",
+    "title": "<4D6963726F736F667420576F7264202D20C7E1DED1C2E420C7E1DFD1EDE3>",
+    "author": "res_hezzat",
+    "creator": "PScript5.dll Version 5.2.2",
+    "producer": "Acrobat Distiller 11.0 (Windows)",
+    "creationDate": "D:20151020100457+03'00'",
+    "modDate": "D:20151020100457+03'00'"
+  },
+  "extractor": {
+    "tool": "pipeline/tools/hqpb_extract.py",
+    "version": 17,
+    "pymupdf": "2.1"
+  },
+  "pages": 604
+}

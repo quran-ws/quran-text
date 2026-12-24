@@ -13,6 +13,7 @@ issues report.
 
 from __future__ import annotations
 
+import unicodedata
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 from . import chars, paths
 from .build import Word
 from .normalize import fold_notation, rasm, rasm_uthmani
-from .sources import Riwayah
+from .sources import TIER1, Riwayah
 from .tokenize import tokenize
 
 # There is deliberately no table of expected āyah totals here.
@@ -87,7 +88,7 @@ def check_alif_splits(words: list[Word]) -> list[dict]:
 
     This is the ground ``alif_variant`` stands on rather than a nicety.  Every
     one of these words puts {warsh, qālūn} on one side and the other five on the
-    other — in both directions, 198 times out of 198 — and a khilāf of the amṣār
+    other — in both directions, 197 times out of 197 — and a khilāf of the amṣār
     would not do that, since Bazzī is Makkī and Makkah sides with Madinah on
     ḥadhf al-alif as often as not.  One partition means the class tracks the
     publisher's hand, which is why it is reported apart from the letters the
@@ -101,8 +102,13 @@ def check_alif_splits(words: list[Word]) -> list[dict]:
         if w.status != "alif_variant":
             continue
         groups: dict[str, list[str]] = defaultdict(list)
+        # The warrant is about the publisher's hand, so only the publisher's own
+        # editions are partitioned; a decoded tier-2 text is reported separately.
         for key, form in w.forms.items():
-            groups[rasm(form)].append(key)
+            if key in TIER1:
+                groups[rasm(form)].append(key)
+        if len(groups) < 2:
+            continue
         splits[frozenset(frozenset(v) for v in groups.values())].append(w.id)
     if len(splits) <= 1:
         return []
@@ -285,7 +291,10 @@ def printed_text(doc: dict) -> str:
     for position, kind in doc["marks"]:
         sign = types[kind]["sign"]
         (before if types[kind]["side"] == "before" else after)[position].append(sign)
-    return "".join("".join(before.get(i, ())) + word + "".join(after.get(i, ()))
+    # a word this build corrected is compared as the document prints it: the correction is
+    # listed in ``corrections`` and checked there, and everything else must still match
+    printed = {c["position"]: c["printed"] for c in doc.get("corrections", []) if c.get("position") is not None}
+    return "".join("".join(before.get(i, ())) + printed.get(i, word) + "".join(after.get(i, ()))
                    for i, word in enumerate(doc["words"]))
 
 
@@ -304,6 +313,26 @@ def release_text(r: Riwayah) -> str:
                           _strip_trailing_heading, docx_paragraphs)
 
     spec = r.spec
+    if spec.primary_kind == "hqpb":
+        # The release is the decoded paragraph stream itself: decode again,
+        # independently of the loader, and compare character by character.
+        from . import hqpb
+        from .sources import ISLAMWEB
+        stream = hqpb.load_stream(ISLAMWEB / spec.slug / "glyphs.json.gz")
+        table = hqpb.load_table(ISLAMWEB / "decoder" / "table-v1.json")
+        surahs = hqpb.decode_stream(stream, table)
+        hqpb.apply_yeh(surahs, r.decoded.get("yeh_lexicon", {}))   # the same ى/ي lexicon the loader applied
+        hqpb.apply_misplaced_vowels(surahs, r.decoded.get("known_spellings", set()))   # … and the same spellings
+        paragraphs = hqpb.paragraphs(surahs)
+        kept, opened = [], False
+        for paragraph in paragraphs:
+            if _is_bare_basmalah(paragraph):
+                if not opened:
+                    kept.append(paragraph)
+                continue
+            opened = True
+            kept.append(paragraph)
+        return "".join(_AYAH_MARK.sub(" ", " ".join(kept)).split())
     path = _extract(spec.primary_zip, spec.primary_member)
     if spec.primary_kind == "csv":
         import csv
@@ -398,6 +427,12 @@ def check_mushaf_roundtrip(words, riwayahs) -> list[dict]:
                         "detail": f"{len(flagged - declared)} re-segmented "
                                   f"word(s) not declared"})
 
+        unapplied = (r.decoded or {}).get("corrections", []) if getattr(r, "decoded", None) else []
+        unapplied = [c for c in unapplied if not c.get("applied")]
+        if unapplied:
+            out.append({"check": "corrections_unapplied", "riwayah": key,
+                        "detail": f"{len(unapplied)} decided correction(s) matched no unique word: "
+                                  + ", ".join(f"{c['ref']} {c['printed']}" for c in unapplied[:5])})
         stray = {n for t in streams[key] for n in t.notes} - {"resegmented"}
         if stray:
             out.append({"check": "mushaf_tokenizer_notes", "riwayah": key,
@@ -410,7 +445,7 @@ def check_mushaf_roundtrip(words, riwayahs) -> list[dict]:
 # the published files
 # --------------------------------------------------------------------------
 
-SCHEMA = paths.SCHEMA / "mushaf-1.0.json"
+SCHEMA = paths.SCHEMA / "mushaf-1.2.json"
 
 
 def check_numbering(docs: dict[str, dict]) -> list[dict]:
@@ -504,7 +539,7 @@ def check_positions(docs: dict[str, dict]) -> list[dict]:
 def check_schema_fields(docs: dict[str, dict], schema: Path = SCHEMA) -> list[dict]:
     """The muṣḥaf documents and the JSON Schema must agree on the field set.
 
-    ``schema/mushaf-1.0.json`` is published as the checkable specification and
+    ``schema/mushaf-1.2.json`` is published as the checkable specification and
     sets ``additionalProperties: false``.  A full JSON Schema validation would
     need a dependency this project does not take; comparing the field *names*
     needs none, and catches the drift that actually happens — a field emitted
@@ -536,3 +571,123 @@ def check_schema_fields(docs: dict[str, dict], schema: Path = SCHEMA) -> list[di
                                      "detail": f"{name} has fields not in the "
                                                f"schema: {sorted(extra)}"})
     return problems
+
+
+# --------------------------------------------------------------------------
+# tier 2
+# --------------------------------------------------------------------------
+
+def check_tier_precedence(riwayahs: list[Riwayah]) -> list[dict]:
+    """No tier-2 text may stand in for a riwāyah that a tier-1 package publishes.
+
+    It may stand beside it: under a key of its own, naming the rāwī the two share."""
+    tier1 = {r.key for r in riwayahs if r.spec.tier == 1}
+    out = []
+    for r in riwayahs:
+        if r.spec.tier != 2:
+            continue
+        rawi = getattr(r.spec, "rawi", "")
+        if r.key in tier1:
+            out.append({"check": "tier_precedence", "riwayah": r.key,
+                        "detail": "a tier-2 text under the key of a tier-1 package"})
+        elif rawi and (rawi not in tier1 or r.key != f"{rawi}-islamweb"):
+            out.append({"check": "tier_precedence", "riwayah": r.key,
+                        "detail": f"keyed as a second muṣḥaf of {rawi!r}, which has no tier-1 package or another key"})
+    return out
+
+
+def check_decoder(riwayahs: list[Riwayah]) -> list[dict]:
+    """A tier-2 text may be published only when every glyph in it is known,
+    and no decoded word is longer than any word a package prints.
+
+    An unknown glyph is emitted as U+FFFD and counted in the file, so a reader
+    could see it; but a text with holes is not a text, so the build refuses it.
+    A decoded word whose rasm is longer than the longest tier-1 word is a line
+    the extractor failed to split into words (it happened once, when a sign
+    set above its line took the word spaces with it), not a reading.
+    """
+    from .normalize import rasm
+    out = []
+    longest = max((len(rasm(w)) for r in riwayahs if not r.decoded
+                   for a in getattr(r, "ayahs", []) for w in a.text.split()), default=0)
+    for r in riwayahs:
+        if not r.decoded:
+            continue
+        n = sum(r.decoded["unknown"].values())
+        if n:
+            worst = r.decoded["unknown"].most_common(3)
+            out.append({"check": "decoder_unknown_glyphs", "riwayah": r.key,
+                        "detail": f"{n} glyph occurrences the table does not know, "
+                                  f"{len(r.decoded['unknown'])} distinct, e.g. {worst}"})
+        if longest:
+            too_long = [(a.surah, a.ayah, w) for a in getattr(r, "ayahs", [])
+                        for w in a.text.split() if len(rasm(w)) > longest]
+            if too_long:
+                out.append({"check": "decoder_unsplit_words", "riwayah": r.key,
+                            "detail": f"{len(too_long)} decoded word(s) longer than any "
+                                      f"tier-1 word ({longest} rasm letters), e.g. {too_long[:3]}"})
+    return out
+
+
+def check_dabt(docs: dict[str, dict]) -> list[dict]:
+    """Every ḍabṭ span lies inside its word, names a type the file declares, and has a
+    colour run behind it (the layer is read from the colours, nothing else)."""
+    out = []
+    for key, doc in docs.items():
+        d = doc.get("dabt")
+        if not d:
+            continue
+        runs = {(p, s, e) for p, s, e, _c in doc.get("color_runs", [])}
+        carried = set(d.get("carried", {}))   # a carried type has no colour run in this document
+        for p, s, e, t in d["spans"]:
+            if not (0 <= p < len(doc["words"]) and 0 <= s < e <= len(doc["words"][p])) or t not in d["types"] or (t not in carried and (p, s, e) not in runs):
+                out.append({"check": "dabt_span", "mushaf": key, "position": p, "start": s, "end": e, "type": t})
+    return out
+
+
+def check_colors(docs: dict[str, dict], words: list[Word], threshold: float = 0.9) -> list[dict]:
+    """In a tier-2 file, a word coloured as «differing from Ḥafṣ» must differ from Ḥafṣ.
+
+    The documents colour the letter that differs from Ḥafṣ magenta.  That is a
+    claim the data can test: the decoded word must differ from the Ḥafṣ word at
+    the same number at least in its marks.  Precision below ``threshold`` means
+    the decoding or the alignment is wrong somewhere, and says where to look.
+    """
+    out = []
+    by_number = {w.id: w for w in words}
+    for key, doc in docs.items():
+        if doc["provenance"].get("tier", 1) != 2 or not doc.get("colors"):
+            continue
+        magenta = {i for i, t in enumerate(doc["color_types"]) if "#ff00ff" in t["colors"]}
+        from .mushaf import numbers_of
+        runs = numbers_of(doc)
+        checked = agree = 0
+        # the Warsh document also colours a tanwīn magenta where the vowel of the next
+        # word's hamzah is carried onto it (عَذَابٌ اَلِيمٌ): the difference from Ḥafṣ is in
+        # the next word, so a word whose magenta is its tanwīn alone is not tested
+        tanwin = set("\u064b\u064c\u064d\u08f0\u08f1\u08f2")
+        painted: dict[int, str] = {}
+        for position, start, end, colour in doc.get("color_runs", []):
+            if colour == "#ff00ff":
+                painted[position] = painted.get(position, "") + doc["words"][position][start:end]
+        for position, t in doc["colors"]:
+            if t not in magenta or position >= len(runs):
+                continue
+            if set(painted.get(position, "")) & tanwin:
+                continue
+            first, _last = runs[position]
+            w = by_number.get(first)
+            if w is None or "hafs" not in w.forms or key not in w.forms:
+                continue
+            checked += 1
+            # ``fold_notation`` reads an alef with a vowel as the hamzah it stands for, which
+            # is right between two KFGQPC hands and hides the one thing naql changes
+            # (عَذَابٌ اَلِيمٌ): a word that drops or eases a hamzah Ḥafṣ writes does differ
+            hamzahs = lambda word: [c for c in unicodedata.normalize("NFD", word) if c in "\u0621\u0654\u0655"]
+            if fold_notation(w.forms["hafs"]) != fold_notation(w.forms[key]) \
+                    or hamzahs(w.forms["hafs"]) != hamzahs(w.forms[key]):
+                agree += 1
+        if checked and agree / checked < threshold:
+            out.append({"check": "colors_differ_from_hafs", "riwayah": key,
+                        "detail": f"only {agree}/{checked} words coloured as differing from Ḥafṣ do"})
+    return out

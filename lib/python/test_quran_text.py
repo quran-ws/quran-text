@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 DATA = HERE.parents[1] / "data"
 
-from quran_text import AyahMap, Mushaf, WordIndex, ayah_mark, fold  # noqa: E402
+from quran_text import AyahMap, Mushaf, Style, WordIndex, ayah_mark, fold  # noqa: E402
 
 hafs = Mushaf.load(DATA / "mushaf" / "hafs.json")
 warsh = Mushaf.load(DATA / "mushaf" / "warsh.json")
@@ -154,6 +154,23 @@ class TestToAnotherRiwayah(unittest.TestCase):
                 self.assertEqual(got.first.number, cell["ayah"], r["ayah"])
 
 
+class TestDabt(unittest.TestCase):
+    def test_styles_draw_the_same_annotations(self):
+        khalaf = Mushaf.load(DATA / "mushaf" / "khalaf.json")
+        muhajir = Style.load(DATA / "styles" / "dar-al-muhajir-hamzah.json")
+        islamweb = Style.load(DATA / "styles" / "islamweb.json")
+        qad = khalaf.ayah(23, 1).word_list[0]            # قَدۡ أَفۡلَحَ: sakt on the separated sākin
+        self.assertIn("sakt", [t for *_, t in qad.dabt])
+        self.assertEqual(qad.styled(Style.PLAIN), qad.text)
+        self.assertEqual(qad.styled(muhajir), qad.text + "\u06dc")
+        self.assertEqual(qad.segments(muhajir)[-1].color, "#000000")   # at the word's end: black
+        self.assertEqual(qad.styled(islamweb), qad.text)              # colour only, no sign
+        self.assertTrue(any(s.color for s in qad.segments(islamweb)))
+        self.assertIn("\u06dc", khalaf.ayah(23, 1).html(muhajir))
+        self.assertEqual(hafs.ayah(1, 1).html(muhajir), hafs.ayah(1, 1).text)   # no layer, nothing drawn
+        self.assertEqual(hafs.ayah(1, 1).html(muhajir, ayah_marks=True), hafs.ayah(1, 1).render(ayah_marks=True))
+
+
 class TestAyahMap(unittest.TestCase):
     def test_convert(self):
         m = AyahMap.load(DATA / "ayah-map.json")
@@ -168,13 +185,24 @@ class TestAyahMap(unittest.TestCase):
 class TestWordIndex(unittest.TestCase):
     def test_lookups(self):
         idx = WordIndex.load(DATA / "word-index.json")
-        self.assertEqual(idx.word(11).form("warsh"), "مَلِكِ")
+        w = idx.word(11)
+        self.assertTrue(w.differs)
+        self.assertEqual(w.forms, {})              # nothing attached yet
+        with self.assertRaises(KeyError):
+            w.form("warsh")
+        self.assertIsNone(idx.word(25685).form("hafs"))   # Ḥafṣ lacks مِن: the index knows
+        self.assertIs(idx.attach(hafs, warsh), idx)
+        self.assertEqual(w.form("warsh"), "مَلِكِ")
+        self.assertEqual(w.forms, {"hafs": "مَٰلِكِ", "warsh": "مَلِكِ"})
+        self.assertEqual(w.ayah, {"hafs": 4, "warsh": 3})
+        self.assertEqual([g["riwayahs"] for g in w.groups], [["hafs"], ["warsh"]])
+        self.assertEqual(idx.word(25685).forms.keys(), set())
         self.assertEqual(idx.find(2, 255, 3).rasm_uthmani, "إِلَٰهَ")
         self.assertIn(11, [w.number for w in idx.search("مالك")])
-        self.assertEqual(len(idx.differing()), 53128)
+        self.assertEqual(len(idx.differing()), 61003)
         listed = {"rasm_variant", "alif_variant", "word_boundary", "partial"}
-        self.assertEqual(sum(w.status in listed for w in idx.differing()), 269)
-        self.assertEqual(sum(w.status in listed for w in idx), 277)
+        self.assertEqual(sum(w.status in listed for w in idx.differing()), 334)
+        self.assertEqual(sum(w.status in listed for w in idx), 342)
         self.assertEqual(hafs.numbering_total, idx.total)
         self.assertEqual(warsh.numbering_total, idx.total)
         # The heading over sūrahs 2–114 is printed but not in words.
@@ -182,6 +210,15 @@ class TestWordIndex(unittest.TestCase):
         self.assertIsNone(hafs.surah(2).basmalah)
         self.assertIsNone(warsh.surah(2).basmalah)
 
+    def test_reads_a_1_0_index(self):
+        """1.0 carried every spelling in the index itself; nothing is attached."""
+        idx = WordIndex.from_json(OLD_INDEX)
+        w = idx.word(1)
+        self.assertEqual((w.form("warsh"), w.forms["hafs"], w.ayah["warsh"]), ("مَلِكِ", "مَٰلِكِ", 3))
+        self.assertEqual((len(w.groups), w.differs, len(idx.differing())), (2, True, 1))
+
+
+OLD_INDEX = '{"format":"quran-word-index","format_version":"1.0","mushafs":["hafs","warsh"],"total":1,"words":[{"number":1,"rasm_uthmani":"مَٰلِكِ","hafs":null,"ayah":{"hafs":4,"warsh":3},"forms":{"hafs":"مَٰلِكِ","warsh":"مَلِكِ"},"groups":[{"text":"مَٰلِكِ","riwayahs":["hafs"]},{"text":"مَلِكِ","riwayahs":["warsh"]}]}]}'
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@
  "generated": "2026-09-08",
  "model": "Each system lists the shared number after which every one of its āyāt ends. The count belongs to the edition, not the riwāyah: an edition is listed under the system its own ayah_starts match, with what it does at every point where the system's own authorities disagree. system_associated_with_qari is the other question — the system the qāriʾ is associated with, from qiraat.json — and differs_from_association says when the two do not agree.",
  "association": {
-  "description": "The counting system each qāriʾ is associated with. A fact about the qāriʾ, not about any printing: an edition may measure onto another system, and two of these seven do.",
+  "description": "The counting system each qāriʾ is associated with. A fact about the qāriʾ, not about any printing: an edition may measure onto another system, and some of these do.",
   "source": "qiraat-ayah-map data/qiraat.json, vendored at the commit above",
   "by_mushaf": {
    "hafs": {
@@ -75,6 +75,206 @@
     "measured_from": {
      "package": "UthmanicBazzi-v-3.0.zip",
      "release_year": 2026
+    }
+   },
+   "qunbul": {
+    "qari": "ibn-kathir",
+    "system": "makki",
+    "system_printed": "makki",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
+    }
+   },
+   "ibn-dhakwan": {
+    "qari": "ibn-amir",
+    "system": "dimashqi",
+    "system_printed": "dimashqi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2006
+    }
+   },
+   "duri-kisai": {
+    "qari": "kisai",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2005
+    }
+   },
+   "hisham": {
+    "qari": "ibn-amir",
+    "system": "dimashqi",
+    "system_printed": "dimashqi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2005
+    }
+   },
+   "khalaf": {
+    "qari": "hamza",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
+    }
+   },
+   "khallad": {
+    "qari": "hamza",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
+    }
+   },
+   "abu-al-harith": {
+    "qari": "kisai",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
+    }
+   },
+   "ibn-wardan": {
+    "qari": "abu-jafar",
+    "system": "madani-first",
+    "system_printed": "madani-first",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2017
+    }
+   },
+   "ibn-jammaz": {
+    "qari": "abu-jafar",
+    "system": "madani-first",
+    "system_printed": "madani-first",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2017
+    }
+   },
+   "ruways": {
+    "qari": "yaqub",
+    "system": "basri",
+    "system_printed": "basri",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2017
+    }
+   },
+   "rawh": {
+    "qari": "yaqub",
+    "system": "basri",
+    "system_printed": "basri",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2017
+    }
+   },
+   "ishaq": {
+    "qari": "khalaf",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2017
+    }
+   },
+   "idris": {
+    "qari": "khalaf",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2017
+    }
+   },
+   "hafs-islamweb": {
+    "qari": "asim",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2015
+    }
+   },
+   "shubah-islamweb": {
+    "qari": "asim",
+    "system": "kufi",
+    "system_printed": "kufi",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
+    }
+   },
+   "bazzi-islamweb": {
+    "qari": "ibn-kathir",
+    "system": "makki",
+    "system_printed": "makki",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
+    }
+   },
+   "qalun-islamweb": {
+    "qari": "nafi",
+    "system": "madani-last",
+    "system_printed": "madani-first",
+    "differs": true,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2018
+    }
+   },
+   "warsh-islamweb": {
+    "qari": "nafi",
+    "system": "madani-last",
+    "system_printed": "madani-last",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2018
+    }
+   },
+   "duri-islamweb": {
+    "qari": "abu-amr",
+    "system": "basri",
+    "system_printed": "basri",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2006
+    }
+   },
+   "susi-islamweb": {
+    "qari": "abu-amr",
+    "system": "basri",
+    "system_printed": "basri",
+    "differs": false,
+    "measured_from": {
+     "package": "quran.pdf",
+     "release_year": 2007
     }
    }
   }
@@ -3046,6 +3246,432 @@
        ],
        "against": [
         "abu-jafar"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 265"
+       }
+      }
+     ],
+     "unexplained": []
+    },
+    {
+     "mushaf": "ibn-wardan",
+     "ayah_count": 6214,
+     "basmalah_counted": false,
+     "system_printed": "madani-first",
+     "system_associated_with_qari": "madani-first",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2017
+     },
+     "khilaf": [
+      {
+       "surah": 3,
+       "ayah": 91,
+       "kufi": "3:92",
+       "number": 7715,
+       "anchor": "تحبون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 143"
+       }
+      },
+      {
+       "surah": 3,
+       "ayah": 96,
+       "kufi": "3:97",
+       "number": 7784,
+       "anchor": "إبراهيم",
+       "counted": true,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة"
+       }
+      },
+      {
+       "surah": 37,
+       "ayah": 167,
+       "kufi": "37:167",
+       "number": 58203,
+       "anchor": "ليقولون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 212"
+       }
+      },
+      {
+       "surah": 67,
+       "ayah": 9,
+       "kufi": "67:9",
+       "number": 72557,
+       "anchor": "نذير",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة",
+        "note": "عدها المدني الأخير والمكي ولم يعدها الباقون، وعدها شيبة ولم يعدها أبو جعفر"
+       }
+      },
+      {
+       "surah": 80,
+       "ayah": 24,
+       "kufi": "80:24",
+       "number": 75556,
+       "anchor": "طعامه",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 264"
+       }
+      },
+      {
+       "surah": 81,
+       "ayah": 26,
+       "kufi": "81:26",
+       "number": 75697,
+       "anchor": "تذهبون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 265"
+       }
+      }
+     ],
+     "unexplained": []
+    },
+    {
+     "mushaf": "ibn-jammaz",
+     "ayah_count": 6214,
+     "basmalah_counted": false,
+     "system_printed": "madani-first",
+     "system_associated_with_qari": "madani-first",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2017
+     },
+     "khilaf": [
+      {
+       "surah": 3,
+       "ayah": 91,
+       "kufi": "3:92",
+       "number": 7715,
+       "anchor": "تحبون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 143"
+       }
+      },
+      {
+       "surah": 3,
+       "ayah": 96,
+       "kufi": "3:97",
+       "number": 7784,
+       "anchor": "إبراهيم",
+       "counted": true,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة"
+       }
+      },
+      {
+       "surah": 37,
+       "ayah": 167,
+       "kufi": "37:167",
+       "number": 58203,
+       "anchor": "ليقولون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 212"
+       }
+      },
+      {
+       "surah": 67,
+       "ayah": 9,
+       "kufi": "67:9",
+       "number": 72557,
+       "anchor": "نذير",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة",
+        "note": "عدها المدني الأخير والمكي ولم يعدها الباقون، وعدها شيبة ولم يعدها أبو جعفر"
+       }
+      },
+      {
+       "surah": 80,
+       "ayah": 24,
+       "kufi": "80:24",
+       "number": 75556,
+       "anchor": "طعامه",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 264"
+       }
+      },
+      {
+       "surah": 81,
+       "ayah": 26,
+       "kufi": "81:26",
+       "number": 75697,
+       "anchor": "تذهبون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 265"
+       }
+      }
+     ],
+     "unexplained": []
+    },
+    {
+     "mushaf": "qalun-islamweb",
+     "ayah_count": 6214,
+     "basmalah_counted": false,
+     "system_printed": "madani-first",
+     "system_associated_with_qari": "madani-last",
+     "differs_from_association": true,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2018
+     },
+     "khilaf": [
+      {
+       "surah": 3,
+       "ayah": 91,
+       "kufi": "3:92",
+       "number": 7715,
+       "anchor": "تحبون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 143"
+       }
+      },
+      {
+       "surah": 3,
+       "ayah": 96,
+       "kufi": "3:97",
+       "number": 7784,
+       "anchor": "إبراهيم",
+       "counted": true,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة"
+       }
+      },
+      {
+       "surah": 37,
+       "ayah": 167,
+       "kufi": "37:167",
+       "number": 58203,
+       "anchor": "ليقولون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 212"
+       }
+      },
+      {
+       "surah": 67,
+       "ayah": 9,
+       "kufi": "67:9",
+       "number": 72557,
+       "anchor": "نذير",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة",
+        "note": "عدها المدني الأخير والمكي ولم يعدها الباقون، وعدها شيبة ولم يعدها أبو جعفر"
+       }
+      },
+      {
+       "surah": 80,
+       "ayah": 24,
+       "kufi": "80:24",
+       "number": 75556,
+       "anchor": "طعامه",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
+       ],
+       "source": {
+        "work": "البيان في عدّ آي القرآن",
+        "author": "أبو عمرو الداني",
+        "edition": "تحقيق غانم قدوري الحمد، مركز المخطوطات والتراث، الكويت، الطبعة الأولى، 1414هـ/1994م",
+        "locator": "ص 264"
+       }
+      },
+      {
+       "surah": 81,
+       "ayah": 26,
+       "kufi": "81:26",
+       "number": 75697,
+       "anchor": "تذهبون",
+       "counted": false,
+       "authorities_named": true,
+       "follows": [
+        "abu-jafar"
+       ],
+       "against": [
+        "shayba"
        ],
        "source": {
         "work": "البيان في عدّ آي القرآن",
@@ -9403,6 +10029,29 @@
      },
      "khilaf": [],
      "unexplained": []
+    },
+    {
+     "mushaf": "warsh-islamweb",
+     "ayah_count": 6213,
+     "basmalah_counted": false,
+     "system_printed": "madani-last",
+     "system_associated_with_qari": "madani-last",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2018
+     },
+     "khilaf": [],
+     "unexplained": [
+      {
+       "surah": 67,
+       "ayah": 9,
+       "kufi": "67:9",
+       "number": 72557,
+       "anchor": "نذير",
+       "counted": false
+      }
+     ]
     }
    ],
    "khilaf_points": [],
@@ -15660,6 +16309,154 @@
       }
      ],
      "unexplained": []
+    },
+    {
+     "mushaf": "qunbul",
+     "ayah_count": 6222,
+     "basmalah_counted": true,
+     "system_printed": "makki",
+     "system_associated_with_qari": "makki",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
+     },
+     "khilaf": [
+      {
+       "surah": 78,
+       "ayah": 40,
+       "kufi": "78:40",
+       "number": 75288,
+       "anchor": "قريبا",
+       "counted": true,
+       "authorities_named": false,
+       "follows": [],
+       "against": [],
+       "source": {
+        "work": "الفرائد الحسان في عدّ آي القرآن",
+        "author": "عبد الفتاح القاضي",
+        "locator": "سورة القيامة والنبأ",
+        "note": "قَرِيبًا الْبَصْرِى وَخُلْفٌ مَكِّهِمْ — «عده البصري والمكي يخلف عنه وتركه الباقون»",
+        "why": "al-Dānī's al-Bayān gives the point to Baṣrī alone («عدها البصري ولم يعدها الباقون», sūrah 78, 41 āyahs in Baṣrī and 40 in the rest). al-Farāʾid al-Ḥisān records khilāf within Makkī at the same word, which is what the KFGQPC Bazzī edition follows. The source does not name the authorities on either side."
+       }
+      }
+     ],
+     "unexplained": [
+      {
+       "surah": 3,
+       "ayah": 193,
+       "kufi": null,
+       "number": 9495,
+       "anchor": null,
+       "counted": false
+      },
+      {
+       "surah": 3,
+       "ayah": 193,
+       "kufi": null,
+       "number": 9496,
+       "anchor": null,
+       "counted": true
+      },
+      {
+       "surah": 56,
+       "ayah": 45,
+       "kufi": "56:42",
+       "number": 69028,
+       "anchor": "وحميم",
+       "counted": true
+      },
+      {
+       "surah": 65,
+       "ayah": 10,
+       "kufi": "65:10",
+       "number": 72149,
+       "anchor": "الألباب",
+       "counted": true
+      },
+      {
+       "surah": 86,
+       "ayah": 15,
+       "kufi": "86:15",
+       "number": 76235,
+       "anchor": "كيدا",
+       "counted": false
+      },
+      {
+       "surah": 91,
+       "ayah": 14,
+       "kufi": "91:14",
+       "number": 76670,
+       "anchor": "فعقروها",
+       "counted": true
+      }
+     ]
+    },
+    {
+     "mushaf": "bazzi-islamweb",
+     "ayah_count": 6220,
+     "basmalah_counted": true,
+     "system_printed": "makki",
+     "system_associated_with_qari": "makki",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
+     },
+     "khilaf": [
+      {
+       "surah": 78,
+       "ayah": 40,
+       "kufi": "78:40",
+       "number": 75288,
+       "anchor": "قريبا",
+       "counted": true,
+       "authorities_named": false,
+       "follows": [],
+       "against": [],
+       "source": {
+        "work": "الفرائد الحسان في عدّ آي القرآن",
+        "author": "عبد الفتاح القاضي",
+        "locator": "سورة القيامة والنبأ",
+        "note": "قَرِيبًا الْبَصْرِى وَخُلْفٌ مَكِّهِمْ — «عده البصري والمكي يخلف عنه وتركه الباقون»",
+        "why": "al-Dānī's al-Bayān gives the point to Baṣrī alone («عدها البصري ولم يعدها الباقون», sūrah 78, 41 āyahs in Baṣrī and 40 in the rest). al-Farāʾid al-Ḥisān records khilāf within Makkī at the same word, which is what the KFGQPC Bazzī edition follows. The source does not name the authorities on either side."
+       }
+      }
+     ],
+     "unexplained": [
+      {
+       "surah": 1,
+       "ayah": 4,
+       "kufi": null,
+       "number": 13,
+       "anchor": null,
+       "counted": false
+      },
+      {
+       "surah": 1,
+       "ayah": 4,
+       "kufi": null,
+       "number": 14,
+       "anchor": null,
+       "counted": true
+      },
+      {
+       "surah": 86,
+       "ayah": 15,
+       "kufi": "86:15",
+       "number": 76235,
+       "anchor": "كيدا",
+       "counted": false
+      },
+      {
+       "surah": 91,
+       "ayah": 14,
+       "kufi": "91:14",
+       "number": 76670,
+       "anchor": "فعقروها",
+       "counted": true
+      }
+     ]
     }
    ],
    "khilaf_points": [
@@ -21903,7 +22700,131 @@
    "name_ar": "البصري",
    "name_en": "Basri Numbering",
    "reference_total": 6204,
-   "editions": [],
+   "editions": [
+    {
+     "mushaf": "ruways",
+     "ayah_count": 6204,
+     "basmalah_counted": false,
+     "system_printed": "basri",
+     "system_associated_with_qari": "basri",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2017
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "rawh",
+     "ayah_count": 6206,
+     "basmalah_counted": false,
+     "system_printed": "basri",
+     "system_associated_with_qari": "basri",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2017
+     },
+     "khilaf": [],
+     "unexplained": [
+      {
+       "surah": 84,
+       "ayah": 7,
+       "kufi": "84:7",
+       "number": 75993,
+       "anchor": "بيمينه",
+       "counted": true
+      },
+      {
+       "surah": 84,
+       "ayah": 10,
+       "kufi": "84:10",
+       "number": 76007,
+       "anchor": "ظهره",
+       "counted": true
+      }
+     ]
+    },
+    {
+     "mushaf": "duri-islamweb",
+     "ayah_count": 6204,
+     "basmalah_counted": false,
+     "system_printed": "basri",
+     "system_associated_with_qari": "basri",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2006
+     },
+     "khilaf": [],
+     "unexplained": [
+      {
+       "surah": 8,
+       "ayah": 43,
+       "kufi": "8:42",
+       "number": 23192,
+       "anchor": "مفعولا",
+       "counted": false
+      },
+      {
+       "surah": 8,
+       "ayah": 45,
+       "kufi": null,
+       "number": 23241,
+       "anchor": null,
+       "counted": true
+      },
+      {
+       "surah": 14,
+       "ayah": 32,
+       "kufi": null,
+       "number": 33236,
+       "anchor": null,
+       "counted": false
+      },
+      {
+       "surah": 38,
+       "ayah": 82,
+       "kufi": "38:84",
+       "number": 58971,
+       "anchor": "أقول",
+       "counted": true
+      }
+     ]
+    },
+    {
+     "mushaf": "susi-islamweb",
+     "ayah_count": 6204,
+     "basmalah_counted": false,
+     "system_printed": "basri",
+     "system_associated_with_qari": "basri",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
+     },
+     "khilaf": [],
+     "unexplained": [
+      {
+       "surah": 8,
+       "ayah": 43,
+       "kufi": "8:42",
+       "number": 23192,
+       "anchor": "مفعولا",
+       "counted": false
+      },
+      {
+       "surah": 8,
+       "ayah": 45,
+       "kufi": null,
+       "number": 23241,
+       "anchor": null,
+       "counted": true
+      }
+     ]
+    }
+   ],
    "khilaf_points": [],
    "ayah_ends": [
     8,
@@ -28116,7 +29037,36 @@
    "name_ar": "الدمشقي",
    "name_en": "Dimashqi Numbering",
    "reference_total": 6226,
-   "editions": [],
+   "editions": [
+    {
+     "mushaf": "ibn-dhakwan",
+     "ayah_count": 6226,
+     "basmalah_counted": false,
+     "system_printed": "dimashqi",
+     "system_associated_with_qari": "dimashqi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2006
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "hisham",
+     "ayah_count": 6226,
+     "basmalah_counted": false,
+     "system_printed": "dimashqi",
+     "system_associated_with_qari": "dimashqi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2005
+     },
+     "khilaf": [],
+     "unexplained": []
+    }
+   ],
    "khilaf_points": [],
    "ayah_ends": [
     8,
@@ -34376,6 +35326,152 @@
      "measured_from": {
       "package": "UthmanicShubah-v-3.0.zip",
       "release_year": 2026
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "duri-kisai",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2005
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "khalaf",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
+     },
+     "khilaf": [],
+     "unexplained": [
+      {
+       "surah": 53,
+       "ayah": 23,
+       "kufi": null,
+       "number": 67953,
+       "anchor": null,
+       "counted": false
+      },
+      {
+       "surah": 53,
+       "ayah": 23,
+       "kufi": null,
+       "number": 67954,
+       "anchor": null,
+       "counted": true
+      }
+     ]
+    },
+    {
+     "mushaf": "khallad",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "abu-al-harith",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "ishaq",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2017
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "idris",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2017
+     },
+     "khilaf": [],
+     "unexplained": []
+    },
+    {
+     "mushaf": "hafs-islamweb",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2015
+     },
+     "khilaf": [],
+     "unexplained": [
+      {
+       "surah": 46,
+       "ayah": 27,
+       "kufi": null,
+       "number": 65196,
+       "anchor": null,
+       "counted": false
+      },
+      {
+       "surah": 46,
+       "ayah": 27,
+       "kufi": null,
+       "number": 65197,
+       "anchor": null,
+       "counted": true
+      }
+     ]
+    },
+    {
+     "mushaf": "shubah-islamweb",
+     "ayah_count": 6236,
+     "basmalah_counted": true,
+     "system_printed": "kufi",
+     "system_associated_with_qari": "kufi",
+     "differs_from_association": false,
+     "measured_from": {
+      "package": "quran.pdf",
+      "release_year": 2007
      },
      "khilaf": [],
      "unexplained": []

@@ -77,6 +77,10 @@ class Column:
         return self.tokens[key] if key in self.tokens else self.covers[key]
 
 
+#: what a piece of a split word does not inherit unless it is the last piece
+_NO_TRAILING = {"waqf": "", "sajdah": False, "editorial": "", "trailing": ""}
+
+
 def _retoken(tok: Token, text: str, position: int) -> Token:
     """A new token carrying part of ``tok``'s text."""
     f = forms(text)
@@ -84,6 +88,20 @@ def _retoken(tok: Token, text: str, position: int) -> Token:
                    pointed=f["pointed"], rasm=f["rasm"],
                    rasm_plene=f["rasm_plene"], plain=f["plain"],
                    position=position, notes=[*tok.notes, "resegmented"])
+
+
+def _join_split(toks: list[Token]) -> Token:
+    """One token from the pieces of a word the source printed split.
+
+    The letters are the pieces' letters with the spaces removed.  The signs
+    that trailed the printed pair trail the word, so they come from the last
+    piece; a ۞ before the pair stays before it, so it comes from the first.
+    """
+    first, last = toks[0], toks[-1]
+    joined = _retoken(first, "".join(t.rasm_uthmani for t in toks), first.position)
+    return replace(joined, waqf=last.waqf, sajdah=last.sajdah, editorial=last.editorial,
+                   trailing=last.trailing, sajdah_line=any(t.sajdah_line for t in toks),
+                   printed_as=" ".join(t.rasm_uthmani for t in toks))
 
 
 def _distribute(cols: list[Column], toks: list[Token]) -> list[tuple[list[Column], list[Token]]]:
@@ -288,16 +306,26 @@ def _pair_replace(cols: list[Column], toks: list[Token], key: str,
             tok = group_toks[0]
             pieces = split_by_rasm(tok.rasm_uthmani, [len(c.rasm) for c in group_cols])
             for offset, (col, piece) in enumerate(zip(group_cols, pieces)):
-                col.tokens[key] = _retoken(tok, piece, tok.position + offset)
+                part = _retoken(tok, piece, tok.position + offset)
+                # the signs that trailed the printed word trail its last piece, and a ۞
+                # before it precedes its first: copied to every piece, a waqf sign after
+                # «وَلَآأَذࣰى» was published after «وَلَآ» as well
+                if offset < len(pieces) - 1:
+                    part = replace(part, **_NO_TRAILING)
+                if offset:
+                    part = replace(part, division=False)
+                col.tokens[key] = part
                 col.boundary[key] = "joined_in_source"
                 out.append(col)
         elif len(group_cols) == 1 and len(group_toks) > 1:
-            # The source writes as two words what the columns hold as one.
-            for offset, tok in enumerate(group_toks):
-                col = group_cols[0] if offset == 0 else Column()
-                col.tokens[key] = tok
-                col.boundary[key] = "split_in_source"
-                out.append(col)
+            # The source writes as two words what the columns hold as one
+            # (لَّوۡ مَا for لَّوۡمَا).  The quran-text segmentation decides where
+            # a word ends, so the pieces are joined into the one column and the
+            # source's spacing is kept in ``printed_as`` for the record.
+            col = group_cols[0]
+            col.tokens[key] = _join_split(group_toks)
+            col.boundary[key] = "split_in_source"
+            out.append(col)
         else:
             n = min(len(group_cols), len(group_toks))
             for i in range(n):

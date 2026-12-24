@@ -1,0 +1,57 @@
+{
+ "format": "quran-dabt-style",
+ "format_version": "1.0",
+ "key": "dar-al-muhajir-hamzah",
+ "name_ar": "ضبط مصحف دار المهاجر برواية خلف وبهامشه خلاد",
+ "name_en": "Dār al-Muhājir print of Khalaf with Khallād in the margin",
+ "label_ar": "علامات مصحف دار المهاجر",
+ "label_en": "Dār al-Muhājir signs",
+ "main": "khalaf",
+ "margin": "khallad",
+ "applies_to": [
+  "khalaf",
+  "khallad"
+ ],
+ "source": {
+  "print": "مصحف برواية خلف عن سليم عن حمزة وبالهامش ما خالفه فيه خلاد من الشاطبية — دار المهاجر",
+  "url": "https://archive.org/details/20190826_20190826_1159",
+  "pages": "608–611 of the PDF (تعريف بهذا المصحف الشريف، مصطلحات الضبط)",
+  "rules_quoted": {
+   "sakt": "وَضْعُ (س) بلون أحمر فوق الحرف الساكن يدل على السكت بلا خلاف لخلف … وَضْعُ (س) بلون أسود فوق الحرف الساكن يدل على السكت بخلاف لخلف نحو: (هَلۡ أَتَىٰكَ)",
+   "idgham": "وجُعِلَ مصطلح ضبطه تعرية النون أو تابع التنوين وشدة حمراء فوق الواو أو الياء",
+   "imalah": "فإذا كانت الكلمة ممالة وقفًا لا وصلًا … اكتفي بتلوينها دون وضع النقطة المذكورة"
+  },
+  "colors_measured": {
+   "ink": "#f2507a, the median colour inside the coloured letters (their edges and the page frame left out) on 12 pages of the scan; the print has this one coloured ink"
+  }
+ },
+ "document_colors": false,
+ "rules": {
+  "sakt": {
+   "sign": "ۜ",
+   "sign_color": "#f2507a",
+   "sign_color_at_word_end": "#000000",
+   "note": "coloured for sakt without khilāf (the legend calls the ink red; on the page it is the same pink as the coloured words) (inside the word), black for the separated sākin, which Khalaf has bi-khulf: the sign's letter is the word's last pronounced one (a tanwīn's alif or a silent letter may follow). The sign goes on the sākin letter (the one carrying the sukūn or tanwīn), after its marks, even where the document also colours the hamzah after it. Checked on 150 pages: the print's sīn and this layer's sakt agree on 419 of 426 words.",
+   "on": "sakin"
+  },
+  "idgham": {
+   "color_chars": "ّ",
+   "color": "#f2507a"
+  },
+  "imalah": {
+   "word_color": "#f2507a"
+  },
+  "imalat_ha_waqf": {
+   "word_color": "#f2507a"
+  },
+  "differs": {
+   "word_color": "#f2507a",
+   "note": "observed on the print's pages; the legend does not name this colour"
+  },
+  "ishmam": {
+   "word_color": "#f2507a",
+   "note": "observed on the pages: all 4 such words on the 57 read pages are coloured (صِرَٰطࣲ 6:161, يَصۡدِفُونَ 6:157)"
+  }
+ },
+ "margin_note": "The print sets Khallād only in the margin, at the words where he differs from Khalaf. A Khallād text drawn in this style shows his words with the print’s signs; the coloured sīn then marks a sakt that is one of his two ways, as the legend says, and he has no sakt where the sīn would be black."
+}

@@ -1,0 +1,175 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "qalun-kfgqpc",
+ "print_url": "https://archive.org/details/Qaloon-HD",
+ "main": "qalun",
+ "margin": "",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 291,
+   "rawi": "qalun",
+   "first_n": 36786,
+   "last_n": 36911,
+   "words": [
+    {
+     "n": 36795,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36801,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36804,
+     "line_end": true
+    },
+    {
+     "n": 36806,
+     "ayah_end": 59,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36813,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36815,
+     "line_end": true
+    },
+    {
+     "n": 36823,
+     "line_end": true
+    },
+    {
+     "n": 36825,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36831,
+     "ayah_end": 60,
+     "line_end": true,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36837,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36839,
+     "line_end": true
+    },
+    {
+     "n": 36841,
+     "signs": [
+      "idkhal_small_alif",
+      "tashil_dot"
+     ]
+    },
+    {
+     "n": 36844,
+     "ayah_end": 61,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36846,
+     "signs": [
+      "tashil_dot"
+     ]
+    },
+    {
+     "n": 36848,
+     "line_end": true
+    },
+    {
+     "n": 36856,
+     "line_end": true
+    },
+    {
+     "n": 36859,
+     "ayah_end": 62,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36865,
+     "line_end": true
+    },
+    {
+     "n": 36869,
+     "ayah_end": 63,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36872,
+     "line_end": true
+    },
+    {
+     "n": 36879,
+     "line_end": true
+    },
+    {
+     "n": 36883,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36887,
+     "line_end": true
+    },
+    {
+     "n": 36888,
+     "ayah_end": 64,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36894,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36895,
+     "line_end": true
+    },
+    {
+     "n": 36897,
+     "ayah_end": 65,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36903,
+     "line_end": true
+    },
+    {
+     "n": 36907,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36911,
+     "ayah_end": 66,
+     "line_end": true,
+     "waqf": "ۖ"
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 36832,
+     "text": "ثمن"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

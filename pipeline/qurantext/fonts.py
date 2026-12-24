@@ -41,7 +41,32 @@ def family(ttf: bytes) -> str:
 
 
 def describe(spec: SourceSpec) -> dict:
-    """The ``font`` block of a muṣḥaf file, and the font written to ``data/fonts/``."""
+    """The ``font`` block of a muṣḥaf file, and the font written to ``data/fonts/``.
+
+    A tier-2 text was set in KFGQPC's 2005 symbol fonts, which are embedded in
+    the islamweb PDFs as subsets and are not redistributable as fonts.  Its
+    block names the Sūsī v3.0 font instead and says so with
+    ``guaranteed: false``.  Which font was measured, not assumed: every
+    distinct word of the nine decoded texts was shaped with each of the seven
+    KFGQPC fonts and the glyphs it came out in were looked at.  A character in
+    a font's cmap is not a glyph that draws it: the Ḥafṣ and Shuʿbah fonts map
+    the imālah dot (U+06EA), which neither text uses, to their placeholder — a
+    dotted disc — and would print it under some 880 words.  The Sūsī font
+    draws every character the nine texts use and anchors every sign but a
+    handful.
+    """
+    if spec.primary_kind == "hqpb":
+        from .sources import REGISTRY
+        stand_in = next(s for s in REGISTRY if s.key == "susi")
+        block = describe(stand_in)
+        block["guaranteed"] = False
+        block["note"] = ("Not the font the document was set in: the islamweb PDFs embed subsets of "
+                         "KFGQPC's 2005 HQPB symbol fonts, which cannot be shipped. The decoded text is "
+                         "in the notation of the 2022 KFGQPC releases (U+0671 alef wasla, U+0652 sukun, "
+                         "the Unicode 9 open tanwīn). This font draws every character of the text, "
+                         "the imālah dot (U+06EA) included, which the Ḥafṣ and Shuʿbah fonts map to a "
+                         "placeholder.")
+        return block
     with zipfile.ZipFile(PACKAGES / f"{spec.primary_zip}.zip") as z:
         data = z.read(spec.font_member)
     FONT_DIR.mkdir(parents=True, exist_ok=True)
@@ -54,6 +79,7 @@ def describe(spec: SourceSpec) -> dict:
         "member": spec.font_member,
         "sha256": hashlib.sha256(data).hexdigest(),
         "publisher": KFGQPC_FONTS,
+        "guaranteed": True,
         "note": "The text uses codepoints only this font is guaranteed to draw "
                 "(Arabic Extended-B alefs, open tanwīn, the waqf signs). Ship it "
                 "with the text; a general Arabic font will show gaps.",

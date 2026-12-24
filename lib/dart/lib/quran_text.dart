@@ -97,6 +97,157 @@ class Mark {
   String toString() => sign;
 }
 
+/// A run of a word drawn one way; [color] null is the default ink.
+class Segment {
+  final String text;
+  final String? color;
+
+  /// The ḍabṭ types on the run.
+  final List<String> types;
+  const Segment(this.text, this.color, this.types);
+  @override
+  String toString() => text;
+}
+
+/// Segments as HTML: a coloured run is a `<span style="color:…">`.
+String segmentsHtml(Iterable<Segment> segments) => segments.map((s) {
+      final t = s.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      return s.color == null ? t : '<span style="color:${s.color}">$t</span>';
+    }).join();
+
+/// One ḍabṭ annotation: [type] over the code points [start] … [end]-1 of a word.
+typedef DabtSpan = ({int start, int end, String type});
+
+/// How a print presents the ḍabṭ layer (`data/styles/<key>.json`).  The text
+/// never changes; a style adds signs and colour.  [Style.plain] draws nothing.
+class Style {
+  final String key;
+  final String nameAr;
+  final String nameEn;
+
+  /// True when the style draws the document's own colours.
+  final bool documentColors;
+
+  /// Type → rule, as the file gives it.
+  final Map<String, dynamic> rules;
+
+  Style._(Map<String, dynamic> doc)
+      : key = doc['key'] as String,
+        nameAr = doc['name_ar'] as String? ?? '',
+        nameEn = doc['name_en'] as String? ?? '',
+        documentColors = doc['document_colors'] as bool? ?? false,
+        rules = doc['rules'] as Map<String, dynamic>? ?? const {};
+
+  static final Style plain = Style._({'key': 'plain'});
+
+  /// From a decoded JSON map or a JSON string.
+  factory Style.fromJson(Object data) {
+    final doc = data is String ? jsonDecode(data) : data;
+    if (doc is! Map<String, dynamic> || doc['format'] != 'quran-dabt-style') {
+      throw ArgumentError('not a quran-dabt-style file');
+    }
+    return Style._(doc);
+  }
+
+  // U+0652 is the silent-letter ring in these texts, not a sukūn
+  static const _sakin = {0x06E1, 0x064B, 0x064C, 0x064D, 0x08F0, 0x08F1, 0x08F2};
+  // a tanwīn's alif, alif maqṣūrah, a silent letter's ring, and marks on them
+  static const _silentTail = {0x0627, 0x0649, 0x0652, 0x06DF, 0x0670, 0x0653};
+  static final _mark = RegExp(r'^\p{M}$', unicode: true);
+
+  /// After every mark of the sign's letter; with [on] "sakin", the letter in or
+  /// just before the span that carries a sukūn or tanwīn.
+  static int _signPlace(List<int> chars, int start, int end, String? on) {
+    final n = chars.length;
+    int clusterEnd(int i) {
+      while (i < n && _mark.hasMatch(String.fromCharCode(chars[i]))) {
+        i++;
+      }
+      return i;
+    }
+
+    if (on == 'sakin') {
+      int? best;
+      for (var i = 0; i < n && i < end;) {
+        final j = clusterEnd(i + 1);
+        if (j > start - 1 && chars.sublist(i + 1, j).any(_sakin.contains)) best = j;
+        i = j;
+      }
+      if (best != null) return best;
+    }
+    return clusterEnd(end < n ? end : n);
+  }
+
+  /// Cut a word into segments; a sign goes after the marks of its letter.
+  /// [runs] are the document's own colours over the word's code points.
+  List<Segment> segments(String word, List<DabtSpan> spans,
+      [List<({int start, int end, String color})> runs = const []]) {
+    final chars = word.runes.toList();
+    final n = chars.length;
+    final color = List<String?>.filled(n, null);
+    final types = List.generate(n, (_) => <String>{});
+    final inserts = <int, Map<String, String?>>{};
+    for (final s in spans) {
+      for (var i = s.start; i < s.end && i < n; i++) {
+        types[i].add(s.type);
+      }
+    }
+    if (documentColors) {
+      for (final r in runs) {
+        for (var i = r.start; i < r.end && i < n; i++) {
+          color[i] = r.color;
+        }
+      }
+    } else {
+      String? wordColor;
+      for (final s in spans) {
+        final rule = rules[s.type] as Map<String, dynamic>?;
+        if (rule == null) continue;
+        wordColor ??= rule['word_color'] as String?;
+        final spanColor = rule['color'] as String?;
+        final only = (rule['color_chars'] as String?)?.runes.toSet();
+        if (spanColor != null) {
+          for (var i = s.start; i < s.end && i < n; i++) {
+            if (only == null || only.contains(chars[i])) color[i] = spanColor;
+          }
+        }
+        final sign = rule['sign'] as String?;
+        if (sign != null) {
+          final k = _signPlace(chars, s.start, s.end, rule['on'] as String?);
+          var c = rule['sign_color'] as String?;
+          if (chars.skip(k).every(_silentTail.contains)) {
+            c = rule['sign_color_at_word_end'] as String? ?? c;
+          }
+          inserts.putIfAbsent(k, () => {}).putIfAbsent(sign, () => c);
+        }
+      }
+      if (wordColor != null) {
+        for (var i = 0; i < n; i++) {
+          color[i] ??= wordColor;
+        }
+      }
+    }
+    final out = <Segment>[];
+    void push(String text, String? c, List<String> ty) {
+      if (out.isNotEmpty && out.last.color == c && out.last.types.join(',') == ty.join(',')) {
+        out.last = Segment(out.last.text + text, c, ty);
+      } else {
+        out.add(Segment(text, c, ty));
+      }
+    }
+
+    for (var i = 0; i < n; i++) {
+      final ty = types[i].toList()..sort();
+      push(String.fromCharCode(chars[i]), color[i], ty);
+      inserts[i + 1]?.forEach((sign, c) => push(sign, c ?? color[i], ty));
+    }
+    return out;
+  }
+
+  @override
+  String toString() => key;
+}
+
 /// One printed word and everything the muṣḥaf says about it.
 class Word {
   final Mushaf _m;
@@ -138,6 +289,17 @@ class Word {
 
   List<Mark> get marks => _m._marksAt[position] ?? const [];
   bool hasMark(MarkKind kind) => marks.any((mk) => mk.kind == kind);
+
+  /// The ḍabṭ annotations on this word.
+  List<DabtSpan> get dabt => _m._dabtAt[position] ?? const [];
+
+  /// The word cut into runs of one colour, as a style draws it.
+  List<Segment> segments(Style style) =>
+      style.segments(text, dabt, _m._colorRunsAt[position] ?? const []);
+
+  /// The word with the style's signs inserted (colour dropped).
+  String styled(Style style) => segments(style).map((s) => s.text).join();
+  String html(Style style) => segmentsHtml(segments(style));
 
   /// The same word in another riwāyah, by the shared number; null where it does not read it.
   Word? to(Mushaf other) => other.wordByNumber(number);
@@ -207,6 +369,17 @@ class Span extends Iterable<Word> {
       }
     }
     return out.toString();
+  }
+
+  /// The span as HTML in a style, with the āyah sign after each āyah if asked.
+  String html(Style style, {bool ayahMarks = false}) {
+    final out = <String>[];
+    for (var p = start; p < end; p++) {
+      out.add(Word(_m, p).html(style));
+      final k = ayahMarks ? _m._ayahEnds[p] : null;
+      if (k != null) out.add(ayahMark(_m._ayahNumber(k)));
+    }
+    return out.join(' ');
   }
 
   /// Every numbered āyah with at least one word in the span.
@@ -577,6 +750,20 @@ class Mushaf {
   final Map<int, int> _ayahEnds = {};
   final Map<int, List<Mark>> _marksAt = {};
   late final Set<int> _lineStartSet;
+  late final Map<int, List<DabtSpan>> _dabtAt = () {
+    final out = <int, List<DabtSpan>>{};
+    for (final s in _doc['dabt']?['spans'] as List? ?? const []) {
+      out.putIfAbsent(s[0] as int, () => []).add((start: s[1] as int, end: s[2] as int, type: s[3] as String));
+    }
+    return out;
+  }();
+  late final Map<int, List<({int start, int end, String color})>> _colorRunsAt = () {
+    final out = <int, List<({int start, int end, String color})>>{};
+    for (final s in _doc['color_runs'] as List? ?? const []) {
+      out.putIfAbsent(s[0] as int, () => []).add((start: s[1] as int, end: s[2] as int, color: s[3] as String));
+    }
+    return out;
+  }();
   List<(int, int)>? _numbersCache;
   List<String>? _foldCache;
 
@@ -877,7 +1064,8 @@ class AyahMap {
 /// One record of `data/word-index.json`: a shared number and what it is.
 class IndexedWord {
   final Map<String, dynamic> raw;
-  const IndexedWord(this.raw);
+  final WordIndex? _index;
+  const IndexedWord(this.raw, [this._index]);
 
   int get number => raw['number'] as int;
   int get surah => raw['surah'] as int;
@@ -892,27 +1080,57 @@ class IndexedWord {
   /// `{surah, ayah, position}` in the Kūfī count, or null where Ḥafṣ lacks the word.
   Map<String, dynamic>? get hafs => raw['hafs'] as Map<String, dynamic>?;
 
-  /// Āyah number per riwāyah.
-  Map<String, int> get ayah => Map<String, int>.from(raw['ayah'] as Map);
+  /// Whether the muṣḥafs do not all spell it alike, vowelling included.
+  bool get differs => raw['differs'] == true || raw.containsKey('groups');
 
-  /// Each riwāyah's own spelling; absent where it does not read the word.
-  Map<String, String> get forms => Map<String, String>.from(raw['forms'] as Map);
-  List<Map<String, dynamic>> get groups =>
-      List<Map<String, dynamic>>.from(raw['groups'] as List? ?? const []);
+  /// The printed word in each attached muṣḥaf that reads it.
+  Map<String, Word> get _printed => {
+        for (final e in (_index?._attached ?? const <String, Mushaf>{}).entries)
+          if (e.value.wordByNumber(number) case final Word w) e.key: w
+      };
+
+  /// Āyah number in each attached muṣḥaf; 0 for the unnumbered basmalah.
+  Map<String, int> get ayah => raw['ayah'] != null
+      ? Map<String, int>.from(raw['ayah'] as Map)
+      : _printed.map((k, w) => MapEntry(k, w.ayah?.number ?? 0));
+
+  /// The spelling in each attached muṣḥaf; absent where it does not read the word.
+  Map<String, String> get forms => raw['forms'] != null
+      ? Map<String, String>.from(raw['forms'] as Map)
+      : _printed.map((k, w) => MapEntry(k, w.text));
+
+  /// The distinct spellings of the attached muṣḥafs, each with who uses it;
+  /// empty where they are all alike.
+  List<Map<String, dynamic>> get groups {
+    if (raw['forms'] != null) return List<Map<String, dynamic>>.from(raw['groups'] as List? ?? const []);
+    final by = <String, List<String>>{};
+    forms.forEach((k, t) => by.putIfAbsent(t, () => []).add(k));
+    return by.length < 2 ? [] : [for (final e in by.entries) {'text': e.key, 'riwayahs': e.value}];
+  }
+
   List<String> get missing => List<String>.from(raw['missing'] as List? ?? const []);
   List<String> get writtenJoined => List<String>.from(raw['written_joined'] as List? ?? const []);
 
   /// How one riwāyah spells it; null where it does not read the word.
-  String? form(String riwayah) => (raw['forms'] as Map)[riwayah] as String?;
+  /// The spelling is in the muṣḥaf's own file: [WordIndex.attach] it first.
+  String? form(String riwayah) {
+    if (raw['forms'] != null) return (raw['forms'] as Map)[riwayah] as String?;
+    if (missing.contains(riwayah)) return null;
+    final m = _index?._attached[riwayah];
+    if (m == null) throw ArgumentError('"$riwayah" is not attached: WordIndex.attach the muṣḥaf of data/mushaf/$riwayah.json');
+    return m.wordByNumber(number)?.text;
+  }
   @override
   String toString() => '$number $rasm_uthmani';
 }
 
-/// `data/word-index.json`: the numbering shared by all seven muṣḥafs.
+/// `data/word-index.json`: the numbering shared by all the muṣḥafs.
+/// [attach] the muṣḥafs whose spellings to compare.
 class WordIndex extends Iterable<IndexedWord> {
   final List<String> mushafs;
   final int total;
   final List _words;
+  final Map<String, Mushaf> _attached = {};
   Map<String, Map<String, dynamic>>? _byHafs;
   Map<String, List<Map<String, dynamic>>>? _byPlain;
 
@@ -926,9 +1144,18 @@ class WordIndex extends Iterable<IndexedWord> {
     return WordIndex._(List<String>.from(doc['mushafs'] as List), doc['total'] as int, doc['words'] as List);
   }
 
+  /// Give the index the muṣḥafs whose spellings and āyāt it should answer for.
+  WordIndex attach(Iterable<Mushaf> of) {
+    for (final m in of) {
+      if (!mushafs.contains(m.key)) throw ArgumentError('"${m.key}" is not in this index');
+      _attached[m.key] = m;
+    }
+    return this;
+  }
+
   IndexedWord word(int number) {
     if (number < 1 || number > total) throw RangeError('number $number: the numbering is 1 … $total');
-    return IndexedWord(_words[number - 1] as Map<String, dynamic>);
+    return IndexedWord(_words[number - 1] as Map<String, dynamic>, this);
   }
 
   /// By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word.
@@ -938,7 +1165,7 @@ class WordIndex extends Iterable<IndexedWord> {
         if (r['hafs'] != null) '${r['hafs']['surah']}:${r['hafs']['ayah']}:${r['hafs']['position']}': r
     };
     final r = _byHafs!['$surah:$ayah:$index'];
-    return r == null ? null : IndexedWord(r);
+    return r == null ? null : IndexedWord(r, this);
   }
 
   /// Every number whose folded spelling equals [text], folded.
@@ -950,22 +1177,22 @@ class WordIndex extends Iterable<IndexedWord> {
       }
       _byPlain = by;
     }
-    return [for (final r in _byPlain![fold(text)] ?? const []) IndexedWord(r)];
+    return [for (final r in _byPlain![fold(text)] ?? const []) IndexedWord(r, this)];
   }
 
   /// Every number whose spellings differ in any way, vowelling and pointing included.
   /// This is not the set in `data/differences.json`. That file is chosen by status
-  /// (rasm_variant, alif_variant, word_boundary, partial), and eight of its words are
+  /// (rasm_variant, alif_variant, word_boundary, partial), and a few of its words are
   /// spelt alike wherever they are read, so they are not here: filter the whole index
   /// on `status` for that set.
   List<IndexedWord> differing() => [
         for (final r in _words.cast<Map<String, dynamic>>())
-          if (r.containsKey('groups')) IndexedWord(r)
+          if (r['differs'] == true || r.containsKey('groups')) IndexedWord(r, this)
       ];
 
   @override
   int get length => total;
   @override
   Iterator<IndexedWord> get iterator =>
-      _words.map((r) => IndexedWord(r as Map<String, dynamic>)).iterator;
+      _words.map((r) => IndexedWord(r as Map<String, dynamic>, this)).iterator;
 }

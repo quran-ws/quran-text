@@ -1,0 +1,1646 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "alharith-damra",
+ "print_url": "https://archive.org/details/0408Pdf_201804",
+ "main": "abu-al-harith",
+ "margin": "duri-kisai",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 28,
+   "rawi": "abu-al-harith",
+   "first_n": 2776,
+   "last_n": 2905,
+   "words": [
+    {
+     "n": 2783,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 2786,
+     "line_end": true
+    },
+    {
+     "n": 2788,
+     "ayah_end": 154
+    },
+    {
+     "n": 2793,
+     "line_end": true
+    },
+    {
+     "n": 2798,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 2800,
+     "ayah_end": 155,
+     "line_end": true
+    },
+    {
+     "n": 2804,
+     "color": "blue"
+    },
+    {
+     "n": 2810,
+     "ayah_end": 156,
+     "line_end": true
+    },
+    {
+     "n": 2816,
+     "color": "blue",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 2817,
+     "line_end": true
+    },
+    {
+     "n": 2819,
+     "ayah_end": 157
+    },
+    {
+     "n": 2822,
+     "color": "blue"
+    },
+    {
+     "n": 2825,
+     "waqf": "ۗ",
+     "line_end": true
+    },
+    {
+     "n": 2835,
+     "line_end": true
+    },
+    {
+     "n": 2836,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 2838,
+     "color": "blue"
+    },
+    {
+     "n": 2843,
+     "ayah_end": 158
+    },
+    {
+     "n": 2845,
+     "line_end": true
+    },
+    {
+     "n": 2851,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 2855,
+     "line_end": true
+    },
+    {
+     "n": 2858,
+     "waqf": "ۙ"
+    },
+    {
+     "n": 2863,
+     "ayah_end": 159,
+     "line_end": true
+    },
+    {
+     "n": 2870,
+     "line_end": true
+    },
+    {
+     "n": 2871,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 2874,
+     "ayah_end": 160
+    },
+    {
+     "n": 2879,
+     "line_end": true
+    },
+    {
+     "n": 2883,
+     "color": "blue"
+    },
+    {
+     "n": 2885,
+     "color": "blue"
+    },
+    {
+     "n": 2887,
+     "ayah_end": 161,
+     "line_end": true
+    },
+    {
+     "n": 2889,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 2896,
+     "ayah_end": 162,
+     "line_end": true
+    },
+    {
+     "n": 2899,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 2905,
+     "ayah_end": 163,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 2820,
+     "text": "ربع الحزب ٣"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 93,
+   "rawi": "abu-al-harith",
+   "first_n": 11105,
+   "last_n": 11231,
+   "words": [
+    {
+     "n": 11109,
+     "color": "blue"
+    },
+    {
+     "n": 11112,
+     "color": "blue"
+    },
+    {
+     "n": 11114,
+     "line_end": true
+    },
+    {
+     "n": 11115,
+     "color": "blue"
+    },
+    {
+     "n": 11120,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 11125,
+     "line_end": true
+    },
+    {
+     "n": 11131,
+     "ayah_end": 66
+    },
+    {
+     "n": 11134,
+     "line_end": true
+    },
+    {
+     "n": 11137,
+     "ayah_end": 67
+    },
+    {
+     "n": 11140,
+     "ayah_end": 68,
+     "line_end": true
+    },
+    {
+     "n": 11150,
+     "line_end": true
+    },
+    {
+     "n": 11155,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11156,
+     "line_end": true
+    },
+    {
+     "n": 11158,
+     "ayah_end": 69
+    },
+    {
+     "n": 11162,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11163,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 11165,
+     "ayah_end": 70
+    },
+    {
+     "n": 11170,
+     "line_end": true
+    },
+    {
+     "n": 11175,
+     "ayah_end": 71
+    },
+    {
+     "n": 11179,
+     "line_end": true
+    },
+    {
+     "n": 11182,
+     "color": "blue"
+    },
+    {
+     "n": 11191,
+     "line_end": true
+    },
+    {
+     "n": 11192,
+     "ayah_end": 72
+    },
+    {
+     "n": 11199,
+     "line_end": true
+    },
+    {
+     "n": 11201,
+     "color": "blue"
+    },
+    {
+     "n": 11204,
+     "color": "blue"
+    },
+    {
+     "n": 11208,
+     "line_end": true
+    },
+    {
+     "n": 11210,
+     "ayah_end": 73
+    },
+    {
+     "n": 11215,
+     "line_end": true
+    },
+    {
+     "n": 11218,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 11219,
+     "color": "blue",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 11222,
+     "line_end": true
+    },
+    {
+     "n": 11227,
+     "color": "blue"
+    },
+    {
+     "n": 11228,
+     "color": "blue"
+    },
+    {
+     "n": 11231,
+     "ayah_end": 74,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 11115,
+     "text": "دِيَٰرِكُم (with a dot below) — الدوري: إمالة فتحة الياء والألف"
+    },
+    {
+     "n": 11211,
+     "text": "ثلاثة أرباع الحزب ٩"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 162,
+   "rawi": "abu-al-harith",
+   "first_n": 20173,
+   "last_n": 20305,
+   "words": [
+    {
+     "n": 20178,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20182,
+     "line_end": true
+    },
+    {
+     "n": 20184,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20189,
+     "ayah_end": 58,
+     "line_end": true
+    },
+    {
+     "n": 20200,
+     "line_end": true
+    },
+    {
+     "n": 20203,
+     "color": "blue"
+    },
+    {
+     "n": 20209,
+     "ayah_end": 59,
+     "line_end": true
+    },
+    {
+     "n": 20215,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 20218,
+     "ayah_end": 60
+    },
+    {
+     "n": 20219,
+     "line_end": true
+    },
+    {
+     "n": 20223,
+     "color": "blue"
+    },
+    {
+     "n": 20228,
+     "ayah_end": 61,
+     "line_end": true
+    },
+    {
+     "n": 20236,
+     "line_end": true
+    },
+    {
+     "n": 20239,
+     "ayah_end": 62
+    },
+    {
+     "n": 20246,
+     "line_end": true
+    },
+    {
+     "n": 20252,
+     "ayah_end": 63
+    },
+    {
+     "n": 20253,
+     "line_end": true
+    },
+    {
+     "n": 20261,
+     "line_end": true
+    },
+    {
+     "n": 20262,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20266,
+     "ayah_end": 64
+    },
+    {
+     "n": 20269,
+     "line_end": true
+    },
+    {
+     "n": 20270,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 20279,
+     "color": "blue",
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20281,
+     "ayah_end": 65,
+     "line_end": true
+    },
+    {
+     "n": 20289,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 20290,
+     "line_end": true
+    },
+    {
+     "n": 20295,
+     "ayah_end": 66
+    },
+    {
+     "n": 20297,
+     "line_end": true
+    },
+    {
+     "n": 20305,
+     "ayah_end": 67,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 20267,
+     "text": "ثلاثة أرباع الحزب ١٦"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 163,
+   "rawi": "abu-al-harith",
+   "first_n": 20306,
+   "last_n": 20428,
+   "words": [
+    {
+     "n": 20312,
+     "ayah_end": 68
+    },
+    {
+     "n": 20313,
+     "line_end": true
+    },
+    {
+     "n": 20322,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 20331,
+     "line_end": true
+    },
+    {
+     "n": 20334,
+     "color": "blue",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20339,
+     "ayah_end": 69,
+     "line_end": true
+    },
+    {
+     "n": 20347,
+     "line_end": true
+    },
+    {
+     "n": 20349,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20356,
+     "ayah_end": 70,
+     "line_end": true
+    },
+    {
+     "n": 20364,
+     "waqf": "ۖ",
+     "line_end": true
+    },
+    {
+     "n": 20370,
+     "line_end": true
+    },
+    {
+     "n": 20376,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20380,
+     "line_end": true
+    },
+    {
+     "n": 20381,
+     "ayah_end": 71
+    },
+    {
+     "n": 20385,
+     "color": "blue"
+    },
+    {
+     "n": 20386,
+     "line_end": true
+    },
+    {
+     "n": 20391,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20394,
+     "ayah_end": 72,
+     "line_end": true
+    },
+    {
+     "n": 20398,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 20402,
+     "line_end": true
+    },
+    {
+     "n": 20407,
+     "color": "blue",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20408,
+     "color": "blue"
+    },
+    {
+     "n": 20409,
+     "color": "blue"
+    },
+    {
+     "n": 20410,
+     "color": "blue"
+    },
+    {
+     "n": 20411,
+     "line_end": true
+    },
+    {
+     "n": 20412,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20417,
+     "color": "blue",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20419,
+     "line_end": true
+    },
+    {
+     "n": 20422,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20428,
+     "ayah_end": 73,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 165,
+   "rawi": "abu-al-harith",
+   "first_n": 20544,
+   "last_n": 20651,
+   "words": [
+    {
+     "n": 20552,
+     "line_end": true
+    },
+    {
+     "n": 20553,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20556,
+     "ayah_end": 82
+    },
+    {
+     "n": 20558,
+     "line_end": true
+    },
+    {
+     "n": 20563,
+     "ayah_end": 83
+    },
+    {
+     "n": 20565,
+     "line_end": true
+    },
+    {
+     "n": 20566,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20570,
+     "color": "blue"
+    },
+    {
+     "n": 20571,
+     "ayah_end": 84,
+     "line_end": true
+    },
+    {
+     "n": 20575,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 20579,
+     "line_end": true
+    },
+    {
+     "n": 20584,
+     "color": "blue",
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20585,
+     "color": "blue"
+    },
+    {
+     "n": 20586,
+     "color": "blue"
+    },
+    {
+     "n": 20587,
+     "color": "blue"
+    },
+    {
+     "n": 20588,
+     "line_end": true
+    },
+    {
+     "n": 20589,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20594,
+     "line_end": true
+    },
+    {
+     "n": 20601,
+     "line_end": true
+    },
+    {
+     "n": 20602,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20608,
+     "ayah_end": 85,
+     "line_end": true
+    },
+    {
+     "n": 20614,
+     "line_end": true
+    },
+    {
+     "n": 20622,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 20627,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 20628,
+     "line_end": true
+    },
+    {
+     "n": 20631,
+     "color": "blue"
+    },
+    {
+     "n": 20632,
+     "ayah_end": 86
+    },
+    {
+     "n": 20635,
+     "color": "blue",
+     "line_end": true
+    },
+    {
+     "n": 20641,
+     "color": "blue"
+    },
+    {
+     "n": 20643,
+     "line_end": true
+    },
+    {
+     "n": 20648,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 20649,
+     "color": "blue"
+    },
+    {
+     "n": 20651,
+     "ayah_end": 87,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 286,
+   "rawi": "abu-al-harith",
+   "first_n": 35991,
+   "last_n": 36096,
+   "words": [
+    {
+     "n": 35993,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 35998,
+     "line_end": true
+    },
+    {
+     "n": 36001,
+     "color": "blue"
+    },
+    {
+     "n": 36007,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 36008,
+     "line_end": true
+    },
+    {
+     "n": 36011,
+     "ayah_end": 1
+    },
+    {
+     "n": 36013,
+     "color": "blue"
+    },
+    {
+     "n": 36015,
+     "line_end": true
+    },
+    {
+     "n": 36016,
+     "color": "blue"
+    },
+    {
+     "n": 36023,
+     "ayah_end": 2,
+     "line_end": true
+    },
+    {
+     "n": 36024,
+     "color": "blue"
+    },
+    {
+     "n": 36028,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 36032,
+     "ayah_end": 3,
+     "line_end": true
+    },
+    {
+     "n": 36041,
+     "line_end": true
+    },
+    {
+     "n": 36045,
+     "ayah_end": 4
+    },
+    {
+     "n": 36049,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 36050,
+     "line_end": true
+    },
+    {
+     "n": 36059,
+     "color": "blue",
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 36062,
+     "ayah_end": 5
+    },
+    {
+     "n": 36067,
+     "line_end": true
+    },
+    {
+     "n": 36073,
+     "ayah_end": 6,
+     "line_end": true
+    },
+    {
+     "n": 36077,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 36080,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 36082,
+     "line_end": true
+    },
+    {
+     "n": 36084,
+     "color": "blue"
+    },
+    {
+     "n": 36085,
+     "color": "blue"
+    },
+    {
+     "n": 36088,
+     "line_end": true
+    },
+    {
+     "n": 36096,
+     "ayah_end": 7,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 35991,
+     "text": "الجزء ١٥ الحزب ٢٩"
+    },
+    {
+     "n": 36059,
+     "text": "ٱلدِّيَارِ (with a dot below) — الدوري: إمالة فتحة الياء والألف"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 474,
+   "rawi": "abu-al-harith",
+   "first_n": 60510,
+   "last_n": 60651,
+   "words": [
+    {
+     "n": 60514,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 60516,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60518,
+     "line_end": true
+    },
+    {
+     "n": 60524,
+     "color": "blue"
+    },
+    {
+     "n": 60527,
+     "color": "blue",
+     "ayah_end": 26,
+     "line_end": true
+    },
+    {
+     "n": 60529,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 60531,
+     "color": "blue"
+    },
+    {
+     "n": 60536,
+     "line_end": true
+    },
+    {
+     "n": 60540,
+     "ayah_end": 27
+    },
+    {
+     "n": 60545,
+     "line_end": true
+    },
+    {
+     "n": 60553,
+     "line_end": true
+    },
+    {
+     "n": 60555,
+     "color": "blue"
+    },
+    {
+     "n": 60556,
+     "color": "blue"
+    },
+    {
+     "n": 60559,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60562,
+     "line_end": true
+    },
+    {
+     "n": 60564,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60570,
+     "line_end": true
+    },
+    {
+     "n": 60571,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 60579,
+     "ayah_end": 28
+    },
+    {
+     "n": 60580,
+     "line_end": true
+    },
+    {
+     "n": 60589,
+     "line_end": true
+    },
+    {
+     "n": 60593,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60600,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 60601,
+     "line_end": true
+    },
+    {
+     "n": 60605,
+     "ayah_end": 29
+    },
+    {
+     "n": 60610,
+     "line_end": true
+    },
+    {
+     "n": 60615,
+     "ayah_end": 30
+    },
+    {
+     "n": 60619,
+     "line_end": true
+    },
+    {
+     "n": 60624,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 60629,
+     "ayah_end": 31,
+     "line_end": true
+    },
+    {
+     "n": 60635,
+     "ayah_end": 32
+    },
+    {
+     "n": 60638,
+     "line_end": true
+    },
+    {
+     "n": 60644,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 60651,
+     "ayah_end": 33,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 537,
+   "rawi": "abu-al-harith",
+   "first_n": 68728,
+   "last_n": 68844,
+   "words": [
+    {
+     "n": 68730,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 68733,
+     "ayah_end": 41
+    },
+    {
+     "n": 68734,
+     "line_end": true
+    },
+    {
+     "n": 68737,
+     "ayah_end": 42
+    },
+    {
+     "n": 68743,
+     "ayah_end": 43,
+     "line_end": true
+    },
+    {
+     "n": 68748,
+     "ayah_end": 44
+    },
+    {
+     "n": 68752,
+     "ayah_end": 45,
+     "line_end": true
+    },
+    {
+     "n": 68757,
+     "ayah_end": 46
+    },
+    {
+     "n": 68761,
+     "ayah_end": 47,
+     "line_end": true
+    },
+    {
+     "n": 68763,
+     "ayah_end": 48
+    },
+    {
+     "n": 68767,
+     "ayah_end": 49
+    },
+    {
+     "n": 68769,
+     "line_end": true
+    },
+    {
+     "n": 68770,
+     "ayah_end": 50
+    },
+    {
+     "n": 68774,
+     "ayah_end": 51
+    },
+    {
+     "n": 68778,
+     "color": "blue",
+     "line_end": true
+    },
+    {
+     "n": 68779,
+     "ayah_end": 52
+    },
+    {
+     "n": 68783,
+     "ayah_end": 53
+    },
+    {
+     "n": 68786,
+     "line_end": true
+    },
+    {
+     "n": 68789,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 68790,
+     "color": "blue"
+    },
+    {
+     "n": 68792,
+     "ayah_end": 54
+    },
+    {
+     "n": 68795,
+     "line_end": true
+    },
+    {
+     "n": 68796,
+     "ayah_end": 55
+    },
+    {
+     "n": 68801,
+     "color": "blue"
+    },
+    {
+     "n": 68803,
+     "line_end": true
+    },
+    {
+     "n": 68805,
+     "ayah_end": 56
+    },
+    {
+     "n": 68809,
+     "ayah_end": 57
+    },
+    {
+     "n": 68811,
+     "line_end": true
+    },
+    {
+     "n": 68812,
+     "ayah_end": 58
+    },
+    {
+     "n": 68816,
+     "ayah_end": 59
+    },
+    {
+     "n": 68818,
+     "line_end": true
+    },
+    {
+     "n": 68821,
+     "ayah_end": 60
+    },
+    {
+     "n": 68825,
+     "ayah_end": 61,
+     "line_end": true
+    },
+    {
+     "n": 68828,
+     "ayah_end": 62
+    },
+    {
+     "n": 68832,
+     "ayah_end": 63,
+     "line_end": true
+    },
+    {
+     "n": 68833,
+     "ayah_end": 64
+    },
+    {
+     "n": 68837,
+     "ayah_end": 65
+    },
+    {
+     "n": 68838,
+     "line_end": true
+    },
+    {
+     "n": 68840,
+     "ayah_end": 66
+    },
+    {
+     "n": 68844,
+     "ayah_end": 67,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 538,
+   "rawi": "abu-al-harith",
+   "first_n": 68845,
+   "last_n": 68943,
+   "words": [
+    {
+     "n": 68846,
+     "color": "blue"
+    },
+    {
+     "n": 68848,
+     "ayah_end": 68
+    },
+    {
+     "n": 68852,
+     "ayah_end": 69,
+     "line_end": true
+    },
+    {
+     "n": 68855,
+     "ayah_end": 70
+    },
+    {
+     "n": 68859,
+     "ayah_end": 71
+    },
+    {
+     "n": 68860,
+     "line_end": true
+    },
+    {
+     "n": 68863,
+     "ayah_end": 72
+    },
+    {
+     "n": 68867,
+     "ayah_end": 73,
+     "line_end": true
+    },
+    {
+     "n": 68869,
+     "color": "blue"
+    },
+    {
+     "n": 68873,
+     "ayah_end": 74
+    },
+    {
+     "n": 68877,
+     "ayah_end": 75,
+     "line_end": true
+    },
+    {
+     "n": 68883,
+     "ayah_end": 76
+    },
+    {
+     "n": 68884,
+     "line_end": true
+    },
+    {
+     "n": 68887,
+     "ayah_end": 77
+    },
+    {
+     "n": 68893,
+     "ayah_end": 78,
+     "line_end": true
+    },
+    {
+     "n": 68896,
+     "ayah_end": 1
+    },
+    {
+     "n": 68899,
+     "color": "blue",
+     "ayah_end": 2
+    },
+    {
+     "n": 68901,
+     "ayah_end": 3,
+     "line_end": true
+    },
+    {
+     "n": 68905,
+     "ayah_end": 4
+    },
+    {
+     "n": 68908,
+     "ayah_end": 5,
+     "line_end": true
+    },
+    {
+     "n": 68911,
+     "ayah_end": 6
+    },
+    {
+     "n": 68914,
+     "color": "blue",
+     "ayah_end": 7
+    },
+    {
+     "n": 68915,
+     "line_end": true
+    },
+    {
+     "n": 68916,
+     "color": "blue"
+    },
+    {
+     "n": 68919,
+     "color": "blue",
+     "ayah_end": 8
+    },
+    {
+     "n": 68921,
+     "color": "blue"
+    },
+    {
+     "n": 68923,
+     "line_end": true
+    },
+    {
+     "n": 68924,
+     "color": "blue",
+     "ayah_end": 9
+    },
+    {
+     "n": 68926,
+     "ayah_end": 10
+    },
+    {
+     "n": 68928,
+     "ayah_end": 11,
+     "line_end": true
+    },
+    {
+     "n": 68931,
+     "ayah_end": 12
+    },
+    {
+     "n": 68932,
+     "color": "blue"
+    },
+    {
+     "n": 68934,
+     "ayah_end": 13
+    },
+    {
+     "n": 68937,
+     "ayah_end": 14,
+     "line_end": true
+    },
+    {
+     "n": 68940,
+     "color": "blue",
+     "ayah_end": 15
+    },
+    {
+     "n": 68943,
+     "ayah_end": 16,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 68894,
+     "text": "ربع الحزب ٥٤"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 581,
+   "rawi": "abu-al-harith",
+   "first_n": 74493,
+   "last_n": 74618,
+   "words": [
+    {
+     "n": 74496,
+     "ayah_end": 48
+    },
+    {
+     "n": 74500,
+     "color": "blue"
+    },
+    {
+     "n": 74501,
+     "ayah_end": 49,
+     "line_end": true
+    },
+    {
+     "n": 74504,
+     "color": "blue",
+     "ayah_end": 50
+    },
+    {
+     "n": 74507,
+     "ayah_end": 51
+    },
+    {
+     "n": 74509,
+     "line_end": true
+    },
+    {
+     "n": 74514,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74516,
+     "ayah_end": 52
+    },
+    {
+     "n": 74517,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 74520,
+     "line_end": true
+    },
+    {
+     "n": 74521,
+     "color": "blue",
+     "ayah_end": 53
+    },
+    {
+     "n": 74524,
+     "color": "blue",
+     "ayah_end": 54
+    },
+    {
+     "n": 74527,
+     "ayah_end": 55,
+     "line_end": true
+    },
+    {
+     "n": 74533,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 74536,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74538,
+     "color": "blue",
+     "ayah_end": 56,
+     "line_end": true
+    },
+    {
+     "n": 74542,
+     "color": "blue",
+     "ayah_end": 1
+    },
+    {
+     "n": 74546,
+     "color": "blue",
+     "ayah_end": 2
+    },
+    {
+     "n": 74547,
+     "color": "blue",
+     "line_end": true
+    },
+    {
+     "n": 74551,
+     "ayah_end": 3
+    },
+    {
+     "n": 74552,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 74557,
+     "ayah_end": 4
+    },
+    {
+     "n": 74558,
+     "line_end": true
+    },
+    {
+     "n": 74562,
+     "ayah_end": 5
+    },
+    {
+     "n": 74566,
+     "color": "blue",
+     "ayah_end": 6
+    },
+    {
+     "n": 74569,
+     "ayah_end": 7,
+     "line_end": true
+    },
+    {
+     "n": 74571,
+     "ayah_end": 8
+    },
+    {
+     "n": 74574,
+     "ayah_end": 9
+    },
+    {
+     "n": 74577,
+     "line_end": true
+    },
+    {
+     "n": 74579,
+     "ayah_end": 10
+    },
+    {
+     "n": 74582,
+     "ayah_end": 11
+    },
+    {
+     "n": 74586,
+     "ayah_end": 12
+    },
+    {
+     "n": 74588,
+     "line_end": true
+    },
+    {
+     "n": 74592,
+     "ayah_end": 13
+    },
+    {
+     "n": 74597,
+     "color": "blue",
+     "ayah_end": 14
+    },
+    {
+     "n": 74599,
+     "color": "blue",
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    },
+    {
+     "n": 74600,
+     "ayah_end": 15
+    },
+    {
+     "n": 74606,
+     "ayah_end": 16
+    },
+    {
+     "n": 74609,
+     "line_end": true
+    },
+    {
+     "n": 74610,
+     "ayah_end": 17
+    },
+    {
+     "n": 74614,
+     "ayah_end": 18
+    },
+    {
+     "n": 74618,
+     "ayah_end": 19,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 74539,
+     "text": "نصف الحزب ٥٨"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

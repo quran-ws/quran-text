@@ -1,0 +1,270 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "duri-kfgqpc",
+ "print_url": "https://archive.org/details/douri-HD",
+ "main": "duri",
+ "margin": "",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 211,
+   "rawi": "duri",
+   "first_n": 26282,
+   "last_n": 26406,
+   "words": [
+    {
+     "n": 26282,
+     "waqf": "ۚ",
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26286,
+     "ayah_end": 1
+    },
+    {
+     "n": 26288,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26290,
+     "line_end": true
+    },
+    {
+     "n": 26300,
+     "line_end": true
+    },
+    {
+     "n": 26306,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 26310,
+     "line_end": true
+    },
+    {
+     "n": 26312,
+     "ayah_end": 2
+    },
+    {
+     "n": 26319,
+     "line_end": true
+    },
+    {
+     "n": 26326,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26328,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26331,
+     "line_end": true
+    },
+    {
+     "n": 26335,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26339,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26341,
+     "line_end": true,
+     "ayah_end": 3
+    },
+    {
+     "n": 26344,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 26347,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26352,
+     "line_end": true
+    },
+    {
+     "n": 26358,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26360,
+     "line_end": true
+    },
+    {
+     "n": 26369,
+     "line_end": true,
+     "ayah_end": 4
+    },
+    {
+     "n": 26378,
+     "line_end": true
+    },
+    {
+     "n": 26382,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26388,
+     "line_end": true,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 26392,
+     "ayah_end": 5
+    },
+    {
+     "n": 26397,
+     "line_end": true,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 26406,
+     "line_end": true,
+     "ayah_end": 6
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 26342,
+     "text": "ثمن ٦"
+    }
+   ],
+   "not_found": []
+  },
+  {
+   "page": 558,
+   "rawi": "duri",
+   "first_n": 71570,
+   "last_n": 71687,
+   "words": [
+    {
+     "n": 71578,
+     "line_end": true
+    },
+    {
+     "n": 71583,
+     "ayah_end": 5,
+     "line_end": true
+    },
+    {
+     "n": 71592,
+     "line_end": true
+    },
+    {
+     "n": 71595,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71601,
+     "ayah_end": 6,
+     "line_end": true
+    },
+    {
+     "n": 71611,
+     "line_end": true
+    },
+    {
+     "n": 71613,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71618,
+     "line_end": true
+    },
+    {
+     "n": 71621,
+     "ayah_end": 7
+    },
+    {
+     "n": 71625,
+     "line_end": true
+    },
+    {
+     "n": 71630,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71632,
+     "line_end": true
+    },
+    {
+     "n": 71638,
+     "ayah_end": 8,
+     "line_end": true
+    },
+    {
+     "n": 71646,
+     "line_end": true
+    },
+    {
+     "n": 71649,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71654,
+     "line_end": true
+    },
+    {
+     "n": 71655,
+     "ayah_end": 9
+    },
+    {
+     "n": 71662,
+     "line_end": true
+    },
+    {
+     "n": 71671,
+     "line_end": true
+    },
+    {
+     "n": 71676,
+     "ayah_end": 10
+    },
+    {
+     "n": 71678,
+     "line_end": true
+    },
+    {
+     "n": 71683,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71687,
+     "ayah_end": 11,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [
+    {
+     "n": 71639,
+     "text": "ثمن ٣"
+    }
+   ],
+   "not_found": []
+  }
+ ]
+}

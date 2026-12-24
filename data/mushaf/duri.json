@@ -1,9 +1,10 @@
 {
  "format": "quran-mushaf",
- "format_version": "1.0",
+ "format_version": "1.2",
  "generated": "2026-09-08",
  "mushaf": {
   "key": "duri",
+  "rawi": "duri",
   "name_en": "Dūrī",
   "name_ar": "الدوري",
   "qiraah_en": "Abū ʿAmr al-Baṣrī",
@@ -184,6 +185,8 @@
   "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing. If you record character offsets, compose without reordering instead: NFC's re-sort moves positions, and its compositions are four adjacent pairs (docs/known-issues.md §5c). Display words[i] as it is."
  },
  "provenance": {
+  "tier": 1,
+  "authority": "KFGQPC",
   "text": {
    "package": "UthmanicDouri_V20.zip",
    "member": "UthmanicDouri V20.docx",
@@ -235,6 +238,7 @@
   "member": "UthmanicDouri V20.ttf",
   "sha256": "3a862f8e4ba9b7fd024e2b74981026eb5a901cb292e2b43766795112a35a6b45",
   "publisher": "https://fonts.qurancomplex.gov.sa/",
+  "guaranteed": true,
   "note": "The text uses codepoints only this font is guaranteed to draw (Arabic Extended-B alefs, open tanwīn, the waqf signs). Ship it with the text; a general Arabic font will show gaps."
  },
  "layers": {
@@ -256,7 +260,7 @@
    "words_exclude": [
     "marks"
    ],
-   "how": "words[i] carries no mark: the waqf signs, ۩, the sajdah line and ۞ are in `marks`, addressed by position, and not in the string. Joining words with a single space therefore gives the text without this muṣḥaf's 4,796 signs — a different string, and a different offset for every character after the first one.",
+   "how": "words[i] carries no mark: the waqf signs, ۩, the sajdah line and ۞ are in `marks`, addressed by position, and not in the string. Joining words with a single space therefore gives the text without this muṣḥaf's 4,789 signs — a different string, and a different offset for every character after the first one.",
    "reattach": "To print what the release prints, re-attach each word's marks in the order `marks` lists them: a mark whose `side` is \"after\" is appended to the word with no space, and a mark whose `side` is \"before\" — ۞ — is written before it, separated by a space.",
    "download_service": "https://text.quran.ws/download returns the text with the marks in place, so a digest taken over joined `words` will not match it. The client libraries under lib/ do the re-attaching: Word.render() and Span.render(marks=...)."
   },
@@ -26577,7 +26581,7 @@
   "رَبُّ",
   "اُ۬لۡعَرۡشِ",
   "اِ۬لۡعَظِيمِ",
-  "الٓر",
+  "الٓر۪",
   "تِلۡكَ",
   "ءَايَٰتُ",
   "اُ۬لۡكِتَٰبِ",
@@ -28410,7 +28414,7 @@
   "وَهۡوَ",
   "خَيۡرُ",
   "اُ۬لۡحَٰكِمِينَ",
-  "الٓر",
+  "الٓر۪",
   "كِتَٰبٌ",
   "أُحۡكِمَتۡ",
   "ءَايَٰتُهُۥ",
@@ -30327,7 +30331,7 @@
   "بِغَٰفِلٍ",
   "عَمَّا",
   "يَعۡمَلُونَ",
-  "الٓر",
+  "الٓر۪",
   "تِلۡكَ",
   "ءَايَٰتُ",
   "اُ۬لۡكِتَٰبِ",
@@ -32104,7 +32108,7 @@
   "وَرَحۡمَةٗ",
   "لِّقَوۡمٖ",
   "يُؤۡمِنُونَ",
-  "الٓمٓر",
+  "الٓمٓر۪",
   "تِلۡكَ",
   "ءَايَٰتُ",
   "اُ۬لۡكِتَٰبِ",
@@ -32958,7 +32962,7 @@
   "عِندَهُۥ",
   "عِلۡمُ",
   "اُ۬لۡكِتَٰبِ",
-  "الٓر",
+  "الٓر۪",
   "كِتَٰبٌ",
   "أَنزَلۡنَٰهُ",
   "إِلَيۡكَ",
@@ -33788,7 +33792,7 @@
   "وَلِيَذَّكَّرَ",
   "أُوْلُواْ",
   "اُ۬لۡأَلۡبَٰبِ",
-  "الٓر",
+  "الٓر۪",
   "تِلۡكَ",
   "ءَايَٰتُ",
   "اُ۬لۡكِتَٰبِ",
@@ -40382,7 +40386,7 @@
   "تَسۡمَعُ",
   "لَهُمۡ",
   "رِكۡزَۢا",
-  "طه",
+  "طه۪",
   "مَآ",
   "أَنزَلۡنَا",
   "عَلَيۡكَ",
@@ -102888,10 +102892,6 @@
   ],
   [
    26280,
-   8
-  ],
-  [
-   26280,
    0
   ],
   [
@@ -103401,10 +103401,6 @@
   [
    28109,
    0
-  ],
-  [
-   28113,
-   8
   ],
   [
    28113,
@@ -103972,10 +103968,6 @@
   ],
   [
    30030,
-   8
-  ],
-  [
-   30030,
    0
   ],
   [
@@ -104464,10 +104456,6 @@
   ],
   [
    31807,
-   8
-  ],
-  [
-   31807,
    0
   ],
   [
@@ -104772,10 +104760,6 @@
   ],
   [
    32661,
-   8
-  ],
-  [
-   32661,
    0
   ],
   [
@@ -104989,10 +104973,6 @@
   [
    33473,
    0
-  ],
-  [
-   33491,
-   8
   ],
   [
    33491,
@@ -106349,10 +106329,6 @@
   [
    39981,
    2
-  ],
-  [
-   40085,
-   8
   ],
   [
    40085,
@@ -114339,11 +114315,6 @@
    "kind": "sajdah",
    "side": "after",
    "sign": "۩"
-  },
-  {
-   "kind": "waqf",
-   "side": "after",
-   "sign": "۪"
   }
  ],
  "mark_signs": {

@@ -1,0 +1,37 @@
+{
+ "format": "quran-dabt-style",
+ "format_version": "1.0",
+ "document_colors": false,
+ "key": "dar-al-muhajir-yaqub",
+ "name_ar": "ضبط مصحف دار المهاجر برواية روح وبهامشه رويس",
+ "name_en": "Dār al-Muhājir print of Rawḥ with Ruways in the margin",
+ "label_ar": "علامات مصحف دار المهاجر",
+ "label_en": "Dār al-Muhājir signs",
+ "main": "rawh",
+ "margin": "ruways",
+ "applies_to": [
+  "rawh",
+  "ruways"
+ ],
+ "source": {
+  "print": "القرآن الكريم برواية روح وبالهامش رواية رويس — دار المهاجر",
+  "url": "https://archive.org/details/quran-rouh-hamesh-ruwais",
+  "pages": "609–611 of the PDF",
+  "rules_quoted": {
+   "differs": "وقد لُوِّنت الكلمة التي تخالف رواية حفص بلون مميز داخل المصحف",
+   "sin_over_sad": "وَضْعُ السين فوق الصاد … يدل على قراءتها بالسين لا بالصاد — carried by the text itself"
+  },
+  "colors_measured": {
+   "ink": "#e0394b, the median colour inside the coloured letters (their edges and the page frame left out) on 11 pages of the scan; the print has this one coloured ink"
+  }
+ },
+ "rules": {
+  "differs": {
+   "word_color": "#e0394b"
+  },
+  "idgham": {
+   "word_color": "#e0394b",
+   "note": "observed on the read pages, on both words of the idghām: 2 of 2 (قُل رَّبِّي), so on little evidence; the legend does not state it"
+  }
+ }
+}

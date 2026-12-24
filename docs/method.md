@@ -133,37 +133,35 @@ that keeps what was added later is not a rasm:
   hamzah is not one of the qiraah's letters either.
 
 An alef that *is* on the line stays, whichever hand wrote it, so a difference in
-one is a difference in the rasm — 258 words. But **the bare rasm cannot settle
+one is a difference in the rasm — 302 words. But **the bare rasm cannot settle
 on its own which ā a codex put there**, because the two typesettings disagree
 about that in both directions: the Warsh/Qālūn set prints `هَارُوتَ` where the
 Kūfī set prints `هَٰرُوتَ`, and `مُبَٰرَك` where it prints `مُبَارَك`. A sixth form,
-`rasm_plene`, spells every ā out and so makes the two hands comparable. The 198
+`rasm_plene`, spells every ā out and so makes the two hands comparable. The 197
 words whose skeletons agree once it is applied get their own status,
-`alif_variant`; the 60 that remain are `rasm_variant`.
+`alif_variant`; the 104 that remain are `rasm_variant`.
 
-That split is drawn by the corpus, not chosen. **All 198 plene/defective words
-divide the seven riwāyāt along exactly one line — Warsh+Qālūn against the other
-five — in both directions and without a single exception. The 60 divide them
-thirteen different ways**: Bazzī alone seven times, Ḥafṣ+Shuʿbah alone six,
-Qālūn alone five, Sūsī alone once. Ḥadhf and ithbāt al-alif genuinely do vary
+That split is drawn by the corpus, not chosen. **All 197 plene/defective words
+divide the seven KFGQPC muṣḥafs along exactly one line — Warsh+Qālūn against the other
+five — in both directions and without a single exception. The 104, over all the texts,
+divide them 32 different ways**: Hishām alone eighteen times, Hishām with Ibn Dhakwān
+fourteen, Abū Jaʿfar's two rāwīs alone six. Ḥadhf and ithbāt al-alif genuinely do vary
 between the codices of the amṣār — but a khilāf of the amṣār would sometimes put
-Makkah with Madinah, and this one never does, 198 times out of 198. What
+Makkah with Madinah, and this one never does, 197 times out of 197. What
 partitions by publisher is the publisher's hand. `validate.check_alif_splits`
 asserts the one-partition fact so that a future package cannot quietly break the
 ground the status stands on.
 
 The bare `rasm` keeps the distinction all the same, because inside one muṣḥaf it
 is that muṣḥaf's own ḥadhf and it is kept faithfully: Ḥafṣ writes قال plene 412
-times and defective 4, سبحان defective 12 and plene once, and 175 of the 198
-words show the identical split at every occurrence in the corpus. Each book is
-consistent with itself. What no font can say is which of the two hands is the
+times and defective 4, سبحان defective 12 and plene once. What no font can say is which of the two hands is the
 codex's.
 
-The 60 `rasm_variant` words are the received list, and the report tables them by
-what the difference is. 56 are one skeleton with one letter more —
+The 104 `rasm_variant` words are the received list, and the report tables them by
+what the difference is. 95 are one skeleton with one letter more —
 `ووصى`/`وأوصى` at 2:132, `ٮرٮد`/`ٮرٮدد` (يَرۡتَدَّ/يَرۡتَدِدۡ) at 5:54,
 `ٮسٮهى`/`ٮسٮهٮه` (تَشۡتَهِي/تَشۡتَهِيهِ) at 43:71, `قال`/`قل` at 21:4 and 23:112,
-`لله`/`الله` at 23:87. 4 are one letter exchanged for another:
+`لله`/`الله` at 23:87. 9 are one letter exchanged for another:
 `كلمت`/`كلمة` at 7:137, `ولا`/`فلا` at 91:15.
 
 Telling those two apart needs one more fold. The rasm keeps the final letter
@@ -223,6 +221,176 @@ apart in this order:
 The result is one `Column` per canonical word, holding at most one token from
 each riwāyah. Its position is the word's number.
 
+## 4b. Decoding (tier 2 only)
+
+The nine tier-2 riwāyāt do not arrive as text. Their documents (see
+`docs/sources.md`, *Tier 2*) are set in symbol fonts, so a word in the PDF is a
+sequence of glyph ids and the pipeline has to say, for every glyph, which
+codepoints it stands for. Three rules govern how that table was made, and they
+are what keep the method honest:
+
+1. **Nothing in the table is guessed.** Each entry comes from aligning a glyph
+   word of the document against the KFGQPC word at the same position — in the
+   Qālūn, Shuʿbah and Warsh documents, which KFGQPC also publishes. Inside
+   every āyah whose word count the two agree on, the n-th glyph word is paired
+   with the n-th KFGQPC word; glyphs already known pin the letters they stand
+   for, the letters left over go to the glyphs not yet known, and the combining
+   marks left over in each letter unit go to its unknown mark glyphs. A mark
+   that the target carries on a letter whose glyph has no mark glyph at all,
+   in nine tenths of all that glyph's words, is drawn into the glyph (the
+   لّا of إِلَّا, the ىٰ of فَسَوَّىٰهُنَّ) and becomes part of its reading; a
+   ligature string may place marks on the glyph's letters but never add a
+   letter. A reading already learned is re-opened wherever it fails to fit a
+   word that has marks left unexplained, so two early words cannot lock in a
+   wrong sign (a shadda once read as «ّٜ» stood in 2,900 words until this
+   rule). Rounds repeat until nothing new is learned. The first round, with nothing known
+   yet, is steered by the association between a glyph and the letters of the
+   words it occurs in — a statement about the corpus, not about any glyph.
+   Three refinements keep the three calibration hands from outvoting the page.
+   *A sign two releases do not encode is read on the word of the one that
+   does.* The Warsh release prints no waqf sign and the Qālūn release one sign
+   for all of them; both write a plain alef for ٱ after a prefix. Counted
+   together, the ۚ glyph "stood for nothing" in three words out of four, and
+   the first table dropped every waqf sign of every document. So where the
+   pooled votes read a mark glyph as nothing, or settle nothing, a single
+   calibration file that pairs it with one reading in six tenths of its own
+   words settles it; where files settle it differently the Shuʿbah file is
+   followed, whose notation is the documents' own (the entry records its
+   `witness`). *The waṣl sign is a glyph of its own.* The documents draw ٱ as an
+   alef and a sign over it; the learner splits U+0671 the same way, the sign
+   glyph is read wherever it is printed, and the decoder composes the pair.
+   *A mark glyph drawn for a ligature knows its letters.* The «َِّ» over لله and
+   the «َِ» over لِأَ are single glyphs; which of their signs sits on which
+   letter is learned once per mark glyph, pooled over every ligature it is set
+   on (`spread` in the table), not once per ligature.
+2. **Evidence is counted per distinct word, not per occurrence.** A word
+   printed three hundred times is one vote. This is what stopped frequent words
+   from "confirming" a wrong alignment by repetition, and it is why every entry
+   carries the number of distinct words that support it.
+3. **A glyph the calibration riwāyāt never print is identified the same way,
+   against the riwāyāt that do.** Abū Jaʿfar's ṣilah wāw, the imālah dot of
+   Ḥamzah's readers and the like occur in the target documents only; each word
+   containing one is paired with every KFGQPC word of the same rasm at its
+   position in the sūrah, across all seven KFGQPC texts, and the residual is
+   counted as above. Such entries are marked `method: "aligned-cross"`. This
+   stage teaches only what is still unknown: a reading the calibration
+   riwāyāt settled is not revised by the noisier cross-riwāyah votes (they
+   once pared the ḍammatān glyph from a settled reading to an unsettled one).
+
+4. **What alignment cannot settle is settled by shape, then by sight, and
+   both are on the record.** A glyph still unknown after step 3 is compared,
+   as a contour outline read from the embedded fonts, with every glyph the
+   table knows; an identical outline on the same side of the line is the same
+   sign and takes its reading (`method: "shape"`) — the same side, because the
+   same stroke is a fatḥah above the line and a kasrah below it, and the same
+   dot a tashīl over a letter and an imālah under one; the registry records
+   where each design sits. A reading learned from fewer than twenty words also
+   yields to a twin read from ten times as many: HQPB4 6 is the ۚ of HQPB4 22
+   set higher, and seven āyah ends of the Qālūn release had taught it ۖ. What remains — some hundred and twenty glyphs, most
+   with a few dozen occurrences — was read by the model from rendered crops
+   of the documents with the glyph boxed, and recorded in
+   `sources/islamweb/decoder/inspected.json` with the reader, the page and the
+   word (`method: "inspected"`). These readings are applied before the first
+   round as well as after the last: a sign the stream counts as a letter (the
+   bold imālah dot, the ṣilah wāw) otherwise takes the letter beside it in the
+   first alignment, and that letter's glyph is then "read" as nothing in its
+   company. Eight of those glyphs stand for nothing — a space, an ornament, a
+   kashida, a mark that is part of its letter — and
+   `docs/known-issues.md` §18 lists them. No human read any glyph.
+
+5. **A glyph is a design, not a name.** The files were set with more than one
+   release of each HQPB font, and in a few ids the releases draw different
+   signs. The extractor compares every glyph with the outline in the embedded
+   font and gives a design that differs from the one first registered for its
+   id a name of its own (`HQPB5~1`), so that the table never has to read one
+   id as two things; the registry is `sources/islamweb/decoder/glyph-variants.json`.
+   Two designs that differ by no more than one step of the comparison grid
+   are the same sign set with other metrics, and a variant read from fewer
+   than three words defers to the reading of such a twin.
+
+What the decoder then does is a lookup and nothing more (`qurantext/hqpb.py`):
+letters from the base glyphs, marks from the mark glyphs on each letter in the
+order the KFGQPC texts use, ligature glyphs (لله, لا, لأ) from their learned
+strings or, failing one, with each mark on the letter it is printed over (the
+stream records where on the glyph a mark sits), a letter set as two glyphs
+(a tooth and a coloured tail) from its recorded pair, NFC at the end with the
+alef-madda kept decomposed as the releases write it. A waqf sign is the
+word's, not a letter's: it is set aside before a letter's marks are looked up
+and written at the end of the word, whichever letter the typist set it over;
+over a word's first letter it stands in the gap and closes the word before.
+A yāʾ that carries a dagger alef is written ى, as the Ḥafṣ, Shuʿbah, Sūsī and
+Bazzī releases write it everywhere (the Warsh, Qālūn and Dūrī releases write
+ي inside a word).
+
+**One inference follows the lookup, and it is declared.** The documents'
+dotless final yāʾ is one glyph for two letters: ى in عَلَى, ي in تَجۡرِي.
+Nothing in the glyph tells them apart; the KFGQPC releases do, word by word.
+So every word that the seven tier-1 texts spell with one and the same
+pattern of ى/ي letters is written that way in the decoded text. The word is
+looked up twice: first as it is vocalised, without the signs the hands differ
+on (so that إِلَى and إِلَيَّ, one rasm, are two entries), then by its rasm
+alone, for a word whose vowels no tier-1 riwāyah reads. A word they spell two
+ways under both keys keeps the table's reading. The lexicon is built from the
+tier-1 texts at build time, never from a document; the number of words it
+changed is `layers.derived.text.yeh_resolved` in every tier-2 file. The
+calibration figures are measured with the same lexicon built *without* the
+riwāyah being scored, so the figure is what a reader of a tier-2 file gets. A glyph with no entry
+becomes U+FFFD and is counted; the build refuses to publish a file with any
+(`check_decoder`), as it refuses a decoded word longer than any word a
+package prints — the sign of a line the extractor failed to split.
+
+**Notation.** The KFGQPC texts the table was learned from spell the same
+things differently between releases — the waṣl alef as U+0671 or as the
+Arabic Extended-B attached alefs, the sukūn as U+0652 or U+06E1 — so they were
+folded to one notation before learning: U+0671 for the waṣl alef, U+0652
+sukūn, the Unicode 9 open tanwīn, U+064A for the dotless final yāʾ, hamza
+seats kept. Two signs the fold makes one are told apart again afterwards,
+from what the documents draw. The sukūn and the ring over a silent letter are
+two glyphs; each entry of the table that writes one is asked, through every
+word of every document that decodes to a word of the Ḥafṣ or Shuʿbah release,
+which of the two that release has there, and the decoded text writes U+06E1
+and U+0652 as those releases do. The dot under a letter is drawn filled or as
+a ring; the outline says which, and the text writes U+065C or U+06EA.
+`layers.derived.text.notation` states the notation in every tier-2 file and
+the table file carries the full list.
+
+**A second inference, also declared.** The documents place a vowel by eye. Its
+glyph is typed after one letter and may be drawn over the next, so that read in
+typing order one letter has two vowels and its neighbour none. Where the glyph
+sits off its letter's edge, over a bare letter before it, it is that letter's.
+Otherwise each of the two vowels is tried on each bare neighbour, and the word
+is changed only when exactly one of those spellings is a word of the tier-1
+texts; a vowel that the next letter carries too is the next letter's, typed
+twice. The words changed are listed in `layers.derived.text.vowels_moved`.
+
+**Structure.** Āyah ends are the document's medallions, recognised by glyph
+id, and numbered by position within the sūrah; the medallion's printed number
+is compared and every disagreement listed (typists' slips, such as ٢٠ printed
+for 5:30 in the Qālūn file). Sūrahs begin at the printed header, or — the 2017
+files print none — at the basmalah ligature, or where the printed numbers
+restart at 1, 2, 3 (al-Tawbah). Lines are read, not reconstructed: each line
+is one typeset line of the document. Colours are carried per glyph and
+published per word (`colors`, `color_types`).
+
+**Measured, not asserted.** `sources/islamweb/decoder/calibration.json` holds,
+for each calibration riwāyah, three figures: the share of words whose rasm
+agrees with the KFGQPC text word for word, the share that agree exactly, sign
+for sign, and the share that agree once the *declared differences of hand*
+are applied to both texts. Those differences are listed in the same file
+(`conventions`), each with what the document prints and what the release
+writes — the waqf signs, the waṣl alef after a prefix, the shaddah on the lām
+of ٱلَّذِي, the sukūn and shaddah of idghām, the sajdah line, and a few more —
+and the record counts the words each accounts for. They are differences
+between two editions, seen in the glyphs, not corrections: no release was
+made from these documents. Every word still different after them is listed by
+sūrah and word (`residual`), so the figure can be checked against the page.
+For every file the record also lists the glyphs the table reads as nothing,
+with how often each is drawn (`glyphs_read_as_nothing`): a sign left out of
+the text shows up there and nowhere else, which is how the dropped waqf signs
+went unnoticed. And for each target it gives the number of glyph occurrences
+the table did not know. Every tier-2 file repeats the calibration figures in
+`provenance.decoder`.
+
 ## Identifiers
 
 - **`number`** — the shared number, a running integer over the whole corpus,
@@ -272,7 +440,12 @@ See `docs/format.md`, *Counting*.
 6. **Counting** — every `unexplained` point in a `counting` block is an
    acknowledged entry in `sources/counting/open-findings.json`, and every entry
    there still occurs.
-7. **Schema** — the field set of every file matches `schema/mushaf-1.0.json`.
+7. **Schema** — the field set of every file matches `schema/mushaf-1.1.json`.
+8. **Tier 2** — no tier-2 riwāyah duplicates a tier-1 one (`check_tier_precedence`);
+   no tier-2 file contains a glyph the table does not know (`check_decoder`);
+   a word the document colours as differing from Ḥafṣ does differ from Ḥafṣ
+   (`check_colors`). The round trip of `check_printed_text` runs for tier 2
+   against a fresh decoding of the stream.
 
 There is deliberately **no** check of āyah totals *per riwāyah*. An earlier
 version had one, and it was measuring an assumption: the riwāyah does not

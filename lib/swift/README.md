@@ -30,6 +30,8 @@ m.sajdat()                                                       // every āyah 
 m.search("مالك يوم الدين")                                       // [Span]
 
 let w = try Mushaf.load(Bundle.main.url(forResource: "warsh", withExtension: "json")!)   // another riwāyah
+let s = try Style.load(styleURL)                                 // data/styles/dar-al-muhajir-hamzah.json
+khalaf.ayah(23, 1).html(s)                                       // with that print's signs and colours
 try AyahMap.load(url).convert(2, 255, to: "warsh")               // MappedAyah(surah: 2, ayah: 253, relation: "split", ayahLast: 254)
 ```
 

@@ -44,7 +44,7 @@ def strip_controls(text: str) -> str:
     return "".join(" " if ch in (" ", "\u00a0") else ch for ch in text)
 
 
-def split_trailing_signs(token: str) -> tuple[str, str, bool, str]:
+def split_trailing_signs(token: str, letter_dots: bool = False) -> tuple[str, str, bool, str]:
     """Peel the signs that trail a word off the end of a token.
 
     Returns ``(word, waqf, sajdah_line, editorial)``.  Three kinds of sign
@@ -59,9 +59,15 @@ def split_trailing_signs(token: str) -> tuple[str, str, bool, str]:
     Only *trailing* signs are peeled: U+06EC and friends double as orthographic
     cues in the Warsh family when they sit on an interior alif, and the four
     places where a ṣaḥḥa is written mid-word are left where the release put it.
+    In the islamweb documents (``letter_dots``) U+06EA–U+06EC are always marks on a
+    letter — the open imālah dot under it, the dot over it — never a waqf sign, so
+    they are not peeled there even at the end of a word (طه۪).  The Dūrī release
+    is read the same way: its U+06EA is the imālah dot, and seven words end in it
+    (طه۪, and the الٓر of six sūrahs).
     """
+    waqf = chars.WAQF_MARKS - chars.CONTEXTUAL_WAQF if letter_dots else chars.WAQF_MARKS
     i = len(token)
-    while i > 0 and (token[i - 1] in chars.WAQF_MARKS
+    while i > 0 and (token[i - 1] in waqf
                      or token[i - 1] == chars.SAJDAH_LINE
                      or token[i - 1] in chars.EDITORIAL):
         i -= 1

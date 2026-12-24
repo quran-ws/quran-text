@@ -48,8 +48,6 @@ conversation, so the list survives.
       those, not before. `NOTICE.md` promises whoever receives
       this data second-hand that the link reaches "corrections and later
       releases". There is nothing at the other end of that promise yet.
-- [ ] **`data/word-index.json` is 48 MB**, against GitHub's 50 MB warning
-      threshold, and it is rewritten on every build.
 - [ ] **The download page has never been redesigned.** `service/page.html` sets
       prose, headings, buttons, tables and code in one typeface at one size, so
       nothing on it can outrank anything. A redesign was drawn and discarded. If

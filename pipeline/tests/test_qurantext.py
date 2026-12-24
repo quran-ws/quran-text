@@ -3,6 +3,7 @@
 Run with:  python3 -m unittest discover -s pipeline/tests
 """
 
+import unicodedata
 import json
 import os
 import sys
@@ -30,7 +31,7 @@ from qurantext import stamp                                  # noqa: E402
 from qurantext.counting import attributed_system_id               # noqa: E402
 from qurantext.validate import (check_numbering, check_positions,  # noqa: E402
                                 check_printed_text, printed_text, release_text)
-from qurantext.sources import Ayah                                # noqa: E402
+from qurantext.sources import Ayah, TIER2                                # noqa: E402
 from qurantext.normalize import contributes_to_rasm              # noqa: E402
 
 
@@ -316,6 +317,32 @@ class TestTokenize(unittest.TestCase):
         self.assertEqual([t.rasm_uthmani for t in toks], ["وَلِلَّهِ", "يَسۡجُدُ"])
 
 
+class TestCorrections(unittest.TestCase):
+    def test_a_correction_applies_only_to_a_unique_match_and_keeps_trailing_signs(self):
+        from qurantext import hqpb
+        s = hqpb.Surah.__new__(hqpb.Surah)
+        s.index = 3
+        s.words = ["وَلَا", "أَوۡلَٰدُهُم", hqpb.AYAH_SIGN, "ولَاۖ", "أَوۡلَٰدُهُم", "مِّنَ"]
+        out = hqpb.apply_corrections([s], [
+            dict(surah=3, printed="ولَا", prev="أَوۡلَٰدُهُم", next="أَوۡلَٰدُهُم", corrected="وَلَا"),
+            dict(surah=3, printed="أَوۡلَٰدُهُم", prev="", next="", corrected="X")])   # ambiguous: two matches, no context
+        self.assertEqual(s.words[3], "وَلَاۖ")                  # corrected, the waqf sign kept
+        self.assertTrue(out[0]["applied"])
+        self.assertFalse(out[1]["applied"])                          # never guessed
+        self.assertNotIn("X", s.words)
+
+    def test_a_correction_can_name_one_of_two_identical_places(self):
+        from qurantext import hqpb
+        s = hqpb.Surah.__new__(hqpb.Surah)
+        s.index = 55
+        s.words = ["لَمۡ", "يَطۡمِثۡهُنَّ", "إِنسࣱ", hqpb.AYAH_SIGN, "لَمۡ", "يَطۡمِثۡهُنَّ", "إِنسࣱ"]
+        c = dict(surah=55, printed="يَطۡمِثۡهُنَّ", prev="لَمۡ", next="إِنسࣱ", corrected="يَطۡمُثۡهُنَّ")
+        self.assertFalse(hqpb.apply_corrections([s], [c])[0]["applied"])
+        self.assertFalse(hqpb.apply_corrections([s], [dict(c, occurrence=[1, 3])])[0]["applied"])
+        self.assertTrue(hqpb.apply_corrections([s], [dict(c, occurrence=[1, 2])])[0]["applied"])
+        self.assertEqual((s.words[1], s.words[5]), ("يَطۡمُثۡهُنَّ", "يَطۡمِثۡهُنَّ"))
+
+
 class TestAlign(unittest.TestCase):
     def test_identical_streams_share_every_column(self):
         columns = [Column(tokens={"a": tok(r)}) for r in ["ا", "ب", "ج"]]
@@ -331,6 +358,17 @@ class TestAlign(unittest.TestCase):
         self.assertTrue(all("b" in c.tokens for c in out))
         self.assertEqual([c.boundary["b"] for c in out],
                          ["joined_in_source"] * 2)
+
+    def test_a_split_word_is_joined_to_the_quran_text_segmentation(self):
+        # 15:7 — the documents print لَّوۡ مَا; quran-text has one word لَّوۡمَا.
+        # The word stays one column, and the source's spacing is kept.
+        columns = [Column(tokens={"a": tok("لوما")}), Column(tokens={"a": tok("تاتينا")})]
+        out = merge(columns, "b", [tok("لو"), tok("ما"), tok("تاتينا")])
+        self.assertEqual(len(out), 2)
+        self.assertEqual(out[0].tokens["b"].rasm_uthmani, "لوما")
+        self.assertEqual(out[0].tokens["b"].printed_as, "لو ما")
+        self.assertEqual(out[0].boundary["b"], "split_in_source")
+        self.assertIn("resegmented", out[0].tokens["b"].notes)
 
     def test_an_inserted_word_gets_its_own_column(self):
         columns = [Column(tokens={"a": tok("تجري")}), Column(tokens={"a": tok("تحتها")})]
@@ -618,9 +656,23 @@ class TestPublishedFiles(unittest.TestCase):
             raise unittest.SkipTest("data/ not built")
         cls.docs = {k: json.loads(p.read_text(encoding="utf-8"))
                     for k, p in zip(cls.KEYS, paths)}
+        # the numbering is shared with the tier-2 files, so its invariants are
+        # checked over every published file, not the KFGQPC seven alone
+        catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
+        cls.all_docs = dict(cls.docs)
+        for r in catalog["riwayahs"]:
+            if r["key"] not in cls.all_docs:
+                cls.all_docs[r["key"]] = json.loads(
+                    (ROOT / "data" / "mushaf" / f"{r['key']}.json").read_text(encoding="utf-8"))
 
     def test_numbering_tiles_the_master(self):
-        self.assertEqual(check_numbering(self.docs), [])
+        self.assertEqual(check_numbering(self.all_docs), [])
+        # 77,434 numbers, from the seven KFGQPC muṣḥafs.  The tier-2 documents add
+        # none: where one prints a quran-text word as two (لَّوۡ مَا, أَوۡ أَمِنَ,
+        # أَوۡ ءَابَآؤُنَا) the pieces are joined back into that word.  There were
+        # 77,438 while those splits made four numbers of their own, eight while two
+        # marks of the Abū Jaʿfar files were read as letters, and six while a space
+        # typed inside وَتُصۡلِحُواْ and لِلدِّينِ made two words of each.
         self.assertEqual({d["numbering"]["total"] for d in self.docs.values()},
                          {77434})
 
@@ -638,10 +690,13 @@ class TestPublishedFiles(unittest.TestCase):
             ("bazzi", (73950, 73951)),
             ("duri", (74226, 74227)), ("susi", (74226, 74227))})
 
-    def test_missing_is_exactly_the_three_words(self):
+    def test_missing_is_the_tier1_three(self):
+        # Among the seven KFGQPC muṣḥafs the gaps are Bazzī's مِن (9:100) and
+        # Warsh's أَوۡ and هُوَ.  No number belongs to tier-2 files alone: a word
+        # a document prints split is joined into its quran-text word.
         missing = {k: d["numbering"]["missing"] for k, d in self.docs.items()}
-        self.assertEqual(missing["hafs"], [25685])           # Bazzī's مِن
-        self.assertEqual(missing["warsh"], [25685, 60522, 69720])  # + أَوۡ, هُوَ
+        self.assertEqual(missing["hafs"], [25685])                     # Bazzī's مِن
+        self.assertEqual(missing["warsh"], [25685, 60522, 69720])      # + أَوۡ, هُوَ
         self.assertEqual(missing["bazzi"], [60522])
 
     def test_ayah_slices_are_correct_in_all_seven(self):
@@ -802,11 +857,46 @@ class TestPublishedFiles(unittest.TestCase):
         import unicodedata
         nfc = lambda t: unicodedata.normalize("NFC", t)
         self.assertEqual(nfc(law["rasm_uthmani"]), nfc("لَّوِ"))  # not Ḥafṣ's joined form
-        self.assertEqual(nfc(law["forms"]["hafs"]), nfc("وَأَلَّوِ"))
+        self.assertIn("hafs", law["written_joined"])
+        self.assertTrue(law["differs"])
+        self.assertFalse({"forms", "ayah", "groups"} & {k for w in index["words"] for k in w})
         self.assertEqual(law["hafs"], index["words"][73949]["hafs"])
         self.assertIsNone(index["words"][25684]["hafs"])   # Ḥafṣ lacks مِن
         self.assertEqual(index["words"][25684]["missing"],
-                         ["hafs", "shubah", "warsh", "qalun", "duri", "susi"])
+                         # Ibn Kathīr's مِن: the Bazzī release has it, and so do the two
+                         # islamweb documents of his rāwīs
+                         ["hafs", "shubah", "warsh", "qalun", "duri", "susi"]
+                         + [k for k in TIER2 if k not in ("qunbul", "bazzi-islamweb")])
+
+    def test_the_word_index_joins_to_the_mushafs(self):
+        """What the index leaves out is in the muṣḥaf files, by number.
+
+        Each file's ``numbering`` has to give every number the index says it reads,
+        and only those; ``differs`` has to be what the joined spellings say."""
+        path = ROOT / "data" / "word-index.json"
+        if not path.exists():
+            self.skipTest("word index not built")
+        index = json.loads(path.read_text(encoding="utf-8"))
+        spelt = [set() for _ in range(index["total"] + 1)]
+        read = {}
+        for key in index["mushafs"]:
+            m = json.loads((ROOT / "data" / "mushaf" / f"{key}.json").read_text(encoding="utf-8"))
+            missing = set(m["numbering"]["missing"])
+            joined = {j["position"]: j["numbers"] for j in m["numbering"]["written_joined"]}
+            n, covered = 1, set()
+            for position, text in enumerate(m["words"]):
+                while n in missing:
+                    n += 1
+                first, last = joined.get(position, (n, n))
+                for k in range(first, last + 1):
+                    spelt[k].add(text)
+                    covered.add(k)
+                n = last + 1
+            read[key] = covered
+        for w in index["words"]:
+            n = w["number"]
+            self.assertEqual({k for k in read if n not in read[k]}, set(w.get("missing", [])), n)
+            self.assertEqual(len(spelt[n]) > 1, w.get("differs", False), n)
 
     def test_the_ayah_map_answers_what_an_ayah_is_elsewhere(self):
         path = ROOT / "data" / "ayah-map.json"
@@ -836,6 +926,27 @@ class TestRasmImlaiPairing(unittest.TestCase):
         # أَوَلَا is one word on the line and two in plain spelling.
         got = _pair(["أَوَلَا", "يَعۡلَمُونَ"], ["أو", "لا", "يعلمون"])
         self.assertEqual(got, ["أو لا", "يعلمون"])
+
+    def test_the_ayah_number_glyph_is_not_a_word(self):
+        from qurantext.rasm_imlai import _rasm_uthmani_tokens
+        uth = _rasm_uthmani_tokens("وَمَالِيَ لَآ أَعۡبُدُ \ufc15")
+        self.assertEqual(len(uth), 3)
+        self.assertEqual(_pair(uth, ["وما", "لي", "لا", "أعبد"]), ["وما لي", "لا", "أعبد"])
+
+    def test_one_split_word_is_found_without_its_alifs(self):
+        self.assertEqual(_pair(["هَٰٓأَنتُمۡ", "هَٰٓؤُلَآءِ"], ["ها", "أنتم", "هؤلاء"]), ["ها أنتم", "هؤلاء"])
+
+    def test_a_letter_dot_at_the_end_of_a_word_is_not_a_waqf_sign(self):
+        self.assertEqual(split_trailing_signs("الٓر۪ۚ", letter_dots=True)[:2], ("الٓر۪", "ۚ"))
+
+    def test_a_pronoun_after_a_fathah_keeps_its_dammah(self):
+        from qurantext.hqpb import doubled_vowel
+        self.assertEqual(doubled_vowel("بِأَنَّهُِمُۥ"), "بِأَنَّهُمُۥ")
+        self.assertEqual(doubled_vowel("عَلَيۡهُِمُۥ"), "عَلَيۡهِمُۥ")
+
+    def test_a_tanwin_typed_after_its_alef_is_written_before_it(self):
+        from qurantext.hqpb import _notation
+        self.assertEqual(_notation("رُحۡماࣰ"), "رُحۡمࣰا")
 
     def test_fewer_rasm_imlai_tokens_is_refused_rather_than_guessed(self):
         self.assertIsNone(_pair(["ا", "ب", "ج"], ["a", "b"]))
@@ -972,3 +1083,504 @@ class TestPrintedText(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --------------------------------------------------------------------------
+# tier 2: glyph streams
+# --------------------------------------------------------------------------
+
+from qurantext import hqpb                                        # noqa: E402
+from qurantext.validate import check_decoder, check_tier_precedence  # noqa: E402
+
+
+class TestHqpbDecoding(unittest.TestCase):
+    """A glyph stream decodes by table lookup only, into the loader's paragraph shape."""
+
+    FONTS = ["HQPB1", "HQPB2", "HQPB4", "HQPB3", "MSH-Quraan1"]
+
+    def table(self):
+        return hqpb.Table({
+            "format": "hqpb-decoder", "version": 1,
+            "entries": [
+                {"font": "HQPB1", "gid": 1, "kind": "base", "text": "ب"},
+                {"font": "HQPB2", "gid": 2, "kind": "base", "text": "س"},
+                {"font": "HQPB2", "gid": 3, "kind": "base", "text": "م"},
+                {"font": "HQPB4", "gid": 10, "kind": "mark", "text": "ِ"},   # kasra
+                {"font": "HQPB4", "gid": 11, "kind": "mark", "text": "ْ"},   # sukun
+                {"font": "HQPB4", "gid": 12, "kind": "mark", "text": "ّ"},   # shadda
+                {"font": "HQPB2", "gid": 40, "kind": "marklike", "text": ""},
+                {"font": "HQPB4", "gid": 41, "kind": "mark", "text": "ٰ"},   # dagger alif
+                {"font": "HQPB4", "gid": 42, "kind": "mark", "text": "ٓ"},   # madda
+                {"font": "HQPB2", "gid": 50, "kind": "base", "text": "لا"},  # lam-alef ligature
+                {"font": "HQPB1", "gid": 51, "kind": "base", "text": "ا"},
+            ],
+            "context": [{"prev": None, "font": "HQPB2", "gid": 3, "marks": [["HQPB4", 41]], "text": "ن"}],
+            "ligatures": [{"font": "HQPB3", "gid": 7, "marks": [["HQPB4", 10]], "text": "لِلهِ"}],
+            "mark_order": {"ِ": 0, "ّ": 1},
+        })
+
+    def g(self, font, gid, color=0, mark=0):
+        return [self.FONTS.index(font), gid, color, mark]
+
+    def test_a_word_is_letters_and_their_marks_in_order(self):
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 10), True), (("HQPB2", 2), False),
+                  (("HQPB4", 11), True), (("HQPB2", 3), False), (("HQPB4", 10), True)]
+        d = hqpb.decode_word(glyphs, self.table())
+        self.assertEqual(d.text, "بِسْمِ")
+        self.assertEqual(d.unknown, [])
+
+    def test_marks_on_one_letter_follow_the_learned_order_then_nfc(self):
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 12), True), (("HQPB4", 10), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "بِّ")
+
+    def test_an_unknown_glyph_is_u_fffd_and_counted(self):
+        glyphs = [(("HQPB1", 1), False), (("HQPB2", 99), False)]
+        d = hqpb.decode_word(glyphs, self.table())
+        self.assertEqual(d.text, "ب�")
+        self.assertEqual(d.unknown, [("HQPB2", 99)])
+
+    def test_a_marklike_base_attaches_to_the_letter_before_it(self):
+        # dagger alif drawn as a sized glyph between two letters belongs to the first
+        glyphs = [(("HQPB1", 1), False), (("HQPB2", 40), False), (("HQPB4", 41), True), (("HQPB2", 2), False)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "بٰس")
+
+    def test_context_and_ligature_rules_override_the_plain_entry(self):
+        glyphs = [(("HQPB2", 3), False), (("HQPB4", 41), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "نٰ")
+        glyphs = [(("HQPB3", 7), False), (("HQPB4", 10), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لِلهِ")
+
+    def test_a_mark_on_a_ligature_goes_to_the_letter_it_is_printed_over(self):
+        # لا with one fatḥah: the stream says where on the glyph the mark sits
+        # (0 = right edge, 9 = left); over the right half it is the lām's
+        glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True, 2)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لِا")
+        glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True, 7)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لاِ")
+        # without positions (an older stream) a lone mark stays at the end
+        glyphs = [(("HQPB2", 50), False), (("HQPB4", 10), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "لاِ")
+
+    def test_the_yeh_lexicon_follows_the_tier1_texts_where_they_agree(self):
+        lex = hqpb.yeh_lexicon(["تَجۡرِي", "تَجْرِي", "عَلَى", "عَلَىٰ", "هُدًى", "هُدَيَّ"])
+        self.assertEqual(hqpb.resolve_yeh("تَجْرِى", lex), "تَجْرِي")      # the releases write ي
+        self.assertEqual(hqpb.resolve_yeh("عَلَي", lex), "عَلَى")          # … and ى here
+        self.assertIsNone(hqpb.resolve_yeh("عَلَى", lex))                  # already as they write it
+        self.assertIsNone(hqpb.resolve_yeh("كِتَٰبٍ", lex))                # no yāʾ, nothing to say
+        self.assertIsNone(hqpb.resolve_yeh("رَمَى", lex))                  # a rasm the texts never spell
+        self.assertNotIn(hqpb.yeh_lexicon(["هُدًى", "هُدَيَّ"]).get("هدى"), ("ى", "ي"))  # two spellings: left out
+
+    def signs(self):
+        """The table with a waqf sign, the waṣl sign and a composite mark added."""
+        t = self.table()
+        t.mark[("HQPB4", 22)] = "ۚ"
+        t.mark[("HQPB5", 7)] = hqpb.WASL
+        t.spread[("HQPB5", 52)] = ["ِ", "َ"]
+        t.base[("HQPB2", 60)] = "ي"
+        return t
+
+    def test_a_waqf_sign_is_the_words_not_the_letters(self):
+        # the ligature rule is keyed on the letter's own marks: a ۚ set on the same
+        # letter must not hide it, and is written after the letter's marks
+        glyphs = [(("HQPB3", 7), False), (("HQPB4", 10), True), (("HQPB4", 22), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "لِلهِۚ")
+        glyphs = [(("HQPB2", 3), False), (("HQPB4", 41), True), (("HQPB4", 22), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "نٰۚ")
+
+    def test_a_waqf_sign_closes_its_word_wherever_it_is_set(self):
+        t = self.signs()
+        # over the middle letter: at the end of the word
+        glyphs = [(("HQPB1", 1), False), (("HQPB2", 2), False), (("HQPB4", 22), True), (("HQPB2", 3), False)]
+        self.assertEqual(hqpb.decode_word(glyphs, t).text, "بسمۚ")
+        # over the first letter: it closes the word before
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 22), True), (("HQPB2", 2), False)]
+        d = hqpb.decode_word(glyphs, t)
+        self.assertEqual((d.text, d.lead), ("بس", "ۚ"))
+
+    def test_a_sign_drawn_twice_on_a_letter_is_written_once(self):
+        # the documents set a coloured vowel over the black one, or type one twice
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 10), True), (("HQPB4", 10), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "بِ")
+
+    def test_a_vowel_after_the_small_yeh_is_the_small_yehs(self):
+        # ءَاتَىٰنِۦَ: the fatḥah follows the ṣilah yāʾ and is not pulled in front of it
+        order = {"\u064e": 0, "\u0650": 2, "\u06e6": 2}
+        self.assertEqual(hqpb._sorted_marks(["\u0650", "\u06e6", "\u064e"], order), "\u0650\u06e6\u064e")
+        self.assertEqual(hqpb._sorted_marks(["\u064f\u06e5"], order), "\u064f\u06e5")
+
+    def test_a_vowel_printed_over_the_letter_before_is_that_letters(self):
+        # نُزِّلَ typed as ن ز ُ ِ: the ḍammah sits off the zāy's right edge (position 0),
+        # the nūn before it is bare, and a letter cannot carry two vowels
+        t = self.signs()
+        t.mark[("HQPB4", 11)] = "\u064f"
+        glyphs = [(("HQPB1", 1), False), (("HQPB2", 2), False), (("HQPB4", 11), True, 0), (("HQPB4", 10), True, 4)]
+        self.assertEqual(hqpb.decode_word(glyphs, t).text, "بُسِ")
+        # with both over the letter nothing is moved: that is what the page prints
+        glyphs = [(("HQPB1", 1), False), (("HQPB2", 2), False), (("HQPB4", 11), True, 5), (("HQPB4", 10), True, 4)]
+        self.assertEqual(hqpb.decode_word(glyphs, t).text, "بسُِ")
+
+    def test_a_vowel_typed_on_the_letter_beside_its_own_is_moved_only_to_a_known_spelling(self):
+        known = {hqpb.spelling_key("مُّؤۡمِنَةٌ")}
+        self.assertEqual(hqpb.misplaced_vowel("مُّؤۡمَِنةٌ", known), "مُّؤۡمِنَةٌ")
+        self.assertIsNone(hqpb.misplaced_vowel("مُّؤۡمَِنةٌ", set()))        # no witness, no change
+        self.assertIsNone(hqpb.misplaced_vowel("مُّؤۡمِنَةٌ", known))         # nothing doubled
+        # two moves that are both words: left as typed
+        both = {hqpb.spelling_key("بَسِ"), hqpb.spelling_key("بِسَ")}
+        self.assertIsNone(hqpb.misplaced_vowel("بَِس", both))
+
+    def test_a_run_of_words_read_off_the_page_replaces_what_the_glyphs_decode(self):
+        t = self.table()
+        t.words = {("x", 1, ("بس", "م")): ["بسم"], ("x", 1, ("مم",)): ["م", "م"]}
+        s = hqpb.Surah(1, ["بس", "م", "مم", "بس"], [], False, [frozenset()] * 4, [1, 1, 1, 2], [1, 1, 2, 3], hqpb.Counter())
+        hqpb._apply_word_readings([s], t, "x")
+        self.assertEqual(s.words, ["بسم", "م", "م", "بس"])
+        self.assertEqual((s.pages, s.lines), ([1, 1, 1, 2], [1, 2, 2, 3]))
+        self.assertEqual(len(s.colors), 4)
+
+    def test_the_wasl_sign_and_its_alef_are_one_letter(self):
+        glyphs = [(("HQPB1", 1), False), (("HQPB4", 10), True), (("HQPB1", 51), False), (("HQPB5", 7), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "بِٱ")
+
+    def test_a_composite_mark_gives_each_letter_of_a_ligature_its_own_signs(self):
+        glyphs = [(("HQPB2", 50), False), (("HQPB5", 52), True, 5)]
+        d = hqpb.decode_word(glyphs, self.signs())
+        self.assertEqual(d.text, "لِاَ")
+        self.assertEqual(d.unknown, [])
+
+    def test_the_dot_under_an_alef_is_the_letter_before_its(self):
+        t = self.signs()
+        nun, alef, dot = ("HQPB2", 61), ("HQPB1", 6), ("HQPB5", 20)
+        t.base[nun], t.base[alef], t.mark[dot] = "ن", "ا", "\u065c"
+        d = hqpb.decode_word([(nun, False), (alef, False), (dot, True, 2)], t)
+        self.assertEqual(d.text, "ن" + t.mark[dot] + "ا")
+        # an alef that opens the word keeps it: there is no letter before
+        self.assertEqual(hqpb.decode_word([(alef, False), (dot, True, 2)], t).text, "ا" + t.mark[dot])
+
+    def _placing(self):
+        t = self.signs()
+        K = {"ق": ("HQPB2", 108), "ت": ("HQPB1", 141), "ن": ("HQPB2", 153), "ى": ("HQPB2", 114), "ا": ("HQPB1", 107),
+             "ء": ("HQPB2", 196), "ه": ("HQPB2", 177), "لَا": ("Hamd2", 13)}
+        M = {"َ": ("HQPB5", 91), "ُ": ("HQPB4", 199), "ٰ": ("HQPB5", 27), "ٓ": ("HQPB4", 222), "۠": ("HQPB7", 50)}
+        for text, k in K.items():
+            t.base[k] = text
+        for text, k in M.items():
+            t.mark[k] = text
+        return t, K, M
+
+    def test_a_ligature_keeps_the_signs_drawn_in_it_when_another_sits_on_it(self):
+        # ٱلرَّسُولَا۠: the lām-alef glyph has its fatḥah; the ring typed over the alef used to drop it
+        t, K, M = self._placing()
+        d = hqpb.decode_word([(K["لَا"], False), (M["۠"], True, 8)], t)
+        self.assertEqual(d.text, "لَا۠")
+
+    def test_a_small_alef_printed_off_a_letters_right_edge_stands_before_the_letter(self):
+        # قَٰتَلُواْ typed as ق َ ت ٰ َ, the small alef set back over the stroke before the tāʾ
+        t, K, M = self._placing()
+        d = hqpb.decode_word([(K["ق"], False), (M["َ"], True, 5), (K["ت"], False), (M["ٰ"], True, 0), (M["َ"], True, 5)], t)
+        self.assertEqual(d.text, "قَٰتَ")
+        # one printed over its own letter stays (كِتَٰب)
+        d = hqpb.decode_word([(K["ق"], False), (M["َ"], True, 5), (K["ت"], False), (M["َ"], True, 5), (M["ٰ"], True, 6)], t)
+        self.assertEqual(d.text, "قَتَٰ")
+
+    def test_a_small_alef_with_its_madd_typed_alone_on_a_letter_stands_before_it(self):
+        # فَٱلزَّٰجِرَٰٓت in Ḥamzah's reading: the tāʾ is assimilated and bare, and the small alef with
+        # its madd sign, one glyph, is typed on it and printed off its right edge, after the rāʾ
+        t, K, M = self._placing()
+        both = ("HQPB5", 6)
+        t.mark[both] = "ٰٓ"
+        d = hqpb.decode_word([(K["ق"], False), (M["َ"], True, 5), (K["ت"], False), (both, True, 0)], t)
+        self.assertEqual(d.text, "قَٰٓت")
+        # over the seat it is typed with, it is the seat's (مُوسَىٰٓ)
+        d = hqpb.decode_word([(K["ق"], False), (M["َ"], True, 5), (K["ى"], False), (both, True, 0)], t)
+        self.assertEqual(d.text, "قَىٰٓ")
+        # and printed over the letter itself it stays where it is typed
+        d = hqpb.decode_word([(K["ق"], False), (M["َ"], True, 5), (K["ت"], False), (both, True, 5)], t)
+        self.assertEqual(d.text, "قَتٰٓ")
+
+    def test_a_vowel_typed_with_the_seat_of_a_small_alef_is_the_bare_letter_before(self):
+        # أَنَّىٰ typed as ن ى َ ٰ: the tooth carries no vowel
+        t, K, M = self._placing()
+        d = hqpb.decode_word([(K["ن"], False), (K["ى"], False), (M["َ"], True, 1), (M["ٰ"], True, 5)], t)
+        self.assertEqual(d.text, "نَىٰ")
+
+    def test_a_madd_sign_typed_with_a_hamzah_on_the_line_is_over_the_alef_before(self):
+        # زَكَرِيَّآءُ typed as ا ء ٓ ُ
+        t, K, M = self._placing()
+        d = hqpb.decode_word([(K["ا"], False), (K["ء"], False), (M["ٓ"], True, 2), (M["ُ"], True, 7)], t)
+        self.assertEqual(unicodedata.normalize("NFD", d.text), "\u0627\u0653\u0621\u064f")
+
+    def test_a_vowel_typed_after_a_words_last_alef_is_the_bare_letter_before(self):
+        # أَخَذتُّهَا typed as ه ا َ
+        t, K, M = self._placing()
+        d = hqpb.decode_word([(K["ه"], False), (K["ا"], False), (M["َ"], True, 7)], t)
+        self.assertEqual(d.text, "هَا")
+
+    def test_a_yeh_under_a_dagger_alef_is_written_as_alef_maqsurah(self):
+        glyphs = [(("HQPB2", 60), False), (("HQPB4", 41), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.signs()).text, "ىٰ")
+
+    def test_the_yeh_lexicon_knows_a_word_typed_without_one_of_its_vowels(self):
+        # the Sūsī file types ٱلۡأَشۡقى with a bare qāf; the releases spell the word one way
+        lex = hqpb.yeh_lexicon(["ٱلۡأَشۡقَى", "ٱلۡأَشۡقَى", "عَلِيّٗا", "عَلَى"])
+        self.assertEqual(hqpb.resolve_yeh("ٱلۡأَشۡقي", lex), "ٱلۡأَشۡقى")
+        self.assertEqual(hqpb.resolve_yeh("عَلَي", lex), "عَلَى")
+
+    def test_the_yeh_lexicon_reads_the_dot_under_an_alef_as_its_kasrah(self):
+        # اٜلَى (an eased hamzah, the dot standing for it) is the releases' إِلَى
+        lex = hqpb.yeh_lexicon(["إِلَى", "إِلَيَّ"])
+        self.assertEqual(hqpb.resolve_yeh("ا\u065cلَي", lex), "ا\u065cلَى")
+        self.assertEqual(hqpb.resolve_yeh("اِ\u065cلَي", lex), "اِ\u065cلَى")
+
+    def test_the_yeh_lexicon_leaves_the_seat_of_a_dagger_alef_alone(self):
+        # Warsh writes هَدٜيٰكُمْ with ي; the documents draw a toothless-dotless seat, ى
+        from types import SimpleNamespace
+        lex = hqpb.yeh_lexicon(["هَدٜيٰكُمۡ", "تَجۡرِي"])
+        s = SimpleNamespace(words=["هَدٜىٰكُمۡ", "تَجۡرِى"])
+        self.assertEqual(hqpb.apply_yeh([s], lex), 1)
+        self.assertEqual(s.words, ["هَدٜىٰكُمۡ", "تَجۡرِي"])
+
+    def test_the_yeh_lexicon_tells_words_of_one_rasm_apart_by_their_vowels(self):
+        lex = hqpb.yeh_lexicon(["إِلَىٰ", "إِلَى", "إِلَيَّ"])
+        self.assertEqual(hqpb.resolve_yeh("إِلَي", lex), "إِلَى")     # the rasm is spelled two ways; the word is not
+        self.assertIsNone(hqpb.resolve_yeh("إِلَيَّ", lex))
+
+    def test_alef_madda_stays_decomposed_as_the_releases_write_it(self):
+        glyphs = [(("HQPB1", 51), False), (("HQPB4", 42), True)]
+        self.assertEqual(hqpb.decode_word(glyphs, self.table()).text, "ا\u0653")
+
+    def stream(self, lines):
+        return {"fonts": self.FONTS, "colors": ["#000000", "#ff00ff"],
+                "pages": [{"n": 1, "lines": lines}]}
+
+    def test_surahs_open_at_headers_and_ayahs_are_numbered_by_position(self):
+        w = {"k": "w", "g": [self.g("HQPB1", 1), self.g("HQPB4", 10, 0, 1)]}
+        m = lambda n: {"k": "m", "g": [], "n": n}
+        st = self.stream([[{"k": "s", "g": []}], [{"k": "b", "g": []}, w, m(1), w, w, m(5)],
+                          [{"k": "s", "g": []}], [w, m(1)]])
+        su = hqpb.decode_stream(st, self.table())
+        self.assertEqual(len(su), 2)
+        self.assertTrue(su[0].basmalah)
+        self.assertEqual(hqpb.paragraphs(su)[:2], [hqpb.BASMALAH, "بِ ۝١ بِ بِ ۝٢"])
+        self.assertEqual(hqpb.printed_number_slips(su), [{"surah": 1, "ayah": 2, "printed": 5}])
+
+    def test_without_headers_a_basmalah_or_a_numbering_restart_opens_a_surah(self):
+        w = {"k": "w", "g": [self.g("HQPB1", 1)]}
+        m = lambda n: {"k": "m", "g": [], "n": n}
+        st = self.stream([[{"k": "b", "g": []}, w, m(1), w, m(2), w, m(3),
+                           w, m(1), w, m(2), w, m(3)]])       # al-Tawbah-like restart
+        su = hqpb.decode_stream(st, self.table())
+        self.assertEqual([len([x for x in s.words if x != hqpb.AYAH_SIGN]) for s in su], [3, 3])
+        self.assertEqual([s.basmalah for s in su], [True, False])
+
+    def test_colours_are_kept_per_word(self):
+        w = {"k": "w", "g": [self.g("HQPB1", 1, 1), self.g("HQPB4", 10, 0, 1)]}
+        st = self.stream([[{"k": "s", "g": []}], [w, {"k": "m", "g": [], "n": 1}]])
+        su = hqpb.decode_stream(st, self.table())
+        self.assertEqual(hqpb.word_colors(su), [(1, 1, frozenset({"#ff00ff"}))])
+        row = hqpb.letter_colors(su)[1]
+        self.assertEqual(len(row[0]), len(su[0].words[0]))     # one colour per character
+        self.assertIn("#ff00ff", row[0])
+        self.assertTrue(all(not p for p in row[1:]))
+
+    def test_header_name_and_count_lines_are_dropped_by_what_they_say(self):
+        t = hqpb.Table({"format": "hqpb-decoder", "version": 1, "entries": [
+            {"font": "HQPB1", "gid": 1, "kind": "base", "text": "سُورَةُ"},
+            {"font": "HQPB1", "gid": 2, "kind": "base", "text": "ٱلْبَقَرَةِ"},
+            {"font": "HQPB1", "gid": 3, "kind": "base", "text": "مَدَنِيَّةٌ"},
+            {"font": "HQPB1", "gid": 4, "kind": "base", "text": "وَءَايَاتُهَا"},
+            {"font": "HQPB1", "gid": 5, "kind": "base", "text": "الٓمٓ"},
+            {"font": "HQPB1", "gid": 6, "kind": "base", "text": "أَنزَلْنَٰهَا"}], "mark_order": {}})
+        W = lambda gid: {"k": "w", "g": [[0, gid, 0, 0]]}
+        st = self.stream([[{"k": "s", "g": []}, W(1), W(2)], [W(3), W(4)], [{"k": "b", "g": []}],
+                          [W(5), {"k": "m", "g": [], "n": 1}],
+                          [{"k": "s", "g": []}], [W(1), W(6), {"k": "m", "g": [], "n": 1}]])
+        su = hqpb.decode_stream(st, t)
+        self.assertEqual([w for w in su[0].words if w != hqpb.AYAH_SIGN], ["الٓمٓ"])
+        # «سُورَةٌ أَنزَلۡنَٰهَا» opens 24:1: a line that is scripture keeps its words
+        self.assertEqual([w for w in su[1].words if w != hqpb.AYAH_SIGN], ["سُورَةُ", "أَنزَلْنَٰهَا"])
+
+    def test_the_loader_walk_accepts_the_decoded_paragraphs(self):
+        from qurantext.sources import paragraphs_to_ayahs
+        w = {"k": "w", "g": [self.g("HQPB1", 1), self.g("HQPB4", 10, 0, 1)]}
+        m = lambda n: {"k": "m", "g": [], "n": n}
+        lines = [line for _ in range(114) for line in ([{"k": "s", "g": []}], [w, m(1)])]
+        su = hqpb.decode_stream(self.stream(lines), self.table())
+        ayahs = paragraphs_to_ayahs(hqpb.paragraphs(su), "synthetic")
+        self.assertEqual(len(ayahs), 114)
+        self.assertEqual((ayahs[-1].surah, ayahs[-1].ayah, ayahs[-1].text), (114, 1, "بِ"))
+
+
+class TestTierChecks(unittest.TestCase):
+    class R:
+        def __init__(self, key, tier, unknown=None, rawi=""):
+            self.key = key
+            self.spec = type("S", (), {"tier": tier, "rawi": rawi})()
+            self.decoded = {"unknown": unknown} if unknown is not None else {}
+
+    def test_a_tier2_text_may_not_duplicate_a_tier1_riwayah(self):
+        from collections import Counter
+        rs = [self.R("warsh", 1), self.R("warsh", 2, Counter()), self.R("hisham", 2, Counter())]
+        self.assertEqual([p["riwayah"] for p in check_tier_precedence(rs)], ["warsh"])
+
+    def test_a_tier2_text_may_stand_beside_a_tier1_riwayah_under_its_own_key(self):
+        from collections import Counter
+        ok = [self.R("warsh", 1), self.R("warsh-islamweb", 2, Counter(), rawi="warsh")]
+        self.assertEqual(check_tier_precedence(ok), [])
+        bad = [self.R("warsh", 1), self.R("warsh-two", 2, Counter(), rawi="warsh"),
+               self.R("hisham-islamweb", 2, Counter(), rawi="hisham")]
+        self.assertEqual([p["riwayah"] for p in check_tier_precedence(bad)], ["warsh-two", "hisham-islamweb"])
+
+    def test_unknown_glyphs_block_publication(self):
+        from collections import Counter
+        ok = self.R("hisham", 2, Counter())
+        bad = self.R("khalaf", 2, Counter({("Hamd2", 54): 3}))
+        self.assertEqual(check_decoder([ok]), [])
+        self.assertEqual([p["riwayah"] for p in check_decoder([bad])], ["khalaf"])
+
+    def test_an_unsplit_line_blocks_publication(self):
+        from collections import Counter
+        ref = self.R("hafs", 1)
+        ref.ayahs = [Ayah(1, 1, "فَأَسۡقَيۡنَٰكُمُوهُ وَمَآ")]
+        ok = self.R("hisham", 2, Counter())
+        ok.ayahs = [Ayah(1, 1, "فَأَسۡقَيۡنَٰكُمُوهُ")]
+        bad = self.R("ishaq", 2, Counter())
+        bad.ayahs = [Ayah(7, 25, "تحيونوفيهاتموتونومنهاتخرجون")]
+        self.assertEqual(check_decoder([ref, ok]), [])
+        self.assertEqual([p["check"] for p in check_decoder([ref, bad])], ["decoder_unsplit_words"])
+
+
+class TestPublishedTier2(unittest.TestCase):
+    """The committed tier-2 files must say what they are and carry what the spec promises."""
+
+    @classmethod
+    def setUpClass(cls):
+        catalog = ROOT / "data" / "catalog.json"
+        if not catalog.exists():
+            raise unittest.SkipTest("data/ not built")
+        cat = json.loads(catalog.read_text(encoding="utf-8"))
+        cls.keys = [r["key"] for r in cat["riwayahs"] if r["tier"] == 2]
+        cls.tier1 = [r["key"] for r in cat["riwayahs"] if r["tier"] == 1]
+        cls.docs = {k: json.loads((ROOT / "data" / "mushaf" / f"{k}.json").read_text(encoding="utf-8"))
+                    for k in cls.keys}
+        cls.catalog = cat
+
+    def test_the_tier2_muṣhafs_are_there_and_none_takes_a_tier1_key(self):
+        own = {"qunbul", "hisham", "ibn-dhakwan", "khalaf", "khallad", "abu-al-harith", "duri-kisai",
+               "ibn-wardan", "ibn-jammaz", "ruways", "rawh", "ishaq", "idris"}
+        beside = {f"{k}-islamweb" for k in self.tier1}
+        self.assertEqual(set(self.keys), own | beside)
+        self.assertFalse(set(self.keys) & set(self.tier1))
+        for key, d in self.docs.items():
+            # a muṣḥaf names its rāwī: itself, or the tier-1 text it stands beside
+            self.assertEqual(d["mushaf"]["rawi"], key[:-len("-islamweb")] if key in beside else key, key)
+        for key in self.tier1:
+            d = json.loads((ROOT / "data" / "mushaf" / f"{key}.json").read_text(encoding="utf-8"))
+            self.assertEqual(d["mushaf"]["rawi"], key)
+
+    def test_every_tier2_file_states_its_provenance(self):
+        for key, d in self.docs.items():
+            p = d["provenance"]
+            self.assertEqual(p["tier"], 2, key)
+            self.assertEqual(p["authority"], "islamweb.net", key)
+            self.assertTrue(p["text"]["origin"]["recorded"], key)
+            origin = p["text"]["origin"]
+            self.assertEqual(origin["publisher"], "islamweb.net", key)
+            if origin.get("host") == "archive.org":
+                # a document islamweb no longer serves as text: the archived upload, by item
+                self.assertIn(f"archive.org/download/{origin['item']}/", origin["url"], key)
+            else:
+                self.assertIn("islamweb.net", origin["url"], key)
+            self.assertEqual(p["decoder"]["unknown_glyphs"], 0, key)
+            self.assertEqual(sorted(p["decoder"]["learned_from"]), ["qaloon", "shuaba", "warsh"], key)
+            self.assertEqual(d["normalization"]["applied"], "decoded", key)
+            self.assertFalse(d["font"]["guaranteed"], key)
+            self.assertIn("colors", d["layers"]["present"], key)
+            self.assertEqual(d["layers"]["derived"]["text"]["unknown_glyph_occurrences"], 0, key)
+
+    def test_no_tier2_word_carries_signs_no_word_can(self):
+        # the check that found the misread glyphs the calibration files could not
+        # show: two vowels on a letter, a vowel on a sukūn, a word opening with a
+        # mark, an unread glyph.  Four words are left as the files print them: two of
+        # the Abū Jaʿfar files, and in the Ibn Kathīr files a kasrah under the fāʾ of
+        # مِرۡفَقࣰا beside its fatḥah (18:16) and a stray ḍammah after ٱلدَّارِ (13:42, Qunbul).
+        import re
+        v = "\u064b-\u0650\u08f0-\u08f2"
+        bad = re.compile(f"[\u064e-\u0650]\u0651?[{v}]|[{v}]\u0651?[\u064e-\u0650]|[\u0652\u06e1][{v}\u0651]|[{v}][\u0652\u06e1]"
+                         "|^[\u064b-\u065f\u0670\u06d6-\u06ed\u08ca-\u08ff]|\ufffd")
+        as_printed = {"مُتَّكࣰَا", "مَرَجَُّ", "مِرۡفَِقࣰا", "ٱلدَّارُِ"}
+        # and two words of the Qunbul file open with a small wāw, which is a letter there:
+        # it stands, with its fatḥah and its dot, where the other files print a hamzah (7:123, 67:16)
+        as_printed |= {"ۥَ۬اٰ۬مَنتُمُۥ", "ۥَ۬ا۬مِنتُمُۥ"}
+        for key, d in self.docs.items():
+            found = sorted({w for w in d["words"] if bad.search(w)} - as_printed)
+            self.assertEqual(found, [], key)
+
+    def test_tier2_texts_write_the_signs_the_documents_draw(self):
+        for key, d in self.docs.items():
+            text = " ".join(d["words"])
+            # the sukūn and the ring over a silent letter are two signs
+            self.assertGreater(text.count("\u06e1"), 30000, key)
+            self.assertGreater(text.count("\u0652"), 3000, key)
+            # the hamzah on the line keeps its stroke, and nothing composed it away
+            self.assertIn("شَيۡـࣰٔا", d["words"], key)
+            self.assertNotIn("ٱلسَّئَِّاتِ", d["words"], key)
+            # the small yāʾ of ṣilah is a small yāʾ in every file
+            self.assertGreater(text.count("\u06e6"), 900, key)
+            # every file has the pause that must be made
+            signs = {t["sign"] for t in d["mark_types"]}
+            self.assertIn("\u06d8", signs, key)
+        self.assertIn("ٱلصِّۜرَٰطَ", self.docs["ruways"]["words"])
+        self.assertIn("عَلَيۡهِمُۥ", self.docs["ibn-jammaz"]["words"])
+        self.assertIn("بِهِۦ", self.docs["hisham"]["words"])
+
+    def test_tier1_files_say_so_too(self):
+        for key in self.tier1:
+            d = json.loads((ROOT / "data" / "mushaf" / f"{key}.json").read_text(encoding="utf-8"))
+            self.assertEqual(d["provenance"]["tier"], 1, key)
+            self.assertEqual(d["provenance"]["authority"], "KFGQPC", key)
+            self.assertTrue(d["font"]["guaranteed"], key)
+            self.assertNotIn("colors", d, key)
+
+    def test_keys_match_the_schema_pattern_and_the_rawi_ids(self):
+        import re
+        from qurantext.counting import association
+        for key in self.keys:
+            self.assertRegex(key, r"^[a-z]+(-[a-z]+)*$")
+            self.assertIn(key, association(), key)
+
+    def test_colours_point_at_real_positions_with_declared_types(self):
+        for key, d in self.docs.items():
+            n = len(d["words"])
+            if key == "hafs-islamweb":
+                self.assertEqual(d["colors"], [], key)      # the Ḥafṣ document colours nothing
+                continue
+            self.assertTrue(d["colors"], key)
+            for position, t in d["colors"]:
+                self.assertTrue(0 <= position < n, (key, position))
+                self.assertTrue(0 <= t < len(d["color_types"]), (key, t))
+            self.assertTrue(any("#ff00ff" in t["colors"] for t in d["color_types"]), key)
+
+    def test_colour_runs_lie_inside_coloured_words(self):
+        for key, d in self.docs.items():
+            coloured = {p: set(d["color_types"][t]["colors"]) for p, t in d["colors"]}
+            if key == "hafs-islamweb":
+                self.assertEqual(d["color_runs"], [], key)
+                continue
+            self.assertTrue(d["color_runs"], key)
+            last = (-1, 0)
+            for position, start, end, colour in d["color_runs"]:
+                self.assertIn(colour, coloured.get(position, ()), (key, position))
+                self.assertTrue(0 <= start < end <= len(d["words"][position]), (key, position))
+                self.assertTrue((position, start) >= last, (key, position))     # in order, never overlapping
+                last = (position, end)
+            # the document colours letters, not words: most coloured words are coloured in part
+            whole = sum(1 for p, s, e, _c in d["color_runs"] if s == 0 and e == len(d["words"][p]))
+            self.assertLess(whole, len(coloured) / 2, key)
+
+    def test_a_tier2_file_decodes_to_the_same_shape_as_tier1(self):
+        hafs = json.loads((ROOT / "data" / "mushaf" / "hafs.json").read_text(encoding="utf-8"))
+        for key, d in self.docs.items():
+            self.assertEqual(d["format_version"], hafs["format_version"], key)
+            self.assertEqual(d["numbering"]["total"], hafs["numbering"]["total"], key)
+            self.assertEqual(len(d["surah_starts"]), 114, key)
+            self.assertEqual(len(d["page_starts"]), 604, key)

@@ -45,10 +45,10 @@ reasonably make differently:
   place where these sources cannot be taken at their word: the two typesettings
   disagree about it in *both* directions, the Warsh/Qālūn set printing `هَارُوتَ`
   where the Kūfī set prints `هَٰرُوتَ` and `مُبَٰرَك` where it prints `مُبَارَك`.
-  198 words are affected, and they get their own status, `alif_variant`, rather
+  197 words are affected, and they get their own status, `alif_variant`, rather
   than being counted among the letters the codices disagree about — because all
-  198 divide the seven riwāyāt along one line, Warsh+Qālūn against the rest,
-  where the 60 real letter differences divide them thirteen ways. That is enough
+  197 divide the seven KFGQPC muṣḥafs along one line, Warsh+Qālūn against the rest,
+  where the 104 real letter differences, over all the texts, divide them 32 ways. That is enough
   to say the class tracks the publisher; it is **not** enough to say which of
   the two hands is the codex's, or that no genuine ḥadhf khilāf is hiding inside
   the class. Deciding that needs a manuscript, not a font, and a project working
@@ -59,13 +59,35 @@ reasonably make differently:
 
 ## Coverage
 
-**Seven riwāyāt, not ten qirāʾāt.** `sources/` provides Ḥafṣ and Shuʿbah (ʿĀṣim),
-Warsh and Qālūn (Nāfiʿ), Dūrī and Sūsī (Abū ʿAmr), and Bazzī (Ibn Kathīr). That
-is four of the seven canonical qāriʾs, and Ibn Kathīr is represented by only one
-of his two riwāyāt — **Qunbul is absent**. Ibn ʿĀmir, Ḥamzah and al-Kisāʾī are
-absent entirely, as are the three completing the ten. Nothing here can be
-described as a complete qirāʾāt comparison; it is a complete comparison *of the
-provided material*.
+**Nineteen riwāyāt in two tiers, not twenty in one.** KFGQPC's data releases
+provide Ḥafṣ and Shuʿbah (ʿĀṣim), Warsh and Qālūn (Nāfiʿ), Dūrī and Sūsī (Abū
+ʿAmr), and Bazzī (Ibn Kathīr): tier 1, read as published. Twelve more — Qunbul (Ibn
+Kathīr), Hishām and Ibn Dhakwān (Ibn ʿĀmir), Khalaf and Khallād (Ḥamzah), Abū
+al-Ḥārith and al-Dūrī (al-Kisāʾī), Ibn Wardān and Ibn Jammāz (Abū Jaʿfar),
+Ruways and Rawḥ (Yaʿqūb), Isḥāq (Khalaf al-ʿĀshir) — are tier 2: decoded from
+documents of unnamed authorship that islamweb published, six of them now
+obtainable only from a third party's upload to archive.org, with the weaker
+provenance that implies stated in every file (`docs/sources.md`, *Tier 2*). The
+same documents exist for the seven tier-1 riwāyāt and are published beside them
+under `<rāwī>-islamweb`: a second, decoded muṣḥaf of the same rāwī, never a
+replacement for the first. **One riwāyah is absent**: Idrīs, whose document is
+the Isḥāq document under another name (`docs/known-issues.md` §17). Qunbul's
+KFGQPC release of 2021 will replace nothing: it will be added as tier 1 once it
+is archived with a recorded origin, and the decoded text will move to
+`qunbul-islamweb`. Nothing here is a qirāʾāt comparison on
+one footing: the tier-2 texts are decoded, not read, and a difference between a
+tier-2 word and Ḥafṣ should be weighed against the decoder's measured accuracy
+in `provenance.decoder` before it is cited.
+
+**Tier-2 texts are decoded, not read.** Their words are table lookups from
+glyph ids (`docs/method.md`, *Decoding*). The table was learned on the three
+riwāyāt both sources carry and scored there; it was never scored on the nine
+riwāyāt it is applied to, because nothing exists to score them against. What
+can be said is that every glyph in them is one the table knows, and that the
+documents' colouring of the letters that differ from Ḥafṣ agrees with the
+decoded differences (`check_colors`). The notation is the 2022 KFGQPC one and
+differs from the 2026 releases of tier 1 in the ways `docs/method.md` lists;
+compare across tiers through `fold_notation`, as the word index does.
 
 ## Word boundaries follow the latest release, and that is a choice
 
@@ -113,7 +135,7 @@ not derived; 40:26 `أَوۡ أَن` / `وَأَنْ` is deliberately *not* on t
 
 `status: identical` means identical **after notation folding** — the fold that
 makes the 2022 sukūn `U+06E1` equal the 2026 `U+0652`. It is a claim about the
-qiraah, not about bytes. The raw spelling of each riwāyah is always in `forms`;
+qiraah, not about bytes. The raw spelling of each riwāyah is in its own file;
 compare those if you need byte equality.
 
 The folding table itself is a judgement. It covers the mappings that could be
@@ -153,8 +175,8 @@ is set aside. They do **not** prove the packages are faithful to a printed
 muṣḥaf. **No edition has an unexplained āyah end**: the last one — the Bazzī
 edition counting 78:40 ﴿قريبًا﴾ — is cited to al-Qāḍī's *al-Farāʾid al-Ḥisān*,
 which records khilāf inside the Makkī count at that word, and
-`open-findings.json` is now empty. The 258 letter-level variants in `data/reports/rasm-variants.md` —
-60 `rasm_variant` and 198 `alif_variant` — have not been checked against the
+`open-findings.json` is now empty. The 302 letter-level variants in `data/reports/rasm-variants.md` —
+104 `rasm_variant` and 197 `alif_variant` — have not been checked against the
 qirāʾāt literature one by one; spot checks against
 well-known variants (9:101 Ibn Kathīr's `مِن`, 57:24 the Madanī rasm omitting
 `هُوَ`, `مَٰلِكِ`/`مَلِكِ`, Bazzī's ṣilat al-mīm) all came out right, which is

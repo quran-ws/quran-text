@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace QuranText;
 
-/** data/word-index.json: the numbering shared by all seven muṣḥafs. */
+/** data/word-index.json: the numbering shared by all the muṣḥafs. attach() the muṣḥafs whose spellings to compare. */
 final class WordIndex implements \Countable, \IteratorAggregate
 {
     /** @var string[] */
     public readonly array $mushafs;
     public readonly int $total;
     private readonly array $words;
+    /** @var array<string,Mushaf> */
+    private array $attached = [];
     private ?array $byHafs = null;
     private ?array $byPlain = null;
 
@@ -34,12 +36,30 @@ final class WordIndex implements \Countable, \IteratorAggregate
         return new self(is_string($data) ? json_decode($data, true, 512, JSON_THROW_ON_ERROR) : $data);
     }
 
+    /** Give the index the muṣḥafs whose spellings and āyāt it should answer for. */
+    public function attach(Mushaf ...$mushafs): self
+    {
+        foreach ($mushafs as $m) {
+            if (!in_array($m->key, $this->mushafs, true)) {
+                throw new \InvalidArgumentException("\"{$m->key}\" is not in this index");
+            }
+            $this->attached[$m->key] = $m;
+        }
+        return $this;
+    }
+
+    /** @return array<string,Mushaf> */
+    public function attached(): array
+    {
+        return $this->attached;
+    }
+
     public function word(int $number): IndexedWord
     {
         if ($number < 1 || $number > $this->total) {
             throw new \OutOfRangeException("number $number: the numbering is 1 … {$this->total}");
         }
-        return new IndexedWord($this->words[$number - 1]);
+        return new IndexedWord($this->words[$number - 1], $this);
     }
 
     /** By Ḥafṣ coordinates: sūrah, āyah in the Kūfī count, 1-based word. */
@@ -54,7 +74,7 @@ final class WordIndex implements \Countable, \IteratorAggregate
             }
         }
         $r = $this->byHafs["$surah:$ayah:$index"] ?? null;
-        return $r ? new IndexedWord($r) : null;
+        return $r ? new IndexedWord($r, $this) : null;
     }
 
     /** Every number whose folded spelling equals $text, folded. @return IndexedWord[] */
@@ -66,13 +86,13 @@ final class WordIndex implements \Countable, \IteratorAggregate
                 $this->byPlain[Text::fold($r['rasm_uthmani'])][] = $r;
             }
         }
-        return array_map(fn ($r) => new IndexedWord($r), $this->byPlain[Text::fold($text)] ?? []);
+        return array_map(fn ($r) => new IndexedWord($r, $this), $this->byPlain[Text::fold($text)] ?? []);
     }
 
     /**
      * Every number whose spellings differ in any way, vowelling and pointing included.
      * This is not the set in data/differences.json. That file is chosen by status
-     * (rasm_variant, alif_variant, word_boundary, partial), and eight of its words
+     * (rasm_variant, alif_variant, word_boundary, partial), and a few of its words
      * are spelt alike wherever they are read, so they are not here: filter the whole
      * index on status for that set.
      * @return IndexedWord[]
@@ -81,8 +101,8 @@ final class WordIndex implements \Countable, \IteratorAggregate
     {
         $out = [];
         foreach ($this->words as $r) {
-            if (isset($r['groups'])) {
-                $out[] = new IndexedWord($r);
+            if (!empty($r['differs']) || isset($r['groups'])) {
+                $out[] = new IndexedWord($r, $this);
             }
         }
         return $out;
@@ -96,7 +116,7 @@ final class WordIndex implements \Countable, \IteratorAggregate
     public function getIterator(): \Generator
     {
         foreach ($this->words as $r) {
-            yield new IndexedWord($r);
+            yield new IndexedWord($r, $this);
         }
     }
 }

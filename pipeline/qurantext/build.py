@@ -20,12 +20,15 @@ from dataclasses import dataclass, field
 
 from .align import WRITTEN_JOINED, Column, align
 from .paths import DATA
-from .sources import Riwayah, load_all
+from .sources import TIER1, TIER2, Riwayah, load_all
 from .tokenize import Token, tokenize
 
 #: Ḥafṣ first because it is the most widely published text and the best
 #: starting point; the rest follow so that the closest relatives merge early.
-ORDER = ["hafs", "shubah", "bazzi", "qalun", "warsh", "duri", "susi"]
+#: The tier-1 (KFGQPC) muṣḥafs all precede the tier-2 ones, so a decoded text
+#: never seeds a column before a published package does.
+ORDER = ["hafs", "shubah", "bazzi", "qalun", "warsh", "duri", "susi"] + TIER2
+assert set(ORDER) == set(TIER1) | set(TIER2), "ORDER must name every registered riwāyah once"
 
 # Status of a canonical word, most specific first.
 STATUS_RASM = "rasm_variant"
@@ -77,6 +80,9 @@ class Word:
     #: ``waqf``, ``sajdah``, ``sajdah_line`` and ``editorial`` say what the
     #: signs are; only this says in which order they were printed.
     trailing: dict[str, str] = field(default_factory=dict)
+    #: riwāyah -> the source's own spelling, spaces kept, where this build
+    #: joined a word the source printed split (``split_in_source``).
+    printed_as: dict[str, str] = field(default_factory=dict)
 
 
 def streams_for(riwayahs: list[Riwayah]) -> dict[str, list[Token]]:
@@ -94,7 +100,7 @@ def streams_for(riwayahs: list[Riwayah]) -> dict[str, list[Token]]:
         # positions are a flat list over every āyah the document prints,
         # including the 112 unnumbered basmalahs, so dropping āyāt first would
         # slide every later word onto the wrong line.
-        toks = tokenize(r.ayahs, r.places or None)
+        toks = tokenize(r.ayahs, r.places or None, letter_dots=r.spec.tier == 2 or r.key == "duri")
         out[r.key] = [t for t in toks if t.ayah > 0 or t.surah == 1]
     return out
 
@@ -228,6 +234,8 @@ def build_words(riwayahs: list[Riwayah]) -> list[Word]:
                 continuation=[k for k in keys if k in col.covers],
                 trailing={k: tokens[k].trailing for k in present
                           if tokens[k].trailing},
+                printed_as={k: tokens[k].printed_as for k in present
+                            if tokens[k].printed_as},
             ))
             next_id += 1
     return words

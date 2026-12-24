@@ -1,6 +1,6 @@
 """The word index: every number of the shared numbering, with a text and who reads it.
 
-The numbering counts the finest division of the text any of the seven muṣḥafs
+The numbering counts the finest division of the text any of the muṣḥafs
 prints, so it is a division nobody prints and no muṣḥaf file can stand in for
 it.  This file is where a number gets a text.  The muṣḥaf files are where a
 text gets a position.  Neither is derivable from the other alone, so both are
@@ -13,8 +13,15 @@ keyed that way, and this column is what lets them attach in one lookup.  At
 72:16 two numbers carry the same coordinates, which is the honest statement
 that Ḥafṣ writes them as one word.
 
-``differences.json`` beside it is the same records filtered to the words where
-the riwāyāt actually disagree.
+A muṣḥaf's own spelling and āyah number are not here: they are in its file, and
+its ``numbering`` block says which word is which number.  Repeating them for every
+muṣḥaf made this file 144 MB at twenty-seven texts, three quarters of it copies.
+``differs`` keeps the one thing that needs all the files at once: that the muṣḥafs
+do not all spell the word alike.
+
+``differences.json`` beside it does carry the spellings, for the few words where
+the riwāyāt disagree about more than vowelling, and ``word-index.csv`` is the whole
+table, every muṣḥaf's spelling included.
 """
 
 from __future__ import annotations
@@ -25,10 +32,12 @@ from collections import Counter, defaultdict
 
 from . import stamp
 from .align import WRITTEN_JOINED
+from .sources import TIER1
 from .build import DATA, ORDER, Word
 
 FORMAT = "quran-word-index"
-FORMAT_VERSION = "1.0"
+FORMAT_VERSION = "2.0"
+DIFFERENCES_VERSION = "1.0"
 
 #: The statuses that mean the riwāyāt part company on more than vowelling.
 DIFFERENCE_STATUSES = ("rasm_variant", "alif_variant", "partial", "word_boundary")
@@ -71,7 +80,15 @@ def groups(w: Word) -> list[dict]:
 
 
 def word_record(w: Word, hafs: dict[int, dict]) -> dict:
-    """One number of the index.
+    """One number of the index, without what the muṣḥaf files say of it."""
+    rec = {k: v for k, v in full_record(w, hafs).items() if k not in ("ayah", "forms", "groups")}
+    if len(set(w.forms.values())) > 1:
+        rec["differs"] = True
+    return rec
+
+
+def full_record(w: Word, hafs: dict[int, dict]) -> dict:
+    """One number with every muṣḥaf's spelling and āyah, as ``differences.json`` has it.
 
     ``forms`` always lists every riwāyah that has the word, so a consumer never
     has to fall back to another record to resolve a spelling.  ``groups`` says
@@ -154,13 +171,14 @@ def write_word_index(words: list[Word]) -> dict:
         "generated": stamp.generated(),
         "total": words[-1].id,
         "mushafs": ORDER,
+        "tiers": {k: 1 if k in TIER1 else 2 for k in ORDER},
         "normalization": {"applied": "none", "note": "words[i] and the word index's rasm_uthmani hold the release's own codepoints, unnormalised. NFC is canonically equivalent but is not what the package writes: it reorders the marks on a letter — the releases write a shaddah before its vowel, NFC after it, in 22,000 of Ḥafṣ's 84,000 tokens — and composes ا + ٓ into آ in 2,946 more. The derived forms (rasm, pointed, plain, and the search fold) are computed from the NFC form, so comparison is unaffected. For text comparison across datasets, normalize both strings to NFC before comparing."},
         "note": "`number` is the shared number, dense 1 … total, the same "
-                "integer every muṣḥaf file maps its positions onto. `forms[key]` "
-                "is absent where that muṣḥaf does not read the word; where a "
-                "muṣḥaf writes the number joined with its neighbour the form is "
-                "the joined word, repeated on both numbers, and `written_joined` "
-                "names those muṣḥafs. `hafs` is the word's sūrah, āyah and "
+                "integer every muṣḥaf file maps its positions onto: how a muṣḥaf "
+                "spells the word, and its āyah there, are in data/mushaf/<key>.json. "
+                "`missing` names the muṣḥafs that do not read the word, "
+                "`written_joined` those that write it joined with its neighbour, "
+                "and `differs` is true where the muṣḥafs do not all spell it alike. `hafs` is the word's sūrah, āyah and "
                 "position in the āyah in the Kūfī count, null where Ḥafṣ lacks it.",
         "words": [word_record(w, hafs) for w in words],
     }
@@ -182,15 +200,16 @@ def write_differences(words: list[Word]) -> dict:
     flagged = [w for w in words if w.status in DIFFERENCE_STATUSES]
     doc = {
         "format": "quran-differences",
-        "format_version": FORMAT_VERSION,
+        "format_version": DIFFERENCES_VERSION,
         "generated": stamp.generated(),
         "count": len(flagged),
         "by_status": dict(Counter(w.status for w in flagged)),
-        "note": "The word-index records whose status is one of "
+        "note": "The words of the word index whose status is one of "
                 + ", ".join(DIFFERENCE_STATUSES)
-                + ". Vowelling and pointing differences are in the word index "
-                  "itself, under `groups`.",
-        "words": [word_record(w, hafs) for w in flagged],
+                + ", each with every muṣḥaf's spelling (`forms`, and `groups` by "
+                  "distinct spelling) and āyah number. Words that differ only in "
+                  "vowelling or pointing have `differs` in the word index.",
+        "words": [full_record(w, hafs) for w in flagged],
     }
     _write_records(DATA / "differences.json", {k: v for k, v in doc.items() if k != "words"},
                    doc["words"])
@@ -248,7 +267,9 @@ def boundary_events(words: list[Word]) -> list[dict]:
 def _event(run: list[Word]) -> dict:
     texts: dict[str, list[str]] = defaultdict(list)
     for k in ORDER:
-        parts = [w.forms[k] for w in run if k in w.forms and k not in w.continuation]
+        # what the source printed: a word joined from a split keeps its space
+        parts = [w.printed_as.get(k) or w.forms[k] for w in run
+                 if k in w.forms and k not in w.continuation]
         if parts:
             texts[" ".join(parts)].append(k)
     kinds = {kind for w in run for kind in w.boundary.values()} - {WRITTEN_JOINED}

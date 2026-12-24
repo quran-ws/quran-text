@@ -27,6 +27,8 @@ m.search("مالك يوم الدين")                                     // [S
 
 const w = await Mushaf.load("data/mushaf/warsh.json");          // another riwāyah, Node
 const w = Mushaf.fromJson(await (await fetch(url)).json());    // another riwāyah, browser / React Native
+const s = new Style(await (await fetch(styleUrl)).json());               // data/styles/dar-al-muhajir-hamzah.json
+(await Mushaf.load("data/mushaf/khalaf.json")).ayah(23, 1).html(s)       // with that print's signs and colours
 (await AyahMap.load("data/ayah-map.json")).convert(2, 255, "warsh")   // { surah: 2, ayah: 253, ayahLast: 254, relation: "split" }
 ```
 

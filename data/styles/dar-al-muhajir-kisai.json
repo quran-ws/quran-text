@@ -1,0 +1,47 @@
+{
+ "format": "quran-dabt-style",
+ "format_version": "1.0",
+ "document_colors": false,
+ "key": "dar-al-muhajir-kisai",
+ "name_ar": "ضبط مصحف دار المهاجر برواية أبي الحارث وبهامشه الدوري عن الكسائي",
+ "name_en": "Dār al-Muhājir print of Abū al-Ḥārith with al-Dūrī ʿan al-Kisāʾī in the margin",
+ "label_ar": "علامات مصحف دار المهاجر",
+ "label_en": "Dār al-Muhājir signs",
+ "main": "abu-al-harith",
+ "margin": "duri-kisai",
+ "applies_to": [
+  "abu-al-harith",
+  "duri-kisai"
+ ],
+ "source": {
+  "print": "القرآن الكريم برواية الليث بن خالد (أبي الحارث) وبالهامش ما خالفه فيه الدوري عن الكسائي — دار المهاجر",
+  "url": "https://archive.org/details/0408Pdf_201804",
+  "pages": "609–613 of the PDF (تعريف بهذا المصحف الشريف، مصطلحات الضبط، تنبيهات)",
+  "rules_quoted": {
+   "imalah": "وَضْعُ نقطة سوداء مسدودة الوسط تحت الحرف مع تعريته من الحركة يدل على الإمالة … فإذا كانت الإمالة وقفاً لا وصلاً لُوِّنت الكلمة باللون المميز دون وضع علامة الإمالة",
+   "imalat_ha_waqf": "وقد لونت كل ذلك باللون المميز دون وضع علامة الإمالة",
+   "ishmam": "وَضْعُ النقطة السابقة فوق الحرف … يدل على الإشمام"
+  },
+  "colors_measured": {
+   "ink": "#0f96df, the median colour inside the coloured letters (their edges and the page frame left out) on 10 pages of the scan; the print has this one coloured ink"
+  }
+ },
+ "rules": {
+  "imalah": {
+   "word_color": "#0f96df",
+   "note": "the legend colours a word whose imālah is in pause only; the pages colour words with imālah in waṣl too (لَنَرَىٰكَ 7:60), and the layer does not tell the two apart"
+  },
+  "imalat_ha_waqf": {
+   "word_color": "#0f96df",
+   "note": "the Abū al-Ḥārith text carries this type from the al-Dūrī ʿan al-Kisāʾī document (dabt.carried)"
+  },
+  "differs": {
+   "word_color": "#0f96df",
+   "note": "observed on the pages (كُفُؤًا 112:4, غَيۡرِهِۦ 7:59); the legend does not state it"
+  },
+  "idgham": {
+   "word_color": "#0f96df",
+   "note": "observed on the pages (قَدۡ جَآءَتۡكُم 7:85); the legend does not state it"
+  }
+ }
+}

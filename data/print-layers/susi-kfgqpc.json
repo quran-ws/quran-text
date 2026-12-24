@@ -1,0 +1,336 @@
+{
+ "format": "quran-print-layers",
+ "format_version": "1.0",
+ "scan": "susi-kfgqpc",
+ "print_url": "https://archive.org/details/Susi-HD",
+ "main": "susi",
+ "margin": "",
+ "about": "What this print shows at each word of our text, read off the page images (200 dpi) by vision agents with crops, word by word: the pause sign after the word (waqf), the āyah marker number (ayah_end), the colour the word is printed in, the special ḍabṭ signs on it, the end of each printed line, and the margin notes. Only words that carry something are listed; a page lists every word it covers through first_n … last_n.",
+ "signs": {
+  "sakt_sin_red": "small red sīn over the sākin",
+  "sakt_sin_black": "small black sīn over the sākin",
+  "imala_dot_below": "filled dot under the letter (imālah)",
+  "taqlil_hollow_dot_below": "hollow dot under the letter (taqlīl)",
+  "ishmam_dot_above": "filled dot over the letter (ishmām)",
+  "tashil_dot": "dot in place of the hamzah (tas-hīl)",
+  "ibdal_dot_with_vowel": "dot with a vowel in place of the hamzah (ibdāl)",
+  "red_shadda": "red shaddah (idghām without ghunnah)",
+  "idkhal_small_alif": "small alif between two hamzahs (idkhāl)",
+  "sin_over_sad": "small sīn over the ṣād"
+ },
+ "checked": "On these pages the pause signs agree with the document layer at 95–99% for the Dār al-Muhājir and KFGQPC prints, the āyah ends at 99–100%, and the Ḥamzah print's sakt sīn with the khalaf text's sakt spans on 419 of 426 words.",
+ "pages": [
+  {
+   "page": 316,
+   "rawi": "susi",
+   "first_n": 40169,
+   "last_n": 40302,
+   "words": [
+    {
+     "n": 40173,
+     "ayah_end": 12,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40180,
+     "line_end": true
+    },
+    {
+     "n": 40184,
+     "ayah_end": 13
+    },
+    {
+     "n": 40187,
+     "line_end": true
+    },
+    {
+     "n": 40194,
+     "ayah_end": 14,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40196,
+     "line_end": true
+    },
+    {
+     "n": 40204,
+     "ayah_end": 15,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40206,
+     "line_end": true
+    },
+    {
+     "n": 40208,
+     "ayah_end": 16,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40213,
+     "line_end": true
+    },
+    {
+     "n": 40221,
+     "ayah_end": 17,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40223,
+     "line_end": true
+    },
+    {
+     "n": 40224,
+     "ayah_end": 18,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40229,
+     "ayah_end": 19,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40231,
+     "line_end": true
+    },
+    {
+     "n": 40233,
+     "waqf": "ۖ"
+    },
+    {
+     "n": 40236,
+     "ayah_end": 20,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40238,
+     "line_end": true
+    },
+    {
+     "n": 40247,
+     "ayah_end": 21,
+     "signs": [
+      "imala_dot_below"
+     ]
+    },
+    {
+     "n": 40248,
+     "line_end": true
+    },
+    {
+     "n": 40251,
+     "ayah_end": 22
+    },
+    {
+     "n": 40256,
+     "ayah_end": 23,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40257,
+     "line_end": true
+    },
+    {
+     "n": 40261,
+     "ayah_end": 24
+    },
+    {
+     "n": 40264,
+     "ayah_end": 25
+    },
+    {
+     "n": 40267,
+     "line_end": true
+    },
+    {
+     "n": 40268,
+     "ayah_end": 26
+    },
+    {
+     "n": 40270,
+     "ayah_end": 27
+    },
+    {
+     "n": 40275,
+     "ayah_end": 28
+    },
+    {
+     "n": 40276,
+     "line_end": true
+    },
+    {
+     "n": 40277,
+     "ayah_end": 29
+    },
+    {
+     "n": 40280,
+     "ayah_end": 30
+    },
+    {
+     "n": 40283,
+     "ayah_end": 31
+    },
+    {
+     "n": 40285,
+     "line_end": true
+    },
+    {
+     "n": 40286,
+     "ayah_end": 32
+    },
+    {
+     "n": 40288,
+     "ayah_end": 33
+    },
+    {
+     "n": 40292,
+     "ayah_end": 34
+    },
+    {
+     "n": 40294,
+     "line_end": true
+    },
+    {
+     "n": 40297,
+     "ayah_end": 35,
+     "signs": [
+      "taqlil_hollow_dot_below"
+     ]
+    },
+    {
+     "n": 40302,
+     "ayah_end": 36,
+     "signs": [
+      "imala_dot_below"
+     ],
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  },
+  {
+   "page": 558,
+   "rawi": "susi",
+   "first_n": 71570,
+   "last_n": 71687,
+   "words": [
+    {
+     "n": 71579,
+     "line_end": true
+    },
+    {
+     "n": 71583,
+     "ayah_end": 5
+    },
+    {
+     "n": 71585,
+     "line_end": true
+    },
+    {
+     "n": 71595,
+     "waqf": "ۚ",
+     "line_end": true
+    },
+    {
+     "n": 71601,
+     "ayah_end": 6
+    },
+    {
+     "n": 71604,
+     "line_end": true
+    },
+    {
+     "n": 71613,
+     "waqf": "ۗ"
+    },
+    {
+     "n": 71614,
+     "line_end": true
+    },
+    {
+     "n": 71621,
+     "ayah_end": 7,
+     "line_end": true
+    },
+    {
+     "n": 71628,
+     "line_end": true
+    },
+    {
+     "n": 71630,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71635,
+     "line_end": true
+    },
+    {
+     "n": 71638,
+     "ayah_end": 8
+    },
+    {
+     "n": 71643,
+     "line_end": true
+    },
+    {
+     "n": 71649,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71651,
+     "line_end": true
+    },
+    {
+     "n": 71655,
+     "ayah_end": 9
+    },
+    {
+     "n": 71659,
+     "line_end": true
+    },
+    {
+     "n": 71669,
+     "line_end": true
+    },
+    {
+     "n": 71676,
+     "ayah_end": 10
+    },
+    {
+     "n": 71677,
+     "line_end": true
+    },
+    {
+     "n": 71683,
+     "waqf": "ۚ"
+    },
+    {
+     "n": 71687,
+     "ayah_end": 11,
+     "line_end": true
+    }
+   ],
+   "margin_notes": [],
+   "not_found": []
+  }
+ ]
+}

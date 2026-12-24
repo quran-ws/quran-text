@@ -11,6 +11,7 @@ spl_autoload_register(function (string $class): void {
 
 use QuranText\AyahMap;
 use QuranText\Mushaf;
+use QuranText\Style;
 use QuranText\Text;
 use QuranText\WordIndex;
 
@@ -143,16 +144,44 @@ check('all', $map->all(1, 1)['warsh']->relation, 'unnumbered');
 try { $map->convert(2, 255, 'nope'); check('no edition', false, true); } catch (InvalidArgumentException) {}
 
 $idx = WordIndex::load($out . 'word-index.json');
-check('form', $idx->word(11)->form('warsh'), 'مَلِكِ');
+$w = $idx->word(11);
+check('differs', $w->differs(), true);
+check('nothing attached', $w->forms(), []);
+try { $w->form('warsh'); check('not attached', false, true); } catch (LogicException) {}
+check('lacking', $idx->word(25685)->form('hafs'), null);   // Ḥafṣ lacks مِن: the index knows
+check('attach', $idx->attach($hafs, $warsh), $idx);
+check('form', $w->form('warsh'), 'مَلِكِ');
+check('forms', $w->forms(), ['hafs' => 'مَٰلِكِ', 'warsh' => 'مَلِكِ']);
+check('index ayah', $w->ayah(), ['hafs' => 4, 'warsh' => 3]);
+check('index groups', array_column($w->groups(), 'riwayahs'), [['hafs'], ['warsh']]);
+// 1.0 carried every spelling in the index itself
+$old = WordIndex::fromJson('{"format":"quran-word-index","format_version":"1.0","mushafs":["hafs","warsh"],"total":1,"words":[{"number":1,"rasm_uthmani":"مَٰلِكِ","hafs":null,"ayah":{"hafs":4,"warsh":3},"forms":{"hafs":"مَٰلِكِ","warsh":"مَلِكِ"},"groups":[{"text":"مَٰلِكِ","riwayahs":["hafs"]},{"text":"مَلِكِ","riwayahs":["warsh"]}]}]}');
+check('1.0 index', [$old->word(1)->form('warsh'), $old->word(1)->forms()['hafs'], $old->word(1)->ayah()['warsh']], ['مَلِكِ', 'مَٰلِكِ', 3]);
+check('1.0 groups', [count($old->word(1)->groups()), count($old->differing())], [2, 1]);
 check('find', $idx->find(2, 255, 3)->rasm_uthmani(), 'إِلَٰهَ');
 check('index search', in_array(11, array_map(fn ($x) => $x->number(), $idx->search('مالك')), true), true);
-check('differing', count($idx->differing()), 53128);
+check('differing', count($idx->differing()), 61003);
 $listed = ['rasm_variant', 'alif_variant', 'word_boundary', 'partial'];
-check('differing listed', count(array_filter($idx->differing(), fn ($w) => in_array($w->status(), $listed, true))), 269);
-check('index listed', count(array_filter(iterator_to_array($idx, false), fn ($w) => in_array($w->status(), $listed, true))), 277);
+check('differing listed', count(array_filter($idx->differing(), fn ($w) => in_array($w->status(), $listed, true))), 334);
+check('index listed', count(array_filter(iterator_to_array($idx, false), fn ($w) => in_array($w->status(), $listed, true))), 342);
 check('numbering total hafs', $hafs->numberingTotal(), $idx->total);
 check('numbering total warsh', $warsh->numberingTotal(), $idx->total);
 check('heading not in words', [$hafs->surah(2)->hasBasmalah, $hafs->surah(2)->basmalah(), $warsh->surah(2)->basmalah()], [true, null, null]);
+
+$khalaf = Mushaf::load($out . 'mushaf/khalaf.json');
+$muhajir = Style::load($out . 'styles/dar-al-muhajir-hamzah.json');
+$islamweb = Style::load($out . 'styles/islamweb.json');
+$qad = $khalaf->ayah(23, 1)->word(1);   // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+check('dabt', in_array('sakt', array_column($qad->dabt(), 2), true), true);
+check('styled plain', $qad->styled(Style::plain()), $qad->text());
+check('styled muhajir', $qad->styled($muhajir), $qad->text() . "\u{06DC}");
+$segments = $qad->segments($muhajir);
+check('sign colour', end($segments)->color, '#000000');
+check('styled islamweb', $qad->styled($islamweb), $qad->text());
+check('islamweb colours', count(array_filter($qad->segments($islamweb), fn ($s) => $s->color !== null)) > 0, true);
+check('html', str_contains($khalaf->ayah(23, 1)->html($muhajir), "\u{06DC}"), true);
+check('no layer, nothing drawn', $hafs->ayah(1, 1)->html($muhajir), $hafs->ayah(1, 1)->text());
+check('html ayah marks', $hafs->ayah(1, 1)->html($muhajir, true), $hafs->ayah(1, 1)->render(ayahMarks: true));
 
 echo $failures === 0 ? "OK\n" : "$failures failure(s)\n";
 exit($failures === 0 ? 0 : 1);

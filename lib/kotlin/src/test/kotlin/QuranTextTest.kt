@@ -2,6 +2,7 @@ import ws.quran.qurantext.AyahMap
 import ws.quran.qurantext.MappedAyah
 import ws.quran.qurantext.MarkKind
 import ws.quran.qurantext.Mushaf
+import ws.quran.qurantext.Style
 import ws.quran.qurantext.WordIndex
 import ws.quran.qurantext.ayahMark
 import ws.quran.qurantext.fold
@@ -158,20 +159,52 @@ class QuranTextTest {
         assertFailsWith<IllegalArgumentException> { map.convert(2, 255, "nope") }
     }
 
+    /** 1.0 carried every spelling in the index itself. */
+    @Test fun wordIndexOneZero() {
+        val idx = WordIndex.fromJson("""{"format":"quran-word-index","format_version":"1.0","mushafs":["hafs","warsh"],"total":1,"words":[{"number":1,"rasm_uthmani":"مَٰلِكِ","hafs":null,"ayah":{"hafs":4,"warsh":3},"forms":{"hafs":"مَٰلِكِ","warsh":"مَلِكِ"},"groups":[{"text":"مَٰلِكِ","riwayahs":["hafs"]},{"text":"مَلِكِ","riwayahs":["warsh"]}]}]}""")
+        val w = idx.word(1)
+        assertEquals(listOf("مَلِكِ", "مَٰلِكِ", 3), listOf(w.form("warsh"), w.forms["hafs"], w.ayah["warsh"]))
+        assertEquals(listOf(2, 1), listOf(w.groups.size, idx.differing().size))
+    }
+
     @Test fun wordIndex() {
         val idx = WordIndex.load(File(data, "word-index.json"))
-        assertEquals("مَلِكِ", idx.word(11).form("warsh"))
+        val w = idx.word(11)
+        assertTrue(w.differs)
+        assertTrue(w.forms.isEmpty())   // nothing attached yet
+        assertFailsWith<IllegalArgumentException> { w.form("warsh") }
+        assertNull(idx.word(25685).form("hafs"))   // Ḥafṣ lacks مِن: the index knows
+        idx.attach(hafs, warsh)
+        assertEquals("مَلِكِ", w.form("warsh"))
+        assertEquals(mapOf("hafs" to "مَٰلِكِ", "warsh" to "مَلِكِ"), w.forms)
+        assertEquals(mapOf("hafs" to 4, "warsh" to 3), w.ayah)
+        assertEquals(listOf(listOf("hafs"), listOf("warsh")), w.groups.map { it.getJSONArray("riwayahs").toList() })
         assertEquals("إِلَٰهَ", idx.find(2, 255, 3)!!.rasm_uthmani)
         assertTrue(idx.search("مالك").any { it.number == 11 })
-        assertEquals(53128, idx.differing().size)
+        assertEquals(61003, idx.differing().size)
         val listed = setOf("rasm_variant", "alif_variant", "word_boundary", "partial")
-        assertEquals(269, idx.differing().count { it.status in listed })
-        assertEquals(277, idx.count { it.status in listed })
+        assertEquals(334, idx.differing().count { it.status in listed })
+        assertEquals(342, idx.count { it.status in listed })
         assertEquals(idx.total, hafs.numberingTotal)
         assertEquals(idx.total, warsh.numberingTotal)
         // The heading over sūrahs 2–114 is printed but not in words.
         assertTrue(hafs.surah(2).hasBasmalah)
         assertNull(hafs.surah(2).basmalah)
         assertNull(warsh.surah(2).basmalah)
+    }
+
+    @Test fun dabtStyles() {
+        val khalaf = Mushaf.load(File(data, "mushaf/khalaf.json"))
+        val muhajir = Style.load(File(data, "styles/dar-al-muhajir-hamzah.json"))
+        val islamweb = Style.load(File(data, "styles/islamweb.json"))
+        val qad = khalaf.ayah(23, 1).word(1)   // قَدۡ أَفۡلَحَ: sakt on the separated sākin
+        assertTrue(qad.dabt.any { it.type == "sakt" })
+        assertEquals(qad.text, qad.styled(Style.plain))
+        assertEquals(qad.text + "\u06dc", qad.styled(muhajir))
+        assertEquals("#000000", qad.segments(muhajir).last().color)
+        assertEquals(qad.text, qad.styled(islamweb))
+        assertTrue(qad.segments(islamweb).any { it.color != null })
+        assertTrue(khalaf.ayah(23, 1).html(muhajir).contains("\u06dc"))
+        assertEquals(hafs.ayah(1, 1).text, hafs.ayah(1, 1).html(muhajir))   // no layer, nothing drawn
     }
 }
