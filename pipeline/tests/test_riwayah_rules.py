@@ -79,11 +79,20 @@ class RiwayahRules(unittest.TestCase):
                 if relation == 'text_check':
                     assert link['note'], linked['number']
                 else:
-                    assert 'note' not in link, linked['number']
+                    assert 'note' not in link or (relation == 'states' and link['note']), linked['number']
                     assert bool(link.get('verses')) == (relation != 'writing'), linked['number']
                 if 'rule_verses' in link:
                     assert relation == 'exception' and link['rule_verses'], linked['number']
                     assert link['rule_verses'] != link['verses'], linked['number']
+
+    def test_the_verse_of_the_large_idgham_is_explained_once(self):
+        verse = {'matn': 'shatibiyyah', 'n': 116}  # it names Abu Amr, but only al-Susi reads so
+        assert [(RULES.expand(x['by']), x['verses']) for x in LINKS['known_from_practice'] if x['note']] == [
+            ({'susi'}, [verse])]
+        for linked in LINKS['points']:
+            for link in linked['links']:
+                if verse in link.get('verses', []) + link.get('rule_verses', []):
+                    assert RULES.expand(link['by']) == {'susi'}, linked['number']
 
     def test_a_reader_is_linked_to_the_poem_of_his_qiraah(self):
         for linked in LINKS['points']:

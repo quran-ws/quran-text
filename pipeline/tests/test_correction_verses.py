@@ -32,6 +32,11 @@ class CorrectionVerses(unittest.TestCase):
             assert len(cited) == len(set(cited)), where
             assert all(n in VERSES[matn] for matn, n in cited), where
 
+    def test_the_verse_of_the_large_idgham_is_explained_once(self):
+        verse = {'matn': 'shatibiyyah', 'n': 116}  # it names Abu Amr, but only al-Susi reads so
+        assert [(x['by'], x['verses']) for x in DOCUMENT['known_from_practice'] if x['note']] == [(['susi'], [verse])]
+        assert {x['riwayah'] for x in LINKS if verse in x['verses']} == {'susi-islamweb'}
+
     def test_the_relation_and_the_verses_agree(self):
         for x in LINKS:
             where = x['riwayah'], x['number'], x['relation']

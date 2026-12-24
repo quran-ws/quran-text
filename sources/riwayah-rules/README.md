@@ -39,13 +39,21 @@ What a link in `point-verses.json` says:
 
 - `states` means that the verses, taken together, name the reader, the word or
   its class, and the change. A verse can name the other readers and leave this
-  reading for the rest.
-- `follows_asl` means that the Durrah is silent, so the reader follows his asl
-  (Durrah 7–8). The verse given is the one for the asl.
+  reading for the rest. A `note` says where the poem gives the reader both ways
+  and the text does not have here the way it has elsewhere, or where a verse only
+  says that he reads like another reader.
+- `follows_asl` means that the Durrah does not give the reading itself. It is
+  silent (Durrah 7–8), or it only says that he reads like a rāwī of his asl
+  (Durrah 52, Abū Jaʿfar like Qālūn). The verse given is the one for the asl.
 - `exception` means that the reader leaves a rule at this word. `verses` name
   the exception, and `rule_verses` give the rule.
 - `text_check` means that our text and the poem do not agree at this word, so the
   text can have a slip. The `note` says what is wrong. The texts were not changed.
 - `writing` means that only the spelling or the marks differ.
 - `numbers` limits a link to some of the words of its point.
+- `known_from_practice`, at the head of the file, says once what no verse says.
+  Shāṭibiyyah 116 gives al-idghām al-kabīr to Abū ʿAmr. That al-Sūsī alone reads
+  by it is known from the practice of the readers.
 - One verse is often given for a whole chapter's rule, not for the word itself.
+  Where a whole chapter is about one change, such as imālah, the change can be
+  known from the chapter, not from the verse.
