@@ -76,6 +76,13 @@ from the same package as the text. Each muṣḥaf file's `font` block names its
 own (`family`, `file`, `sha256`); ship that font with that text, because the
 words use codepoints only it is guaranteed to draw. See `format.md`, *Font*.
 
+## `fonts/hafs-1405-modified/`
+
+A **modified** copy of the Ḥafṣ font above, not a release of the King Fahd
+Complex: five signs are redrawn as the muṣḥaf of 1405H prints them. The text and
+its layout rules are the same. No file in `data/` refers to it. Its `README.md`
+lists every change, the owner's rights and the approval that is still open.
+
 ## `data/font-glyphs/<key>.json`
 
 What each muṣḥaf's font does to its text, measured by shaping every word with

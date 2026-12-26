@@ -9,6 +9,12 @@ This project has not had a tagged release yet; everything below is unreleased.
 
 ### Format
 
+- **A modified Ḥafṣ font shows the signs of the 1405H print.** New
+  `fonts/hafs-1405-modified/`: a copy of the KFGQPC font with five signs redrawn
+  (imālah, ishmām, the three waqf dots, the ḥizb star, the sajdah sign). The
+  text and the original font are unchanged. The King Fahd Complex owns the
+  original, and its approval of the changes is still open. Every change is listed
+  in the folder's `README.md`.
 - **A printed edition can be published as layers without its words.** New
   `data/print/hafs-1405.json` (`quran-print-layers 1.0`,
   `schema/print-layers-1.0.json`): the page starts, line starts and waqf signs
