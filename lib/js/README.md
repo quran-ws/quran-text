@@ -1,13 +1,16 @@
 # quran-text for JavaScript
 
-The Qurʾān (Quran) text in seven riwāyāt, including Ḥafṣ ʿan ʿĀṣim, as a JavaScript library: pages, lines, āyāt (ayahs), waqf marks and one shared word numbering.
+The full Arabic Quran text in Uthmani script, as JSON and as a JavaScript library that works offline: surahs,
+ayahs, mushaf pages, lines, juz, hizb, waqf marks and search.
+
+The text is the King Fahd Complex (KFGQPC) release, unchanged. Hafs is included. Warsh, Qalun, Shubah, Duri, Susi and Bazzi are
+one file each, and the same word has the same number in all seven.
 
 ```sh
 npm install @quran.ws/text
 ```
 
-ESM, no dependencies, TypeScript declarations included, Ḥafṣ bundled. Works
-in Node, the browser and React Native.
+ESM, no dependencies, TypeScript declarations included. Works in Node, the browser and React Native.
 
 ```js
 import { Mushaf, AyahMap } from "@quran.ws/text";
@@ -25,10 +28,16 @@ m.word(1, 4, 1).number                                         // 11, the same w
 m.sajdat()                                                     // every āyah printed with ۩
 m.search("مالك يوم الدين")                                     // [Span]
 
-const w = await Mushaf.load("data/mushaf/warsh.json");          // another riwāyah, Node
-const w = Mushaf.fromJson(await (await fetch(url)).json());    // another riwāyah, browser / React Native
-(await AyahMap.load("data/ayah-map.json")).convert(2, 255, "warsh")   // { surah: 2, ayah: 253, ayahLast: 254, relation: "split" }
+// Another riwāyah: warsh, qalun, shubah, duri, susi or bazzi. Save the file to keep your app offline.
+const files = "https://text.quran.ws/files";
+const w = Mushaf.fromJson(await (await fetch(`${files}/mushaf/warsh.json`)).json());
+w.ayah(2, 253).text
+
+const map = new AyahMap(await (await fetch(`${files}/ayah-map.json`)).json());
+map.convert(2, 255, "warsh")                                   // { surah: 2, ayah: 253, ayahLast: 254, relation: "split" }
 ```
+
+In Node, `Mushaf.load(path)` and `AyahMap.load(path)` read a saved file.
 
 The font the text needs is bundled too: add `m.fontFace()` to a stylesheet and
 use `m.font.family`. For another riwāyah pass the URL you serve its
