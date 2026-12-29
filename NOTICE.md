@@ -83,6 +83,11 @@ commercial sale. The repository owner decided that these terms cover the print,
 including its line «حقوق الطبع محفوظة». The lists the reading was checked
 against are credited in `docs/print-1405.md`.
 
+`sources/prints/hafs-1441/` and `data/print/hafs-1441.json` hold positions and
+signs read from the Complex's vector artwork of the 1441H edition, as cut into
+words in quran-svg-elements. No outline is stored here. See
+`docs/print-1441.md`.
+
 ## Attribution: waived in products, asked for on republication
 
 **Building this data into an application, website, service, API, bot, tool,

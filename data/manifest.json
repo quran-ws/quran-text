@@ -12,7 +12,8 @@
   "data/mushaf/bazzi.json",
   "data/word-index.json",
   "data/word-index.csv",
-  "data/print/hafs-1405.json"
+  "data/print/hafs-1405.json",
+  "data/print/hafs-1441.json"
  ],
  "note": "Only the files listed under `normative` define the format. Everything else is a generated view of them.",
  "sources": {
@@ -297,6 +298,41 @@
      "committed": false
     }
    ]
+  },
+  "print-hafs-1441": {
+   "evidence": [
+    {
+     "path": "sources/prints/hafs-1441/print.json",
+     "sha256": "c9f4d20d0468a734ede9075b0c39d315a4040b47e4f543a007dc3f15a86968db"
+    },
+    {
+     "path": "sources/prints/hafs-1441/lines.csv",
+     "sha256": "b06ff791f802208db72c50ab71b1e73072be3ba87ed8d237f8d05872a179f41f"
+    },
+    {
+     "path": "sources/prints/hafs-1441/waqf.csv",
+     "sha256": "577c667b00af5184427de3b27cfe7553f50a012ca9f64dac6bf6a45b152d1382"
+    },
+    {
+     "path": "sources/prints/hafs-1441/marks.csv",
+     "sha256": "c1db4674ec306d9fb5f2cdc6a8918e322113259819d09760beb4076479a724b8"
+    },
+    {
+     "path": "sources/prints/hafs-1441/marks-1405.csv",
+     "sha256": "23e35274009022018b5fb6edd340dbea6378fa731d0aa7547fa99680a2c62880"
+    }
+   ],
+   "prints": [
+    {
+     "id": "v",
+     "file": "quran-svg-elements-hafs-kfgqpc-words.tar.gz",
+     "sha256": "c2c05696bdab2ea1b226c23be5c6637127040ec2b1933398535bccb3fd957c0f",
+     "what": "604 pages of the King Fahd Complex's vector artwork as SVG, each word a group and each sign a path with a name. Bundle built 2026-12-16, artwork commit b4155f07e4aea087d2c458069acff9f7c7e749f6, pipeline commit 3979b1cc18cba47649751639243228dacbce4aa5. The bundle says its artwork worktree had uncommitted per-line structure when it was built.",
+     "pages_read": "The 604 pages with the metadata block removed; SHA-256 of the 604 files joined in page order: 99f7772f9198c138fd6fbba9f1683e380b50a3634628523a455759b3cec949f3",
+     "colophon": "None: the pages of the text only.",
+     "committed": false
+    }
+   ]
   }
  },
  "files": [
@@ -511,6 +547,11 @@
    "sha256": "25c4c3c176827ae646154e64585a0fd044354a8893328d04b8596bb619206d42"
   },
   {
+   "path": "data/print/hafs-1441.json",
+   "bytes": 194156,
+   "sha256": "d8950698692bd769dec2ba821c0eaf3e8c7f77a14f2c8448b3b54efb14527846"
+  },
+  {
    "path": "data/quran.sqlite.gz",
    "bytes": 20443139,
    "sha256": "bd20b027791e4aacc7b6061da67e7c9c949b49bb5b10d20a040feec55a1021f2"
@@ -539,6 +580,26 @@
    "path": "data/reports/hafs-1405-differences.md",
    "bytes": 18276,
    "sha256": "4c390075925b1fcbd412fd767559e450b3291c3aa1c8e45d1f032c17d172aa6b"
+  },
+  {
+   "path": "data/reports/hafs-1441-differences.csv",
+   "bytes": 226,
+   "sha256": "affb1cf8d321d684019c3dc11dc188fa47a99b88bc506a06f9440a585db13390"
+  },
+  {
+   "path": "data/reports/hafs-1441-differences.md",
+   "bytes": 1023,
+   "sha256": "b5e250f86e4de05aa246327bd19bf130a7a9aa373fa06309e0ee65c3ea496c87"
+  },
+  {
+   "path": "data/reports/hafs-1441-vs-1405.csv",
+   "bytes": 1122703,
+   "sha256": "02ab314547f0513fa8f628dfbf4447d5b0828b97570f12053cf14ce8e11c448a"
+  },
+  {
+   "path": "data/reports/hafs-1441-vs-1405.md",
+   "bytes": 9969,
+   "sha256": "8903255079158ed1337b0e476ce279f96a27bed90ba2c2ac5586900537911313"
   },
   {
    "path": "data/reports/rasm-variants.md",

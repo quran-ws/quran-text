@@ -9,6 +9,11 @@ This project has not had a tagged release yet; everything below is unreleased.
 
 ### Format
 
+- **The 1441H edition is published as layers too.** New
+  `data/print/hafs-1441.json`: page starts, line starts and waqf signs, read from
+  the Complex's vector artwork, with `data/reports/hafs-1441-differences.md`
+  and, against the 1405H edition, `data/reports/hafs-1441-vs-1405.md` and
+  `.csv`. See `docs/print-1441.md`. Additive: no existing key changes.
 - **A printed edition can be published as layers without its words.** New
   `data/print/hafs-1405.json` (`quran-print-layers 1.0`,
   `schema/print-layers-1.0.json`): the page starts, line starts and waqf signs
