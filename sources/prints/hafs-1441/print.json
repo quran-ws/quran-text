@@ -1,0 +1,81 @@
+{
+ "_description": "What was read for data/print/hafs-1441.json, and how. This edition was not read from scans but from the publisher's vector pages, as cut into words in quran-svg-elements. The rows are in lines.csv (one per printed line that carries words of the text: page, row on the page, first word, how it was proved) and waqf.csv (one per printed sign, with the overlap of its outline with the median outline of its kind). marks.csv gives the saktah, sajdah and division signs of the same pages and any āyah numeral that stands on another row than its last word (none here), and marks-1405.csv the same as the drawings of the 1405H edition place them; both are read only by the comparison report. A word is named surah:ayah:word in the āyah count of the base muṣḥaf.",
+ "edition": {
+  "key": "hafs-1441",
+  "name_en": "Madinah muṣḥaf, 1441H (KFGQPC V4)",
+  "name_ar": "مصحف المدينة النبوية، إصدار ١٤٤١هـ",
+  "riwayah": "hafs",
+  "approved": "",
+  "note": "Named as the source of the pages names it: «KFGQPC Madani mushaf, V4 1441H». The pages carry no title page and no closing page, so neither a year of printing nor the date of the review committee's decision was read from them; «approved» is empty for that reason."
+ },
+ "base": {
+  "mushaf": "hafs",
+  "word_count": 77432,
+  "ayah_count": 6236,
+  "words_sha256": "e83dc4584ca675086c37b6dacf89406beffb431e9c0623d6b513900d4f92bd6b"
+ },
+ "prints": [
+  {
+   "id": "v",
+   "file": "quran-svg-elements-hafs-kfgqpc-words.tar.gz",
+   "sha256": "c2c05696bdab2ea1b226c23be5c6637127040ec2b1933398535bccb3fd957c0f",
+   "what": "604 pages of the King Fahd Complex's vector artwork as SVG, each word a group and each sign a path with a name. Bundle built 2026-12-16, artwork commit b4155f07e4aea087d2c458069acff9f7c7e749f6, pipeline commit 3979b1cc18cba47649751639243228dacbce4aa5. The bundle says its artwork worktree had uncommitted per-line structure when it was built.",
+   "pages_read": "The 604 pages with the metadata block removed; SHA-256 of the 604 files joined in page order: 99f7772f9198c138fd6fbba9f1683e380b50a3634628523a455759b3cec949f3",
+   "colophon": "None: the pages of the text only.",
+   "committed": false
+  }
+ ],
+ "method": {
+  "order": "Read from the vector pages themselves, then compared with the base muṣḥaf.",
+  "lines": "Found from the outlines in two ways that use no line label. (1) On each page the baselines were found from the ink of all letter bodies, and each word was given to the baseline whose band holds most of its ink (never less than 73 % of it). (2) In reading order, a new line was taken where the next word's centre lies to the right of the one before; inside a line every word's centre lies at least 7.9 units left of the one before. Both give the same 8,820 starts, and both are the starts of the file's own line groups. The baselines of pages 3 to 604 fall on one grid of 15 rows (pitch 35.8 units; no baseline is more than 0.15 of a row off it), and the text rows with the sūrah name and basmalah rows fill rows 1 to 15 on every one of those pages. Four planted faults (a word moved to the next line, a wrong line label, two words exchanged, a word two lines up) were all found. Two starts differ from the base muṣḥaf, 23:50:2 (page 345 line 8) and 74:53:3 (page 577 line 4); both were looked at on the drawing, and are the same in the Complex's PDF of the medium size printed in 1440H.",
+  "pages": "A page starts where its first line starts. The order of the 604 pages is the file's.",
+  "waqf": "Every path the file names as a waqf sign was compared by shape, at any size, with the median outline of its kind and of every other kind: for all 4,272 its own kind is the nearest, by at least 0.34 of overlap. Its place was checked too: over its own word, not over the word read next. A sign is shape-and-place when its overlap with its median is at least 0.80 and the place test passes. The other 12 were looked at: each is the sign named, over the word named. Seven planted faults (a sign under another's name, a vowel under a sign's name, a sign given to the next word, a sign with its name removed or changed, a sign merged into a letter) were all found.",
+  "waqf_completeness": "Three searches for signs without a name. (1) Every other path of a sign's size was compared with the signs' outlines. The look-alikes are the three dots of ث and ش, which have the shape of ۛ (3,538 paths, exactly as many in every word as it has those two letters), the small sīn of 2:245, 7:69 and 52:37, and one mīm of 1:4; none is a waqf sign. (2) The drawing of every page, with the named signs taken off, was searched for the shapes of ۖ ۗ ۚ ۘ ۛ at any place, so that a sign merged into another outline would show. Above the letters it found nothing; the only places over the threshold are letter mīms on the line. With the names taken off, the same search found again every ۖ, ۗ, ۚ and ۛ on 62 pages, and all 21 ۘ (ۘ is drawn in several sizes and was searched again at five). The small sīn of the saktah is the shape of a letter and was not searched this way. (3) The signs were compared word by word with the base muṣḥaf's: see data/reports/hafs-1441-differences.md. No ۙ is in the file.",
+  "units": "1 unit is 1/345 of the page's width."
+ },
+ "proof_vocabulary": {
+  "outlines-two-ways": "found from the outlines by the baselines and by the right-to-left order, and equal to the file's own line group",
+  "shape-and-place": "named as this sign in the file, its outline matches the median outline of that sign, and it stands over this word",
+  "eye-vector": "named as this sign in the file and looked at on the drawing by a vision model, not by a person, because one of the two measures was below its threshold",
+  "unproved": "nothing proves it; not published"
+ },
+ "checked_against": [
+  {
+   "name": "quran-text, data/mushaf/hafs.json (from the King Fahd Complex's Ḥafṣ text release)",
+   "publisher": "Quran.ws",
+   "url": "https://github.com/quran-ws/quran-text",
+   "used_for": "The words the layers point at, and the comparison of line starts, page starts and waqf signs. The differences are in data/reports/hafs-1441-differences.md."
+  },
+  {
+   "name": "quran-svg-elements, word index of the same bundle",
+   "publisher": "Quran.ws",
+   "url": "https://github.com/quran-ws/quran-svg-elements",
+   "used_for": "The starting point: which outlines make which word, and the names of the signs. Its line table was taken from the QUL KFGQPC V4 layout (below); the line starts here are found again from the outlines."
+  },
+  {
+   "name": "Quranic Universal Library (QUL), KFGQPC V4 layout (1441H print)",
+   "publisher": "Tarteel",
+   "url": "https://qul.tarteel.ai/resources/mushaf-layout/19",
+   "used_for": "Not read directly here. quran-svg-elements used it, through github.com/MohamadHajjRabee/quran-qcf4, to number the lines of the pages."
+  }
+ ],
+ "absent": {
+  "words": "the words are the base muṣḥaf's; the letters and vowels of the pages were not read as text",
+  "letters_and_vowels": "not published as a layer",
+  "sajdah": "read and listed in sources/prints/hafs-1441/marks.csv; not published as a layer",
+  "sajdah_line": "read and listed in sources/prints/hafs-1441/marks.csv; not published as a layer",
+  "division": "the ۞ is listed in sources/prints/hafs-1441/marks.csv; not published as a layer",
+  "hizb": "the margin labels are not in the pages read",
+  "rubu_al_hizb": "not published as a layer",
+  "juz": "not published as a layer",
+  "saktah": "the small sīn is listed in sources/prints/hafs-1441/marks.csv; not published as a layer",
+  "headings": "sūrah names and basmalah rows are not words; they are the rows that lines.csv leaves free"
+ },
+ "open_questions": [
+  "The year of printing and the date of the committee's decision were not read: the source has no closing pages.",
+  "The vector pages are the artwork as quran-svg-elements holds it; the Complex's original files were not compared here."
+ ],
+ "report_saktah": "The saktah sīn is in neither count: it is not a waqf sign and no layer here holds it.",
+ "more_evidence": ["marks.csv", "marks-1405.csv"],
+ "compare": {"with": "hafs-1405", "marks": "marks.csv", "other_marks": "marks-1405.csv"}
+}

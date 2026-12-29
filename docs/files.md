@@ -21,6 +21,8 @@ from them.
 | query in SQL | `quran.sqlite.gz` |
 | count signs from the text, or draw it with another font | `font-glyphs/<key>.json` |
 | set the Ḥafṣ words on the pages and lines of the 1405H print, or read its waqf signs | `print/hafs-1405.json` |
+| set the Ḥafṣ words on the pages and lines of the 1441H edition, or read its waqf signs | `print/hafs-1441.json` |
+| list every difference of layout between the 1405H and 1441H editions | `reports/hafs-1441-vs-1405.csv` |
 | verify what you downloaded | `manifest.json` |
 | read the findings and how this was built | `reports/` |
 
@@ -65,9 +67,11 @@ A sūrah, a page or a juz is one slice of `words`, so there is no per-sūrah fil
 
 Layers of another printed edition over the words of one muṣḥaf: page starts,
 line starts and waqf signs, and no words. Schema
-`schema/print-layers-1.0.json`; specified in `format.md`, *Print layers*; the
-one edition published is described in [`print-1405.md`](print-1405.md).
-`reports/<key>-differences.md` and `.csv` list where it differs from its base.
+`schema/print-layers-1.0.json`; specified in `format.md`, *Print layers*. Two
+editions are published, described in [`print-1405.md`](print-1405.md) and
+[`print-1441.md`](print-1441.md). `reports/<key>-differences.md` and `.csv` list
+where each differs from its base, and `reports/hafs-1441-vs-1405.md` and `.csv`
+list where the two differ from each other.
 
 ## `data/fonts/`
 
