@@ -3,18 +3,66 @@
 Notable changes to the published format and the data. The format is
 `quran-mushaf 1.0`, declared in every file and specified in `docs/format.md`.
 
-This project has not had a tagged release yet; everything below is unreleased.
+This project has not had a tagged release yet. Everything below goes into the
+first one, `1.0.0`.
 
-## Unreleased
+## 1.0.0 (not released yet)
 
 ### Format
 
-- **A modified Ḥafṣ font shows the signs of the 1405H print.** New
-  `fonts/hafs-1405-modified/`: a copy of the KFGQPC font with five signs redrawn
-  (imālah, ishmām, the three waqf dots, the ḥizb star, the sajdah sign). The
-  text and the original font are unchanged. The King Fahd Complex owns the
-  original, and its approval of the changes is still open. Every change is listed
-  in the folder's `README.md`.
+- **A Ḥafṣ font shows the signs of the 1405H print.** New
+  `data/print-fonts/Hafs1405Modified-v-0.1.ttf`: the Complex's Ḥafṣ font with five
+  signs changed (imālah, ishmām, the three waqf dots, the ḥizb star, the sajdah
+  sign). Every modified sign is taken from the printed muṣḥaf approved in
+  1405H, published by the Complex. `print_font` of `hafs-kfgqpc-1405` names it. The text and the
+  original font are unchanged. See `fonts/hafs-1405-modified/README.md`.
+- **Muṣḥafs have ids, and a riwāyah has one text.** New `data/texts/` (the words
+  of each riwāyah), `data/layers/` (what one muṣḥaf prints around them) and
+  `data/mushafs/` (both in one ready file, `quran-mushaf 1.1`), listed in
+  `data/mushafs.json`. Nine muṣḥafs are ready: `hafs-kfgqpc-1405`,
+  `hafs-kfgqpc-1441`, `shubah-kfgqpc-1443`, `warsh-kfgqpc-1442`, `qalun-kfgqpc-1443`,
+  `duri-kfgqpc-1429`, `duri-kfgqpc-1436`, `duri-kfgqpc-1443`, `susi-kfgqpc-1437`.
+  See `docs/format.md`, *Muṣḥafs by id*. Additive: every earlier file stays.
+- **Shuʿbah 1443, Warsh 1442 and Qālūn 1443 were held against their page
+  artwork.** Every page and line start agrees but four line starts, which follow
+  the artwork, with no word changed: Qālūn 4:90 and 24:35, Shuʿbah 23:50 and 74:53.
+- **Three Dūrī printings and Sūsī 1437 were read from their scans.** Pages,
+  printed lines and āyah ends are each print's own (`sources/layouts/`), with no
+  word changed. Dūrī 1429 has 521 pages and 6,218 āyāt, 1436 has 6,217, 1443 has
+  6,218, and Sūsī 1437 has 6,217. The Dūrī package ends
+  every āyah where the 1436 print does.
+- **The lines of each riwāyah's file now come from the print its package
+  follows.** The print is the one whose āyah ends and pages are all the
+  package's: Ḥafṣ 1441, Shuʿbah 1443, Warsh 1442, Qālūn 1443, Dūrī 1436. This
+  moves `line_starts` in `data/mushaf/` and the line in the nested, CSV and
+  SQLite views: 573 line starts in Dūrī, 2 each in Ḥafṣ, Shuʿbah and Qālūn, none
+  in Warsh. `layers.derived.line` names the print, and `line_disagreements` is
+  empty in those files. Sūsī and Bazzī have no such print and keep their lines.
+  No word, number, page or āyah changes.
+- **`juz_starts` follows the printed muṣḥaf.** Eight values change: juz 4 and 11 in
+  Ḥafṣ (3:93, 9:93), 20 and 22 in Qālūn (27:61, 33:35), and 11 and 26 in Dūrī and
+  Sūsī (9:95, 46:1). The v2 CSV's values stay listed in
+  `layers.derived.divisions.juz_differs_from_layout`. The juz, ḥizb and thumn
+  starts of Dūrī 1429, 1436 and 1443 and Sūsī 1437 were held against the margin
+  labels of each scan, and all agree.
+- **The waqf signs of every muṣḥaf are those of its own print.** They were
+  compared sign by sign with seven prints (`sources/waqf/`). The print differs
+  from its package at 4 words in Dūrī 1429, 232 in Dūrī 1436, 375 in Dūrī 1443,
+  445 in Sūsī 1437, 2 in Warsh 1442 and 2 in Qālūn 1443; Shuʿbah 1443 agrees
+  everywhere. Only the files of those muṣḥafs carry the changes: `data/mushaf/`
+  and `data/texts/` stay as the packages have them. No word or number changes.
+- **Eight words have a sign on its right side.** The ۖ of Qālūn 20:134 moved from the
+  word to `marks`, and the imālah dot of the words that open sūrahs 10–15 and 20 in
+  Dūrī moved from `marks` to the word. See `docs/known-issues.md`, 8b.
+- **The shared word numbers are frozen.** The build reads them from
+  `registry/word-numbers.csv` and stops if a word would get another number.
+- **The service serves a muṣḥaf by id.** `/download?mushaf=hafs-kfgqpc-1405` and
+  `/mushafs`. An `edition=` link keeps its options, pages, lines and signs.
+- **The 1441H edition is published as layers too.** New
+  `data/print/hafs-1441.json`: page starts, line starts and waqf signs, read from
+  the Complex's vector artwork, with `data/reports/hafs-1441-differences.md`
+  and, against the 1405H edition, `data/reports/hafs-1441-vs-1405.md` and
+  `.csv`. See `docs/print-1441.md`. Additive: no existing key changes.
 - **A printed edition can be published as layers without its words.** New
   `data/print/hafs-1405.json` (`quran-print-layers 1.0`,
   `schema/print-layers-1.0.json`): the page starts, line starts and waqf signs
@@ -48,9 +96,9 @@ This project has not had a tagged release yet; everything below is unreleased.
   those readings to the inline ۞ and fails unless each grid closes.
   `provenance.divisions` names the evidence file and the print, each with its
   SHA-256, and `layers.derived.divisions` gives the counts. **Bazzī has none of
-  the three**: no printed Bazzī muṣḥaf was available. `juz_starts` is unchanged
-  and still follows the v2 CSV; it differs from the print at six juz starts,
-  which each file lists under
+  the three**: no printed Bazzī muṣḥaf was available. `juz_starts` followed the
+  v2 CSV until it was corrected (above); where the two differ, each file lists it
+  under
   `layers.derived.divisions.juz_differs_from_layout` (#53, #61, #63). The six
   client libraries expose `hizb`, `rubu_al_hizb` and `thumn` beside `juz`, and
   `/download` takes a `hizb` scope and field. Additive: no existing key

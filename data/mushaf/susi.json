@@ -216,13 +216,14 @@
   },
   "divisions": {
    "evidence": "sources/divisions/susi-thumn.json",
-   "sha256": "b6e0408682e0df8fee4b0ca2247c81c962d46247d21f54dd17ffc9fd22621e99",
+   "sha256": "b406722f0f6795c425fc3958735c06721eebf687fa0d42d5c7b172fb300d7756",
    "print": {
     "file": "sousi-1.pdf",
     "sha256": "265b50e718bedec3df1a9ece77480baeec22f73137fa3a01ab6efc071a65005a",
     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/sousi-1/sousi-1.pdf"
    },
    "used_for": [
+    "juz",
     "hizb",
     "thumn"
    ]
@@ -266,10 +267,12 @@
     "validated": true,
     "against": "UthmanicSousi_v2-0.zip :: UthmanicSousi_v2-0 data/SousiData_v2-0.csv",
     "ayahs_checked": 6217,
-    "ayahs_agreeing": 6193
+    "ayahs_agreeing": 6193,
+    "print": null,
+    "print_reason": "No print was found whose āyāt are all the package's: the package counts 67:9 (6,218 āyāt) and the 1437 print does not (6,217)."
    },
    "divisions": {
-    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 480. hizb_starts is every 8th of thumn_starts.",
+    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 480. hizb_starts is every 8th of thumn_starts, and juz_starts every 2nd of hizb_starts.",
     "opening": 1,
     "inline_division_marks": 433,
     "margin_division_marks": 46,
@@ -293,7 +296,7 @@
    "kashida": "a kashida (U+0640) that carries a mark is a seat and is kept inside the word: where a hamzah, a small high yeh or a dagger alif has no letter of its own, the release writes it on a kashida. What precedes the seat belongs to the letter before it and what follows the seat belongs to the sign on it, which is the only place a stacked mark's owner is written down. A kashida carrying nothing is typography and is dropped",
    "waqf": "waqf-mark conventions differ by muṣḥaf and are not comparable across them: Warsh and Qālūn print one general sign where Ḥafṣ, Dūrī and Sūsī print seven distinct ones",
    "division": "the ۞ symbol is emitted exactly as the release prints it. The releases disagree about how often to print it — 199 times in Ḥafṣ, Shuʿbah and Bazzī against 433–437 in the others — and nothing here reconciles them",
-   "juz": "juz_starts is the layout CSV's; hizb_starts is the printed muṣḥaf's. They disagree at juz 11, 26: there hizb_starts[2·(juz−1)] is where the print starts the juz (layers.derived.divisions.juz_differs_from_layout)."
+   "juz": "juz_starts is the printed muṣḥaf's. The release's layout CSV starts juz 11, 26 at another āyah (layers.derived.divisions.juz_differs_from_layout)."
   }
  },
  "words": [
@@ -93521,7 +93524,7 @@
   18085,
   20651,
   23138,
-  25504,
+  25546,
   28184,
   30877,
   33491,
@@ -93536,7 +93539,7 @@
   56889,
   59517,
   62036,
-  64647,
+  64704,
   67316,
   69844,
   72462,

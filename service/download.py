@@ -44,6 +44,9 @@ class BadRequest(ValueError):
 @dataclass
 class Options:
     edition: str = "hafs"
+    #: A muṣḥaf by id.  It decides pages, lines and signs; ``edition`` is then
+    #: its riwāyah.
+    mushaf: str | None = None
     text: str = "rasm_uthmani"
     markers: str = "none"
     waqf: bool = True
@@ -109,7 +112,7 @@ class Options:
     def describe(self) -> dict:
         """The options as the file header states them."""
         return {
-            "edition": self.edition, "text": " ".join(self.forms), "markers": self.markers,
+            "edition": self.edition, **({"mushaf": self.mushaf} if self.mushaf else {}), "text": " ".join(self.forms), "markers": self.markers,
             "marks": sorted(self.mark_kinds), "lines": self.lines, "pages": self.pages,
             "fields": list(self.fields), "scope": self.scope, "by": self.by,
             "signs": self.signs if self.by == "word" else None,
@@ -346,7 +349,7 @@ def columns(o: Options) -> list[str]:
 # --- the file ------------------------------------------------------------------
 
 def build(data: Dataset, o: Options, url: str = "") -> File:
-    m = data.mushaf(o.edition)
+    m = data.mushaf_by_id(o.mushaf) if o.mushaf else data.mushaf(o.edition)
     if "rasm_imlai" in o.forms and not m.has("rasm_imlai"):
         raise BadRequest(f"text=rasm_imlai: {m._absent('rasm_imlai')}; imlāʾī is published for Ḥafṣ only")
     if "juz" in o.fields and not m.has("juz"):
@@ -370,6 +373,8 @@ def provenance(m: Mushaf, o: Options, url: str, count: int) -> dict:
                     "ayah_count": m.ayah_count},
         "source": {"package": src["package"], "member": src["member"],
                    "release_year": src.get("release_year"), "sha256": src["sha256"]},
+        **({"layers": {k: {"status": v["status"], "from": v["from"]} for k, v in m._doc["layers"]["status"].items()}}
+           if o.mushaf else {}),
         "options": o.describe(),
         "records": count,
         "limited": bool(o.limit and count >= o.limit),
@@ -393,6 +398,10 @@ def header_lines(meta: dict) -> list[str]:
         f"generated: {meta['generated']}" + (f" from {meta['url']}" if meta["url"] else ""),
         f"{meta['license']} {meta['project']}",
     ]
+    if "layers" in meta:
+        read = [k for k, v in meta["layers"].items() if v["status"] == "print"]
+        lines.insert(1, f"muṣḥaf: {o['mushaf']} | read from this print or checked against it: {', '.join(read) or 'nothing'}"
+                        " | the words and the rest: from the KFGQPC package")
     if meta["limited"]:
         lines.append(f"PREVIEW: limited to the first {meta['records']} records")
     return lines

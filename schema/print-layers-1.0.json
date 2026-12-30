@@ -60,7 +60,7 @@
         "waqf_by_sign": { "type": "object", "additionalProperties": { "type": "integer" } }
       }
     },
-    "page_starts": { "type": "array", "items": { "type": "integer" }, "minItems": 604, "maxItems": 604 },
+    "page_starts": { "type": "array", "items": { "type": "integer" }, "minItems": 1 },
     "line_starts": { "type": "array", "items": { "type": "integer" } },
     "marks": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }], "minItems": 2, "maxItems": 2 } },
     "mark_types": { "type": "array", "items": { "type": "object", "required": ["kind", "side", "sign"] } },

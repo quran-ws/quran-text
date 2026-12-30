@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = HERE / "Hafs1405Modified-v-0.1.ttf"
+OUT = ROOT / "data" / "print-fonts" / "Hafs1405Modified-v-0.1.ttf"
 
 #: The ``name`` records that change.  The copyright, manufacturer, designer and
 #: licence records of the owner are not in this list and stay as they are.

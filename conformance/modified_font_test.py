@@ -1,7 +1,7 @@
 """The modified font may differ from the original only where it says it does.
 
-fonts/hafs-1405-modified/ holds a modified copy of the KFGQPC Ḥafṣ font.  Its
-README lists the changes; this checks that the list is complete, that the text
+data/print-fonts/ holds a modified copy of the KFGQPC Ḥafṣ font.  The README in
+fonts/hafs-1405-modified/ lists the changes; this checks that the list is complete, that the text
 is laid out with the same glyphs, and that the owner's notices are intact.
 
     pytest conformance/modified_font_test.py
@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "fonts" / "hafs-1405-modified"
 CHANGES = json.loads((HERE / "changes.json").read_text(encoding="utf-8"))
 ORIGINAL = ROOT / CHANGES["original"]["file"]
-MODIFIED = HERE / "Hafs1405Modified-v-0.1.ttf"
+MODIFIED = ROOT / "data" / "print-fonts" / "Hafs1405Modified-v-0.1.ttf"
 WIDER = {"uni06DE", "uni06E9"}
 FOLLOWS = {"uni06DB.calt"}  # a composite of uni06DB
 

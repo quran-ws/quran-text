@@ -94,14 +94,17 @@ in the 2022 Ḥafṣ CSV, separated in the 2026 Ḥafṣ document). Twelve words
 re-segmented by this build. Any downstream use that depends on exact word
 boundaries should read `data/reports/COMPARISON.md` first.
 
-## Numbers are stable across rebuilds, not across releases
+## The word numbers are frozen
 
-The shared number is a position in the union of the seven texts. If KFGQPC
-ships a release that adds or removes a word, every number after it shifts. Use
-**`key`** (`sūrah:pointed#occurrence`) or the word index's Ḥafṣ coordinates
-`{surah, ayah, position}` as the join key for anything long-lived — both are
-derived from content, not from the running count. Neither identifier is a
-KFGQPC identifier; they exist only in this repository.
+The shared number of a word is read from `registry/word-numbers.csv`, not
+counted by the build. If an input adds, removes or moves a word, the build stops
+and no number changes. When a correction changes the letters of a word, its `key`
+(`sūrah:pointed#occurrence`) can change; its number does not. So the number is
+the join key for anything long-lived. It is not a KFGQPC identifier; it exists
+only in this project.
+
+A word that no text has now has no number, and the format has no way to number
+one yet. All 77,434 numbers are in use by the seven texts.
 
 Two words are written joined by some muṣḥafs — `وَأَلَّوِ` at 72:16, `أَلَّن` at
 73:20 — and the numbering counts them as two words in every file, with the

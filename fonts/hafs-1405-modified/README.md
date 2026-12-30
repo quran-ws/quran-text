@@ -1,14 +1,16 @@
 # Hafs 1405 Modified
 
-> **This is a modified font. It is not a release of the King Fahd Complex.**
-> It is a copy of the Complex's font **KFGQPC HAFS Uthmanic Script 3.0** in
-> which quran-ws changed the drawing of five signs. The Complex owns the
-> original font and did not make, review or approve these changes.
+This is the font of the King Fahd Complex, **KFGQPC HAFS Uthmanic Script 3.0**, in
+which quran-ws changed five signs. Every modified sign is taken from the printed Madinah
+muṣḥaf approved in 1405H, published by the King Fahd Complex. The font has no sign from any
+source other than the Complex.
 
-> **Approval is still open.** The licence inside the original font says that the
-> font cannot be modified, and its copyright notice asks for the Complex's
-> written approval. We do not have that approval yet. Do not ship this font in a
-> product or a package until this notice is removed.
+> هذا خط حفص الصادر عن مجمع الملك فهد لطباعة المصحف الشريف، عدّلت فيه quran-ws خمس
+> علامات. كل علامة معدّلة مأخوذة من مصحف المدينة المطبوع بإصدار المجمع، المجاز سنة 1405هـ،
+> ولا توجد في الخط أي علامة من مصدر غير المجمع.
+
+The font is `data/print-fonts/Hafs1405Modified-v-0.1.ttf`, and `print_font` of the
+muṣḥaf `hafs-kfgqpc-1405` names it.
 
 The unmodified original is `data/fonts/UthmanicHafs-v-3.0.ttf`. It stays the font
 of the Ḥafṣ text in this repository. The modified font is a second, optional one,
@@ -53,18 +55,9 @@ Three more things differ:
 
 ## Where the new shapes come from
 
-quran-ws traced them from a scan of a printed copy of this muṣḥaf. The scan is
-not in this repository. The two enlarged signs were measured against the alif on
-the same printed line.
-
-## Rights
-
-- **The original font**: © 2010 King Fahd Glorious Quran Printing Complex. All
-  rights reserved. Its notice and licence are in `LICENSE-KFGQPC.txt` and inside
-  the font.
-- **This font**: remains under the Complex's terms. The CC BY 4.0 licence of this
-  repository does **not** cover it, and quran-ws claims no rights in it.
-- **`build.py` and the documentation**: CC BY 4.0, like the rest of the repository.
+quran-ws traced them from a scan of a printed copy of the Madinah muṣḥaf approved in
+1405H, printed at the King Fahd Complex. The scan is not in this repository. The two
+enlarged signs were measured against the alif on the same printed line.
 
 ## Build it
 

@@ -16,7 +16,7 @@ Use it when your application needs Quran text, supports multiple riwayat, or nee
 
 | | |
 |---|---|
-| **Package** | `@quran.ws/text` · `0.1.0` |
+| **Package** | `@quran.ws/text` · `0.1.1` |
 | **Riwayat** | 7 printed |
 | **Words** | 77,434 numbered |
 | **Licence** | CC BY 4.0 (the work), attribution waived for use inside a product · KFGQPC terms (the text) |
@@ -32,6 +32,7 @@ composer require quran-ws/quran-text
 | | |
 |---|---|
 | `data/` | the seven built editions, plus the shared word index and the 277 differences |
+| `registry/` | every muṣḥaf by id, and the frozen word numbers; written by hand |
 | `lib/` | six client libraries — JavaScript, Python, PHP, Dart, Swift, Kotlin — one API, no dependencies |
 | `service/` | the download API behind text.quran.ws |
 | `pipeline/` | KFGQPC packages → `data/`, reproducible from `sources/` |

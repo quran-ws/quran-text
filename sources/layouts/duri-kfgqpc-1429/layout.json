@@ -1,0 +1,47 @@
+{
+ "_description": "The pages, printed lines and āyah ends of one printed muṣḥaf, read from its scan. lines.csv has one row per printed line that carries words of the text: page, row among those lines, and the shared number of its first word. Sūrah headings and basmalahs that are not words of the text are not rows.",
+ "edition": {
+  "key": "duri-kfgqpc-1429",
+  "riwayah": "duri",
+  "year_hijri": 1429
+ },
+ "scan": {
+  "url": "https://archive.org/download/quran_douri/quran_douri_text.pdf",
+  "sha256": "6df7061738ec2a11e0dadbe604ecd4d93976b095ed6dc9a3b39a7fadf6f53e37",
+  "page_1_is_pdf_page": 4
+ },
+ "base": {
+  "mushaf": "duri",
+  "words_sha256": "e7beaf4449958305dcac05b9b3913d6266715dd8dc23df6fecaf47b8588bfffe"
+ },
+ "page_count": 521,
+ "ayah_ends_added": [
+  72557
+ ],
+ "ayah_ends_removed": [],
+ "ayah_count": {
+  "on_the_pages": 6218,
+  "colophon": {
+   "kind": "colophon",
+   "quote": "وعدد آي القرآن على طريقتهم (6214) أربع عشرة ومائتان وستة آلاف آية، ما عدا الآيات المختلف فيها بين أبي جعفر وشيبة.",
+   "page": 527
+  }
+ },
+ "divisions": {
+  "unit": "thumn",
+  "labels_counted": 479,
+  "other_labels": "12, each reading «سجدة»",
+  "method": "Every label in the outer margin was located by its position and held against the printed row of each thumn start. All 479 have a label on their row or at the opening of their sūrah, and no division label is left over. The label at every juz start was then read: it names that juz.",
+  "limits": "A label shows the row of a division, not the word in it. The word is that of the ۞ in the package, or the opening of the sūrah."
+ },
+ "method": [
+  "The āyah medallions of every page were counted by matching the drawing of the medallion, and the last one of each sūrah falls before the next sūrah heading.",
+  "Every line break was placed twice, apart from each other: by fitting the words, drawn in the font of the riwāyah, to the ink of the page with the medallions as fixed points, and by reading each line with OCR (Waraqa).",
+  "Where the two disagreed, or both left the package or the nearest printing, the place was looked at on the page by a vision model."
+ ],
+ "limits": [
+  "Read by programs and a vision model, not by a person.",
+  "The letters were not compared with the scan. The waqf signs were: see sources/waqf/readings.json.",
+  "colophon.quote is written without its vowel signs; colophon.page is the page of the PDF."
+ ]
+}

@@ -243,7 +243,7 @@
       "label": "ثمن ٨"
     }
   ],
-  "_juz": "Where the print starts a juz at a different āyah from the v2 CSV's `jozz` column. `juz_starts` still follows the CSV (docs/known-issues.md §11); `hizb_starts` follows the print.",
+  "_juz": "Where the print starts a juz at a different āyah from the v2 CSV's `jozz` column. `juz_starts` and `hizb_starts` follow the print (docs/known-issues.md §11).",
   "juz_differs_from_layout": [
     {
       "juz": 11,

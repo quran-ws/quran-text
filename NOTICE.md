@@ -49,7 +49,7 @@ was read from:
 |---|---|
 | `sources/kfgqpc/*.zip` | KFGQPC distributions, redistributed unmodified |
 | `data/fonts/*.ttf` | KFGQPC fonts, copied unmodified from those packages |
-| `fonts/hafs-1405-modified/*.ttf` | a KFGQPC font **modified by quran-ws**: five signs are redrawn |
+| `data/print-fonts/*.ttf` | a KFGQPC font **modified by quran-ws**: five signs are taken from the Complex's printed muṣḥaf approved in 1405H |
 
 These are the work of the **King Fahd Glorious Qurʾān Printing Complex**, are
 included as received except the modified font, and remain under KFGQPC's own terms. Those terms are the
@@ -71,10 +71,11 @@ the Complex grants. The other Quran.ws repositories that carry KFGQPC material
 rest on the same statement. The wording in `LICENSE` is the authority; this
 paragraph only summarises it.
 
-**The modified font.** `fonts/hafs-1405-modified/` holds a changed copy of the
-Complex's Ḥafṣ font. The licence inside that font does not allow modification
-without the Complex's written approval, and that approval is still open. Its
-`README.md` lists every change and keeps the Complex's notices.
+**The modified font.** `data/print-fonts/Hafs1405Modified-v-0.1.ttf` is the Complex's
+Ḥafṣ font with five signs changed by quran-ws. Every modified sign is taken from the printed Madinah
+muṣḥaf approved in 1405H, published by the King Fahd Complex. The font has no sign from any
+source other than the Complex.
+`fonts/hafs-1405-modified/README.md` lists every change.
 
 `sources/counting/book-boundary-primitives.json` and `counting-systems.json` are
 copied verbatim from
@@ -88,6 +89,11 @@ Their limits are on printing muṣḥafs inside the Kingdom and importing them f
 commercial sale. The repository owner decided that these terms cover the print,
 including its line «حقوق الطبع محفوظة». The lists the reading was checked
 against are credited in `docs/print-1405.md`.
+
+`sources/prints/hafs-1441/` and `data/print/hafs-1441.json` hold positions and
+signs read from the Complex's vector artwork of the 1441H edition, as cut into
+words in quran-svg-elements. No outline is stored here. See
+`docs/print-1441.md`.
 
 ## Attribution: waived in products, asked for on republication
 

@@ -168,6 +168,10 @@ class TestNormalize(unittest.TestCase):
         self.assertEqual(plain("مَٰلِكِ"), "مالك")
 
     def test_waqf_is_peeled_not_dropped(self):
+        # The imālah dot of Dūrī belongs to the letter, the stop after it does not.
+        self.assertEqual(split_trailing_signs("الٓر\u06ea\u06da")[:2], ("الٓر\u06ea", "\u06da"))
+        # A stop typed before the last superscript alef is still a stop.
+        self.assertEqual(split_trailing_signs("دَى\u06d6\u0670")[:2], ("دَى\u0670", "\u06d6"))
         word, waqf, sajdah_line, _ = split_trailing_signs("رَيۡبَۛ")
         self.assertEqual(waqf, "ۛ")
         self.assertFalse(sajdah_line)
@@ -932,6 +936,18 @@ class TestPrintedText(unittest.TestCase):
         doc = self.doc([self.YAUDUHU, self.BIMA, self.YASJUDUN])
         self.assertEqual(printed_text(doc), "".join(self.RELEASE.split()))
         self.assertEqual(self.check(doc), [])
+
+    def test_the_one_declared_reordering_is_allowed_once(self):
+        from qurantext.validate import REORDERED
+        typed, published = REORDERED["qalun"]
+
+        def check(doc_text, release):
+            class R:
+                key = "qalun"
+            return check_printed_text({"qalun": self.doc([doc_text], ())}, [R()], release=lambda r: release)
+        self.assertEqual(check(published, typed), [])
+        self.assertEqual(len(check(typed, typed)), 1)
+        self.assertEqual(len(check(published * 2, typed * 2)), 1)
 
     def test_nfc_is_caught(self):
         # NFC keeps every kind of codepoint somewhere, so a check by kind passes.

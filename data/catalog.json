@@ -2253,6 +2253,11 @@
    "answers": "the KFGQPC font each muṣḥaf's text is set in — the only one guaranteed to draw it; named in the file's `font` block"
   },
   {
+   "path": "data/print-fonts/<file>.ttf",
+   "format": "truetype",
+   "answers": "a font that draws the signs as one printed muṣḥaf does; named in that muṣḥaf's `print_font`"
+  },
+  {
    "path": "data/font-glyphs/<key>.json",
    "format": "quran-font-glyphs",
    "answers": "which words the font draws with one glyph for several letters and their marks, where the codepoints alone do not describe the picture; and whether normalising the text changes what HarfBuzz draws"
@@ -2293,6 +2298,30 @@
    "format": "quran-print-layers",
    "normative": true,
    "answers": "where another printed edition breaks its pages and lines, and which waqf signs it prints, as layers over the words of one muṣḥaf; it holds no words"
+  },
+  {
+   "path": "data/mushafs.json",
+   "format": "quran-mushafs",
+   "normative": true,
+   "answers": "which muṣḥafs exist, by id: the text, layers, font and files of each, and which have no data yet"
+  },
+  {
+   "path": "data/texts/<key>.json",
+   "format": "quran-text",
+   "normative": true,
+   "answers": "the one text of a riwāyah: its words and their shared numbers, with no page, line, āyah or waqf sign"
+  },
+  {
+   "path": "data/layers/<id>.json",
+   "format": "quran-mushaf-layers",
+   "normative": true,
+   "answers": "what one muṣḥaf prints around the words of its text: āyāt, pages, lines, signs and divisions, each word named by its shared number, and where each layer was read"
+  },
+  {
+   "path": "data/mushafs/<id>.json",
+   "format": "quran-mushaf",
+   "view": "ready",
+   "answers": "one muṣḥaf by id, ready to use: its text and its layers joined in one file"
   },
   {
    "path": "data/manifest.json",

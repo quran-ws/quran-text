@@ -12,7 +12,24 @@
   "data/mushaf/bazzi.json",
   "data/word-index.json",
   "data/word-index.csv",
-  "data/print/hafs-1405.json"
+  "data/print/hafs-1405.json",
+  "data/print/hafs-1441.json",
+  "data/mushafs.json",
+  "data/texts/duri.json",
+  "data/texts/hafs.json",
+  "data/texts/qalun.json",
+  "data/texts/shubah.json",
+  "data/texts/susi.json",
+  "data/texts/warsh.json",
+  "data/layers/duri-kfgqpc-1429.json",
+  "data/layers/duri-kfgqpc-1436.json",
+  "data/layers/duri-kfgqpc-1443.json",
+  "data/layers/hafs-kfgqpc-1405.json",
+  "data/layers/hafs-kfgqpc-1441.json",
+  "data/layers/qalun-kfgqpc-1443.json",
+  "data/layers/shubah-kfgqpc-1443.json",
+  "data/layers/susi-kfgqpc-1437.json",
+  "data/layers/warsh-kfgqpc-1442.json"
  ],
  "note": "Only the files listed under `normative` define the format. Everything else is a generated view of them.",
  "sources": {
@@ -44,7 +61,7 @@
    },
    "divisions": {
     "evidence": "sources/divisions/hafs-rubu-al-hizb.json",
-    "sha256": "851f54e36d9ab72909b0c77ae9116072f2a8f86ab428e74689d98935c3a37a3a",
+    "sha256": "d089f82c955608995fa01fce1083e76f7fa2fd6eb4a6f8f9a95105fdadc15b9c",
     "print": {
      "file": "standard39-2.pdf",
      "sha256": "5c4297de1fb6b654f641eed33242408d89432cbecf8a96ff5d297cb45fea7f07",
@@ -152,7 +169,7 @@
    },
    "divisions": {
     "evidence": "sources/divisions/qalun-thumn.json",
-    "sha256": "e788f189b825bf30e8f9006438be74194128078079753438685b9d0e0ea9733c",
+    "sha256": "6d911402e662c4358b713696ed29a91e4cef23b05be9c2ff8cf8b99854136598",
     "print": {
      "file": "qaloun-1.pdf",
      "sha256": "57386a907a400bbad0cbc16002acb314db08350b5c5aabd43a6362085fb306cc",
@@ -188,7 +205,7 @@
    },
    "divisions": {
     "evidence": "sources/divisions/duri-thumn.json",
-    "sha256": "d95c2350c9b6b2375d9aaeea9e80954c4d6df0140d9781dce866af5e595902b8",
+    "sha256": "2dbf669fe021a8ec4dcb1b5def711cfcc32e7880955ebd356e00e7347e5b20c9",
     "print": {
      "file": "douri-1.pdf",
      "sha256": "918f24f92104407712224ebb0f3172f8c18f33dbddd1db85d16c3705e4644ea0",
@@ -224,7 +241,7 @@
    },
    "divisions": {
     "evidence": "sources/divisions/susi-thumn.json",
-    "sha256": "b6e0408682e0df8fee4b0ca2247c81c962d46247d21f54dd17ffc9fd22621e99",
+    "sha256": "b406722f0f6795c425fc3958735c06721eebf687fa0d42d5c7b172fb300d7756",
     "print": {
      "file": "sousi-1.pdf",
      "sha256": "265b50e718bedec3df1a9ece77480baeec22f73137fa3a01ab6efc071a65005a",
@@ -297,6 +314,41 @@
      "committed": false
     }
    ]
+  },
+  "print-hafs-1441": {
+   "evidence": [
+    {
+     "path": "sources/prints/hafs-1441/print.json",
+     "sha256": "c9f4d20d0468a734ede9075b0c39d315a4040b47e4f543a007dc3f15a86968db"
+    },
+    {
+     "path": "sources/prints/hafs-1441/lines.csv",
+     "sha256": "b06ff791f802208db72c50ab71b1e73072be3ba87ed8d237f8d05872a179f41f"
+    },
+    {
+     "path": "sources/prints/hafs-1441/waqf.csv",
+     "sha256": "577c667b00af5184427de3b27cfe7553f50a012ca9f64dac6bf6a45b152d1382"
+    },
+    {
+     "path": "sources/prints/hafs-1441/marks.csv",
+     "sha256": "c1db4674ec306d9fb5f2cdc6a8918e322113259819d09760beb4076479a724b8"
+    },
+    {
+     "path": "sources/prints/hafs-1441/marks-1405.csv",
+     "sha256": "23e35274009022018b5fb6edd340dbea6378fa731d0aa7547fa99680a2c62880"
+    }
+   ],
+   "prints": [
+    {
+     "id": "v",
+     "file": "quran-svg-elements-hafs-kfgqpc-words.tar.gz",
+     "sha256": "c2c05696bdab2ea1b226c23be5c6637127040ec2b1933398535bccb3fd957c0f",
+     "what": "604 pages of the King Fahd Complex's vector artwork as SVG, each word a group and each sign a path with a name. Bundle built 2026-12-16, artwork commit b4155f07e4aea087d2c458069acff9f7c7e749f6, pipeline commit 3979b1cc18cba47649751639243228dacbce4aa5. The bundle says its artwork worktree had uncommitted per-line structure when it was built.",
+     "pages_read": "The 604 pages with the metadata block removed; SHA-256 of the 604 files joined in page order: 99f7772f9198c138fd6fbba9f1683e380b50a3634628523a455759b3cec949f3",
+     "colophon": "None: the pages of the text only.",
+     "committed": false
+    }
+   ]
   }
  },
  "files": [
@@ -312,8 +364,8 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 45552,
-   "sha256": "4fdcb9f38f76284fa736f2e10e259e5c1d37d32ff449ecead416a16e695d4929"
+   "bytes": 46644,
+   "sha256": "8662ffa3f5fc40092a1a1813f9855efa44a471dc7eb63d15a6a5e478e432f613"
   },
   {
    "path": "data/counting.json",
@@ -401,14 +453,59 @@
    "sha256": "b644f1c6665baa95c9c0ab40b01a7f3e89edc42a0f50d3b244318a843bec81a9"
   },
   {
+   "path": "data/layers/duri-kfgqpc-1429.json",
+   "bytes": 162691,
+   "sha256": "88d334f15534f86d014b4a4ed1496b5a003464232adcb75c0e5e996be23426bb"
+  },
+  {
+   "path": "data/layers/duri-kfgqpc-1436.json",
+   "bytes": 170527,
+   "sha256": "1a3092fea468a1a78cd2f0452ed7d04bdb27bdeee591e9ce33ac727c54e5ee76"
+  },
+  {
+   "path": "data/layers/duri-kfgqpc-1443.json",
+   "bytes": 171922,
+   "sha256": "5e29f15ae710ddf0f649d4219c0c852d435171f4422c53d0fcf190e21962516a"
+  },
+  {
+   "path": "data/layers/hafs-kfgqpc-1405.json",
+   "bytes": 167634,
+   "sha256": "e5c8ee9eda8c5344447b1dbaf5ea755f39d50c9a3e6217e521a8097ca95e07ac"
+  },
+  {
+   "path": "data/layers/hafs-kfgqpc-1441.json",
+   "bytes": 166705,
+   "sha256": "2c618ba0756a0b3a39986cbd6b8b1bfd1070e0d286dafda5a5e0a3ab6c16c3dc"
+  },
+  {
+   "path": "data/layers/qalun-kfgqpc-1443.json",
+   "bytes": 220994,
+   "sha256": "324f2bf7ddb5bb2763a09f3d715009ebff2c529d9c1ea4fd6a7dbd9c6952bf6a"
+  },
+  {
+   "path": "data/layers/shubah-kfgqpc-1443.json",
+   "bytes": 161625,
+   "sha256": "08941efd88e36cd010f2168683bf3bde0f139e29ad680e53c996794f6e428ee3"
+  },
+  {
+   "path": "data/layers/susi-kfgqpc-1437.json",
+   "bytes": 170611,
+   "sha256": "601bbe31966c9f291e7bbbede7b71e3b08cc706f3ddb2c4af3344f3a986fbea3"
+  },
+  {
+   "path": "data/layers/warsh-kfgqpc-1442.json",
+   "bytes": 220626,
+   "sha256": "3a5c0241c74054c793ac49cffaaafda31854e36eb76467986fb0a9043296b1c2"
+  },
+  {
    "path": "data/mushaf/bazzi.csv.gz",
    "bytes": 1041471,
    "sha256": "618955844932b0a5dfd403d890a0f4ff83043434058b1de16fc1db6c62198596"
   },
   {
    "path": "data/mushaf/bazzi.json",
-   "bytes": 2004855,
-   "sha256": "a5577304701089267a2cdec2e82d7dcb6e880f6280e9df9bcde80bfcde5f8e82"
+   "bytes": 2004949,
+   "sha256": "33e14c4cc690faae20482c05c09797e317b44a354197ebe174483d8f06eaa25d"
   },
   {
    "path": "data/mushaf/bazzi.nested.json.gz",
@@ -417,78 +514,78 @@
   },
   {
    "path": "data/mushaf/duri.csv.gz",
-   "bytes": 1060167,
-   "sha256": "402da809e6103b09b7b9100d5be84842a585421c3cfe6c8cc9f2c79239d0f8c8"
+   "bytes": 1060151,
+   "sha256": "ff65cb24525170b58c9e5d2098537c6e754fed6393b3c4cbda35d5f91dc9a3c9"
   },
   {
    "path": "data/mushaf/duri.json",
-   "bytes": 2054326,
-   "sha256": "4b70645b22d8ef275eacde7587370400fce8312f4ff54074f2d5b58311e9afcb"
+   "bytes": 2053909,
+   "sha256": "8c7c215bf49b0cd943dae585e48239a22ebe6a88466e823cf39c0a8f1dbe2093"
   },
   {
    "path": "data/mushaf/duri.nested.json.gz",
-   "bytes": 1322443,
-   "sha256": "932fbeed50d9f910fb33bf257eec6750d1bff30c7ace024f66d6cb57d4cc1146"
+   "bytes": 1322371,
+   "sha256": "148ae639f481284381f32a5f1e79f7a991b851b14af30a50ba807f3fee84574c"
   },
   {
    "path": "data/mushaf/hafs.csv.gz",
-   "bytes": 1296459,
-   "sha256": "e1364d0869c146ac73d96fc00f552770e4907577dda514caa266d5587ba03b9d"
+   "bytes": 1296476,
+   "sha256": "9061538495d9d7b4f1116a7c510a627b0c847f63158778476c15f6d8d99c9be1"
   },
   {
    "path": "data/mushaf/hafs.json",
-   "bytes": 3125284,
-   "sha256": "ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419"
+   "bytes": 3125430,
+   "sha256": "41efb9ab807d8c6fde6fafb76034175501ebe8879a85c3974dfa01faa413ec26"
   },
   {
    "path": "data/mushaf/hafs.nested.json.gz",
-   "bytes": 1753705,
-   "sha256": "2c8b90b36c600fdf75b73ba7d80bfaf3c09cb00a133f890effb3fd1ded9adff1"
+   "bytes": 1753717,
+   "sha256": "5881d933df44dc38b28fa18a79b340de6a976dbc7130c3eb2220e5e736c8984a"
   },
   {
    "path": "data/mushaf/qalun.csv.gz",
-   "bytes": 1061430,
-   "sha256": "a3214664e3264d90515ea68abf5ade444942ba953928caf8d33ba0c420c7441c"
+   "bytes": 1061452,
+   "sha256": "00dd40cad801944139a5c7e3233ba8c81b774c028fc379f3c771e98c251ee85c"
   },
   {
    "path": "data/mushaf/qalun.json",
-   "bytes": 2164681,
-   "sha256": "e80d4523823332777bb7562127a5e526384c2d1d1623d5fb54153cd1184f48f1"
+   "bytes": 2164565,
+   "sha256": "51816761eef91463471ffe326dd6f5ae75d10a7079055c7b29ebe1483b41a618"
   },
   {
    "path": "data/mushaf/qalun.nested.json.gz",
-   "bytes": 1326236,
-   "sha256": "63f5a3cc85bb5bd48bb95a20d10fa90a51161e5d34266c747fc076312a4d7b08"
+   "bytes": 1326267,
+   "sha256": "0a7e20edbb40630292051de2788a56146d53e828cc8d69e13de0a2e2d149242d"
   },
   {
    "path": "data/mushaf/shubah.csv.gz",
    "bytes": 1048716,
-   "sha256": "332153f73aec99fe191face034a653ce067a2313cc038d8c31867500d95e0731"
+   "sha256": "d6007ca70e9efe548e45cf4de189ae9acf984225e5c8330504ff240892a0814b"
   },
   {
    "path": "data/mushaf/shubah.json",
-   "bytes": 1999280,
-   "sha256": "f5fc82afaf1e478f4df6d2f2f94a9a00ef9927a525bb765491700b590ddac460"
+   "bytes": 1999504,
+   "sha256": "355eb9cf5d701d24e632355c3250a227c487cf84d1c6203c52a636f29605c150"
   },
   {
    "path": "data/mushaf/shubah.nested.json.gz",
    "bytes": 1306667,
-   "sha256": "f27720a5110e370524d855003e2942347a9a9910bf1b423421c3c72184cb83d4"
+   "sha256": "4fe8a6676eb11d9342a153fabf3c8c27656e544e552f77a103ad6fa2a1781e29"
   },
   {
    "path": "data/mushaf/susi.csv.gz",
-   "bytes": 1057543,
-   "sha256": "986ba0e40ebc964a5ae529e1140913fd1ad42bc4af183d83c17ae04d220095e6"
+   "bytes": 1057534,
+   "sha256": "fa2a4eaff9f4f3e14b03f2e5a81f38f5a572e906281b086b8531a5ce054f23ab"
   },
   {
    "path": "data/mushaf/susi.json",
-   "bytes": 2040812,
-   "sha256": "dd11ebdb7d36eb25962bca99260cef593f2401bf2ac0a1ac2ff7416b61042745"
+   "bytes": 2040969,
+   "sha256": "2c289719665020ff37f256caf2cae3379734523606f0b0d58cd6067dbfaa7dfd"
   },
   {
    "path": "data/mushaf/susi.nested.json.gz",
    "bytes": 1320775,
-   "sha256": "3b25b3c26b1ea225020623926591982c0dafb27d7b02d4187dc683ef8df59e9a"
+   "sha256": "7e7c5dc510991fbbf30ef3326ea145a3ec6464542fe9514aafcec5e0db8a272b"
   },
   {
    "path": "data/mushaf/warsh.csv.gz",
@@ -497,13 +594,63 @@
   },
   {
    "path": "data/mushaf/warsh.json",
-   "bytes": 2167208,
-   "sha256": "4304dfe9b74b618067ac11c19bc78fd2520c975a1e920d1c9611a5055f2bccd7"
+   "bytes": 2167141,
+   "sha256": "7b428e02a5989e3350f97d0e6cec2ce990c4056b3b6b6470514adac12cb34b3a"
   },
   {
    "path": "data/mushaf/warsh.nested.json.gz",
    "bytes": 1338515,
-   "sha256": "5ebd64a0acddf22e4715b72152b3bc69058a5727ce6a0b53e01e91d98a1fa744"
+   "sha256": "ac6087f1c869a241a2b7be9873d04f17134718c712c2e41f107426ef78414316"
+  },
+  {
+   "path": "data/mushafs/duri-kfgqpc-1429.json",
+   "bytes": 1694711,
+   "sha256": "6a4f3c5d12ce1381ce79245617e9ecaa54ea308b99a5eafd34cdd3aaccc1e646"
+  },
+  {
+   "path": "data/mushafs/duri-kfgqpc-1436.json",
+   "bytes": 1702549,
+   "sha256": "5e83646ae137610eb8bfecfc2145470c5f3217d5565d7eaa77dde40e4ac14a56"
+  },
+  {
+   "path": "data/mushafs/duri-kfgqpc-1443.json",
+   "bytes": 1703944,
+   "sha256": "cbc39c9544227b8d50476179169876ed52086896d6ba468ad5e8b737d5952623"
+  },
+  {
+   "path": "data/mushafs/hafs-kfgqpc-1405.json",
+   "bytes": 2550892,
+   "sha256": "9f55c86d064856565e8dec6ffe323511c11e8c249d03eed1cbb9ea4615c36394"
+  },
+  {
+   "path": "data/mushafs/hafs-kfgqpc-1441.json",
+   "bytes": 2550000,
+   "sha256": "26319a36fe2b9a4ab1dfca72c0d51ac27fcbbaa5982ec05fd3f4e6136fd14034"
+  },
+  {
+   "path": "data/mushafs/qalun-kfgqpc-1443.json",
+   "bytes": 1734063,
+   "sha256": "c41d1267f5f6fcee6320674ba8cb80714b5171c79b94b1c3f4be85e28fa863ea"
+  },
+  {
+   "path": "data/mushafs/shubah-kfgqpc-1443.json",
+   "bytes": 1652087,
+   "sha256": "d52d29341c6a64633df5b7245bff4f3a2c62c93265388a7d15736d41e60eaf3d"
+  },
+  {
+   "path": "data/mushafs/susi-kfgqpc-1437.json",
+   "bytes": 1687345,
+   "sha256": "856c8a7f611477a4f03886b84f59186f3176ce5beddf0876c2d1f87d4061a1a6"
+  },
+  {
+   "path": "data/mushafs/warsh-kfgqpc-1442.json",
+   "bytes": 1736749,
+   "sha256": "ff6ef7feb2070104e7541f2517e27bfc6f1fddd4b5ddb3135b6e17103a84e6b1"
+  },
+  {
+   "path": "data/mushafs.json",
+   "bytes": 21907,
+   "sha256": "a7991b4feb488bcced7bca215cf1bc0877898854d8481fa343c3440f43a6225f"
   },
   {
    "path": "data/print/hafs-1405.json",
@@ -511,9 +658,19 @@
    "sha256": "25c4c3c176827ae646154e64585a0fd044354a8893328d04b8596bb619206d42"
   },
   {
+   "path": "data/print/hafs-1441.json",
+   "bytes": 194156,
+   "sha256": "d8950698692bd769dec2ba821c0eaf3e8c7f77a14f2c8448b3b54efb14527846"
+  },
+  {
+   "path": "data/print-fonts/Hafs1405Modified-v-0.1.ttf",
+   "bytes": 297000,
+   "sha256": "ef2a3d0fb878c0be0c02fac91896ee223b84c4b25ee800d1929e076689ee9b16"
+  },
+  {
    "path": "data/quran.sqlite.gz",
-   "bytes": 20443139,
-   "sha256": "bd20b027791e4aacc7b6061da67e7c9c949b49bb5b10d20a040feec55a1021f2"
+   "bytes": 20420657,
+   "sha256": "dfd45ed0ce3dc6a63af206937fe7f76aa9e93ee5576378dff155b97475ed11ca"
   },
   {
    "path": "data/reports/COMPARISON.md",
@@ -523,22 +680,42 @@
   {
    "path": "data/reports/agreement-matrix.csv",
    "bytes": 974,
-   "sha256": "bf7cff324c56e100381bd6e8764e3d8e5a183ec725c510614c3a4f54c97d4f91"
+   "sha256": "106014df073f5208e36fa579290fc339cfea468f4a2ecc6351a097ab2fb61e59"
   },
   {
    "path": "data/reports/compare.html",
-   "bytes": 2068569,
-   "sha256": "1b380340fdb6114ee47b67439cf79b3cfabb5b0c2081e5dc44473ebd58981544"
+   "bytes": 2068625,
+   "sha256": "2c6b88b5186650310d9d700790217a6b3fbf69280db6426eaae66031d50f95e0"
   },
   {
    "path": "data/reports/hafs-1405-differences.csv",
-   "bytes": 379265,
-   "sha256": "1dae3b09cd4697e2480078828e74f6c0f569e78c4f611282ad69df83ea549bc1"
+   "bytes": 379161,
+   "sha256": "c7c122571aebb7a11a2a2c131acd379a5f122fc1d00ad63a7f589b91622f0bc7"
   },
   {
    "path": "data/reports/hafs-1405-differences.md",
    "bytes": 18276,
-   "sha256": "4c390075925b1fcbd412fd767559e450b3291c3aa1c8e45d1f032c17d172aa6b"
+   "sha256": "f7b1540ea3d76be3919d0faaf66bd9c23da700f8dbde19036b181da55111e656"
+  },
+  {
+   "path": "data/reports/hafs-1441-differences.csv",
+   "bytes": 40,
+   "sha256": "aea9b4e10ddf8f90d0e23ca97e27a268bd3302cd326c1922eafa07ed43ad7846"
+  },
+  {
+   "path": "data/reports/hafs-1441-differences.md",
+   "bytes": 1023,
+   "sha256": "57c9ab1c955fdd8870a4772d98cb3982e7b359e6c5ae87632183c953c75d28a8"
+  },
+  {
+   "path": "data/reports/hafs-1441-vs-1405.csv",
+   "bytes": 1122703,
+   "sha256": "02ab314547f0513fa8f628dfbf4447d5b0828b97570f12053cf14ce8e11c448a"
+  },
+  {
+   "path": "data/reports/hafs-1441-vs-1405.md",
+   "bytes": 9969,
+   "sha256": "8903255079158ed1337b0e476ce279f96a27bed90ba2c2ac5586900537911313"
   },
   {
    "path": "data/reports/rasm-variants.md",
@@ -552,18 +729,53 @@
   },
   {
    "path": "data/reports/variants.csv",
-   "bytes": 11820810,
-   "sha256": "86b621f35409e109e48aec514565926e9fc4d70acf8bf993955466fbb97d18d9"
+   "bytes": 11821221,
+   "sha256": "5c3171475a3e4e8f235ac78347dc1393e35b31a2c7a64401aa6cade6c4074bb6"
+  },
+  {
+   "path": "data/texts/bazzi.json",
+   "bytes": 1498888,
+   "sha256": "ba7a55630c5cccfbdcd4709c53c840c399b7e066a0fa2d4aed5ae5b23fbf1bc9"
+  },
+  {
+   "path": "data/texts/duri.json",
+   "bytes": 1531544,
+   "sha256": "033019edc6eedc0ae2f21e7cf65e949928d58e77255c92f7fada5a44cf38f8d0"
+  },
+  {
+   "path": "data/texts/hafs.json",
+   "bytes": 2382862,
+   "sha256": "700da996f96b87865d32affeaccf47dbc4159434f4d5086995b691f0a8736e06"
+  },
+  {
+   "path": "data/texts/qalun.json",
+   "bytes": 1512596,
+   "sha256": "5419651aba0c88c7a7859798adca3c3ba7f8fe5dadd81174e3c20b7409dbf208"
+  },
+  {
+   "path": "data/texts/shubah.json",
+   "bytes": 1489991,
+   "sha256": "80f33953ff562815a2340a4f74c1362b64a7d05224cff09e3ddbe4528862fa45"
+  },
+  {
+   "path": "data/texts/susi.json",
+   "bytes": 1516258,
+   "sha256": "b71d42068bde6f246a93c70d598bc24874d0a3bea58fcf1354cffdf57bc2d222"
+  },
+  {
+   "path": "data/texts/warsh.json",
+   "bytes": 1515643,
+   "sha256": "e2513ebb453a7f2d4d77423afa7ce43d9f91ae5648066e97021db443df817c7a"
   },
   {
    "path": "data/word-index.csv",
-   "bytes": 18687543,
-   "sha256": "5a9f19a02a2c3490a136b3cd9338d00e54a6052c29aab0c338593b7a666362de"
+   "bytes": 18687555,
+   "sha256": "4f7879af742e486130a02202048e59319d047d230163e144211d945c148e23f7"
   },
   {
    "path": "data/word-index.json",
-   "bytes": 50645863,
-   "sha256": "7cbe8c24f78d388fe696b32b3037d7af255f21e5107c7389f8ba36957eda3c11"
+   "bytes": 50646126,
+   "sha256": "b207ccbf74317be1346616f20e62a009203b41960cb682902c4aa847f2c901f7"
   }
  ]
 }

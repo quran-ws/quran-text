@@ -174,13 +174,13 @@ then read by eye.
 
 **They were checked against this repository before being trusted.** On page 151
 of the Ḥafṣ print the thirteen text lines match `data/mushaf/hafs.json` word
-for word. In the Sūsī print the rows differ from the reconstruction on about
+for word. In the Sūsī print the rows differ from the lines inferred from the package on about
 seventeen pages, where a sūrah heading stands at the foot of the preceding
 page (`docs/known-issues.md` §7).
 
 **Where a print contradicts a package it is not silently preferred.** Six juz
 starts in the v2 CSVs are not where the prints put them. §11 records each, and
-`juz_starts` still follows the CSV.
+`juz_starts` follows the print.
 
 ## Counting-system boundaries
 
@@ -229,6 +229,14 @@ Neither is used by the build, so the pipeline runs without them. Everything the
 build reads **is** committed, so `python3 pipeline/build.py` reproduces `data/`
 from a fresh clone.
 
+## The waqf signs of each print
+
+`sources/waqf/` holds the comparison of the package's waqf signs with seven
+prints: Dūrī 1429, 1436 and 1443 and Sūsī 1437 from their scans, and Shuʿbah
+1443, Warsh 1442 and Qālūn 1443 from the Complex's page artwork. Ḥafṣ 1405 and
+1441 have their own readings in `sources/prints/`. The scans and the artwork are
+not committed.
+
 ## The 1405H print, read for page starts, line starts and waqf signs
 
 `sources/prints/hafs-1405/` holds what was read from two scans of the Madinah
@@ -236,3 +244,11 @@ muṣḥaf approved in 1405H: `print.json` (the scans with their SHA-256 and
 colophons, the method, the lists it was checked against, the open questions),
 `lines.csv` and `waqf.csv`. The scans are not committed. See
 [`print-1405.md`](print-1405.md).
+
+## The 1441H edition, read for page starts, line starts and waqf signs
+
+`sources/prints/hafs-1441/` holds what was read from the vector pages of the
+1441H Madinah muṣḥaf (KFGQPC V4) as cut into words in quran-svg-elements:
+`print.json`, `lines.csv`, `waqf.csv`, and the sign tables `marks.csv` and
+`marks-1405.csv` that the comparison with the 1405H edition reads. See
+[`print-1441.md`](print-1441.md).

@@ -3,7 +3,7 @@
 An interactive download page and HTTP API over the built dataset in `data/`:
 pick a riwāyah, a text form, the signs you want, a scope, a granularity and a
 format, and the URL you get is the file. Built on `lib/python/quran_text.py`;
-it reads `data/mushaf/<key>.json`, `data/ayah-map.json` and (lazily, for
+it reads `data/mushaf/<key>.json`, `data/mushafs.json`, `data/mushafs/<id>.json`, `data/ayah-map.json` and (lazily, for
 `/compare`) `data/word-index.json` directly.
 
 ## Run
@@ -38,6 +38,7 @@ is a pure function of its URL, so `Cache-Control` at the proxy is safe.
 | `/` | the page |
 | `/download?…` | one file; every option below is a query parameter |
 | `/editions` | the seven riwāyāt: names, counts, which layers each carries |
+| `/mushafs` | every muṣḥaf by id: its text, files and font, and whether each layer was read from the print (`print`) or taken from the package (`package`); `no_data` for one that is only named so far |
 | `/compare?ayah=2:255` | one Kūfī āyah in all seven, differing words flagged |
 | `/map?from=warsh&to=duri&ayah=2:253` | the mapping dataset: every āyah (`by=ayah`, its counterpart āyāt and relation) or every word (`by=word`) of one riwāyah in the others, with the same scope and format options as `/download`; omit `to` for all six, omit the scope for the whole Qurʾān |
 | `/files`, `/files/{path}` | every file under `data/` with size and SHA-256, and the file |
@@ -49,6 +50,7 @@ is a pure function of its URL, so `Cache-Control` at the proxy is safe.
 | param | values | default | means |
 |---|---|---|---|
 | `edition` | `hafs shubah warsh qalun duri susi bazzi` | `hafs` | the riwāyah |
+| `mushaf` | an id from `/mushafs`, such as `hafs-kfgqpc-1405` | — | that muṣḥaf's pages, lines and waqf signs over the text of its riwāyah; replaces `edition` |
 | `text` | `rasm_uthmani` `rasm_imlai` `plain` | `rasm_uthmani` | as printed; modern spelling (Ḥafṣ only); harakah stripped for search |
 | `markers` | `none` `sign` `brackets` `latin` | `none` | end-of-āyah marker: ۝٢٥٥, ﴿٢٥٥﴾, (255) |
 | `waqf` `sajdah` `division` | `1`/`0` | `1` | keep waqf marks, ۩, ۞ |
@@ -99,6 +101,12 @@ hour (`Cache-Control: public, max-age=3600`) and readable from any origin.
 | `editions.<key>.file` | the built file, relative to `/files/` on the same host |
 | `editions.<key>.file_sha256` | the built file's SHA-256, as in `data/manifest.json` |
 | `editions.<key>.ayah_count`, `word_count` | the riwāyah's own counts, from `data/catalog.json` |
+
+`texts` and `mushafs` stand beside `editions` with the version and SHA-256 of each
+file in `data/texts/` and `data/mushafs/`.
+
+An `edition` link keeps its options, pages, lines and signs. Corrections of the
+text reach it, and `/version` shows that the file changed.
 
 `file` is relative to the service, not to a fixed host, so a mirror serving
 `/version` and `/files/` side by side works unchanged:
