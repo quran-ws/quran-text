@@ -3,13 +3,16 @@
 Notable changes to the published format and the data. The format is
 `quran-mushaf 1.0`, declared in every file and specified in `docs/format.md`.
 
-This project has not had a tagged release yet. Everything below goes into the
-first one, `1.0.0`.
+`1.0.0` is the first tagged release of the data. The packages in the registries have
+versions of their own.
 
-## 1.0.0 (not released yet)
+## 1.0.0 (2026-12-31)
 
 ### Format
 
+- **The texts are on the CDN**, under `https://cdn.quran.ws/text/v1.0.0/`: the texts, the
+  layers, the ready muṣḥafs, the fonts and the schemas. `manifest.json` names every
+  muṣḥaf with its riwāyah, publisher and print year, and gives the SHA-256 of every file.
 - **A Ḥafṣ font shows the signs of the 1405H print.** New
   `data/print-fonts/Hafs1405Modified-v-0.1.ttf`: the Complex's Ḥafṣ font with five
   signs changed (imālah, ishmām, the three waqf dots, the ḥizb star, the sajdah
