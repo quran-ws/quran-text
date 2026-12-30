@@ -16,7 +16,15 @@ export interface RenderOptions {
 export const AYAH_MARK: string;
 /** The end-of-āyah sign with its number, as the muṣḥaf prints it: ۝٢٥٥ */
 export function ayahMark(number: number): string;
+/** The stored key: letters only, nothing folded. Give it the imlāʾī spelling. */
+export function searchKey(text: string): string;
 /** Plain letters for matching: no harakah, one alif, one yāʾ. Not a spelling. */
+export function matchFold(text: string): string;
+/** A lossy fallback, for when matchFold() finds nothing. */
+export function looseKey(text: string): string;
+/** Every spelling a word might be typed as, for a text with no imlāʾī spelling. */
+export function searchVariants(text: string): string[];
+/** @deprecated Use matchFold(). */
 export function fold(text: string): string;
 
 export class Mark {
@@ -54,6 +62,8 @@ export class Word {
 }
 
 export class Span implements Iterable<Word> {
+  /** On a search result: true when only the lossy fallback matched it. */
+  readonly loose?: boolean;
   readonly start: number;
   readonly end: number;
   readonly mushaf: Mushaf;
@@ -282,8 +292,11 @@ export class Mushaf {
   sajdat(): Ayah[];
   /** Every word printed with ۞ before it. */
   divisionMarks(): Word[];
-  /** Every place the words of `text` occur in sequence, matched on fold(). */
-  search(text: string): Span[];
+  /**
+   * Every place the words of `text` occur in sequence, matched on matchFold(). When
+   * nothing is found, it tries looseKey() unless `loose` is false.
+   */
+  search(text: string, options?: { loose?: boolean }): Span[];
 }
 
 export class MappedAyah {

@@ -1,7 +1,7 @@
 # Before this repository goes public
 
-The repository is private, has no tags and no releases. This is what stands
-between it and a first public version. Tick items off here rather than in a
+The repository is public and its first release is `v1.0.0` (2026-12-31). This is
+the list that was kept before it, with what is still open. Tick items off here rather than in a
 conversation, so the list survives.
 
 ## Done
