@@ -67,7 +67,8 @@ its division.
 it**: «ولم يعدها الباقون» leaves 67:9 uncounted outside Last Madani and Makkī,
 and his First Madani total is 6,217. The 6,218 of the 1429 and 1443 pages is
 no total he gives. Those printings describe their count as the one from Nāfiʿ
-«عن شيخيه» Abū Jaʿfar and Shayba, and at 67:9 they take Shayba's side. So
+from Abū Jaʿfar and Shayba («عن نافع عن شيخيه», 1443, closing page د; 1429,
+closing page ج), and at 67:9 they take Shayba's side. So
 "neither is wrong" below holds on the printings' own description of their
 count, not on al-Dānī's total.
 
@@ -92,7 +93,7 @@ now a block that names the *derived* system and what the edition does at every
 point of khilāf inside it (`docs/format.md`, *Counting*), and
 `data/counting.json` is keyed by system with the editions under each.
 
-**The 6,218 belongs to Sūsī, not to Dūrī.** This entry previously recorded a
+**In the packages, the 6,218 belongs to Sūsī, not to Dūrī.** This entry previously recorded a
 one-āyah gap it could not close: a forum write-up gives the digital Dūrī muṣḥaf
 **6,218** āyāt, and parsing `UthmanicDouri V20.docx` here yields **6,217**. The
 gap was read as either a different package or a parse defect. It is neither —
@@ -116,8 +117,9 @@ its 2026 release**, which is the same kind of change between printings that §3
 records for `مَا لِيَ`, and it is what puts a 6,218 in the packages for a
 narrator of Abū ʿAmr. Per the standing rule it is a difference, not a defect.
 
-What is settled is where 6,218 is attested in `sources/`: in Sūsī's 2026 release
-and nowhere else. What the forum write-up was itself describing is not settled,
+What is settled is where 6,218 is attested among the packages: in Sūsī's 2026
+release and nowhere else. The pages of the 1429 and 1443 Dūrī printings carry it
+too, as the table above gives. What the forum write-up was itself describing is not settled,
 and no figure has been adjusted on either side to make them agree.
 
 **The Dūrī package and the 1443 artwork are two different divisions (#70).**
