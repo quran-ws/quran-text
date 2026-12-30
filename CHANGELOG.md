@@ -10,6 +10,12 @@ first one, `1.0.0`.
 
 ### Format
 
+- **A Ḥafṣ font shows the signs of the 1405H print.** New
+  `data/print-fonts/Hafs1405Modified-v-0.1.ttf`: the Complex's Ḥafṣ font with five
+  signs changed (imālah, ishmām, the three waqf dots, the ḥizb star, the sajdah
+  sign). Every modified sign is taken from the printed muṣḥaf approved in
+  1405H, published by the Complex. `print_font` of `hafs-kfgqpc-1405` names it. The text and the
+  original font are unchanged. See `fonts/hafs-1405-modified/README.md`.
 - **Muṣḥafs have ids, and a riwāyah has one text.** New `data/texts/` (the words
   of each riwāyah), `data/layers/` (what one muṣḥaf prints around them) and
   `data/mushafs/` (both in one ready file, `quran-mushaf 1.1`), listed in

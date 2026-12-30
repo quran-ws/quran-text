@@ -4,7 +4,7 @@
     python3 pipeline/release.py 0.3.0
 
 ``dist/text/v0.3.0/`` holds the texts, the layers, the ready muṣḥafs, their
-index and the fonts, with a manifest of SHA-256.  A version folder never changes
+index, the fonts and the print fonts, with a manifest of SHA-256.  A version folder never changes
 once published, so an existing one is refused.  ``dist/text/latest.json`` names
 the newest version.
 """
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PARTS = ("mushafs.json", "texts", "layers", "mushafs", "fonts")
+PARTS = ("mushafs.json", "texts", "layers", "mushafs", "fonts", "print-fonts")
 
 
 def release(version: str, data: Path, out: Path) -> Path:

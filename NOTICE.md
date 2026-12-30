@@ -49,9 +49,10 @@ was read from:
 |---|---|
 | `sources/kfgqpc/*.zip` | KFGQPC distributions, redistributed unmodified |
 | `data/fonts/*.ttf` | KFGQPC fonts, copied unmodified from those packages |
+| `data/print-fonts/*.ttf` | a KFGQPC font **modified by quran-ws**: five signs are taken from the Complex's printed muṣḥaf approved in 1405H |
 
 These are the work of the **King Fahd Glorious Qurʾān Printing Complex**, are
-included as received, and remain under KFGQPC's own terms. Those terms are the
+included as received except the modified font, and remain under KFGQPC's own terms. Those terms are the
 Complex's published usage rights, reproduced in full in Arabic and English in
 `LICENSE`. Nothing in `LICENSE` grants any right in them beyond what the
 Complex itself grants there.
@@ -69,6 +70,12 @@ or a service, redistributing the files, and commercial use are all within what
 the Complex grants. The other Quran.ws repositories that carry KFGQPC material
 rest on the same statement. The wording in `LICENSE` is the authority; this
 paragraph only summarises it.
+
+**The modified font.** `data/print-fonts/Hafs1405Modified-v-0.1.ttf` is the Complex's
+Ḥafṣ font with five signs changed by quran-ws. Every modified sign is taken from the printed Madinah
+muṣḥaf approved in 1405H, published by the King Fahd Complex. The font has no sign from any
+source other than the Complex.
+`fonts/hafs-1405-modified/README.md` lists every change.
 
 `sources/counting/book-boundary-primitives.json` and `counting-systems.json` are
 copied verbatim from

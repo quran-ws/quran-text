@@ -284,6 +284,7 @@
    "name_en": "Madinah muṣḥaf, Ḥafṣ, 1405H",
    "same_writing_as": "hafs-kfgqpc-1405",
    "text": "hafs",
+   "print_font": "Hafs1405Modified-v-0.1.ttf",
    "letters": "not_compared",
    "year_basis": "The date of the review committee's decision, 1405-05-01, which the print states (sources/prints/hafs-1405/print.json).",
    "status": "published",
@@ -292,7 +293,6 @@
    "ayah_count": 6236,
    "counting_system": "kufi",
    "font": "UthmanicHafs-v-3.0.ttf",
-   "print_font": null,
    "layer_status": {
     "ayah": "package",
     "page": "print",
@@ -310,13 +310,13 @@
    "files": {
     "layers": {
      "path": "data/layers/hafs-kfgqpc-1405.json",
-     "bytes": 167558,
-     "sha256": "23bbb0b456368cbfa6966c77371bf18ac08aa1f2ce7cfc8216c52552cf9520a0"
+     "bytes": 167582,
+     "sha256": "ba56d23f0a32baf25ee0a5541603b8ce94f9f8e297900710ebee6b234eb6b90f"
     },
     "mushaf": {
      "path": "data/mushafs/hafs-kfgqpc-1405.json",
-     "bytes": 2550816,
-     "sha256": "803c0140e6e42da1ff128a394a5cb8a4a03611bd65e242f5abb5e56ee25f19b8"
+     "bytes": 2550840,
+     "sha256": "debc4795510f86e85b5055c1ad7d39353c7eb77c9e5341040cfe33b38dc10552"
     }
    }
   },

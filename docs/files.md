@@ -95,6 +95,15 @@ from the same package as the text. Each muṣḥaf file's `font` block names its
 own (`family`, `file`, `sha256`); ship that font with that text, because the
 words use codepoints only it is guaranteed to draw. See `format.md`, *Font*.
 
+## `data/print-fonts/<file>.ttf`
+
+A font that draws the signs as one printed muṣḥaf does. `print_font` of that muṣḥaf
+names it. There is one, for `hafs-kfgqpc-1405`: the Ḥafṣ font above with five signs
+changed by quran-ws. Every modified sign is taken from the printed Madinah
+muṣḥaf approved in 1405H, published by the King Fahd Complex. The font has no sign from any
+source other than the Complex. The text and its layout rules are the same.
+`fonts/hafs-1405-modified/` holds the list of changes and the script that builds it.
+
 ## `data/font-glyphs/<key>.json`
 
 What each muṣḥaf's font does to its text, measured by shaping every word with

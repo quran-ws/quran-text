@@ -754,6 +754,13 @@ page3 = m[<span class="s">"words"</span>][p[<span class="s">2</span>]:p[<span cl
       ? `Read from this print or checked against it: ${read.join(", ")}. The other layers are the package's.`
       : "Every layer is the package's; none was read from this print yet.") +
       (m.letters === "compared" ? " The letters were compared with the print." : " The letters were not compared with the print.");
+    if (m.print_font) {
+      const a = document.createElement("a");
+      a.href = "/files/print-fonts/" + m.print_font;
+      a.download = "";
+      a.textContent = "Font with the signs of this print (.ttf)";
+      $("#mushaf-note").append(" ", a);
+    }
   }
 
   // The counts are those of the muṣḥaf chosen; the package's where there is none.

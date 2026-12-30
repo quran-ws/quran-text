@@ -480,8 +480,8 @@ The ready file is `quran-mushaf 1.1` (`schema/mushaf-1.1.json`): everything of
 - **`word_changes`** lists the words a muṣḥaf writes otherwise than the text, by
   number, as `replace`, `join` or `split`. It is empty in every muṣḥaf now.
 - **`font`** is the font the text was released with, which is the one that draws
-  its codepoints. **`print_font`** is a font that draws the letters as that print
-  does; no muṣḥaf has one yet.
+  its codepoints. **`print_font`** names a font in `data/print-fonts/` that draws
+  the signs as that print does, or is `null`. Ḥafṣ 1405 has one.
 - **`sūrah:āyah:word` is an address in one muṣḥaf.** Two muṣḥafs can give one
   word different addresses, where they count āyāt or join words differently.
   Give the muṣḥaf id with it, and join data on the number.

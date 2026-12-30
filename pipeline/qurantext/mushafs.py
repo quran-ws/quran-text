@@ -159,7 +159,7 @@ def layers_document(entry: dict, text: dict, base: dict, print_doc: dict | None)
     numbers = text["text"]
     return {
         "format": "quran-mushaf-layers", "format_version": "1.0", "generated": stamp.generated(),
-        "mushaf": {k: v for k, v in entry.items() if k not in ("layers", "text", "word_changes")},
+        "mushaf": {k: v for k, v in entry.items() if k not in ("layers", "text", "word_changes", "print_font")},
         "text": {"id": numbers["id"], "file": f"data/texts/{numbers['id']}.json", "version": numbers["version"],
                  "words_sha256": numbers["words_sha256"], "numbers_sha256": numbers["numbers_sha256"]},
         "fonts": {"text": base["font"]["file"], "print": entry.get("print_font")},
@@ -315,6 +315,8 @@ def check(ready: dict[str, dict], docs: dict[str, dict], prints: dict[str, dict]
     for key, doc in ready.items():
         entry = entries[key]
         base, printed = docs[entry["layers"]["package"]], prints.get(entry["layers"].get("print"))
+        if doc["print_font"] and not (paths.ROOT / "data" / "print-fonts" / doc["print_font"]).is_file():
+            bad("mushafs_font", key, f"{doc['print_font']} is not in data/print-fonts/")
         if not entry.get("word_changes") and (doc["words"], doc["numbering"]) != (base["words"], base["numbering"]):
             bad("mushafs_words", key, "the words or numbers are not the text's")
         read = scan(entry, base) or {}
