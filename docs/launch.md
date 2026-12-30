@@ -41,13 +41,10 @@ conversation, so the list survives.
 
 ## Should do
 
-- [ ] **Tag `v1.0.0` and cut a release** — *held deliberately.* A tag says the
-      format is fixed, and two format-visible questions are still open: whether
-      the schema `$id`s should move from `raw.githubusercontent.com` to
-      `quran.ws`, and whether the divisions become a published layer. Tag after
-      those, not before. `NOTICE.md` promises whoever receives
-      this data second-hand that the link reaches "corrections and later
-      releases". There is nothing at the other end of that promise yet.
+- [x] **Tag `v1.0.0` and cut a release.** The two questions that held it are settled:
+      the divisions are a published layer (#61), and the schema `$id`s stay at
+      `raw.githubusercontent.com`, where they resolve. `scripts/publish-cdn.sh`
+      puts the tag on `cdn.quran.ws/text/`.
 - [ ] **`data/word-index.json` is 48 MB**, against GitHub's 50 MB warning
       threshold, and it is rewritten on every build.
 - [ ] **The download page has never been redesigned.** `service/page.html` sets
