@@ -20,6 +20,9 @@ from them.
 | know which counting system an edition follows, and the boundaries of all six | `counting.json` |
 | query in SQL | `quran.sqlite.gz` |
 | count signs from the text, or draw it with another font | `font-glyphs/<key>.json` |
+| set the Ḥafṣ words on the pages and lines of the 1405H print, or read its waqf signs | `print/hafs-1405.json` |
+| set the Ḥafṣ words on the pages and lines of the 1441H edition, or read its waqf signs | `print/hafs-1441.json` |
+| list every difference of layout between the 1405H and 1441H editions | `reports/hafs-1441-vs-1405.csv` |
 | verify what you downloaded | `manifest.json` |
 | read the findings and how this was built | `reports/` |
 
@@ -60,12 +63,46 @@ file says so and gives the two conventions that put the signs back.
 
 A sūrah, a page or a juz is one slice of `words`, so there is no per-sūrah file.
 
+## `data/mushafs.json`, `data/texts/`, `data/layers/`, `data/mushafs/`
+
+`data/mushafs.json` lists every muṣḥaf by id with its text, layers, font and
+files. To show one muṣḥaf, take `data/mushafs/<id>.json`: it is complete. To show
+several of one riwāyah, take `data/texts/<riwayah>.json` once and
+`data/layers/<id>.json` for each. See `docs/format.md`, *Muṣḥafs by id*.
+
+`sources/layouts/<id>/` is the evidence for a muṣḥaf read from its scan:
+`layout.json` names the scan, the method and the āyah count, and `lines.csv` has
+the page, the row and the first word number of every printed line.
+
+`sources/waqf/` is the evidence for the waqf signs: `readings.json` says what each
+muṣḥaf was compared with and how, and `<id>.csv` lists the words where its print
+differs from the package, with both signs.
+
+## `data/print/<key>.json`
+
+Layers of another printed edition over the words of one muṣḥaf: page starts,
+line starts and waqf signs, and no words. Schema
+`schema/print-layers-1.0.json`; specified in `format.md`, *Print layers*. Two
+editions are published, described in [`print-1405.md`](print-1405.md) and
+[`print-1441.md`](print-1441.md). `reports/<key>-differences.md` and `.csv` list
+where each differs from its base, and `reports/hafs-1441-vs-1405.md` and `.csv`
+list where the two differ from each other.
+
 ## `data/fonts/`
 
 The KFGQPC font each muṣḥaf's text is set in, one `.ttf` per riwāyah, copied
 from the same package as the text. Each muṣḥaf file's `font` block names its
 own (`family`, `file`, `sha256`); ship that font with that text, because the
 words use codepoints only it is guaranteed to draw. See `format.md`, *Font*.
+
+## `data/print-fonts/<file>.ttf`
+
+A font that draws the signs as one printed muṣḥaf does. `print_font` of that muṣḥaf
+names it. There is one, for `hafs-kfgqpc-1405`: the Ḥafṣ font above with five signs
+changed by quran-ws. Every modified sign is taken from the printed Madinah
+muṣḥaf approved in 1405H, published by the King Fahd Complex. The font has no sign from any
+source other than the Complex. The text and its layout rules are the same.
+`fonts/hafs-1405-modified/` holds the list of changes and the script that builds it.
 
 ## `data/font-glyphs/<key>.json`
 

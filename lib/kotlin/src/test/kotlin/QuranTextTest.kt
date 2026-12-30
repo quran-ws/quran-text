@@ -109,8 +109,8 @@ class QuranTextTest {
         assertEquals(listOf("106:1", 60, 8), listOf(t.firstAyah!!.key, t.hizb.number, t.numberInHizb))
         assertEquals(1, warsh.wordAt(0).thumn!!.number)
         assertEquals("thumn 9", warsh.thumn(9).toString())
-        // Where the print and the layout CSV start a juz at different āyāt, each layer keeps its own.
-        assertEquals(listOf("3:92", "3:93"), listOf(hafs.juz(4).firstAyah!!.key, hafs.hizb(7).firstAyah!!.key))
+        // A juz starts where the print starts it, at every second ḥizb, not where the layout CSV does.
+        assertEquals(listOf("3:93", "3:93"), listOf(hafs.juz(4).firstAyah!!.key, hafs.hizb(7).firstAyah!!.key))
         assertTrue(hafs.has("hizb") && hafs.has("rubu_al_hizb") && !hafs.has("thumn"))
         val e = assertFailsWith<IllegalStateException> { hafs.thumn(1) }
         assertTrue(e.message!!.contains("no thumn layer: this muṣḥaf divides the ḥizb into 4"))
@@ -173,5 +173,12 @@ class QuranTextTest {
         assertTrue(hafs.surah(2).hasBasmalah)
         assertNull(hafs.surah(2).basmalah)
         assertNull(warsh.surah(2).basmalah)
+    }
+
+    @Test fun aReadyMushafLoadsLikeAnyOther() {
+        val m = Mushaf.load(File(data, "mushafs/hafs-kfgqpc-1405.json"))
+        assertEquals("hafs-kfgqpc-1405", m.key)
+        assertEquals(326, m.page(5).start)
+        assertEquals(hafs.ayah(2, 26).text, m.ayah(2, 26).text)
     }
 }

@@ -5,6 +5,7 @@
 GET /                      the page
 GET /download?…            one file, every option a query parameter
 GET /editions              the seven riwāyāt and what each carries
+GET /mushafs               every muṣḥaf by id, its files and where each layer was read
 GET /map                   every āyah or word of one riwāyah with its counterpart in the others
 GET /compare?ayah=2:255    one Kūfī āyah in all seven, differing words flagged
 GET /files                 every dataset file with size and SHA-256
@@ -19,6 +20,7 @@ from typing import Annotated
 from urllib.parse import quote
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from dataset import EDITIONS, Dataset
@@ -35,11 +37,38 @@ app = FastAPI(
     description=(
         "The Qurʾān as text in seven riwāyāt — Ḥafṣ, Shuʿbah, Warsh, Qālūn, Dūrī, Sūsī, "
         "Bazzī — from the King Fahd Complex's own releases, in the format your app wants. "
-        "Every option is a query parameter, so the URL you build here is the file forever.\n\n"
+        "Every option is a query parameter, so a URL names one file. A correction of the data reaches it, and `/version` shows it.\n\n"
         "The common case is one URL: `/download?edition=hafs&format=txt`."),
-    docs_url="/docs", redoc_url=None,
+    docs_url=None, redoc_url=None,
 )
 data = Dataset.load()
+
+# A public data API: any site may read it from the browser. One middleware so
+# every response carries the header — errors and /openapi.json included — and a
+# route cannot forget it. The header is sent whether or not the request has an
+# Origin: a CDN that caches a response fetched without one (curl, a crawler)
+# must not then serve it to browsers without the header. The checksum and
+# filename are exposed because a page that downloads a file wants to verify and
+# name it.
+CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Disposition, X-Checksum-SHA256, Content-Length",
+}
+PREFLIGHT_HEADERS = {
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+    "Access-Control-Allow-Headers": "*",
+    "Access-Control-Max-Age": "86400",
+}
+
+
+@app.middleware("http")
+async def cors(request: Request, call_next):
+    if request.method == "OPTIONS" and "access-control-request-method" in request.headers:
+        response = Response(status_code=200, headers=PREFLIGHT_HEADERS)
+    else:
+        response = await call_next(request)
+    response.headers.update(CORS_HEADERS)
+    return response
 
 #: Media types by extension, for every kind of file under data/.  Not guessed
 #: from the host: the deploy image has no /etc/mime.types, and the guess then
@@ -83,6 +112,20 @@ def page() -> HTMLResponse:
     return HTMLResponse((HERE / "page.html").read_text(encoding="utf-8"))
 
 
+#: The Google Analytics 4 tag, as page.html carries it in its <head>.
+GA_TAG = (
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=G-TP57T88PFY"></script>\n'
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    "gtag('js',new Date());gtag('config','G-TP57T88PFY');</script>\n")
+
+
+@app.get("/docs", include_in_schema=False)
+def docs() -> HTMLResponse:
+    """FastAPI's own Swagger UI page, with the analytics tag that page.html has."""
+    html = get_swagger_ui_html(openapi_url=app.openapi_url, title=app.title + " - Swagger UI")
+    return HTMLResponse(html.body.decode("utf-8").replace("<head>", "<head>\n" + GA_TAG, 1))
+
+
 Edition = Annotated[str, Query(description="Riwāyah: " + ", ".join(EDITIONS), pattern="^[a-z]+$")]
 Flag = Annotated[bool, Query()]
 
@@ -91,6 +134,9 @@ Flag = Annotated[bool, Query()]
 def download(
     request: Request,
     edition: Edition = "hafs",
+    mushaf: Annotated[str | None, Query(description=(
+        "A muṣḥaf by id, such as `hafs-kfgqpc-1405` (see `/mushafs`): the text of its riwāyah with "
+        "the pages, lines and waqf signs of that muṣḥaf. `edition` is then not needed"))] = None,
     text: Annotated[str, Query(description=(
         "Text forms, comma-separated, each its own column: `rasm_uthmani` as the KFGQPC muṣḥaf "
         "prints it; `rasm_imlai` plain modern spelling (Ḥafṣ only — the only release that carries "
@@ -109,7 +155,7 @@ def download(
         "Keep the ṣaḥḥa ࣌ the Warsh release prints after a word"))] = True,
     raised_dot: Annotated[bool, Query(description="Keep the raised round dot ࢈")] = True,
     lines: Annotated[bool, Query(description=(
-        "Break the text where the printed lines break (lines are reconstructed, see docs/format.md)"))] = False,
+        "Break the text where the printed lines break (those of the print the text follows; reconstructed in Sūsī and Bazzī by `edition`, see docs/format.md)"))] = False,
     pages: Annotated[bool, Query(description="txt/md: a `# page N` line at every page turn")] = False,
     fields: Annotated[str | None, Query(description=(
         "Extra columns, comma-separated, from: " + ", ".join(FIELDS) + ". `hafs` adds the Kūfī "
@@ -138,8 +184,17 @@ def download(
     limit: Annotated[int | None, Query(description="Only the first N records (for previews)", ge=1)] = None,
     inline: Annotated[bool, Query(description="Show in the browser instead of downloading")] = False,
 ) -> Response:
+    if mushaf is not None:
+        try:
+            data.mushaf_by_id(mushaf)
+        except KeyError as e:
+            raise BadRequest(e.args[0]) from e
+        riwayah = data.riwayah_of(mushaf)
+        if "edition" in request.query_params and edition != riwayah:
+            raise BadRequest(f"mushaf={mushaf} is {riwayah}, not {edition}; give one of the two")
+        edition = riwayah
     options = Options(
-        edition=edition, text=text, markers=markers, waqf=waqf, sajdah=sajdah,
+        edition=edition, mushaf=mushaf, text=text, markers=markers, waqf=waqf, sajdah=sajdah,
         sajdah_line=sajdah_line, division=division, sah=sah, raised_dot=raised_dot,
         lines=lines, pages=pages,
         fields=tuple(f.strip() for f in fields.split(",") if f.strip()) if fields is not None else None,
@@ -156,7 +211,6 @@ def download(
         headers={
             "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file.filename)}",
             "X-Checksum-SHA256": file.sha256,
-            "Access-Control-Allow-Origin": "*",
         })
 
 
@@ -199,13 +253,30 @@ def map_dataset(
         headers={
             "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file.filename)}",
             "X-Checksum-SHA256": file.sha256,
-            "Access-Control-Allow-Origin": "*",
         })
 
 
 @app.get("/editions", summary="The seven riwāyāt and what each file carries")
 def editions() -> list[dict]:
     return [data.edition_info(key) for key in EDITIONS]
+
+
+@app.get("/mushafs", summary="Every muṣḥaf by id: its text, its files, and where each layer was read")
+def mushafs(request: Request) -> dict:
+    """`status` is `published`, or `no_data` for a muṣḥaf that is only named so
+    far. In `layer_status`, `print` was read from that printed muṣḥaf, `package`
+    was taken from the KFGQPC text package and not checked against the print,
+    and `absent` is not known. `letters` says whether the letters were compared
+    with the print."""
+    base = str(request.url.replace(query=None, path="/files/"))
+
+    def linked(files: dict) -> dict:
+        return {k: {**f, "url": base + f["path"].removeprefix("data/")} for k, f in files.items()}
+
+    index = data.mushaf_index
+    return {**index,
+            "texts": [{**t, "file": linked({"f": t["file"]})["f"]} for t in index["texts"]],
+            "mushafs": [{**m, "files": linked(m["files"])} if "files" in m else m for m in index["mushafs"]]}
 
 
 _DIFF_KIND = {"identical": "notation", "diacritic_variant": "vowels"}
@@ -255,13 +326,11 @@ def version(response: Response) -> dict:
     is stale.  Cached hard: a library polling this daily should almost always
     get a 304 or a CDN hit rather than touching the application."""
     response.headers["Cache-Control"] = "public, max-age=3600"
-    response.headers["Access-Control-Allow-Origin"] = "*"
     return data.versions()
 
 
 @app.get("/files", summary="Every dataset file with size, SHA-256 and what it answers")
-def files(request: Request, response: Response) -> list[dict]:
-    response.headers["Access-Control-Allow-Origin"] = "*"
+def files(request: Request) -> list[dict]:
     base = str(request.url.replace(query=None, path="/files/"))
     return [dict(f, url=base + f["path"]) for f in data.files()]
 
@@ -274,8 +343,7 @@ def file(path: str) -> FileResponse:
     # A browser reads these directly: a player fetches mushaf/hafs.json to show
     # the words it highlights.
     return FileResponse(target, filename=target.name,
-                        media_type=MEDIA_TYPES.get(target.suffix, "application/octet-stream"),
-                        headers={"Access-Control-Allow-Origin": "*"})
+                        media_type=MEDIA_TYPES.get(target.suffix, "application/octet-stream"))
 
 
 # HEAD on every read endpoint.
@@ -301,6 +369,7 @@ for _route, _handler in (
     ("/download", download),
     ("/map", map_dataset),
     ("/editions", editions),
+    ("/mushafs", mushafs),
     ("/compare", compare),
     ("/version", version),
     ("/files", files),

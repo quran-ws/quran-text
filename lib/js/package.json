@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/text",
-  "version": "0.1.0",
-  "description": "Read the quran-text dataset: the Qurʾān in seven riwāyāt with pages, lines, āyāt, waqf marks and one shared word numbering.",
+  "version": "0.1.1",
+  "description": "Quran text and Quran JSON for JavaScript: the full Arabic Quran in Uthmani script, offline, with surahs, ayahs, mushaf pages, lines and Quran search. Hafs included; Warsh, Qalun and four more riwayahs to load.",
   "type": "module",
   "main": "./quran-text.js",
   "types": "./quran-text.d.ts",
@@ -25,17 +25,39 @@
   "publishConfig": {
     "access": "public"
   },
-  "repository": "github:quran-ws/quran-text",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quran-ws/quran-text.git",
+    "directory": "lib/js"
+  },
   "keywords": [
     "quran",
+    "quran-text",
+    "quran-json",
+    "quran-data",
+    "quran-search",
+    "quran-arabic",
+    "quran-uthmani",
+    "quran-offline",
+    "qur'an",
+    "koran",
+    "surah",
+    "ayah",
+    "ayat",
+    "verse",
     "mushaf",
+    "riwayah",
+    "qiraat",
     "hafs",
     "warsh",
     "qalun",
-    "riwayahs",
-    "arabic"
+    "uthmani",
+    "kfgqpc",
+    "arabic",
+    "islam",
+    "dataset"
   ],
-  "homepage": "https://quran.ws",
+  "homepage": "https://text.quran.ws",
   "bugs": {
     "url": "https://github.com/quran-ws/quran-text/issues"
   },

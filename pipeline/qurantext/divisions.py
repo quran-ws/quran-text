@@ -19,8 +19,9 @@ evidence states, and juz boundaries that differ from the layout CSV exactly
 where the evidence says they do.  A muṣḥaf with no evidence file gets no
 layer, and ``layers.absent`` says why.
 
-``juz_starts`` is not touched.  It is read from the v2 CSV, because that is
-what the package states (docs/known-issues.md §11).
+``juz_starts`` follows the print too: a juz is two ḥizbs.  The v2 CSV starts two
+of them at another āyah in four of the muṣḥafs; the evidence names each one, and
+the file lists them (docs/known-issues.md §11).
 """
 
 from __future__ import annotations
@@ -135,6 +136,8 @@ def apply(doc: dict) -> None:
             f"{key}: the print and the layout CSV disagree about juz at {differs}, "
             f"the evidence says {evidence.get('juz_differs_from_layout', [])}")
 
+    if "juz_starts" in doc:
+        doc["juz_starts"] = hizb_starts[::2]
     # Beside juz_starts, where a reader looks for it.
     ordered = {}
     for name, value in doc.items():
@@ -153,20 +156,20 @@ def apply(doc: dict) -> None:
         "how": "the opening at 1:1, every inline ۞ of the release, and the divisions "
                "the printed muṣḥaf marks only in its margin, read from the print and "
                "recorded in the evidence file. The build fails unless they total "
-               f"{evidence['total']}. hizb_starts is every {per}th of {unit}_starts.",
+               f"{evidence['total']}. hizb_starts is every {per}th of {unit}_starts, "
+               "and juz_starts every 2nd of hizb_starts.",
         **counts,
         "not_a_division": [entry["ayah"] for entry in evidence.get("not_a_division", [])],
         "juz_differs_from_layout": differs,
     }
     if differs:
         layers["notes"]["juz"] = (
-            "juz_starts is the layout CSV's; hizb_starts is the printed muṣḥaf's. "
-            "They disagree at juz " + ", ".join(str(d["juz"]) for d in differs)
-            + ": there hizb_starts[2·(juz−1)] is where the print starts the juz "
-              "(layers.derived.divisions.juz_differs_from_layout).")
+            "juz_starts is the printed muṣḥaf's. The release's layout CSV starts juz "
+            + ", ".join(str(d["juz"]) for d in differs)
+            + " at another āyah (layers.derived.divisions.juz_differs_from_layout).")
     doc["provenance"]["divisions"] = {
         "evidence": path.relative_to(ROOT).as_posix(),
         "sha256": hashlib.sha256(raw).hexdigest(),
         "print": {name: evidence["print"][name] for name in ("file", "sha256", "from")},
-        "used_for": ["hizb", unit],
+        "used_for": ["juz", "hizb", unit],
     }

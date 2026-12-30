@@ -18,11 +18,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
-from qurantext import counting                   # noqa: E402
+from qurantext import counting, mushafs          # noqa: E402
 from qurantext.ayah_map import write_ayah_map    # noqa: E402
 from qurantext.build import build_words          # noqa: E402
 from qurantext.catalog import write_catalog      # noqa: E402
 from qurantext.mushaf import write_manifest, write_mushafs  # noqa: E402
+from qurantext.print_layers import check_prints, write_prints  # noqa: E402
 from qurantext.report import write_report        # noqa: E402
 from qurantext.sources import load_all           # noqa: E402
 from qurantext.validate import (check_ayah_numbers, check_index,  # noqa: E402
@@ -78,8 +79,8 @@ def main() -> int:
     docs = write_mushafs(words, riwayahs)
     for key, doc in docs.items():
         line = doc["layers"]["derived"]["line"]
-        scored = (f"{line['ayahs_agreeing']}/{line['ayahs_checked']} lines"
-                  if line.get("validated") else "lines unvalidated")
+        scored = (f"lines of {line['print']} ({line['line_starts_corrected']} corrected)"
+                  if line["print"] else "lines inferred, no print")
         c = doc["counting"]
         open_ = f", {len(c['unexplained'])} unexplained" if c["unexplained"] else ""
         print(f"  {key:8s} {doc['mushaf']['word_count']:,} words, "
@@ -91,11 +92,23 @@ def main() -> int:
     write_csv(docs)
     write_sqlite(docs, word_index)
 
+    print("publishing the layers read from print ...")
+    prints = write_prints(docs)
+    for key, doc in prints.items():
+        print(f"  {key}: {len(doc['page_starts'])} pages, {len(doc['line_starts']):,} lines, "
+              f"{len(doc['marks']):,} waqf signs, {len(doc['unproved']['waqf'])} unproved")
+
+    print("joining each text with its layers ...")
+    ready = mushafs.write_all(docs, prints)
+    for key, doc in ready.items():
+        print(f"  {key}: {len(doc['page_starts'])} pages, {len(doc['line_starts']):,} lines, "
+              f"{len(doc['marks']):,} signs")
+
     print("writing the reports ...")
     write_report(words, riwayahs, docs)
     write_viewer(words, riwayahs)
     write_catalog(words, riwayahs, docs)
-    write_manifest(docs)
+    write_manifest(docs, prints, ready)
     sync_bundled_hafs(docs["hafs"])
 
     problems = (check_index(words, riwayahs)
@@ -108,7 +121,9 @@ def main() -> int:
                 + check_numbering(docs)
                 + check_positions(docs)
                 + counting.check_unexplained(docs)
-                + check_schema_fields(docs))
+                + check_schema_fields(docs)
+                + check_prints(prints, docs)
+                + mushafs.check(ready, docs, prints))
     print(f"checks: {len(problems)} finding(s)")
     for p in problems:
         print(f"  - [{p['check']}] {p.get('riwayah', '')} {p['detail']}")
