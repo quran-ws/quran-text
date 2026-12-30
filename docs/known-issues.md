@@ -40,26 +40,37 @@ output:
 Four of the seven packages count 67:9. Sūsī is counted here as its **2026**
 release has it; its 2022 release does not count the position, and that change is
 taken up at the end of this entry. Al-Dānī records this exact position —
-«قد جاءنا نذير» — as **مختلف فيها**: *عدها المدني الأخير والمكي ولم يعدها
-الباقون، وعدها شيبة ولم يعدها أبو جعفر*. The Madanī (Warsh, Qālūn) and Makkī
+«قد جاءنا نذير» — as **مختلف فيها** (*al-Bayān*, p. 251): *عدها المدني الأخير والمكي ولم يعدها
+الباقون، وعدها شيبة ولم يعدها أبو جعفر*. The Last Madani (Warsh, Qālūn) and Makkī
 (Bazzī) packages counting it is precisely what that says should happen.
 
 **The riwāyah does not determine the count.** KFGQPC's own printings of the
 Dūrī muṣḥaf settle it — all three state they follow **المدني الأول**, and they
-do not all count alike:
+do not all count alike. What a printing states and what its pages carry are two
+figures, and they are not always the same:
 
-| printing | āyāt |
-|---|---|
-| 1429 AH | 6,218 |
-| 1436 AH | 6,217 |
-| 1443 AH | 6,218 |
+| printing | states | its pages carry | 67:9 «نذير» |
+|---|---|---|---|
+| 1429 AH | 6,214, with an exception clause | 6,218 | counted |
+| 1436 AH | 6,217 | 6,217 | not counted |
+| 1443 AH | 6,214, with no clause | 6,218 | counted |
 
-This is the count of the āyah marks on the pages of each scan. The closing pages
-of the 1443 printing state 6,214, and an earlier version of this table gave that
-figure. The 1429 colophon states 6,214 *«مَا عَدَا الآيَاتِ المُخْتَلَفَ فِيهَا بَيْنَ أَبِي
+The third column is the count of the āyah marks on the pages of each scan. Each
+book prints its year in the medallion on its last page. The 1429 colophon states
+6,214 *«مَا عَدَا الآيَاتِ المُخْتَلَفَ فِيهَا بَيْنَ أَبِي
 جَعْفَرٍ وَشَيْبَةَ»* without saying where those positions are or how many; there
-are four, which is how that printing reaches 6,218. None of the three explains
-the editorial choices behind its division.
+are four, which is how that printing reaches 6,218. The 1443 printing keeps the
+6,214 and drops the clause. None of the three explains the editorial choices behind
+its division.
+
+**By al-Dānī's sentence above, the 1436 division is First Madani as he gives
+it**: «ولم يعدها الباقون» leaves 67:9 uncounted outside Last Madani and Makkī,
+and his First Madani total is 6,217. The 6,218 of the 1429 and 1443 pages is
+no total he gives. Those printings describe their count as the one from Nāfiʿ
+from Abū Jaʿfar and Shayba («عن نافع عن شيخيه», 1443, closing page د; 1429,
+closing pages ب and ج), and at 67:9 they take Shayba's side. So
+"neither is wrong" below holds on the printings' own description of their
+count, not on al-Dānī's total.
 
 *(Evidence assembled by @quranpedia in
 [qiraat-ayah-map#10](https://github.com/quranpedia/qiraat-ayah-map/pull/10),
@@ -76,13 +87,18 @@ label" was itself wrong for two of the seven: Dūrī and Sūsī were labelled
 `basri`, and Baṣrī is 6,204 — no printed Abū ʿAmr muṣḥaf follows it. Comparing
 each edition's āyah ends against the six systems' boundaries from
 [qiraat-ayah-map](https://github.com/quranpedia/qiraat-ayah-map) puts both on
-**First Madani** at distance zero once al-Dānī's six Abū Jaʿfar/Shayba points
-are set aside, differing from each other only at 67:9. So `mushaf.counting` is
+**First Madani** at distance zero once the six points where Abū Jaʿfar and
+Shayba differ are set aside, differing from each other only at 67:9. Al-Dānī
+lists those six in their own chapter (*al-Bayān*, p. 124) and reports the
+difference in the Last Madani chain, where Ismāʿīl takes Shayba's side (p. 68);
+his First Madani takes one position at each, and does not count 67:9 (pp. 122,
+251). Treating the six as khilāf inside First Madani follows his statement that
+Nāfiʿ transmitted First Madani from Abū Jaʿfar and Shayba (p. 67). So `mushaf.counting` is
 now a block that names the *derived* system and what the edition does at every
 point of khilāf inside it (`docs/format.md`, *Counting*), and
 `data/counting.json` is keyed by system with the editions under each.
 
-**The 6,218 belongs to Sūsī, not to Dūrī.** This entry previously recorded a
+**In the packages, the 6,218 belongs to Sūsī, not to Dūrī.** This entry previously recorded a
 one-āyah gap it could not close: a forum write-up gives the digital Dūrī muṣḥaf
 **6,218** āyāt, and parsing `UthmanicDouri V20.docx` here yields **6,217**. The
 gap was read as either a different package or a parse defect. It is neither —
@@ -106,8 +122,9 @@ its 2026 release**, which is the same kind of change between printings that §3
 records for `مَا لِيَ`, and it is what puts a 6,218 in the packages for a
 narrator of Abū ʿAmr. Per the standing rule it is a difference, not a defect.
 
-What is settled is where 6,218 is attested in `sources/`: in Sūsī's 2026 release
-and nowhere else. What the forum write-up was itself describing is not settled,
+What is settled is where 6,218 is attested among the packages: in Sūsī's 2026
+release and nowhere else. The pages of the 1429 and 1443 Dūrī printings carry it
+too, as the table above gives. What the forum write-up was itself describing is not settled,
 and no figure has been adjusted on either side to make them agree.
 
 **The Dūrī package and the 1443 artwork are two different divisions (#70).**
@@ -125,8 +142,10 @@ The package agrees with the 1436 printing word for word on that page, lines 8
 to 10 included, and the 1443 artwork starts lines 9 and 10 one word later. So the
 two are not one edition, though both are dated 2022, and neither is wrong.
 **`douri-1.pdf` is on the 1443 side**: the print read for Dūrī's thumns (§7)
-counts 67:9, and the text it is laid over does not. The only division it marks
-in sūrah 67 is at 67:1, before the split, so no thumn moves.
+counts 67:9, and the text it is laid over does not. No thumn moves. The only
+division taken from the print's margin in sūrah 67 is at 67:1, before the
+split. The print marks one more, «ثمن ٢» at «ءامنتم», after it; that one is
+placed by the ۞ the docx prints at the word, not by an āyah number.
 
 At the other five Abū Jaʿfar/Shayba points the package, the 1436 printing and
 the 1443 artwork agree: 3:92, 37:167, 80:24 and 81:26 counted, 3:97 not. So the
@@ -166,7 +185,7 @@ end after ﴿قريبًا﴾ at 78:40 and totals 6,220 where the classical Makk�
 6,219, that upstream gave the point to Baṣrī alone, and that no source was known
 to place it inside the Makkī count. One does.
 
-**al-Dānī, *al-Bayān*, sūrah 78 (Naba)** puts it in Baṣrī and nowhere else:
+**al-Dānī, *al-Bayān*, sūrah 78 (Naba), p. 262** puts it in Baṣrī and nowhere else:
 
 > وهي إحدى وأربعون آية في البصري، وأربعون في عدد الباقين.
 > اختلافها آية: ﴿عذابًا قريبًا﴾ [٤٠] **عدها البصري ولم يعدها الباقون**.

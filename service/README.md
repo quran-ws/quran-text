@@ -82,8 +82,10 @@ in the dataset's CSV view.
 ## `/version`
 
 The smallest document a client can fetch to learn whether the copy it holds is
-stale. The JS library's `Mushaf.checkForUpdate()` reads it; it is cached for an
-hour (`Cache-Control: public, max-age=3600`) and readable from any origin.
+stale. The JS library's `Mushaf.checkForUpdate()` reads it: a copy is stale when
+`dataset` is later than its own `generated` date, or when the date is the same and
+the source package is another one. It is cached for an hour (`Cache-Control: public, max-age=3600`) and
+readable from any origin.
 
 ```json
 {"format": "quran-version", "format_version": "1.0", "dataset": "2026-09-08",

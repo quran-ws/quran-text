@@ -451,7 +451,7 @@ def write_report(words: list[Word], riwayahs: list[Riwayah],
         "it follows one of them: al-Dānī records Mulk 67:9 «قد جاءنا نذير» as "
         "counted by Shayba and not by Abū Jaʿfar inside the First Madani, and "
         "KFGQPC's own Dūrī printings all state they follow المدني الأول and still "
-        "total 6,218 (1429 AH), 6,217 (1436) and 6,214 (1443).")
+        "carry 6,218 āyāt (1429 AH), 6,217 (1436) and 6,218 (1443) on their pages.")
     add("")
     add("Each edition's system is **derived** by comparing its own āyah ends to "
         "every system's boundaries (from "

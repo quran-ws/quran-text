@@ -1,5 +1,5 @@
 {
-  "_description": "Disagreements recorded by the classical sources *inside* a counting system, between the authorities through whom the system was transmitted. The vendored qiraat-ayah-map primitives give each system one settled position per point; this overlay says where the system's own authorities differ, so an edition's choice at such a point can be named rather than reported as an error. Anchors use the same (surah, kufi ayah, kind, word) key as the primitives. Every entry cites its source. An entry whose source attests the khilāf without naming who holds each side carries an empty `authorities` map; the edition files then say `authorities_named: false` rather than emitting sides the source does not give. When qiraat-ayah-map models this itself (their issue #11), entries here are deleted in favour of theirs.",
+  "_description": "Disagreements recorded by the classical sources *inside* a counting system, between the authorities through whom the system was transmitted. The vendored qiraat-ayah-map primitives give each system one settled position per point; this overlay says where the system's own authorities differ, so an edition's choice at such a point can be named rather than reported as an error. Anchors use the same (surah, kufi ayah, kind, word) key as the primitives. Every entry cites its source. An entry whose source attests the khilāf without naming who holds each side carries an empty `authorities` map; the edition files then say `authorities_named: false` rather than emitting sides the source does not give. When qiraat-ayah-map models this itself (their issue #11), entries here are deleted in favour of theirs. Locators are pages of the Ghānim Qaddūrī edition, read on a scan of it. The six madani-first entries are the points where Abū Jaʿfar and Shayba differ (باب ذكر ما اختلف فيه أبو جعفر وشيبة، ص 124). al-Dānī himself reports that difference in the Last Madani chain, not inside First Madani: Ismāʿīl takes Shayba's side at all six (ص 68), Abū Jaʿfar's own total is 6210 (ص 79), and his First Madani (6217, ص 79) takes one position at each point — counted at 3:92, 37:167, 80:24, 81:26, not at 3:97 or 67:9 (ص 122، 251). That is the position system_corrections gives First Madani. Recording the six as khilāf inside First Madani rests on First Madani being Nāfiʿ's count from Abū Jaʿfar and Shayba, which al-Dānī states (ص 67) and al-Qāḍī's Nafāʾis al-Bayān makes the frame of the six points.",
   "source_default": {
     "work": "البيان في عدّ آي القرآن",
     "author": "أبو عمرو الداني",
@@ -37,10 +37,10 @@
       "system": "madani-first",
       "counted": false,
       "source": {
-        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة",
-        "note": "﴿مقام إبراهيم﴾ آية في قول أبي جعفر وليست في قول شيبة"
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة، ص 124",
+        "note": "﴿مقام إبراهيم﴾ آية في قول أبي جعفر، وليست في قول أبي شيبة"
       },
-      "why": "as above: the point is Abū Jaʿfar's alone, with the Dimashqī"
+      "why": "as above: the point is Abū Jaʿfar's alone, with the Dimashqī (ص 95: «وتابعه أبو جعفر المدني على عدّ قوله في آل عمران ﴿مقام إبراهيم﴾»). The print reads «أبي شيبة» here. The Āl ʿImrān entry (ص 143) announces seven disputed āyāt and lists six, without this one"
     },
     {
       "surah": 37,
@@ -77,7 +77,7 @@
       "counted": true,
       "source": {
         "locator": "ص 265",
-        "note": "لم يعدها أبو جعفر وعدها الباقون وشيبة"
+        "note": "لم يعدها أبو جعفر وحده وعدها الباقون وشيبة"
       },
       "why": "as above"
     }
@@ -108,7 +108,7 @@
         "shayba": false
       },
       "source": {
-        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة"
+        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة، ص 124"
       }
     },
     {
@@ -136,8 +136,9 @@
         "shayba": true
       },
       "source": {
-        "locator": "باب ذكر ما اختلف فيه أبو جعفر وشيبة",
-        "note": "عدها المدني الأخير والمكي ولم يعدها الباقون، وعدها شيبة ولم يعدها أبو جعفر"
+        "locator": "ص 251",
+        "note": "عدها المدني الأخير والمكي ولم يعدها الباقون، وعدها شيبة ولم يعدها أبو جعفر",
+        "why": "By al-Dānī's own First Madani the point is not counted: «الباقون» here includes it, and ص 122 lists ﴿قد جاءنا نذير﴾ among «ما عدّ الآخر دون الأول». He reports the Abū Jaʿfar/Shayba difference in the Last Madani chain (ص 68). An edition that counts it under First Madani follows Shayba on the frame of First Madani as Nāfiʿ's count from Abū Jaʿfar and Shayba (ص 67), not al-Dānī's First Madani total of 6217 (ص 79)."
       }
     },
     {
@@ -180,7 +181,7 @@
         "author": "عبد الفتاح القاضي",
         "locator": "سورة القيامة والنبأ",
         "note": "قَرِيبًا الْبَصْرِى وَخُلْفٌ مَكِّهِمْ — «عده البصري والمكي يخلف عنه وتركه الباقون»",
-        "why": "al-Dānī's al-Bayān gives the point to Baṣrī alone («عدها البصري ولم يعدها الباقون», sūrah 78, 41 āyahs in Baṣrī and 40 in the rest). al-Farāʾid al-Ḥisān records khilāf within Makkī at the same word, which is what the KFGQPC Bazzī edition follows. The source does not name the authorities on either side."
+        "why": "al-Dānī's al-Bayān gives the point to Baṣrī alone («عدها البصري ولم يعدها الباقون», sūrah 78, ص 262, 41 āyahs in Baṣrī and 40 in the rest). al-Farāʾid al-Ḥisān records khilāf within Makkī at the same word, which is what the KFGQPC Bazzī edition follows. The source does not name the authorities on either side."
       }
     }
   ]

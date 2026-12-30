@@ -16,6 +16,10 @@ first one, `1.0.0`.
   sign). Every modified sign is taken from the printed muṣḥaf approved in
   1405H, published by the Complex. `print_font` of `hafs-kfgqpc-1405` names it. The text and the
   original font are unchanged. See `fonts/hafs-1405-modified/README.md`.
+- **`Mushaf.checkForUpdate()` sees a rebuild (JavaScript).** It compared only the
+  source package, so a corrected file from the same package was reported as
+  current. It now compares the build dates first, answers for the ready muṣḥafs, and
+  returns `localDataset` (#60). Two builds of one day still look the same.
 - **Muṣḥafs have ids, and a riwāyah has one text.** New `data/texts/` (the words
   of each riwāyah), `data/layers/` (what one muṣḥaf prints around them) and
   `data/mushafs/` (both in one ready file, `quran-mushaf 1.1`), listed in
