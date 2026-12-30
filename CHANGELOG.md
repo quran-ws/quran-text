@@ -12,7 +12,7 @@ versions of their own.
 0.1.1. Two line starts, the starts of juz 4 and 11 and
 `checkForUpdate()` are the corrected ones listed below. The TypeScript declarations now have
 `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `loose` option of `search()` and
-`Span.loose`.
+`Span.loose`. The package now has the full `LICENSE`, with the Complex's terms, and `NOTICE.md`.
 
 ## 1.0.0 (2026-12-31)
 
