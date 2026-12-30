@@ -1,0 +1,720 @@
+{
+ "format": "quran-mushafs",
+ "format_version": "1.0",
+ "generated": "2026-12-31",
+ "texts": [
+  {
+   "id": "hafs",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "name_en": "Ḥafṣ",
+   "name_ar": "حفص",
+   "qiraah_en": "ʿĀṣim al-Kūfī",
+   "qiraah_ar": "عاصم الكوفي",
+   "version": "1.0.0",
+   "word_count": 77432,
+   "words_sha256": "e83dc4584ca675086c37b6dacf89406beffb431e9c0623d6b513900d4f92bd6b",
+   "numbers_sha256": "fa94a6ec32668749840c2b01948300e9355429cc384946a011b34eb025a724e4",
+   "font": "UthmanicHafs-v-3.0.ttf",
+   "file": {
+    "path": "data/texts/hafs.json",
+    "bytes": 2382862,
+    "sha256": "58bcd33968ce1e3ac18db12d227813f97100701faad0b65abdb0fe2eff582a5d"
+   }
+  },
+  {
+   "id": "shubah",
+   "riwayah": "shubah",
+   "publisher": "kfgqpc",
+   "name_en": "Shuʿbah",
+   "name_ar": "شعبة",
+   "qiraah_en": "ʿĀṣim al-Kūfī",
+   "qiraah_ar": "عاصم الكوفي",
+   "version": "1.0.0",
+   "word_count": 77432,
+   "words_sha256": "7f924520ba8f4d430ff4d720b412d9406c243d184608528137cee195fb173894",
+   "numbers_sha256": "fa94a6ec32668749840c2b01948300e9355429cc384946a011b34eb025a724e4",
+   "font": "UthmanicShubah-v-3.0.ttf",
+   "file": {
+    "path": "data/texts/shubah.json",
+    "bytes": 1489991,
+    "sha256": "71e84372ffcf33114ca2ddcaf0c49ecb32e42a399e1b67e89640fa3efcdd9ff2"
+   }
+  },
+  {
+   "id": "warsh",
+   "riwayah": "warsh",
+   "publisher": "kfgqpc",
+   "name_en": "Warsh",
+   "name_ar": "ورش",
+   "qiraah_en": "Nāfiʿ al-Madanī",
+   "qiraah_ar": "نافع المدني",
+   "version": "1.0.0",
+   "word_count": 77431,
+   "words_sha256": "54509c5337015d9914f7ee27576bbdee335987033227718ef98a33dede0741b2",
+   "numbers_sha256": "215e8cc9af78a4efed139fabc12e212e6ac0f77621da9f936d3d8a508dc8db11",
+   "font": "UthmanicWarsh-v-3.0.ttf",
+   "file": {
+    "path": "data/texts/warsh.json",
+    "bytes": 1515643,
+    "sha256": "a79487aaea2483dc171cd0f16d4193db77a99cff0113a280487a3cea224698dc"
+   }
+  },
+  {
+   "id": "qalun",
+   "riwayah": "qalun",
+   "publisher": "kfgqpc",
+   "name_en": "Qālūn",
+   "name_ar": "قالون",
+   "qiraah_en": "Nāfiʿ al-Madanī",
+   "qiraah_ar": "نافع المدني",
+   "version": "1.0.0",
+   "word_count": 77431,
+   "words_sha256": "bb66f7c9943e1c291094ba4dacce46acf54faa025d79579a5d64f12cec1967cd",
+   "numbers_sha256": "215e8cc9af78a4efed139fabc12e212e6ac0f77621da9f936d3d8a508dc8db11",
+   "font": "UthmanicQaloun-v-3.0.ttf",
+   "file": {
+    "path": "data/texts/qalun.json",
+    "bytes": 1512596,
+    "sha256": "297302fa5146c44a494142e171c24475db17b9f4ed986c8f55dfd6a2762869dc"
+   }
+  },
+  {
+   "id": "duri",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "name_en": "Dūrī",
+   "name_ar": "الدوري",
+   "qiraah_en": "Abū ʿAmr al-Baṣrī",
+   "qiraah_ar": "أبو عمرو البصري",
+   "version": "1.0.0",
+   "word_count": 77431,
+   "words_sha256": "e7beaf4449958305dcac05b9b3913d6266715dd8dc23df6fecaf47b8588bfffe",
+   "numbers_sha256": "448300975a278c454dbd3b4f6ccc44be3d9afdc0b091581b7ec061ae1794299f",
+   "font": "UthmanicDouri-V20.ttf",
+   "file": {
+    "path": "data/texts/duri.json",
+    "bytes": 1531544,
+    "sha256": "973a2a6e9534ca56567495ac436be1764b43dc742bf9dca18f7bebd6b856a5a8"
+   }
+  },
+  {
+   "id": "susi",
+   "riwayah": "susi",
+   "publisher": "kfgqpc",
+   "name_en": "Sūsī",
+   "name_ar": "السوسي",
+   "qiraah_en": "Abū ʿAmr al-Baṣrī",
+   "qiraah_ar": "أبو عمرو البصري",
+   "version": "1.0.0",
+   "word_count": 77431,
+   "words_sha256": "609f3a07c5f3e8b02b448e9d0268eee5d79fbcf81f54ec946af39972ae8bd9c8",
+   "numbers_sha256": "448300975a278c454dbd3b4f6ccc44be3d9afdc0b091581b7ec061ae1794299f",
+   "font": "UthmanicSousi-v-3.0.ttf",
+   "file": {
+    "path": "data/texts/susi.json",
+    "bytes": 1516258,
+    "sha256": "a596a30d276c9ed4ef25e997857a93d6518c6415d8af6dd3dd68383b7c2b689e"
+   }
+  },
+  {
+   "id": "bazzi",
+   "riwayah": "bazzi",
+   "publisher": "kfgqpc",
+   "name_en": "Bazzī",
+   "name_ar": "البزي",
+   "qiraah_en": "Ibn Kathīr al-Makkī",
+   "qiraah_ar": "ابن كثير المكي",
+   "version": "1.0.0",
+   "word_count": 77432,
+   "words_sha256": "2773fae1248d01729ec3a88f77b3a4463e3bcbde6c9078b5e3ccecde442f1f61",
+   "numbers_sha256": "6f2492c63c735807ed505cb8815128742835a5ea9b082855957365778b6ef5d5",
+   "font": "UthmanicBazzi-v-3.0.ttf",
+   "file": {
+    "path": "data/texts/bazzi.json",
+    "bytes": 1498888,
+    "sha256": "b1f7b661c62ea3d20964de39a59521de24f4407509ebf3c3ba0b59ff20345cbe"
+   }
+  }
+ ],
+ "mushafs": [
+  {
+   "id": "duri-kfgqpc-1429",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "year_hijri": 1429,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية الدوري، 1429",
+   "name_en": "Madinah muṣḥaf, Dūrī, 1429H",
+   "text": "duri",
+   "letters": "not_compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/duri-kfgqpc-1429).",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 521,
+   "ayah_count": 6218,
+   "counting_system": "madani-first",
+   "font": "UthmanicDouri-V20.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "print",
+    "hizb": "print",
+    "rubu_al_hizb": "absent",
+    "thumn": "print",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/duri-kfgqpc-1429.json",
+     "bytes": 162628,
+     "sha256": "1f78b80397885aa9138b59e72b825ea9c563361f65db67fe6a9f76da4d3b9db8"
+    },
+    "mushaf": {
+     "path": "data/mushafs/duri-kfgqpc-1429.json",
+     "bytes": 1694648,
+     "sha256": "b6fc3cef895a16aa4a7d1b817f437ad038bfd001fa10f8c482f917cf7e238a00"
+    }
+   }
+  },
+  {
+   "id": "duri-kfgqpc-1436",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "year_hijri": 1436,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية الدوري، 1436",
+   "name_en": "Madinah muṣḥaf, Dūrī, 1436H",
+   "text": "duri",
+   "letters": "not_compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/duri-kfgqpc-1436).",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6217,
+   "counting_system": "madani-first",
+   "font": "UthmanicDouri-V20.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "print",
+    "hizb": "print",
+    "rubu_al_hizb": "absent",
+    "thumn": "print",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/duri-kfgqpc-1436.json",
+     "bytes": 170464,
+     "sha256": "3f8497b0eb543d526ab9fefcd3237b3826cc96315d70c2e4664d439186298428"
+    },
+    "mushaf": {
+     "path": "data/mushafs/duri-kfgqpc-1436.json",
+     "bytes": 1702486,
+     "sha256": "b691e31cd93022cf69e0f2dab7f341cebc996d0c35bfefa031b5858550f2a78a"
+    }
+   }
+  },
+  {
+   "id": "duri-kfgqpc-1443",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية الدوري، 1443",
+   "name_en": "Madinah muṣḥaf, Dūrī, 1443H",
+   "text": "duri",
+   "letters": "compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/duri-kfgqpc-1443).",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6218,
+   "counting_system": "madani-first",
+   "font": "UthmanicDouri-V20.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "print",
+    "hizb": "print",
+    "rubu_al_hizb": "absent",
+    "thumn": "print",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/duri-kfgqpc-1443.json",
+     "bytes": 171859,
+     "sha256": "3d28031b080154a17a43db1b6a41a97764df876e67dbca4864fb212d978f908e"
+    },
+    "mushaf": {
+     "path": "data/mushafs/duri-kfgqpc-1443.json",
+     "bytes": 1703881,
+     "sha256": "93de50c646b3e04dcaa4d8a7052e644d67aa1a47175e6302601662e1994a3372"
+    }
+   }
+  },
+  {
+   "id": "hafs-kfgqpc-1405",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1405,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1405",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1405H",
+   "same_writing_as": "hafs-kfgqpc-1405",
+   "text": "hafs",
+   "letters": "not_compared",
+   "year_basis": "The date of the review committee's decision, 1405-05-01, which the print states (sources/prints/hafs-1405/print.json).",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6236,
+   "counting_system": "kufi",
+   "font": "UthmanicHafs-v-3.0.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "package",
+    "page": "print",
+    "line": "print",
+    "juz": "package",
+    "hizb": "package",
+    "rubu_al_hizb": "package",
+    "thumn": "absent",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "saktah": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/hafs-kfgqpc-1405.json",
+     "bytes": 167558,
+     "sha256": "23bbb0b456368cbfa6966c77371bf18ac08aa1f2ce7cfc8216c52552cf9520a0"
+    },
+    "mushaf": {
+     "path": "data/mushafs/hafs-kfgqpc-1405.json",
+     "bytes": 2550816,
+     "sha256": "803c0140e6e42da1ff128a394a5cb8a4a03611bd65e242f5abb5e56ee25f19b8"
+    }
+   }
+  },
+  {
+   "id": "hafs-kfgqpc-1406",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1406,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1406",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1406H",
+   "same_writing_as": "hafs-kfgqpc-1405",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1414",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1414,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1414",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1414H",
+   "same_writing_as": "hafs-kfgqpc-1405",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1440-large",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": "large",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1440 (الكبير)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1440H (large)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1440-medium",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": "medium",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1440 (الوسط)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1440H (medium)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1440-quarter-yasin",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": "quarter-yasin",
+   "scope": "rubu:yasin",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1440 (ربع يس)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1440H (quarter-yasin)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1441",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H",
+   "text": "hafs",
+   "letters": "not_compared",
+   "year_basis": "The name the source of the pages gives; no year of printing was read (sources/prints/hafs-1441/print.json).",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6236,
+   "counting_system": "kufi",
+   "font": "UthmanicHafs-v-3.0.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "package",
+    "hizb": "package",
+    "rubu_al_hizb": "package",
+    "thumn": "absent",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "saktah": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/hafs-kfgqpc-1441.json",
+     "bytes": 166929,
+     "sha256": "200f542625c8504be27dc0d02a5c2fc1d6e664315bc58f0cd9470e258d547694"
+    },
+    "mushaf": {
+     "path": "data/mushafs/hafs-kfgqpc-1441.json",
+     "bytes": 2550224,
+     "sha256": "f7c5c360e89b9aaec14331e17c5d50f1ffa9cd6ba4bbb119a61377c6033d3140"
+    }
+   }
+  },
+  {
+   "id": "hafs-kfgqpc-1441-juz-28",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": "juz-28",
+   "scope": "juz:28",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441 (جزء قد سمع)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H (juz-28)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1441-normal",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": "normal",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441 (العادي)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H (normal)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1441-pocket",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": "pocket",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441 (الجيب)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H (pocket)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1442-juz-29",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": "juz-29",
+   "scope": "juz:29",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1442 (جزء تبارك)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1442H (juz-29)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1442-standard",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": "standard",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1442 (المعياري)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1442H (standard)",
+   "text": null,
+   "page_count": 521,
+   "status": "no_data"
+  },
+  {
+   "id": "hafs-kfgqpc-1443-premium",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": "premium",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1443 (الممتاز)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1443H (premium)",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "qalun-kfgqpc-1441",
+   "riwayah": "qalun",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية قالون، 1441",
+   "name_en": "Madinah muṣḥaf, Qālūn, 1441H",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "qalun-kfgqpc-1443",
+   "riwayah": "qalun",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية قالون، 1443",
+   "name_en": "Madinah muṣḥaf, Qālūn, 1443H",
+   "text": "qalun",
+   "letters": "not_compared",
+   "year_basis": "The KFGQPC page artwork of that year (1443-qalon.zip). Every page and line start was held against it, and all agree but 2 line starts, which follow the artwork. The text package itself states no year.",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6214,
+   "counting_system": "madani-last",
+   "font": "UthmanicQaloun-v-3.0.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "package",
+    "hizb": "package",
+    "rubu_al_hizb": "absent",
+    "thumn": "package",
+    "division": "package",
+    "sajdah": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/qalun-kfgqpc-1443.json",
+     "bytes": 220929,
+     "sha256": "769e9a6bfe57fb66351aa921af9778470a47989887224f90a3e15716b8829d12"
+    },
+    "mushaf": {
+     "path": "data/mushafs/qalun-kfgqpc-1443.json",
+     "bytes": 1733998,
+     "sha256": "083abbe6732315f7c881cefdde62f2e5c2310709e7d9d4b397abf7fe08a17a0d"
+    }
+   }
+  },
+  {
+   "id": "shubah-kfgqpc-1442",
+   "riwayah": "shubah",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية شعبة، 1442",
+   "name_en": "Madinah muṣḥaf, Shuʿbah, 1442H",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "shubah-kfgqpc-1443",
+   "riwayah": "shubah",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية شعبة، 1443",
+   "name_en": "Madinah muṣḥaf, Shuʿbah, 1443H",
+   "text": "shubah",
+   "letters": "not_compared",
+   "year_basis": "The KFGQPC page artwork of that year (1443-shubah.zip). Every page and line start was held against it, and all agree but 2 line starts, which follow the artwork. The text package itself states no year.",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6236,
+   "counting_system": "kufi",
+   "font": "UthmanicShubah-v-3.0.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "package",
+    "hizb": "package",
+    "rubu_al_hizb": "package",
+    "thumn": "absent",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "saktah": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/shubah-kfgqpc-1443.json",
+     "bytes": 161570,
+     "sha256": "74ce3d240cdadcab9fda972961c4baa4afc68bfee75b7c62c167a50a2f98dd8a"
+    },
+    "mushaf": {
+     "path": "data/mushafs/shubah-kfgqpc-1443.json",
+     "bytes": 1652032,
+     "sha256": "a64181a669b9fbb9bdad8ddff30e7066128865769abf73f4ed48a59dd5f0949d"
+    }
+   }
+  },
+  {
+   "id": "susi-kfgqpc-1437",
+   "riwayah": "susi",
+   "publisher": "kfgqpc",
+   "year_hijri": 1437,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية السوسي، 1437",
+   "name_en": "Madinah muṣḥaf, Sūsī, 1437H",
+   "text": "susi",
+   "letters": "not_compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/susi-kfgqpc-1437).",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6217,
+   "counting_system": "madani-first",
+   "font": "UthmanicSousi-v-3.0.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "print",
+    "hizb": "print",
+    "rubu_al_hizb": "absent",
+    "thumn": "print",
+    "division": "package",
+    "sajdah": "package",
+    "sajdah_line": "package",
+    "waqf": "print"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/susi-kfgqpc-1437.json",
+     "bytes": 170548,
+     "sha256": "2834c9603f302e252cd9a48c769fca690b1b692280c96637a390844bb0bd6af2"
+    },
+    "mushaf": {
+     "path": "data/mushafs/susi-kfgqpc-1437.json",
+     "bytes": 1687282,
+     "sha256": "99328ecc6d2d8a59db6b8c42ef8b5a69b323d77ab84b725be63552f9732dcc60"
+    }
+   }
+  },
+  {
+   "id": "warsh-kfgqpc-1440",
+   "riwayah": "warsh",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية ورش، 1440",
+   "name_en": "Madinah muṣḥaf, Warsh, 1440H",
+   "text": null,
+   "status": "no_data"
+  },
+  {
+   "id": "warsh-kfgqpc-1442",
+   "riwayah": "warsh",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية ورش، 1442",
+   "name_en": "Madinah muṣḥaf, Warsh, 1442H",
+   "text": "warsh",
+   "letters": "not_compared",
+   "year_basis": "The KFGQPC page artwork of that year (1442-ai-warsh.zip). Every page and line start was held against it, and all agree. The text package itself states no year.",
+   "status": "published",
+   "text_version": "1.0.0",
+   "page_count": 604,
+   "ayah_count": 6214,
+   "counting_system": "madani-last",
+   "font": "UthmanicWarsh-v-3.0.ttf",
+   "print_font": null,
+   "layer_status": {
+    "ayah": "print",
+    "page": "print",
+    "line": "print",
+    "juz": "package",
+    "hizb": "package",
+    "rubu_al_hizb": "absent",
+    "thumn": "package",
+    "division": "package",
+    "sah": "print",
+    "sajdah": "package"
+   },
+   "files": {
+    "layers": {
+     "path": "data/layers/warsh-kfgqpc-1442.json",
+     "bytes": 220566,
+     "sha256": "f9f867556f23e9808f9761971f0ff45179c1d3b16476700873592d78c95c48e0"
+    },
+    "mushaf": {
+     "path": "data/mushafs/warsh-kfgqpc-1442.json",
+     "bytes": 1736689,
+     "sha256": "fa6531a76fc9d1466bfe46e28f3fa86f014fdf0c213b1fe7be1acaa06cbb684a"
+    }
+   }
+  }
+ ]
+}

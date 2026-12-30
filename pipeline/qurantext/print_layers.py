@@ -36,6 +36,7 @@ SCHEMA = paths.SCHEMA / "print-layers-1.0.json"
 UNPROVED = "unproved"
 #: The waqf signs looked for.  The saktah seen is not one of them.
 WAQF = "ۖۗۘۙۚۛ"
+#: Pages of a print whose ``print.json`` does not state ``page_count``.
 PAGES = 604
 
 
@@ -102,7 +103,7 @@ def document(key: str, base: dict) -> dict:
         row_before = row
     if unproved_lines:
         raise PrintError(f"{key}: {len(unproved_lines)} line starts are unproved")
-    if line_starts[0] != 0 or len(page_starts) != PAGES:
+    if line_starts[0] != 0 or len(page_starts) != info.get("page_count", PAGES):
         raise PrintError(f"{key}: {len(page_starts)} pages from position {line_starts[0]}")
 
     marks, unproved_waqf, waqf_proof, by_sign = [], [], Counter(), Counter()

@@ -32,6 +32,7 @@ composer require quran-ws/quran-text
 | | |
 |---|---|
 | `data/` | the seven built editions, plus the shared word index and the 277 differences |
+| `registry/` | every muṣḥaf by id, and the frozen word numbers; written by hand |
 | `lib/` | six client libraries — JavaScript, Python, PHP, Dart, Swift, Kotlin — one API, no dependencies |
 | `service/` | the download API behind text.quran.ws |
 | `pipeline/` | KFGQPC packages → `data/`, reproducible from `sources/` |

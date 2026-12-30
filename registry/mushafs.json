@@ -1,0 +1,460 @@
+{
+ "format": "quran-registry",
+ "format_version": "1.0",
+ "_description": "Every muṣḥaf by id, and the text and layers it is built from. Written by hand; the build, the service and data/mushafs.json read it. A muṣḥaf whose text is null has no data yet. version and the two SHA-256 of a text are pins: the build fails when the words change under the same version, and it always fails when the numbers change.",
+ "texts": {
+  "hafs": {
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "package": "UthmanicHafs-v-3.0.zip",
+   "version": "1.0.0",
+   "words": 77432,
+   "words_sha256": "e83dc4584ca675086c37b6dacf89406beffb431e9c0623d6b513900d4f92bd6b",
+   "numbers_sha256": "fa94a6ec32668749840c2b01948300e9355429cc384946a011b34eb025a724e4",
+   "lines_from": "hafs-kfgqpc-1441"
+  },
+  "shubah": {
+   "riwayah": "shubah",
+   "publisher": "kfgqpc",
+   "package": "UthmanicShubah-v-3.0.zip",
+   "version": "1.0.0",
+   "words": 77432,
+   "words_sha256": "7f924520ba8f4d430ff4d720b412d9406c243d184608528137cee195fb173894",
+   "numbers_sha256": "fa94a6ec32668749840c2b01948300e9355429cc384946a011b34eb025a724e4",
+   "lines_from": "shubah-kfgqpc-1443"
+  },
+  "warsh": {
+   "riwayah": "warsh",
+   "publisher": "kfgqpc",
+   "package": "UthmanicWarsh-v-3.0.zip",
+   "version": "1.0.0",
+   "words": 77431,
+   "words_sha256": "54509c5337015d9914f7ee27576bbdee335987033227718ef98a33dede0741b2",
+   "numbers_sha256": "215e8cc9af78a4efed139fabc12e212e6ac0f77621da9f936d3d8a508dc8db11",
+   "lines_from": "warsh-kfgqpc-1442"
+  },
+  "qalun": {
+   "riwayah": "qalun",
+   "publisher": "kfgqpc",
+   "package": "UthmanicQaloun-v-3.0.zip",
+   "version": "1.0.0",
+   "words": 77431,
+   "words_sha256": "bb66f7c9943e1c291094ba4dacce46acf54faa025d79579a5d64f12cec1967cd",
+   "numbers_sha256": "215e8cc9af78a4efed139fabc12e212e6ac0f77621da9f936d3d8a508dc8db11",
+   "lines_from": "qalun-kfgqpc-1443"
+  },
+  "duri": {
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "package": "UthmanicDouri_V20.zip",
+   "version": "1.0.0",
+   "words": 77431,
+   "words_sha256": "e7beaf4449958305dcac05b9b3913d6266715dd8dc23df6fecaf47b8588bfffe",
+   "numbers_sha256": "448300975a278c454dbd3b4f6ccc44be3d9afdc0b091581b7ec061ae1794299f",
+   "lines_from": "duri-kfgqpc-1436"
+  },
+  "susi": {
+   "riwayah": "susi",
+   "publisher": "kfgqpc",
+   "package": "UthmanicSousi-v-3.0.zip",
+   "version": "1.0.0",
+   "words": 77431,
+   "words_sha256": "609f3a07c5f3e8b02b448e9d0268eee5d79fbcf81f54ec946af39972ae8bd9c8",
+   "numbers_sha256": "448300975a278c454dbd3b4f6ccc44be3d9afdc0b091581b7ec061ae1794299f",
+   "lines_from": null,
+   "lines_note": "No print was found whose āyāt are all the package's: the package counts 67:9 (6,218 āyāt) and the 1437 print does not (6,217)."
+  },
+  "bazzi": {
+   "riwayah": "bazzi",
+   "publisher": "kfgqpc",
+   "package": "UthmanicBazzi-v-3.0.zip",
+   "version": "1.0.0",
+   "words": 77432,
+   "words_sha256": "2773fae1248d01729ec3a88f77b3a4463e3bcbde6c9078b5e3ccecde442f1f61",
+   "numbers_sha256": "6f2492c63c735807ed505cb8815128742835a5ea9b082855957365778b6ef5d5",
+   "lines_from": null,
+   "lines_note": "No KFGQPC print of this riwāyah was found to read."
+  }
+ },
+ "mushafs": [
+  {
+   "id": "duri-kfgqpc-1429",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "year_hijri": 1429,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية الدوري، 1429",
+   "name_en": "Madinah muṣḥaf, Dūrī, 1429H",
+   "text": "duri",
+   "layers": {
+    "package": "duri",
+    "layout": "duri-kfgqpc-1429",
+    "waqf": "duri-kfgqpc-1429"
+   },
+   "letters": "not_compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/duri-kfgqpc-1429)."
+  },
+  {
+   "id": "duri-kfgqpc-1436",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "year_hijri": 1436,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية الدوري، 1436",
+   "name_en": "Madinah muṣḥaf, Dūrī, 1436H",
+   "text": "duri",
+   "layers": {
+    "package": "duri",
+    "layout": "duri-kfgqpc-1436",
+    "waqf": "duri-kfgqpc-1436"
+   },
+   "letters": "not_compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/duri-kfgqpc-1436)."
+  },
+  {
+   "id": "duri-kfgqpc-1443",
+   "riwayah": "duri",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية الدوري، 1443",
+   "name_en": "Madinah muṣḥaf, Dūrī, 1443H",
+   "text": "duri",
+   "layers": {
+    "package": "duri",
+    "layout": "duri-kfgqpc-1443",
+    "waqf": "duri-kfgqpc-1443"
+   },
+   "letters": "compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/duri-kfgqpc-1443)."
+  },
+  {
+   "id": "hafs-kfgqpc-1405",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1405,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1405",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1405H",
+   "same_writing_as": "hafs-kfgqpc-1405",
+   "text": "hafs",
+   "layers": {
+    "package": "hafs",
+    "print": "hafs-1405"
+   },
+   "letters": "not_compared",
+   "year_basis": "The date of the review committee's decision, 1405-05-01, which the print states (sources/prints/hafs-1405/print.json)."
+  },
+  {
+   "id": "hafs-kfgqpc-1406",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1406,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1406",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1406H",
+   "same_writing_as": "hafs-kfgqpc-1405",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1414",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1414,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1414",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1414H",
+   "same_writing_as": "hafs-kfgqpc-1405",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1440-large",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": "large",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1440 (الكبير)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1440H (large)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1440-medium",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": "medium",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1440 (الوسط)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1440H (medium)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1440-quarter-yasin",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": "quarter-yasin",
+   "scope": "rubu:yasin",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1440 (ربع يس)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1440H (quarter-yasin)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1441",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H",
+   "text": "hafs",
+   "layers": {
+    "package": "hafs",
+    "print": "hafs-1441",
+    "compared": {
+     "artwork": "quran-svg-elements-hafs-kfgqpc-words.tar.gz",
+     "sha256": "c2c05696bdab2ea1b226c23be5c6637127040ec2b1933398535bccb3fd957c0f",
+     "through": "quran-svg-elements, the pages of that archive",
+     "date": "2026-12-30",
+     "layers": [
+      "ayah"
+     ],
+     "line_moves": []
+    }
+   },
+   "letters": "not_compared",
+   "year_basis": "The name the source of the pages gives; no year of printing was read (sources/prints/hafs-1441/print.json)."
+  },
+  {
+   "id": "hafs-kfgqpc-1441-juz-28",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": "juz-28",
+   "scope": "juz:28",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441 (جزء قد سمع)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H (juz-28)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1441-normal",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": "normal",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441 (العادي)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H (normal)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1441-pocket",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": "pocket",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1441 (الجيب)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1441H (pocket)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1442-juz-29",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": "juz-29",
+   "scope": "juz:29",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1442 (جزء تبارك)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1442H (juz-29)",
+   "text": null
+  },
+  {
+   "id": "hafs-kfgqpc-1442-standard",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": "standard",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1442 (المعياري)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1442H (standard)",
+   "text": null,
+   "page_count": 521
+  },
+  {
+   "id": "hafs-kfgqpc-1443-premium",
+   "riwayah": "hafs",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": "premium",
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية حفص، 1443 (الممتاز)",
+   "name_en": "Madinah muṣḥaf, Ḥafṣ, 1443H (premium)",
+   "text": null
+  },
+  {
+   "id": "qalun-kfgqpc-1441",
+   "riwayah": "qalun",
+   "publisher": "kfgqpc",
+   "year_hijri": 1441,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية قالون، 1441",
+   "name_en": "Madinah muṣḥaf, Qālūn, 1441H",
+   "text": null
+  },
+  {
+   "id": "qalun-kfgqpc-1443",
+   "riwayah": "qalun",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية قالون، 1443",
+   "name_en": "Madinah muṣḥaf, Qālūn, 1443H",
+   "text": "qalun",
+   "layers": {
+    "package": "qalun",
+    "compared": {
+     "artwork": "1443-qalon.zip",
+     "sha256": "08ebd0b0ecbc5822da1eaa13a77e93a920383ee652a3b72bec09ec59de35f2da",
+     "through": "quran-svg mushafs/qalon/kfqc, the pages traced from that archive",
+     "date": "2026-12-30",
+     "layers": [
+      "ayah",
+      "page",
+      "line"
+     ],
+     "line_moves": [
+      {
+       "from": 11636,
+       "to": 11635
+      },
+      {
+       "from": 45547,
+       "to": 45546
+      }
+     ]
+    },
+    "waqf": "qalun-kfgqpc-1443"
+   },
+   "letters": "not_compared",
+   "year_basis": "The KFGQPC page artwork of that year (1443-qalon.zip). Every page and line start was held against it, and all agree but 2 line starts, which follow the artwork. The text package itself states no year."
+  },
+  {
+   "id": "shubah-kfgqpc-1442",
+   "riwayah": "shubah",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية شعبة، 1442",
+   "name_en": "Madinah muṣḥaf, Shuʿbah, 1442H",
+   "text": null
+  },
+  {
+   "id": "shubah-kfgqpc-1443",
+   "riwayah": "shubah",
+   "publisher": "kfgqpc",
+   "year_hijri": 1443,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية شعبة، 1443",
+   "name_en": "Madinah muṣḥaf, Shuʿbah, 1443H",
+   "text": "shubah",
+   "layers": {
+    "package": "shubah",
+    "compared": {
+     "artwork": "1443-shubah.zip",
+     "sha256": "a788777b56a1784ab8aecd042fc0149e4e96a019450a24f586a4552d0d2dd426",
+     "through": "quran-svg mushafs/shubah/kfqc, the pages traced from that archive",
+     "date": "2026-12-30",
+     "layers": [
+      "ayah",
+      "page",
+      "line"
+     ],
+     "line_moves": [
+      {
+       "from": 44320,
+       "to": 44319
+      },
+      {
+       "from": 74520,
+       "to": 74519
+      }
+     ]
+    },
+    "waqf": "shubah-kfgqpc-1443"
+   },
+   "letters": "not_compared",
+   "year_basis": "The KFGQPC page artwork of that year (1443-shubah.zip). Every page and line start was held against it, and all agree but 2 line starts, which follow the artwork. The text package itself states no year."
+  },
+  {
+   "id": "susi-kfgqpc-1437",
+   "riwayah": "susi",
+   "publisher": "kfgqpc",
+   "year_hijri": 1437,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية السوسي، 1437",
+   "name_en": "Madinah muṣḥaf, Sūsī, 1437H",
+   "text": "susi",
+   "layers": {
+    "package": "susi",
+    "layout": "susi-kfgqpc-1437",
+    "waqf": "susi-kfgqpc-1437"
+   },
+   "letters": "not_compared",
+   "year_basis": "The year the print states in its closing pages. Pages, lines and āyah ends were read from its scan (sources/layouts/susi-kfgqpc-1437)."
+  },
+  {
+   "id": "warsh-kfgqpc-1440",
+   "riwayah": "warsh",
+   "publisher": "kfgqpc",
+   "year_hijri": 1440,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية ورش، 1440",
+   "name_en": "Madinah muṣḥaf, Warsh, 1440H",
+   "text": null
+  },
+  {
+   "id": "warsh-kfgqpc-1442",
+   "riwayah": "warsh",
+   "publisher": "kfgqpc",
+   "year_hijri": 1442,
+   "variant": null,
+   "scope": "full",
+   "name_ar": "مصحف المدينة النبوية برواية ورش، 1442",
+   "name_en": "Madinah muṣḥaf, Warsh, 1442H",
+   "text": "warsh",
+   "layers": {
+    "package": "warsh",
+    "compared": {
+     "artwork": "1442-ai-warsh.zip",
+     "sha256": "2a0c65131dac5a922502fb4740034fb4ffc57792a0b6e5c1cc34c5a3339dd5d7",
+     "through": "quran-svg mushafs/warsh/kfqc, the pages traced from that archive",
+     "date": "2026-12-30",
+     "layers": [
+      "ayah",
+      "page",
+      "line"
+     ],
+     "line_moves": []
+    },
+    "waqf": "warsh-kfgqpc-1442"
+   },
+   "letters": "not_compared",
+   "year_basis": "The KFGQPC page artwork of that year (1442-ai-warsh.zip). Every page and line start was held against it, and all agree. The text package itself states no year."
+  }
+ ]
+}

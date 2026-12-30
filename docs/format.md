@@ -100,13 +100,12 @@ No field holds both. A key that ends in `_starts` holds positions. Only the
   heading from that flag. Only al-Fātiḥah's basmalah is ever in `words` (the
   rule above).
 - **`page_starts` is read** from the release's explicit page breaks;
-  **`line_starts` is reconstructed** and declared under `layers.derived.line`
-  with its score. A line is counted within the whole muṣḥaf; the views convert
-  it to a line within the page. Bazzī has no v2 release to score against, so its
-  file says `"validated": false`; its lines are nonetheless identical, word for
-  word, to Ḥafṣ's.
-- **`juz_starts`** comes from the v2 CSV and is absent for Bazzī, which has
-  none; `layers.absent` says why.
+  **`line_starts` is taken from the printed muṣḥaf the package follows**, named
+  in `layers.derived.line.print`. That field is `null` for Sūsī and Bazzī, whose
+  lines are inferred. A line is counted within the whole muṣḥaf; the views
+  convert it to a line within the page. See *Page is read; line follows a print*.
+- **`juz_starts`** is where the printed muṣḥaf starts each juz. It is absent for
+  Bazzī, which has no print to read; `layers.absent` says why.
 - **`hizb_starts`** holds the 60 ḥizbs, and beside it a file carries the
   subdivision its printed muṣḥaf uses: **`rubu_al_hizb_starts`**, 240 quarters,
   in Ḥafṣ and Shuʿbah, or **`thumn_starts`**, 480 eighths, in Warsh, Qālūn,
@@ -401,13 +400,15 @@ Three things a consumer needs:
 
 - **A file carries one subdivision.** `layers.absent` names the other with the
   reason, and names all three for Bazzī.
-- **`hizb_starts` follows the print, `juz_starts` follows the v2 CSV, and they
-  disagree in six places.** A juz is two ḥizbs, so `hizb_starts[2·(k−1)]` is
-  where the printed muṣḥaf starts juz *k*. That is not `juz_starts[k−1]` at
-  juz 4 and 11 in Ḥafṣ, 20 and 22 in Qālūn, and 11 and 26 in Dūrī and Sūsī.
-  `layers.derived.divisions.juz_differs_from_layout` lists them per file, and
-  `docs/known-issues.md` §11 has the detail. Neither layer is corrected to the
-  other.
+- **`juz_starts` and `hizb_starts` follow the print.** A juz is two ḥizbs, so
+  `juz_starts[k−1]` is `hizb_starts[2·(k−1)]`. The v2 CSV starts a juz at another
+  āyah at juz 4 and 11 in Ḥafṣ, 20 and 22 in Qālūn, and 11 and 26 in Dūrī and
+  Sūsī. `layers.derived.divisions.juz_differs_from_layout` lists them per file,
+  and `docs/known-issues.md` §11 has the detail.
+- **Divisions belong to the muṣḥaf, not to the text.** Each file in
+  `data/layers/` has its own, and `status` says whether they were read from that
+  print. They were in Dūrī 1429, 1436 and 1443 and in Sūsī 1437, and all four
+  divide at the same words.
 - **The same division is not the same word across muṣḥafs.** Ḥafṣ and Shuʿbah
   divide at the same 240 words, and Dūrī and Sūsī at the same 480, but only
   183 of Ḥafṣ's 240 fall on a Qālūn thumn.
@@ -435,6 +436,60 @@ need a second copy of the words. `data/print/<key>.json` (`quran-print-layers
 `words_sha256` is of the words joined with one line feed. A reader checks it
 before using a position, and the build fails if the words change.
 
+## Muṣḥafs by id
+
+`registry/mushafs.json` names every muṣḥaf: `<riwayah>-kfgqpc-<year>`, with a word
+for the printing where one year has several, such as `hafs-kfgqpc-1441-pocket`.
+The build makes three files from it:
+
+| file | holds | names a word by |
+|---|---|---|
+| `data/texts/<riwayah>.json` | the words of the riwāyah and their numbers | position in `words`, and `numbering` |
+| `data/layers/<id>.json` | āyāt, pages, lines, signs and divisions of one muṣḥaf | shared number |
+| `data/mushafs/<id>.json` | both, joined | position, as in `data/mushaf/<key>.json` |
+
+The ready file is `quran-mushaf 1.1` (`schema/mushaf-1.1.json`): everything of
+1.0 with fields added, so a reader of 1.0 that ignores unknown fields reads it.
+
+- **The text is the KFGQPC package's.** `mushaf.letters` is `compared` in Dūrī
+  1443, whose letters and vowel signs were held against its scan with no
+  difference found (`provenance.print.limits` says how far that reaches). It is
+  `not_compared` in every other muṣḥaf.
+- **The waqf signs are those of the print**, in every published muṣḥaf. The
+  words where a print differs from the package are in `sources/waqf/<id>.csv`,
+  and `provenance.waqf` says what was compared and how: Dūrī 1429 at 4 words,
+  Dūrī 1436 at 232, Dūrī 1443 at 375, Sūsī 1437 at 445, Warsh 1442 and Qālūn 1443
+  at 2 each (7:122 and 43:65), Shuʿbah 1443 at none. The files by riwāyah,
+  `data/mushaf/` and `data/texts/`, keep the package as it is.
+- **`status` says where each layer came from.** `print`: read from this printed
+  muṣḥaf, or held against its pages and corrected to them. `package`: taken from the text package, and not checked against the
+  print. `absent`: not known. A sign that was not looked for in a print is never
+  reported as missing from it.
+- **`year_basis` says what the year in the id rests on.** For Shuʿbah, Warsh and
+  Qālūn it is the Complex's page artwork of that year: the package's āyah ends, pages
+  and lines were held against it (`provenance.compared`). Warsh agrees everywhere.
+  Four line starts of the package differed and follow the artwork, one word each: Qālūn 4:90 and 24:35, Shuʿbah
+  23:50 and 74:53. The three Dūrī muṣḥafs and Sūsī 1437 state their year in
+  their closing pages, and their pages, lines and āyah ends were read from their
+  scans (`sources/layouts/<id>/`, `provenance.print`).
+- **Two muṣḥafs over one text can count āyāt differently.** 67:9 is counted in
+  Dūrī 1429 and 1443 (6,218) and not in Dūrī 1436 and Sūsī 1437 (6,217).
+  `counting.measured_from.print` names the print whose āyah marks were counted.
+  `counting.declared_by` keeps what its closing pages say, which for 1429 and
+  1443 is 6,214.
+- **`word_changes`** lists the words a muṣḥaf writes otherwise than the text, by
+  number, as `replace`, `join` or `split`. It is empty in every muṣḥaf now.
+- **`font`** is the font the text was released with, which is the one that draws
+  its codepoints. **`print_font`** is a font that draws the letters as that print
+  does; no muṣḥaf has one yet.
+- **`sūrah:āyah:word` is an address in one muṣḥaf.** Two muṣḥafs can give one
+  word different addresses, where they count āyāt or join words differently.
+  Give the muṣḥaf id with it, and join data on the number.
+
+A muṣḥaf with `status: no_data` in `data/mushafs.json` is only named so far. A
+page count is not limited; a muṣḥaf that prints a part of the Qurʾān is listed
+with its `scope`, and the build cannot make its files yet.
+
 ## The text is the release's, codepoint for codepoint
 
 `words[i]` is what the package writes. Nothing is stripped and nothing is
@@ -443,6 +498,10 @@ normalised; every file says so in its `normalization` block:
 ```json
 "normalization": { "applied": "none", "note": "…" }
 ```
+
+One word is an exception: Qālūn 20:134, where the release types ۖ before the last
+sign of the word and `marks` gives it after the word, as the print does
+(`docs/known-issues.md`, 8b).
 
 Two consequences a consumer needs.
 
@@ -502,31 +561,42 @@ The kashida, the editorial signs and the invisible controls are ink, not
 letters: `rasm`, `pointed` and `plain` drop all three, the search fold drops
 them, and two words that differ only by one of them are one word.
 
-## Page is read; line is reconstructed
-
-These are not equally sound, and the format keeps them apart.
+## Page is read; line follows a print
 
 **Page** is read from the release. Every `.docx` marks its page turns
 explicitly — 603 `<w:br w:type="page"/>` elements, giving 604 pages. Checked
 against the v2 CSVs, the page of every āyah agrees. It is available for **all
 seven muṣḥafs, Bazzī included**, which has no CSV at all.
 
-**Line is not encoded anywhere.** It is inferred from the document's line
-breaks, paragraph boundaries and headings. Ḥafṣ scores 6,131 of 6,236 āyāt
-against the CSV that states the line, roughly 98.3%; the residual overshoots
-by one or two on pages the publisher sets specially, al-Fātiḥah above all. So:
+**Line is not encoded in any release.** The Word document breaks its own lines,
+and those are not the lines of a printed muṣḥaf. So the package is matched to a
+print by what it does state, its āyah ends and its pages, and the lines are
+taken from that print:
 
-- every file declares the line layer under `layers.derived.line`, with its score;
-- `line_disagreements` lists **every āyah** where the reconstruction differs
-  from the release that states it, so a consumer can exclude them rather than
-  discover them;
-- Bazzī has no v2 release, so it is not scored against one, and its file says
-  `"validated": false`. That is a statement about the *check*, not about the
-  data: mapped through the shared numbering its lines are identical, word for
-  word, to Ḥafṣ's, and so carry Ḥafṣ's accuracy. See `docs/known-issues.md` §6.
+| text | print it follows | line starts corrected, of 8,820 |
+|---|---|---|
+| Ḥafṣ | `hafs-kfgqpc-1441` | 2 |
+| Shuʿbah | `shubah-kfgqpc-1443` | 2 |
+| Warsh | `warsh-kfgqpc-1442` | 0 |
+| Qālūn | `qalun-kfgqpc-1443` | 2 |
+| Dūrī | `duri-kfgqpc-1436` | 573 |
+| Sūsī | none found | inferred lines kept |
+| Bazzī | none found | inferred lines kept |
 
-Treat `line_starts` as an aid to layout, not as a citable fact. Treat
-`page_starts` as a fact.
+A text follows a print only where **every** āyah end and every page start is the
+same. The build stops if one is not.
+
+- `layers.derived.line` names the print in `print`, says where its lines were
+  read in `read_from`, and counts the line starts it corrected. The score of the
+  lines first inferred from the document is kept in `inferred_from_package`.
+- Where `print` is `null`, `print_reason` says why, and `line_starts` is the
+  inference from the document's breaks. Treat it as an aid to layout, not as a
+  citable fact.
+- `line_disagreements` lists every āyah where an inferred line differs from the
+  v2 CSV. It is empty where the lines come from a print, and in Bazzī, which has
+  no CSV to be scored against.
+
+See `docs/known-issues.md` §6.
 
 ## Departures from the source
 
@@ -655,9 +725,9 @@ muṣḥaf has.
 
 ## Known issues
 
-Listed in full in [`known-issues.md`](known-issues.md): the reconstructed
-lines, the ۞ discrepancy, the incomparable waqf conventions, Bazzī's missing
-layers, the imlāʾī residual, and the open counting finding at 78:40.
+Listed in full in [`known-issues.md`](known-issues.md): the lines of Sūsī
+and Bazzī, which follow no print, the ۞ discrepancy, the incomparable waqf
+conventions, Bazzī's missing layers, the imlāʾī residual, and the open counting finding at 78:40.
 
 ## The names
 

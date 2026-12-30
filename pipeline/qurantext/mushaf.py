@@ -106,7 +106,7 @@ def _provenance(r: Riwayah) -> dict:
             "release_year": spec.csv_year,
             "sha256": _sha256(layout),
             "origin": sources.origin(spec.csv_slug, layout.name),
-            "used_for": ["juz", "line_check"],
+            "used_for": ["juz_check", "line_check"],
         }
     return out
 
@@ -529,6 +529,7 @@ def write_mushafs(words: list[Word], riwayahs: list[Riwayah]) -> dict[str, dict]
     Imlāʾī is derived here for whichever release supplies it, and the
     ``counting`` block once the file's own āyah layer exists.
     """
+    from . import print_lines  # it reads documents, so it imports this module
     MUSHAF_DIR.mkdir(parents=True, exist_ok=True)
     for stale in MUSHAF_DIR.glob("*.min.json"):
         stale.unlink()
@@ -542,12 +543,14 @@ def write_mushafs(words: list[Word], riwayahs: list[Riwayah]) -> dict[str, dict]
             doc["layers"]["absent"].pop("rasm_imlai", None)
         doc["counting"] = counting.derive(doc, words)
         divisions.apply(doc)
+        print_lines.apply(doc)
         _dump(MUSHAF_DIR / f"{r.key}.json", doc)
         docs[r.key] = doc
     return docs
 
 
-def write_manifest(docs: dict[str, dict], prints: dict[str, dict]) -> dict:
+def write_manifest(docs: dict[str, dict], prints: dict[str, dict],
+                   ready: dict[str, dict]) -> dict:
     """Every emitted file and every source package, each with its SHA-256.
 
     A dataset becomes citable when a reader can prove which release a file came
@@ -564,7 +567,10 @@ def write_manifest(docs: dict[str, dict], prints: dict[str, dict]) -> dict:
         "generated": stamp.generated(),
         "normative": [f"data/mushaf/{k}.json" for k in docs]
                      + ["data/word-index.json", "data/word-index.csv"]
-                     + [f"data/print/{k}.json" for k in prints],
+                     + [f"data/print/{k}.json" for k in prints]
+                     + ["data/mushafs.json"]
+                     + sorted(f"data/texts/{k}.json" for k in docs)
+                     + [f"data/layers/{k}.json" for k in ready],
         "note": "Only the files listed under `normative` define the format. "
                 "Everything else is a generated view of them.",
         "sources": {

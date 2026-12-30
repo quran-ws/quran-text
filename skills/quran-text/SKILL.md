@@ -129,9 +129,9 @@ print(row["warsh"])        # {'surah': 2, 'ayah': 253, 'ayah_last': 254, 'relati
   measurement of one release, and `counting.measured_from` names it. Dūrī here
   is measured from a 2022 package while the other six are on 2026 v3.0, and
   KFGQPC printings of one muṣḥaf disagree with each other about 67:9.
-- Do not treat `line_starts` as a fact: pages are read from the release, lines
-  are reconstructed (`layers.derived.line` gives the score); Bazzī's are
-  unvalidated.
+- Check `layers.derived.line.print` before you cite a line. It names the printed
+  muṣḥaf the lines come from. In Sūsī and Bazzī it is `null`: their lines are
+  inferred and follow no known print.
 - Do not "fix" a spelling: `words[i]` is the KFGQPC release's text exactly, and
   Warsh, Qālūn and Sūsī use Arabic Extended-B codepoints that many fonts lack —
   that is the font, not the data.

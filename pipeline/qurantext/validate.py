@@ -328,6 +328,13 @@ def release_text(r: Riwayah) -> str:
     return "".join(_AYAH_MARK.sub(" ", " ".join(kept)).split())
 
 
+#: The one place where the published order of two signs is not the release's:
+#: Qālūn 20:134 types ۖ before the superscript alef that ends the word, and the
+#: print draws it after the word (docs/known-issues.md, 8b).  Each entry has to
+#: be in the release exactly once, so a second such place is still a finding.
+REORDERED = {"qalun": ("\u062f\u064e\u0649\u06d6\u0670", "\u062f\u064e\u0649\u0670\u06d6")}
+
+
 def check_printed_text(docs: dict[str, dict], riwayahs,
                        release=release_text) -> list[dict]:
     """Each muṣḥaf file, marks re-attached, must spell its release exactly.
@@ -352,6 +359,8 @@ def check_printed_text(docs: dict[str, dict], riwayahs,
             continue
         printed = printed_text(doc)
         expected = release(r)
+        if key in REORDERED and expected.count(REORDERED[key][0]) == 1:
+            expected = expected.replace(*REORDERED[key])
         if printed != expected:
             at = next((i for i, (x, y) in enumerate(zip(printed, expected))
                        if x != y), min(len(printed), len(expected)))

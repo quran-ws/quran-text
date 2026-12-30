@@ -106,8 +106,8 @@ $t = $warsh->thumn(480);
 check('thumn 480', [$t->firstAyah()->key(), $t->hizb()->number, $t->numberInHizb()], ['106:1', 60, 8]);
 check('word thumn', $warsh->wordAt(0)->thumn()->number, 1);
 check('thumn class', [$warsh->thumn(9)::class, $warsh->thumn(9)->number], [QuranText\Thumn::class, 9]);
-// Where the print and the layout CSV start a juz at different āyāt, each layer keeps its own.
-check('juz 4 and hizb 7', [$hafs->juz(4)->firstAyah()->key(), $hafs->hizb(7)->firstAyah()->key()], ['3:92', '3:93']);
+// A juz starts where the print starts it, at every second ḥizb, not where the layout CSV does.
+check('juz 4 and hizb 7', [$hafs->juz(4)->firstAyah()->key(), $hafs->hizb(7)->firstAyah()->key()], ['3:93', '3:93']);
 check('hafs has divisions', [$hafs->has('hizb'), $hafs->has('rubu_al_hizb'), $hafs->has('thumn')], [true, true, false]);
 try { $hafs->thumn(1); check('hafs thumn', false, true); } catch (LogicException $e) { check('hafs thumn msg', str_contains($e->getMessage(), 'no thumn layer: this muṣḥaf divides the ḥizb into 4'), true); }
 try { $bazzi->hizb(1); check('bazzi hizb', false, true); } catch (LogicException $e) { check('bazzi hizb msg', str_contains($e->getMessage(), 'no hizb layer: no printed muṣḥaf'), true); }
@@ -153,6 +153,9 @@ check('index listed', count(array_filter(iterator_to_array($idx, false), fn ($w)
 check('numbering total hafs', $hafs->numberingTotal(), $idx->total);
 check('numbering total warsh', $warsh->numberingTotal(), $idx->total);
 check('heading not in words', [$hafs->surah(2)->hasBasmalah, $hafs->surah(2)->basmalah(), $warsh->surah(2)->basmalah()], [true, null, null]);
+
+$m = Mushaf::load($out . 'mushafs/hafs-kfgqpc-1405.json');
+check('ready mushaf', [$m->key, $m->page(5)->start, $m->ayah(2, 26)->text()], ['hafs-kfgqpc-1405', 326, $hafs->ayah(2, 26)->text()]);
 
 echo $failures === 0 ? "OK\n" : "$failures failure(s)\n";
 exit($failures === 0 ? 0 : 1);

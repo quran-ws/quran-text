@@ -25,7 +25,7 @@ so no year of printing and no date of a committee decision was read, and
 | layer | published | proved by both measures | looked at on the drawing | unproved |
 |---|---|---|---|---|
 | page starts | 604 | from the line starts | from the line starts | 0 |
-| line starts | 8,820 | 8,820 | 2 (where the current Ḥafṣ differs) | 0 |
+| line starts | 8,820 | 8,820 | 2 (where the text package differs) | 0 |
 | waqf signs | 4,272 | 4,260 | 12 | 0 |
 
 **Line starts** are found from the outlines, without the file's line labels, in
@@ -45,16 +45,17 @@ saktah sīn has the shape of the letter sīn and only the first search covers it
 Both checks were tested with planted faults, and all were found. The details and
 thresholds are in `print.json`, under `method`.
 
-## Two line starts that differ from the current Ḥafṣ
+## Two line starts that differ from the text package
 
-| page | line | this edition starts at | `hafs.json` starts at |
+| page | line | this edition starts at | the package starts at |
 |---|---|---|---|
 | 345 | 8 | 23:50:2 | 23:50:3 |
 | 577 | 4 | 74:53:3 | 74:53:4 |
 
-The line table of `hafs.json` comes from the Complex's text release. The drawing
+The package's lines were inferred from the Complex's text release. The drawing
 is as above, and so is the Complex's PDF of the medium size printed in 1440H
-(`wasat39`, both pages looked at). `hafs.json` is not changed by this layer.
+(`wasat39`, both pages looked at). `data/mushaf/hafs.json` now takes its lines from
+this edition, so the two files agree.
 
 ## The comparison with 1405H
 

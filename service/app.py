@@ -5,6 +5,7 @@
 GET /                      the page
 GET /download?…            one file, every option a query parameter
 GET /editions              the seven riwāyāt and what each carries
+GET /mushafs               every muṣḥaf by id, its files and where each layer was read
 GET /map                   every āyah or word of one riwāyah with its counterpart in the others
 GET /compare?ayah=2:255    one Kūfī āyah in all seven, differing words flagged
 GET /files                 every dataset file with size and SHA-256
@@ -36,7 +37,7 @@ app = FastAPI(
     description=(
         "The Qurʾān as text in seven riwāyāt — Ḥafṣ, Shuʿbah, Warsh, Qālūn, Dūrī, Sūsī, "
         "Bazzī — from the King Fahd Complex's own releases, in the format your app wants. "
-        "Every option is a query parameter, so the URL you build here is the file forever.\n\n"
+        "Every option is a query parameter, so a URL names one file. A correction of the data reaches it, and `/version` shows it.\n\n"
         "The common case is one URL: `/download?edition=hafs&format=txt`."),
     docs_url=None, redoc_url=None,
 )
@@ -133,6 +134,9 @@ Flag = Annotated[bool, Query()]
 def download(
     request: Request,
     edition: Edition = "hafs",
+    mushaf: Annotated[str | None, Query(description=(
+        "A muṣḥaf by id, such as `hafs-kfgqpc-1405` (see `/mushafs`): the text of its riwāyah with "
+        "the pages, lines and waqf signs of that muṣḥaf. `edition` is then not needed"))] = None,
     text: Annotated[str, Query(description=(
         "Text forms, comma-separated, each its own column: `rasm_uthmani` as the KFGQPC muṣḥaf "
         "prints it; `rasm_imlai` plain modern spelling (Ḥafṣ only — the only release that carries "
@@ -151,7 +155,7 @@ def download(
         "Keep the ṣaḥḥa ࣌ the Warsh release prints after a word"))] = True,
     raised_dot: Annotated[bool, Query(description="Keep the raised round dot ࢈")] = True,
     lines: Annotated[bool, Query(description=(
-        "Break the text where the printed lines break (lines are reconstructed, see docs/format.md)"))] = False,
+        "Break the text where the printed lines break (those of the print the text follows; reconstructed in Sūsī and Bazzī by `edition`, see docs/format.md)"))] = False,
     pages: Annotated[bool, Query(description="txt/md: a `# page N` line at every page turn")] = False,
     fields: Annotated[str | None, Query(description=(
         "Extra columns, comma-separated, from: " + ", ".join(FIELDS) + ". `hafs` adds the Kūfī "
@@ -180,8 +184,17 @@ def download(
     limit: Annotated[int | None, Query(description="Only the first N records (for previews)", ge=1)] = None,
     inline: Annotated[bool, Query(description="Show in the browser instead of downloading")] = False,
 ) -> Response:
+    if mushaf is not None:
+        try:
+            data.mushaf_by_id(mushaf)
+        except KeyError as e:
+            raise BadRequest(e.args[0]) from e
+        riwayah = data.riwayah_of(mushaf)
+        if "edition" in request.query_params and edition != riwayah:
+            raise BadRequest(f"mushaf={mushaf} is {riwayah}, not {edition}; give one of the two")
+        edition = riwayah
     options = Options(
-        edition=edition, text=text, markers=markers, waqf=waqf, sajdah=sajdah,
+        edition=edition, mushaf=mushaf, text=text, markers=markers, waqf=waqf, sajdah=sajdah,
         sajdah_line=sajdah_line, division=division, sah=sah, raised_dot=raised_dot,
         lines=lines, pages=pages,
         fields=tuple(f.strip() for f in fields.split(",") if f.strip()) if fields is not None else None,
@@ -246,6 +259,24 @@ def map_dataset(
 @app.get("/editions", summary="The seven riwāyāt and what each file carries")
 def editions() -> list[dict]:
     return [data.edition_info(key) for key in EDITIONS]
+
+
+@app.get("/mushafs", summary="Every muṣḥaf by id: its text, its files, and where each layer was read")
+def mushafs(request: Request) -> dict:
+    """`status` is `published`, or `no_data` for a muṣḥaf that is only named so
+    far. In `layer_status`, `print` was read from that printed muṣḥaf, `package`
+    was taken from the KFGQPC text package and not checked against the print,
+    and `absent` is not known. `letters` says whether the letters were compared
+    with the print."""
+    base = str(request.url.replace(query=None, path="/files/"))
+
+    def linked(files: dict) -> dict:
+        return {k: {**f, "url": base + f["path"].removeprefix("data/")} for k, f in files.items()}
+
+    index = data.mushaf_index
+    return {**index,
+            "texts": [{**t, "file": linked({"f": t["file"]})["f"]} for t in index["texts"]],
+            "mushafs": [{**m, "files": linked(m["files"])} if "files" in m else m for m in index["mushafs"]]}
 
 
 _DIFF_KIND = {"identical": "notation", "diacritic_variant": "vowels"}
@@ -338,6 +369,7 @@ for _route, _handler in (
     ("/download", download),
     ("/map", map_dataset),
     ("/editions", editions),
+    ("/mushafs", mushafs),
     ("/compare", compare),
     ("/version", version),
     ("/files", files),
