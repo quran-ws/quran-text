@@ -104,8 +104,8 @@ final class QuranTextTests: XCTestCase {
         XCTAssertEqual([t.hizb!.number, t.numberInHizb], [60, 8])
         XCTAssertEqual(warsh.wordAt(0).thumn?.number, 1)
         XCTAssertEqual(warsh.thumn(9)?.description, "thumn 9")
-        // Where the print and the layout CSV start a juz at different āyāt, each layer keeps its own.
-        XCTAssertEqual([hafs.juz(4)?.firstAyah?.key, hafs.hizb(7)?.firstAyah?.key], ["3:92", "3:93"])
+        // A juz starts where the print starts it, at every second ḥizb, not where the layout CSV does.
+        XCTAssertEqual([hafs.juz(4)?.firstAyah?.key, hafs.hizb(7)?.firstAyah?.key], ["3:93", "3:93"])
         XCTAssertTrue(hafs.has("hizb") && hafs.has("rubu_al_hizb") && !hafs.has("thumn"))
         XCTAssertNil(hafs.thumn(1))
         XCTAssertTrue(hafs.whyAbsent("thumn")?.hasPrefix("this muṣḥaf divides the ḥizb into 4") ?? false)
@@ -168,5 +168,12 @@ final class QuranTextTests: XCTestCase {
         XCTAssertTrue(Self.hafs.surah(2).hasBasmalah)
         XCTAssertNil(Self.hafs.surah(2).basmalah)
         XCTAssertNil(Self.warsh.surah(2).basmalah)
+    }
+
+    func testAReadyMushafLoadsLikeAnyOther() throws {
+        let m = try Mushaf.load(out.appendingPathComponent("mushafs/hafs-kfgqpc-1405.json"))
+        XCTAssertEqual(m.key, "hafs-kfgqpc-1405")
+        XCTAssertEqual(m.page(5).start, 326)
+        XCTAssertEqual(m.ayah(2, 26).text, Self.hafs.ayah(2, 26).text)
     }
 }

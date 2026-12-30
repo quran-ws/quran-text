@@ -44,6 +44,11 @@ def strip_controls(text: str) -> str:
     return "".join(" " if ch in (" ", "\u00a0") else ch for ch in text)
 
 
+#: A stop typed before the superscript alef that ends the word.  Qālūn 20:134
+#: is the one place; the print draws the stop after the word, as everywhere else.
+_STOP_BEFORE_DAGGER = re.compile("([ۖۗۘۙۚۛ])(ٰ)$")
+
+
 def split_trailing_signs(token: str) -> tuple[str, str, bool, str]:
     """Peel the signs that trail a word off the end of a token.
 
@@ -60,6 +65,7 @@ def split_trailing_signs(token: str) -> tuple[str, str, bool, str]:
     cues in the Warsh family when they sit on an interior alif, and the four
     places where a ṣaḥḥa is written mid-word are left where the release put it.
     """
+    token = _STOP_BEFORE_DAGGER.sub(r"\2\1", token)
     i = len(token)
     while i > 0 and (token[i - 1] in chars.WAQF_MARKS
                      or token[i - 1] == chars.SAJDAH_LINE

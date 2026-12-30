@@ -17,7 +17,7 @@ conversation, so the list survives.
       caller chaining on `&&` can act on it
 - [x] schema `$id`s resolve — they pointed at a GitHub path that would have 404ed
 - [x] no edition has an unexplained āyah end; `open-findings.json` is empty
-- [x] `ln` is exact for Ḥafṣ and Shuʿbah (6,236 / 6,236)
+- [x] `ln` follows a named print for Ḥafṣ, Shuʿbah, Warsh, Qālūn and Dūrī
 - [x] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`
 - [x] CI covers the service suite too — 39 tests, which needed pytest and
       fastapi and so had never run

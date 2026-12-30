@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 from .align import WRITTEN_JOINED, Column, align
 from .paths import DATA
+from . import registry
 from .sources import Riwayah, load_all
 from .tokenize import Token, tokenize
 
@@ -187,7 +188,6 @@ def build_words(riwayahs: list[Riwayah]) -> list[Word]:
     keys = [r.key for r in riwayahs]
 
     words: list[Word] = []
-    next_id = 1
     for surah in range(1, 115):
         per_surah = {k: [t for t in streams[k] if t.surah == surah] for k in ORDER}
         columns = align(per_surah, ORDER)
@@ -203,7 +203,7 @@ def build_words(riwayahs: list[Riwayah]) -> list[Word]:
             tokens = {k: col.token(k) for k in present}
             forms = {k: tokens[k].rasm_uthmani for k in present}
             words.append(Word(
-                id=next_id,
+                id=0,                     # given below, from the frozen numbers
                 surah=surah,
                 index=index,
                 key=f"{surah}:{canon.pointed}#{seen[canon.pointed]}",
@@ -229,5 +229,6 @@ def build_words(riwayahs: list[Riwayah]) -> list[Word]:
                 trailing={k: tokens[k].trailing for k in present
                           if tokens[k].trailing},
             ))
-            next_id += 1
+    for w, number in zip(words, registry.assign_numbers([w.key for w in words])):
+        w.id = number
     return words

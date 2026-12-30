@@ -35,6 +35,12 @@ class Dataset:
         ayah_map_doc = _read_json(root / "ayah-map.json")
         self.ayah_map = AyahMap(ayah_map_doc)
         self._kufi_refs = _invert_ayah_map(ayah_map_doc)
+        #: Every muṣḥaf of the registry by id (data/mushafs.json).  The files are
+        #: loaded when one is first asked for.
+        self.mushaf_index = _read_json(root / "mushafs.json")
+        self._by_id = {m["id"]: m for m in self.mushaf_index["mushafs"]}
+        self._ready: dict[str, Mushaf] = {}
+        self._refs_by_id: dict[str, dict[tuple[int, int], list[dict]]] = {}
         self._word_index: WordIndex | None = None
         self._lock = threading.Lock()
 
@@ -54,6 +60,22 @@ class Dataset:
         if m is None:
             raise KeyError(f"unknown edition {key!r}; one of {', '.join(EDITIONS)}")
         return m
+
+    def mushaf_by_id(self, id: str) -> Mushaf:
+        """The ready muṣḥaf ``id``: the riwāyah's text with that muṣḥaf's layers."""
+        entry = self._by_id.get(id)
+        if entry is None:
+            raise KeyError(f"unknown mushaf {id!r}; see /mushafs")
+        if entry["status"] != "published":
+            raise KeyError(f"mushaf {id!r} is listed but has no data yet; see /mushafs")
+        with self._lock:
+            if id not in self._ready:
+                self._ready[id] = Mushaf.load(self.root / "mushafs" / f"{id}.json")
+            return self._ready[id]
+
+    def riwayah_of(self, key: str) -> str:
+        """The riwāyah of an edition key or of a muṣḥaf id."""
+        return self._by_id[key]["riwayah"] if key in self._by_id else key
 
     def edition_info(self, key: str) -> dict:
         """What the page shows for one riwāyah: names, counts, what it lacks."""
@@ -118,13 +140,34 @@ class Dataset:
     def kufi_refs(self, edition: str, surah: int, ayah: int) -> list[dict]:
         """The Kūfī (Ḥafṣ) āyāt whose words fall in ``surah:ayah`` of ``edition``,
         each with how the two relate: ``[{"surah": 2, "ayah": 255, "relation": "split"}]``."""
+        if edition in self._by_id:
+            return self._mushaf_refs(edition).get((surah, ayah), [])
         return self._kufi_refs.get((edition, surah, ayah), [])
+
+    def _mushaf_refs(self, id: str) -> dict[tuple[int, int], list[dict]]:
+        """The Kūfī āyāt of each āyah of a muṣḥaf, by its own count.
+
+        Found from the word numbers, not from ``ayah-map.json``: that file counts as
+        the package does, and a printed muṣḥaf can count otherwise (67:9 in Dūrī)."""
+        m = self.mushaf_by_id(id)
+        with self._lock:
+            if id not in self._refs_by_id:
+                refs: dict[tuple[int, int], list[dict]] = {}
+                for kufi in self.mushafs["hafs"].ayahs:
+                    match, sura = kufi.to(m), kufi.surah.number
+                    ref = {"surah": sura, "ayah": kufi.number, "relation": match.relation}
+                    keys = [(sura, 0)] if match.relation == "unnumbered" else [
+                        (a.surah.number, a.number) for a in match.ayahs]
+                    for key in keys:
+                        refs.setdefault(key, []).append(ref)
+                self._refs_by_id[id] = refs
+            return self._refs_by_id[id]
 
     # -- raw files --
 
     def files(self) -> list[dict]:
         """Every file under ``data/`` with size, SHA-256 and the question it answers."""
-        answers = [(re.compile("^" + re.escape(f["path"]).replace(r"<key>", r"[a-z]+").replace(r"<file>", r"[A-Za-z0-9.\-]+")
+        answers = [(re.compile("^" + re.escape(f["path"]).replace(r"<key>", r"[a-z0-9\-]+").replace(r"<id>", r"[a-z0-9\-]+").replace(r"<file>", r"[A-Za-z0-9.\-]+")
                                + ("" if f["path"].endswith("/") else "$")), f)
                    for f in self.catalog["files"]]
         out = []
@@ -169,6 +212,16 @@ class Dataset:
             "format_version": "1.0",
             "dataset": self.catalog["generated"],
             "editions": editions,
+            # Added beside the editions, so a client that reads only those is
+            # not disturbed.
+            "texts": {t["id"]: {"version": t["version"], "file": f"texts/{t['id']}.json",
+                                "file_sha256": t["file"]["sha256"]}
+                      for t in self.mushaf_index["texts"]},
+            "mushafs": {m["id"]: {"text": m["text"], "text_version": m["text_version"],
+                                  "file": f"mushafs/{m['id']}.json",
+                                  "file_sha256": m["files"]["mushaf"]["sha256"],
+                                  "layers_sha256": m["files"]["layers"]["sha256"]}
+                        for m in self.mushaf_index["mushafs"] if m["status"] == "published"},
         }
 
     def file_path(self, relative: str) -> Path | None:

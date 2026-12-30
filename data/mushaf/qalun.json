@@ -1,7 +1,7 @@
 {
  "format": "quran-mushaf",
  "format_version": "1.0",
- "generated": "2026-09-08",
+ "generated": "2026-12-31",
  "mushaf": {
   "key": "qalun",
   "name_en": "Qālūn",
@@ -82,19 +82,20 @@
     "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
    },
    "used_for": [
-    "juz",
+    "juz_check",
     "line_check"
    ]
   },
   "divisions": {
    "evidence": "sources/divisions/qalun-thumn.json",
-   "sha256": "e788f189b825bf30e8f9006438be74194128078079753438685b9d0e0ea9733c",
+   "sha256": "6d911402e662c4358b713696ed29a91e4cef23b05be9c2ff8cf8b99854136598",
    "print": {
     "file": "qaloun-1.pdf",
     "sha256": "57386a907a400bbad0cbc16002acb314db08350b5c5aabd43a6362085fb306cc",
     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/qaloun-1/qaloun-1.pdf"
    },
    "used_for": [
+    "juz",
     "hizb",
     "thumn"
    ]
@@ -128,20 +129,25 @@
    "words_exclude": [
     "marks"
    ],
-   "how": "words[i] carries no mark: the waqf signs, ۩, the sajdah line and ۞ are in `marks`, addressed by position, and not in the string. Joining words with a single space therefore gives the text without this muṣḥaf's 10,395 signs — a different string, and a different offset for every character after the first one.",
+   "how": "words[i] carries no mark: the waqf signs, ۩, the sajdah line and ۞ are in `marks`, addressed by position, and not in the string. Joining words with a single space therefore gives the text without this muṣḥaf's 10,396 signs — a different string, and a different offset for every character after the first one.",
    "reattach": "To print what the release prints, re-attach each word's marks in the order `marks` lists them: a mark whose `side` is \"after\" is appended to the word with no space, and a mark whose `side` is \"before\" — ۞ — is written before it, separated by a space.",
    "download_service": "https://text.quran.ws/download returns the text with the marks in place, so a digest taken over joined `words` will not match it. The client libraries under lib/ do the re-attaching: Word.render() and Span.render(marks=...)."
   },
   "derived": {
    "line": {
-    "how": "reconstructed from the document's line breaks, paragraph boundaries and sūrah headings; printed lines are not encoded in the release",
+    "how": "taken from the printed muṣḥaf the package follows, whose āyāt and pages are the package's; the release itself does not encode printed lines",
     "validated": true,
-    "against": "UthmanicQaloun_v2-1.zip :: UthmanicQaloun_v2-1 data/QalounData_v2-1.csv",
-    "ayahs_checked": 6214,
-    "ayahs_agreeing": 6210
+    "print": "qalun-kfgqpc-1443",
+    "read_from": "the page artwork 1443-qalon.zip",
+    "line_starts_corrected": 2,
+    "inferred_from_package": {
+     "against": "UthmanicQaloun_v2-1.zip :: UthmanicQaloun_v2-1 data/QalounData_v2-1.csv",
+     "ayahs_checked": 6214,
+     "ayahs_agreeing": 6210
+    }
    },
    "divisions": {
-    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 480. hizb_starts is every 8th of thumn_starts.",
+    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 480. hizb_starts is every 8th of thumn_starts, and juz_starts every 2nd of hizb_starts.",
     "opening": 1,
     "inline_division_marks": 436,
     "margin_division_marks": 43,
@@ -167,7 +173,7 @@
    "kashida": "a kashida (U+0640) that carries a mark is a seat and is kept inside the word: where a hamzah, a small high yeh or a dagger alif has no letter of its own, the release writes it on a kashida. What precedes the seat belongs to the letter before it and what follows the seat belongs to the sign on it, which is the only place a stacked mark's owner is written down. A kashida carrying nothing is typography and is dropped",
    "waqf": "waqf-mark conventions differ by muṣḥaf and are not comparable across them: Warsh and Qālūn print one general sign where Ḥafṣ, Dūrī and Sūsī print seven distinct ones",
    "division": "the ۞ symbol is emitted exactly as the release prints it. The releases disagree about how often to print it — 199 times in Ḥafṣ, Shuʿbah and Bazzī against 433–437 in the others — and nothing here reconciles them",
-   "juz": "juz_starts is the layout CSV's; hizb_starts is the printed muṣḥaf's. They disagree at juz 20, 22: there hizb_starts[2·(juz−1)] is where the print starts the juz (layers.derived.divisions.juz_differs_from_layout)."
+   "juz": "juz_starts is the printed muṣḥaf's. The release's layout CSV starts juz 20, 22 at another āyah (layers.derived.divisions.juz_differs_from_layout)."
   }
  },
  "words": [
@@ -41590,7 +41596,7 @@
   "ࡲ۬لصِّرَٰطِ",
   "ࡴ۬لسَّوِيِّ",
   "وَمَنِ",
-  "ࡴٜهْتَدَىٰۖ",
+  "ࡴٜهْتَدَىٰ",
   "ࡴٜقْتَرَبَ",
   "لِلنَّاسِ",
   "حِسَابُهُمْ",
@@ -85908,7 +85914,7 @@
   11610,
   11616,
   11625,
-  11635,
+  11634,
   11643,
   11650,
   11657,
@@ -89797,7 +89803,7 @@
   45519,
   45528,
   45536,
-  45545,
+  45544,
   45552,
   45564,
   45575,
@@ -93393,9 +93399,9 @@
   41420,
   43863,
   46504,
-  49115,
+  49143,
   51669,
-  54251,
+  54323,
   56889,
   59517,
   62036,
@@ -117007,6 +117013,10 @@
    0
   ],
   [
+   41419,
+   0
+  ],
+  [
    41426,
    0
   ],
@@ -136643,30 +136653,5 @@
    "riwayahs_agree": true
   }
  ],
- "line_disagreements": [
-  {
-   "surah": 4,
-   "ayah": 44,
-   "derived": 15,
-   "source": 1
-  },
-  {
-   "surah": 20,
-   "ayah": 86,
-   "derived": 15,
-   "source": 2
-  },
-  {
-   "surah": 24,
-   "ayah": 36,
-   "derived": 15,
-   "source": 2
-  },
-  {
-   "surah": 24,
-   "ayah": 42,
-   "derived": 15,
-   "source": 1
-  }
- ]
+ "line_disagreements": []
 }

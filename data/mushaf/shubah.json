@@ -1,7 +1,7 @@
 {
  "format": "quran-mushaf",
  "format_version": "1.0",
- "generated": "2026-09-08",
+ "generated": "2026-12-31",
  "mushaf": {
   "key": "shubah",
   "name_en": "Shuʿbah",
@@ -82,7 +82,7 @@
     "archive_commit": "925b94346c2bd6a82df92a5ba3cfbec0bc63c512"
    },
    "used_for": [
-    "juz",
+    "juz_check",
     "line_check"
    ]
   },
@@ -95,6 +95,7 @@
     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/shuba-1/shuba-1.pdf"
    },
    "used_for": [
+    "juz",
     "hizb",
     "rubu_al_hizb"
    ]
@@ -134,14 +135,19 @@
   },
   "derived": {
    "line": {
-    "how": "reconstructed from the document's line breaks, paragraph boundaries and sūrah headings; printed lines are not encoded in the release",
+    "how": "taken from the printed muṣḥaf the package follows, whose āyāt and pages are the package's; the release itself does not encode printed lines",
     "validated": true,
-    "against": "UthmanicShuba_v2-0.zip :: UthmanicShuba_v2-0 data/shubaData_v2-0.csv",
-    "ayahs_checked": 6236,
-    "ayahs_agreeing": 6236
+    "print": "shubah-kfgqpc-1443",
+    "read_from": "the page artwork 1443-shubah.zip",
+    "line_starts_corrected": 2,
+    "inferred_from_package": {
+     "against": "UthmanicShuba_v2-0.zip :: UthmanicShuba_v2-0 data/shubaData_v2-0.csv",
+     "ayahs_checked": 6236,
+     "ayahs_agreeing": 6236
+    }
    },
    "divisions": {
-    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 240. hizb_starts is every 4th of rubu_al_hizb_starts.",
+    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 240. hizb_starts is every 4th of rubu_al_hizb_starts, and juz_starts every 2nd of hizb_starts.",
     "opening": 1,
     "inline_division_marks": 199,
     "margin_division_marks": 40,
@@ -89676,7 +89682,7 @@
   44295,
   44303,
   44310,
-  44318,
+  44317,
   44327,
   44336,
   44345,
@@ -93050,7 +93056,7 @@
   74490,
   74498,
   74505,
-  74517,
+  74516,
   74526,
   74536,
   74545,

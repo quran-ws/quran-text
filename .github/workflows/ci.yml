@@ -49,7 +49,7 @@ jobs:
       # Every word of every muṣḥaf, shaped with its own font: normalisation must
       # not change what HarfBuzz draws, and data/font-glyphs/ must be current.
       - name: Display gate
-        run: pytest -q conformance/display_test.py
+        run: pytest -q conformance/display_test.py conformance/modified_font_test.py
 
   service:
     runs-on: ubuntu-latest
