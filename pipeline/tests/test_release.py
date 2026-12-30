@@ -17,7 +17,7 @@ class Release(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name)
-        cls.folder = release.release("9.9.9", ROOT, cls.out)
+        cls.folder = release.release("9.9.9", ROOT, cls.out, "0" * 40)
         cls.manifest = json.loads((cls.folder / "manifest.json").read_text(encoding="utf-8"))
 
     @classmethod
@@ -33,11 +33,13 @@ class Release(unittest.TestCase):
     def test_every_mushaf_says_which_print_it_is(self):
         self.assertTrue(self.manifest["mushafs"])
         for m in self.manifest["mushafs"]:
-            for key in ("id", "name_en", "name_ar", "riwayah", "publisher", "year_hijri",
+            for key in ("id", "name_en", "name_ar", "riwayah", "publisher", "year_hijri", "year_basis",
+                        "qiraah_en", "qiraah_ar",
                         "page_count", "ayah_count", "counting_system", "text_version"):
                 self.assertTrue(m[key], f"{m['id']}: {key}")
             self.assertEqual(m["id"], f"{m['riwayah']}-{m['publisher']}-{m['year_hijri']}"
                              + (f"-{m['variant']}" if m["variant"] else ""))
+            self.assertTrue(self.manifest["publishers"][m["publisher"]]["name_ar"])
             for path in m["files"].values():
                 body = json.loads((self.folder / path).read_text(encoding="utf-8"))
                 self.assertIn(m["id"], (body["mushaf"].get("id"), body["mushaf"].get("key")))
@@ -55,7 +57,7 @@ class Release(unittest.TestCase):
 
     def test_a_published_version_is_refused(self):
         with self.assertRaises(SystemExit):
-            release.release("9.9.9", ROOT, self.out)
+            release.release("9.9.9", ROOT, self.out, "0" * 40)
 
 
 if __name__ == "__main__":

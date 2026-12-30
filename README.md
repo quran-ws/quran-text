@@ -30,8 +30,10 @@ composer require quran-ws/quran-text
 ## Mushafs
 
 Each one is a print of the King Fahd Complex: its pages, lines and ayahs over the text of its riwayah.
+The year is the one the print or its artwork gives; for 1405H it is the year the mushaf was
+approved. `year_basis` in [`mushafs.json`](data/mushafs.json) says what each year rests on.
 
-| Madinah Mushaf | Print | Pages | Ayahs | Name |
+| Madinah Mushaf | Year | Pages | Ayahs | Name |
 |---|---|---|---|---|
 | Hafs from Asim | 1405H | 604 | 6,236 | `hafs-kfgqpc-1405` |
 | Hafs from Asim | 1441H | 604 | 6,236 | `hafs-kfgqpc-1441` |

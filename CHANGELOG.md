@@ -11,8 +11,8 @@ versions of their own.
 ### Format
 
 - **The texts are on the CDN**, under `https://cdn.quran.ws/text/v1.0.0/`: the texts, the
-  layers, the ready muṣḥafs, the fonts and the schemas. `manifest.json` names every
-  muṣḥaf with its riwāyah, publisher and print year, and gives the SHA-256 of every file.
+  layers, the ready muṣḥafs and the fonts. `manifest.json` names every muṣḥaf with its
+  riwāyah, publisher, year and what that year rests on, and gives the SHA-256 of every file.
 - **A Ḥafṣ font shows the signs of the 1405H print.** New
   `data/print-fonts/Hafs1405Modified-v-0.1.ttf`: the Complex's Ḥafṣ font with five
   signs changed (imālah, ishmām, the three waqf dots, the ḥizb star, the sajdah
