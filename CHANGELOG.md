@@ -6,6 +6,14 @@ Notable changes to the published format and the data. The format is
 `1.0.0` is the first tagged release of the data. The packages in the registries have
 versions of their own.
 
+## JavaScript package 1.0.0
+
+`@quran.ws/text` 1.0.0 carries the data of `v1.0.0`. The words of Ḥafṣ do not change from
+0.1.1. Two line starts, the starts of juz 4 and 11 and
+`checkForUpdate()` are the corrected ones listed below. The TypeScript declarations now have
+`searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `loose` option of `search()` and
+`Span.loose`. The package now has the full `LICENSE`, with the Complex's terms, and `NOTICE.md`.
+
 ## 1.0.0 (2026-12-31)
 
 ### Format

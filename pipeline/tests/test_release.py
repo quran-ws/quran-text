@@ -60,5 +60,11 @@ class Release(unittest.TestCase):
             release.release("9.9.9", ROOT, self.out, "0" * 40)
 
 
+class JavaScriptPackage(unittest.TestCase):
+    def test_it_carries_the_licence_of_the_repository(self):
+        for name in ("LICENSE", "NOTICE.md", "LICENSES/CC-BY-4.0.txt"):
+            self.assertEqual((ROOT / "lib/js" / name).read_bytes(), (ROOT / name).read_bytes(), name)
+
+
 if __name__ == "__main__":
     unittest.main()

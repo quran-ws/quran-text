@@ -1,7 +1,7 @@
 # Before this repository goes public
 
-The repository is private, has no tags and no releases. This is what stands
-between it and a first public version. Tick items off here rather than in a
+The repository is public and its first release is `v1.0.0` (2026-12-31). This is
+the list that was kept before it, with what is still open. Tick items off here rather than in a
 conversation, so the list survives.
 
 ## Done
@@ -59,7 +59,7 @@ conversation, so the list survives.
 
 ## Decisions
 
-- [ ] **Flip to public.** Everything above is reversible while it is private;
+- [x] **Flip to public.** Everything above is reversible while it is private;
       publication is not — the data is mirrored the moment it is out.
 - [ ] **Publish the six packages** to npm, PyPI, Packagist, pub.dev and Maven
       Central? The manifests are ready and declare `CC-BY-4.0`. Registry names
