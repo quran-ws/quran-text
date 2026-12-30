@@ -106,7 +106,7 @@ def _provenance(r: Riwayah) -> dict:
             "release_year": spec.csv_year,
             "sha256": _sha256(layout),
             "origin": sources.origin(spec.csv_slug, layout.name),
-            "used_for": ["juz", "line_check"],
+            "used_for": ["juz_check", "line_check"],
         }
     return out
 
@@ -569,7 +569,7 @@ def write_manifest(docs: dict[str, dict], prints: dict[str, dict],
                      + ["data/word-index.json", "data/word-index.csv"]
                      + [f"data/print/{k}.json" for k in prints]
                      + ["data/mushafs.json"]
-                     + sorted({f"data/texts/{d['mushaf']['text']['id']}.json" for d in ready.values()})
+                     + sorted(f"data/texts/{k}.json" for k in docs)
                      + [f"data/layers/{k}.json" for k in ready],
         "note": "Only the files listed under `normative` define the format. "
                 "Everything else is a generated view of them.",

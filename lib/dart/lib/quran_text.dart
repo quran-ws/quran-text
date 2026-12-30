@@ -489,8 +489,7 @@ List<int> _divisionStarts(Mushaf m, String layer, List<int>? starts, int number)
   return starts;
 }
 
-/// One of the 60 ḥizbs.  `Hizb(2k-1)` starts where the print starts juz `k`,
-/// which is not always where `juz_starts` does (docs/known-issues.md §11).
+/// One of the 60 ḥizbs.  `Hizb(2k-1)` starts where juz `k` does.
 class Hizb extends Span {
   final int number;
 

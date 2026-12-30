@@ -684,8 +684,9 @@ dot is everywhere else in Dūrī. No word number changes.
 
 ### 9. Bazzī has no v2 release, so it has no juz layer
 
-`sources/` has `UthmanicBazzi-v-3.0.zip` and no `BazziData` package. The juz number
-comes from the v2 CSVs, so Bazzī has none, and its file names the absence in
+`sources/` has `UthmanicBazzi-v-3.0.zip` and no `BazziData` package. The juz
+starts of the other six were read from their prints (§11), and no Bazzī print was
+found, so Bazzī has none, and its file names the absence in
 `layers.absent` rather than emitting nulls. Its **pages are unaffected** — those
 come from the `.docx`, which every muṣḥaf has. The Bazzī document names no juz
 anywhere: it contains no occurrence of جزء, حزب or ربع.

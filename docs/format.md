@@ -466,8 +466,8 @@ The ready file is `quran-mushaf 1.1` (`schema/mushaf-1.1.json`): everything of
   print. `absent`: not known. A sign that was not looked for in a print is never
   reported as missing from it.
 - **`year_basis` says what the year in the id rests on.** For Shuʿbah, Warsh and
-  Qālūn it is the Complex's page artwork of that year: the package's pages and
-  lines were held against it (`provenance.compared`). Warsh agrees everywhere.
+  Qālūn it is the Complex's page artwork of that year: the package's āyah ends, pages
+  and lines were held against it (`provenance.compared`). Warsh agrees everywhere.
   Four line starts of the package differed and follow the artwork, one word each: Qālūn 4:90 and 24:35, Shuʿbah
   23:50 and 74:53. The three Dūrī muṣḥafs and Sūsī 1437 state their year in
   their closing pages, and their pages, lines and āyah ends were read from their

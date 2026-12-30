@@ -37,7 +37,7 @@ app = FastAPI(
     description=(
         "The Qurʾān as text in seven riwāyāt — Ḥafṣ, Shuʿbah, Warsh, Qālūn, Dūrī, Sūsī, "
         "Bazzī — from the King Fahd Complex's own releases, in the format your app wants. "
-        "Every option is a query parameter, so the URL you build here is the file forever.\n\n"
+        "Every option is a query parameter, so a URL names one file. A correction of the data reaches it, and `/version` shows it.\n\n"
         "The common case is one URL: `/download?edition=hafs&format=txt`."),
     docs_url=None, redoc_url=None,
 )

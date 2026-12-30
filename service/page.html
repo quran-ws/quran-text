@@ -747,6 +747,7 @@ page3 = m[<span class="s">"words"</span>][p[<span class="s">2</span>]:p[<span cl
 
   function mushafNote() {
     const m = mushafs.find(x => x.id === $("#mushaf").value);
+    if (current) editionNote();
     if (!m) { $("#mushaf-note").textContent = ""; return; }
     const read = Object.keys(m.layer_status).filter(k => m.layer_status[k] === "print");
     $("#mushaf-note").textContent = (read.length
@@ -755,17 +756,22 @@ page3 = m[<span class="s">"words"</span>][p[<span class="s">2</span>]:p[<span cl
       (m.letters === "compared" ? " The letters were compared with the print." : " The letters were not compared with the print.");
   }
 
+  // The counts are those of the muṣḥaf chosen; the package's where there is none.
+  function editionNote() {
+    const c = current, m = mushafs.find(x => x.id === $("#mushaf").value) || c;
+    $("#edition-note").innerHTML =
+      `<b style="color:var(--forest)">${escape(c.name_en)}</b>, the qiraah of ${escape(c.qiraah_en)} · ` +
+      `${escape((c.counting_system_en || c.counting_system).toLowerCase())} · ` +
+      `${m.ayah_count.toLocaleString()} āyāt · ${c.word_count.toLocaleString()} words · ${m.page_count} pages` +
+      (c.has.juz ? ` · ${c.juz_count} ajzāʾ` : ` · <b style="color:var(--forest)">no juz layer</b>`) +
+      (c.basmalah_counted ? "" : " · the basmalah of al-Fātiḥah is unnumbered here, and comes out as āyah 0");
+  }
+
   function onEdition() {
     current = editions[value("edition")];
     if (!current) return;
     mushafOptions();
     const c = current;
-    $("#edition-note").innerHTML =
-      `<b style="color:var(--forest)">${escape(c.name_en)}</b>, the qiraah of ${escape(c.qiraah_en)} · ` +
-      `${escape((c.counting_system_en || c.counting_system).toLowerCase())} · ` +
-      `${c.ayah_count.toLocaleString()} āyāt · ${c.word_count.toLocaleString()} words · ${c.page_count} pages` +
-      (c.has.juz ? ` · ${c.juz_count} ajzāʾ` : ` · <b style="color:var(--forest)">no juz layer</b>`) +
-      (c.basmalah_counted ? "" : " · the basmalah of al-Fātiḥah is unnumbered here, and comes out as āyah 0");
     document.documentElement.style.setProperty("--edition-font", `"${c.font.family}"`);
     fontNotes(c);
     setEnabled("#lbl-rasm_imlai", c.has.rasm_imlai);

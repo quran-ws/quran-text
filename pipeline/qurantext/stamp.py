@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 #: rebuilt ``data/``, so a date read from the log would be one commit behind
 #: whatever it described, and CI — rebuilding after that commit exists — would
 #: compute a different one and report a tree that never matches.
-EDITION = "2026-09-08"
+EDITION = "2026-12-31"
 
 
 def generated() -> str:

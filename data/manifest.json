@@ -1,7 +1,7 @@
 {
  "format": "quran-mushaf",
  "format_version": "1.0",
- "generated": "2026-09-08",
+ "generated": "2026-12-31",
  "normative": [
   "data/mushaf/hafs.json",
   "data/mushaf/shubah.json",
@@ -15,6 +15,7 @@
   "data/print/hafs-1405.json",
   "data/print/hafs-1441.json",
   "data/mushafs.json",
+  "data/texts/bazzi.json",
   "data/texts/duri.json",
   "data/texts/hafs.json",
   "data/texts/qalun.json",
@@ -360,17 +361,17 @@
   {
    "path": "data/ayah-map.json",
    "bytes": 2285199,
-   "sha256": "b4ea59b14c629ae5a95ca7e1cebca71227d25aa4d92ae4698a79db8caf21eea9"
+   "sha256": "565fec89e82e82110adb5baca9c0e9c82d3667ea4467cbb6b0fecd05e13f0fed"
   },
   {
    "path": "data/catalog.json",
    "bytes": 46452,
-   "sha256": "2a8fff8a05f3b5f3ff2211f8f87a99b666991acfc5a2554c10945f5abf030de6"
+   "sha256": "31f3c463f17c9811c1accfd9380a7ce99d9dc68e105c97e00e4ee55f6475690c"
   },
   {
    "path": "data/counting.json",
    "bytes": 467593,
-   "sha256": "36a76d8817e70eea76512798d43a576301496578cb6b3a825d4d74cfddecd85a"
+   "sha256": "eb94856bb2c758b36ca5c1ae1a8fe471f2b231027381ed8b0c70119f00c51664"
   },
   {
    "path": "data/differences.csv",
@@ -380,7 +381,7 @@
   {
    "path": "data/differences.json",
    "bytes": 211011,
-   "sha256": "6cc802f94967d863d507d298bf580c52e67dc2d78afb8aa11e93cb3815a3193a"
+   "sha256": "37bf5591ca6764bbab7daf937f3c629c3b2ce7230c7fc1d95b902c7a0ea08cf9"
   },
   {
    "path": "data/font-glyphs/bazzi.json",
@@ -454,48 +455,48 @@
   },
   {
    "path": "data/layers/duri-kfgqpc-1429.json",
-   "bytes": 162691,
-   "sha256": "88d334f15534f86d014b4a4ed1496b5a003464232adcb75c0e5e996be23426bb"
+   "bytes": 162628,
+   "sha256": "1f78b80397885aa9138b59e72b825ea9c563361f65db67fe6a9f76da4d3b9db8"
   },
   {
    "path": "data/layers/duri-kfgqpc-1436.json",
-   "bytes": 170527,
-   "sha256": "1a3092fea468a1a78cd2f0452ed7d04bdb27bdeee591e9ce33ac727c54e5ee76"
+   "bytes": 170464,
+   "sha256": "3f8497b0eb543d526ab9fefcd3237b3826cc96315d70c2e4664d439186298428"
   },
   {
    "path": "data/layers/duri-kfgqpc-1443.json",
-   "bytes": 171922,
-   "sha256": "5e29f15ae710ddf0f649d4219c0c852d435171f4422c53d0fcf190e21962516a"
+   "bytes": 171859,
+   "sha256": "3d28031b080154a17a43db1b6a41a97764df876e67dbca4864fb212d978f908e"
   },
   {
    "path": "data/layers/hafs-kfgqpc-1405.json",
-   "bytes": 167610,
-   "sha256": "3a0f3d4be80b2b7ecdfbddbe3e5bd9f408c46bfca4819a54f3051de2bb874a8e"
+   "bytes": 167558,
+   "sha256": "23bbb0b456368cbfa6966c77371bf18ac08aa1f2ce7cfc8216c52552cf9520a0"
   },
   {
    "path": "data/layers/hafs-kfgqpc-1441.json",
-   "bytes": 166705,
-   "sha256": "2c618ba0756a0b3a39986cbd6b8b1bfd1070e0d286dafda5a5e0a3ab6c16c3dc"
+   "bytes": 166929,
+   "sha256": "200f542625c8504be27dc0d02a5c2fc1d6e664315bc58f0cd9470e258d547694"
   },
   {
    "path": "data/layers/qalun-kfgqpc-1443.json",
-   "bytes": 220994,
-   "sha256": "324f2bf7ddb5bb2763a09f3d715009ebff2c529d9c1ea4fd6a7dbd9c6952bf6a"
+   "bytes": 220929,
+   "sha256": "769e9a6bfe57fb66351aa921af9778470a47989887224f90a3e15716b8829d12"
   },
   {
    "path": "data/layers/shubah-kfgqpc-1443.json",
-   "bytes": 161625,
-   "sha256": "08941efd88e36cd010f2168683bf3bde0f139e29ad680e53c996794f6e428ee3"
+   "bytes": 161570,
+   "sha256": "74ce3d240cdadcab9fda972961c4baa4afc68bfee75b7c62c167a50a2f98dd8a"
   },
   {
    "path": "data/layers/susi-kfgqpc-1437.json",
-   "bytes": 170611,
-   "sha256": "601bbe31966c9f291e7bbbede7b71e3b08cc706f3ddb2c4af3344f3a986fbea3"
+   "bytes": 170548,
+   "sha256": "2834c9603f302e252cd9a48c769fca690b1b692280c96637a390844bb0bd6af2"
   },
   {
    "path": "data/layers/warsh-kfgqpc-1442.json",
-   "bytes": 220626,
-   "sha256": "3a5c0241c74054c793ac49cffaaafda31854e36eb76467986fb0a9043296b1c2"
+   "bytes": 220566,
+   "sha256": "f9f867556f23e9808f9761971f0ff45179c1d3b16476700873592d78c95c48e0"
   },
   {
    "path": "data/mushaf/bazzi.csv.gz",
@@ -505,7 +506,7 @@
   {
    "path": "data/mushaf/bazzi.json",
    "bytes": 2004949,
-   "sha256": "33e14c4cc690faae20482c05c09797e317b44a354197ebe174483d8f06eaa25d"
+   "sha256": "faa4c60d4d499c7e58f1f2ba11f683a4d63dba3ec01080862062f3a3d68a57cb"
   },
   {
    "path": "data/mushaf/bazzi.nested.json.gz",
@@ -519,13 +520,13 @@
   },
   {
    "path": "data/mushaf/duri.json",
-   "bytes": 2053909,
-   "sha256": "8c7c215bf49b0cd943dae585e48239a22ebe6a88466e823cf39c0a8f1dbe2093"
+   "bytes": 2053915,
+   "sha256": "3e5ce3328664d3b8a7241dee053d5a0ad5d6b2024d23de3787207432f9075a44"
   },
   {
    "path": "data/mushaf/duri.nested.json.gz",
-   "bytes": 1322371,
-   "sha256": "148ae639f481284381f32a5f1e79f7a991b851b14af30a50ba807f3fee84574c"
+   "bytes": 1322376,
+   "sha256": "5a4adae9c8189f6370e74538d6433e7c7068820dcd7ff7c7df5b5e829c55d616"
   },
   {
    "path": "data/mushaf/hafs.csv.gz",
@@ -534,13 +535,13 @@
   },
   {
    "path": "data/mushaf/hafs.json",
-   "bytes": 3125430,
-   "sha256": "41efb9ab807d8c6fde6fafb76034175501ebe8879a85c3974dfa01faa413ec26"
+   "bytes": 3125436,
+   "sha256": "c7b11f8433849052ab3255c58c04dbaad74a1f8f42bbd7c51fdbae7a199f2101"
   },
   {
    "path": "data/mushaf/hafs.nested.json.gz",
-   "bytes": 1753717,
-   "sha256": "5881d933df44dc38b28fa18a79b340de6a976dbc7130c3eb2220e5e736c8984a"
+   "bytes": 1753724,
+   "sha256": "00d9f58d5d4671747168e5bb712cbdd64e4d695211bd7edb360b99f266281c72"
   },
   {
    "path": "data/mushaf/qalun.csv.gz",
@@ -549,13 +550,13 @@
   },
   {
    "path": "data/mushaf/qalun.json",
-   "bytes": 2164565,
-   "sha256": "51816761eef91463471ffe326dd6f5ae75d10a7079055c7b29ebe1483b41a618"
+   "bytes": 2164571,
+   "sha256": "462c8ea7f1d2cf346fca7263e7655aaab81221b6c0aaa06d2d1d410163175747"
   },
   {
    "path": "data/mushaf/qalun.nested.json.gz",
-   "bytes": 1326267,
-   "sha256": "0a7e20edbb40630292051de2788a56146d53e828cc8d69e13de0a2e2d149242d"
+   "bytes": 1326271,
+   "sha256": "00a7e669aff04c152cd3bd3328f5614a81f0f42b7cee5567b591f37f6b9e6fe5"
   },
   {
    "path": "data/mushaf/shubah.csv.gz",
@@ -564,13 +565,13 @@
   },
   {
    "path": "data/mushaf/shubah.json",
-   "bytes": 1999504,
-   "sha256": "355eb9cf5d701d24e632355c3250a227c487cf84d1c6203c52a636f29605c150"
+   "bytes": 1999510,
+   "sha256": "9185251ee2c4cc95cb8dbcbff10920eee87da7911c8c9d7a760d19792bdb4759"
   },
   {
    "path": "data/mushaf/shubah.nested.json.gz",
-   "bytes": 1306667,
-   "sha256": "4fe8a6676eb11d9342a153fabf3c8c27656e544e552f77a103ad6fa2a1781e29"
+   "bytes": 1306672,
+   "sha256": "69a0218a5eff6d8a7c51d67a8661c7b4fc1c1fc71936d73077b6f53700016768"
   },
   {
    "path": "data/mushaf/susi.csv.gz",
@@ -579,13 +580,13 @@
   },
   {
    "path": "data/mushaf/susi.json",
-   "bytes": 2040969,
-   "sha256": "2c289719665020ff37f256caf2cae3379734523606f0b0d58cd6067dbfaa7dfd"
+   "bytes": 2040975,
+   "sha256": "a237a44b06e9815ee98d0b55c8958febf4969ac8431bb10f12c4f2cfdbd697ed"
   },
   {
    "path": "data/mushaf/susi.nested.json.gz",
-   "bytes": 1320775,
-   "sha256": "7e7c5dc510991fbbf30ef3326ea145a3ec6464542fe9514aafcec5e0db8a272b"
+   "bytes": 1320781,
+   "sha256": "8a4df7681c680af90cd71e47615a9182220f0556225a4ddfde661e7c0fa18f27"
   },
   {
    "path": "data/mushaf/warsh.csv.gz",
@@ -594,73 +595,73 @@
   },
   {
    "path": "data/mushaf/warsh.json",
-   "bytes": 2167141,
-   "sha256": "7b428e02a5989e3350f97d0e6cec2ce990c4056b3b6b6470514adac12cb34b3a"
+   "bytes": 2167147,
+   "sha256": "05817d29dcf07c53f1454bc588c9bb6e6c9fc57454255d188482c37ba78eb621"
   },
   {
    "path": "data/mushaf/warsh.nested.json.gz",
-   "bytes": 1338515,
-   "sha256": "ac6087f1c869a241a2b7be9873d04f17134718c712c2e41f107426ef78414316"
+   "bytes": 1338521,
+   "sha256": "3c84d6bc874e2e1430a9a00ef8f31f1562c92549279c69f58dea83da01552610"
   },
   {
    "path": "data/mushafs/duri-kfgqpc-1429.json",
-   "bytes": 1694711,
-   "sha256": "6a4f3c5d12ce1381ce79245617e9ecaa54ea308b99a5eafd34cdd3aaccc1e646"
+   "bytes": 1694648,
+   "sha256": "b6fc3cef895a16aa4a7d1b817f437ad038bfd001fa10f8c482f917cf7e238a00"
   },
   {
    "path": "data/mushafs/duri-kfgqpc-1436.json",
-   "bytes": 1702549,
-   "sha256": "5e83646ae137610eb8bfecfc2145470c5f3217d5565d7eaa77dde40e4ac14a56"
+   "bytes": 1702486,
+   "sha256": "b691e31cd93022cf69e0f2dab7f341cebc996d0c35bfefa031b5858550f2a78a"
   },
   {
    "path": "data/mushafs/duri-kfgqpc-1443.json",
-   "bytes": 1703944,
-   "sha256": "cbc39c9544227b8d50476179169876ed52086896d6ba468ad5e8b737d5952623"
+   "bytes": 1703881,
+   "sha256": "93de50c646b3e04dcaa4d8a7052e644d67aa1a47175e6302601662e1994a3372"
   },
   {
    "path": "data/mushafs/hafs-kfgqpc-1405.json",
-   "bytes": 2550868,
-   "sha256": "99ae092beaaf505c816fd548e79937ec03360ef21caace312760399a28dbe83f"
+   "bytes": 2550816,
+   "sha256": "803c0140e6e42da1ff128a394a5cb8a4a03611bd65e242f5abb5e56ee25f19b8"
   },
   {
    "path": "data/mushafs/hafs-kfgqpc-1441.json",
-   "bytes": 2550000,
-   "sha256": "26319a36fe2b9a4ab1dfca72c0d51ac27fcbbaa5982ec05fd3f4e6136fd14034"
+   "bytes": 2550224,
+   "sha256": "f7c5c360e89b9aaec14331e17c5d50f1ffa9cd6ba4bbb119a61377c6033d3140"
   },
   {
    "path": "data/mushafs/qalun-kfgqpc-1443.json",
-   "bytes": 1734063,
-   "sha256": "c41d1267f5f6fcee6320674ba8cb80714b5171c79b94b1c3f4be85e28fa863ea"
+   "bytes": 1733998,
+   "sha256": "083abbe6732315f7c881cefdde62f2e5c2310709e7d9d4b397abf7fe08a17a0d"
   },
   {
    "path": "data/mushafs/shubah-kfgqpc-1443.json",
-   "bytes": 1652087,
-   "sha256": "d52d29341c6a64633df5b7245bff4f3a2c62c93265388a7d15736d41e60eaf3d"
+   "bytes": 1652032,
+   "sha256": "a64181a669b9fbb9bdad8ddff30e7066128865769abf73f4ed48a59dd5f0949d"
   },
   {
    "path": "data/mushafs/susi-kfgqpc-1437.json",
-   "bytes": 1687345,
-   "sha256": "856c8a7f611477a4f03886b84f59186f3176ce5beddf0876c2d1f87d4061a1a6"
+   "bytes": 1687282,
+   "sha256": "99328ecc6d2d8a59db6b8c42ef8b5a69b323d77ab84b725be63552f9732dcc60"
   },
   {
    "path": "data/mushafs/warsh-kfgqpc-1442.json",
-   "bytes": 1736749,
-   "sha256": "ff6ef7feb2070104e7541f2517e27bfc6f1fddd4b5ddb3135b6e17103a84e6b1"
+   "bytes": 1736689,
+   "sha256": "fa6531a76fc9d1466bfe46e28f3fa86f014fdf0c213b1fe7be1acaa06cbb684a"
   },
   {
    "path": "data/mushafs.json",
-   "bytes": 21883,
-   "sha256": "93ffc40af651f1291aea91bda7180ab3f0464d00cfd701df26b272d835848b15"
+   "bytes": 21875,
+   "sha256": "9408b0f415a0319f9531aba76bbc14bd735903e36459573f2d79a4ae87bd4d84"
   },
   {
    "path": "data/print/hafs-1405.json",
    "bytes": 195890,
-   "sha256": "25c4c3c176827ae646154e64585a0fd044354a8893328d04b8596bb619206d42"
+   "sha256": "e431b7d1657a01e08276335322e81130c8ae1667d404fcf08fff4ac40fe564f7"
   },
   {
    "path": "data/print/hafs-1441.json",
    "bytes": 194156,
-   "sha256": "d8950698692bd769dec2ba821c0eaf3e8c7f77a14f2c8448b3b54efb14527846"
+   "sha256": "8b39509614d4fd3125be429baff5008cf0010f4899d7034bcaabb930f82e51f8"
   },
   {
    "path": "data/quran.sqlite.gz",
@@ -670,7 +671,7 @@
   {
    "path": "data/reports/COMPARISON.md",
    "bytes": 43935,
-   "sha256": "1b4e10ce41f46bea35eb89df0b68a03628bc8e86c7c72fcd014257bb9eff8371"
+   "sha256": "5fd120412247c85700fd17ed35fc984b87706f57e7a01f190c9ec75757074feb"
   },
   {
    "path": "data/reports/agreement-matrix.csv",
@@ -679,8 +680,8 @@
   },
   {
    "path": "data/reports/compare.html",
-   "bytes": 2068625,
-   "sha256": "2c6b88b5186650310d9d700790217a6b3fbf69280db6426eaae66031d50f95e0"
+   "bytes": 2068621,
+   "sha256": "d8adafe3b5c5d013dfb05f5ffc8ab874c04448d7ece823fa42fbd78906c6c40e"
   },
   {
    "path": "data/reports/hafs-1405-differences.csv",
@@ -730,37 +731,37 @@
   {
    "path": "data/texts/bazzi.json",
    "bytes": 1498888,
-   "sha256": "ba7a55630c5cccfbdcd4709c53c840c399b7e066a0fa2d4aed5ae5b23fbf1bc9"
+   "sha256": "b1f7b661c62ea3d20964de39a59521de24f4407509ebf3c3ba0b59ff20345cbe"
   },
   {
    "path": "data/texts/duri.json",
    "bytes": 1531544,
-   "sha256": "033019edc6eedc0ae2f21e7cf65e949928d58e77255c92f7fada5a44cf38f8d0"
+   "sha256": "973a2a6e9534ca56567495ac436be1764b43dc742bf9dca18f7bebd6b856a5a8"
   },
   {
    "path": "data/texts/hafs.json",
    "bytes": 2382862,
-   "sha256": "700da996f96b87865d32affeaccf47dbc4159434f4d5086995b691f0a8736e06"
+   "sha256": "58bcd33968ce1e3ac18db12d227813f97100701faad0b65abdb0fe2eff582a5d"
   },
   {
    "path": "data/texts/qalun.json",
    "bytes": 1512596,
-   "sha256": "5419651aba0c88c7a7859798adca3c3ba7f8fe5dadd81174e3c20b7409dbf208"
+   "sha256": "297302fa5146c44a494142e171c24475db17b9f4ed986c8f55dfd6a2762869dc"
   },
   {
    "path": "data/texts/shubah.json",
    "bytes": 1489991,
-   "sha256": "80f33953ff562815a2340a4f74c1362b64a7d05224cff09e3ddbe4528862fa45"
+   "sha256": "71e84372ffcf33114ca2ddcaf0c49ecb32e42a399e1b67e89640fa3efcdd9ff2"
   },
   {
    "path": "data/texts/susi.json",
    "bytes": 1516258,
-   "sha256": "b71d42068bde6f246a93c70d598bc24874d0a3bea58fcf1354cffdf57bc2d222"
+   "sha256": "a596a30d276c9ed4ef25e997857a93d6518c6415d8af6dd3dd68383b7c2b689e"
   },
   {
    "path": "data/texts/warsh.json",
    "bytes": 1515643,
-   "sha256": "e2513ebb453a7f2d4d77423afa7ce43d9f91ae5648066e97021db443df817c7a"
+   "sha256": "a79487aaea2483dc171cd0f16d4193db77a99cff0113a280487a3cea224698dc"
   },
   {
    "path": "data/word-index.csv",
@@ -770,7 +771,7 @@
   {
    "path": "data/word-index.json",
    "bytes": 50646126,
-   "sha256": "b207ccbf74317be1346616f20e62a009203b41960cb682902c4aa847f2c901f7"
+   "sha256": "561a5dab16e06be2cadcd935ab4a77e85b7aea0874bd4232df4b7209c32bb6ed"
   }
  ]
 }

@@ -101,10 +101,9 @@ def layers_document(entry: dict, text: dict, base: dict, print_doc: dict | None)
             mark(layer, "package", package)
         else:
             mark(layer, "absent", base["layers"]["absent"].get(layer, "not in the package"))
-    for f, block in (("juz", "layout"), ("hizb", "divisions"), ("rubu_al_hizb", "divisions"), ("thumn", "divisions")):
-        if status[f]["status"] == "package" and block in base["provenance"]:
-            p = base["provenance"][block]
-            status[f]["from"] = f"package:{p['package']}" if block == "layout" else p["evidence"]
+    for f in ("juz", "hizb", "rubu_al_hizb", "thumn"):
+        if status[f]["status"] == "package" and "divisions" in base["provenance"]:
+            status[f]["from"] = base["provenance"]["divisions"]["evidence"]
 
     compared = entry["layers"].get("compared")
     if compared:
@@ -172,7 +171,7 @@ def layers_document(entry: dict, text: dict, base: dict, print_doc: dict | None)
         "provenance": {**{k: v for k, v in base["provenance"].items() if k not in ("text", "policy")},
                        **extra,
                        **({"compared": compared} if compared else {})},
-        "notes": base["layers"]["notes"],
+        "notes": {k: v for k, v in base["layers"]["notes"].items() if k != "page" or status["page"]["status"] == "package"},
         "derived": {k: v for k, v in base["layers"].get("derived", {}).items() if k != "line" or not own_lines},
         "line_disagreements": [] if own_lines else base["line_disagreements"],
     }
