@@ -29,8 +29,8 @@ from .tokenize import tokenize
 # reported Sūsī's 6,218 as a defect.  Both the premise and the conclusion were
 # wrong.  Many fawāṣil are مختلف فيها, so a printed muṣḥaf has to choose, and
 # the riwāyah does not determine the choice: KFGQPC's own Dūrī printings state
-# they follow المدني الأول and yet total 6,218 (1429 AH), 6,217 (1436) and
-# 6,214 (1443).  Mulk 67:9 «قد جاءنا نذير» is one such point — al-Dānī has
+# they follow المدني الأول and yet carry 6,218 āyāt (1429 AH), 6,217 (1436) and
+# 6,218 (1443) on their pages.  Mulk 67:9 «قد جاءنا نذير» is one such point — al-Dānī has
 # it counted by المدني الأخير والمكي and by Shayba — and four of the seven
 # packages here count it.  Sūsī was never an outlier.
 #
