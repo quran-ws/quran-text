@@ -909,6 +909,17 @@ class TestGeneratedDate(unittest.TestCase):
         self.assertEqual(doc["generated"], stamp.EDITION)
 
 
+class TestManifest(unittest.TestCase):
+    def test_every_checksum_is_that_of_the_file(self):
+        """pipeline/font_glyphs.py writes after the build, which left old checksums once."""
+        import hashlib
+        root = ROOT
+        manifest = json.loads((root / "data" / "manifest.json").read_text(encoding="utf-8"))
+        wrong = [f["path"] for f in manifest["files"]
+                 if hashlib.sha256((root / f["path"]).read_bytes()).hexdigest() != f["sha256"]]
+        self.assertEqual(wrong, [])
+
+
 class TestPrintedText(unittest.TestCase):
     """A file, its marks re-attached, has to spell its release exactly."""
 

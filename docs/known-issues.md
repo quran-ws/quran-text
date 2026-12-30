@@ -695,7 +695,8 @@ anywhere: it contains no occurrence of جزء, حزب or ربع.
 gap to a single position, and both are readings of the sources rather than
 inferences of this project's own:
 
-- **26 of the 30 starts are the same word in all six editions that have juz.**
+- **26 of the 30 starts are the same word in all six v2 CSVs.** This list is about
+  the CSVs; where the prints start each juz is in §11.
   The raw CSVs appear to disagree far more widely than that, but most of the
   difference is āyah-*numbering*, not division: mapped through the shared word
   numbering it resolves to four genuine disagreements — juz 4, 7, 11 and 26.
