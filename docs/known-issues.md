@@ -68,7 +68,7 @@ it**: «ولم يعدها الباقون» leaves 67:9 uncounted outside Last Ma
 and his First Madani total is 6,217. The 6,218 of the 1429 and 1443 pages is
 no total he gives. Those printings describe their count as the one from Nāfiʿ
 from Abū Jaʿfar and Shayba («عن نافع عن شيخيه», 1443, closing page د; 1429,
-closing page ج), and at 67:9 they take Shayba's side. So
+closing pages ب and ج), and at 67:9 they take Shayba's side. So
 "neither is wrong" below holds on the printings' own description of their
 count, not on al-Dānī's total.
 
