@@ -57,7 +57,9 @@ first one, `1.0.0`.
 - **The shared word numbers are frozen.** The build reads them from
   `registry/word-numbers.csv` and stops if a word would get another number.
 - **The service serves a muṣḥaf by id.** `/download?mushaf=hafs-kfgqpc-1405` and
-  `/mushafs`. An `edition=` link keeps its options, pages, lines and signs.
+  `/mushafs`. An `edition=` link keeps
+  its options and follows the text of its riwāyah, so the line, juz and word
+  corrections above reach it.
 - **The 1441H edition is published as layers too.** New
   `data/print/hafs-1441.json`: page starts, line starts and waqf signs, read from
   the Complex's vector artwork, with `data/reports/hafs-1441-differences.md`

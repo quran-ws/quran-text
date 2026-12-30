@@ -105,8 +105,8 @@ hour (`Cache-Control: public, max-age=3600`) and readable from any origin.
 `texts` and `mushafs` stand beside `editions` with the version and SHA-256 of each
 file in `data/texts/` and `data/mushafs/`.
 
-An `edition` link keeps its options, pages, lines and signs. Corrections of the
-text reach it, and `/version` shows that the file changed.
+An `edition` link keeps its options. Corrections of the words, lines, juz starts and
+signs reach it, and `/version` shows that the file changed.
 
 `file` is relative to the service, not to a fixed host, so a mirror serving
 `/version` and `/files/` side by side works unchanged:

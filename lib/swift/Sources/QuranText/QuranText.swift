@@ -424,8 +424,7 @@ public class Division: Span, CustomStringConvertible {
     public var description: String { "\(layer) \(number)" }
 }
 
-/// One of the 60 ḥizbs.  `hizb(2k-1)` starts where the print starts juz `k`,
-/// which is not always where `juz_starts` does.
+/// One of the 60 ḥizbs.  `hizb(2k-1)` starts where juz `k` does.
 public final class Hizb: Division {
     init(_ m: Mushaf, _ number: Int, starts: [Int]) { super.init(m, number, starts: starts, layer: "hizb") }
 }

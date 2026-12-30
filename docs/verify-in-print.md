@@ -36,8 +36,8 @@ with nothing left that is reconstruction error. See `docs/known-issues.md` §6.
 
 **One page** — and even it has a defensible answer already.
 
-Bazzī has no juz layer because juz comes from the v2 CSVs and it has no v2
-package; its document names no juz either (no جزء, حزب or ربع anywhere in it).
+Bazzī has no juz layer because the juz starts of the others were read from their
+prints, no Bazzī print was found, and it has no v2 package; its document names no juz either (no جزء, حزب or ربع anywhere in it).
 But mapped through the shared word numbering, the six editions that *do* have
 juz agree on **26 of the 30** starts. Only juz 4, 7, 11 and 26 differ, and three
 of those four are single- or double-edition outliers:

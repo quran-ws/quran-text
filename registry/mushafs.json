@@ -219,7 +219,17 @@
    "text": "hafs",
    "layers": {
     "package": "hafs",
-    "print": "hafs-1441"
+    "print": "hafs-1441",
+    "compared": {
+     "artwork": "quran-svg-elements-hafs-kfgqpc-words.tar.gz",
+     "sha256": "c2c05696bdab2ea1b226c23be5c6637127040ec2b1933398535bccb3fd957c0f",
+     "through": "quran-svg-elements, the pages of that archive",
+     "date": "2026-12-30",
+     "layers": [
+      "ayah"
+     ],
+     "line_moves": []
+    }
    },
    "letters": "not_compared",
    "year_basis": "The name the source of the pages gives; no year of printing was read (sources/prints/hafs-1441/print.json)."
@@ -320,6 +330,7 @@
      "through": "quran-svg mushafs/qalon/kfqc, the pages traced from that archive",
      "date": "2026-12-30",
      "layers": [
+      "ayah",
       "page",
       "line"
      ],
@@ -368,6 +379,7 @@
      "through": "quran-svg mushafs/shubah/kfqc, the pages traced from that archive",
      "date": "2026-12-30",
      "layers": [
+      "ayah",
       "page",
       "line"
      ],
@@ -434,6 +446,7 @@
      "through": "quran-svg mushafs/warsh/kfqc, the pages traced from that archive",
      "date": "2026-12-30",
      "layers": [
+      "ayah",
       "page",
       "line"
      ],

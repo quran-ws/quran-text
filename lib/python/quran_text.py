@@ -700,8 +700,7 @@ class _Division(Span):
 
 
 class Hizb(_Division):
-    """One of the 60 ḥizbs.  ``Hizb(2k-1)`` starts where the print starts juz ``k``,
-    which is not always where ``juz_starts`` does (docs/known-issues.md §11)."""
+    """One of the 60 ḥizbs.  ``Hizb(2k-1)`` starts where juz ``k`` does."""
 
     _layer = "hizb"
 

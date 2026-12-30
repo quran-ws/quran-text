@@ -71,6 +71,30 @@ def test_the_hafs_reference_works_for_a_mushaf():
     assert out["ayahs"][0]["hafs"].startswith("2:255")
 
 
+def test_the_hafs_reference_follows_the_count_of_the_mushaf():
+    """Every word of an āyah lies in the Ḥafṣ āyāt the row names, in every muṣḥaf.
+    Dūrī 1429 and 1443 and Sūsī 1437 count 67:9 otherwise than their packages."""
+    hafs = {w["number"]: f"{w['surah']}:{w['ayah']}" for w in
+            rows("edition=hafs&by=word&surah=67&fields=surah,ayah,number")["words"]}
+    ids = [m["id"] for m in client.get("/mushafs").json()["mushafs"] if m["status"] == "published"]
+    for id in ids:
+        named, found = {}, {}
+        for w in rows(f"mushaf={id}&by=word&surah=67&fields=surah,ayah,number,hafs")["words"]:
+            first, _, last = w["hafs"].partition("-")
+            sura, a = map(int, first.split(":"))
+            named[w["ayah"]] = {f"{sura}:{n}" for n in range(a, int(last or a) + 1)}
+            found.setdefault(w["ayah"], set()).add(hafs[w["number"]])
+        assert named == found, id
+
+
+def test_a_mushaf_that_counts_as_its_package_has_the_references_of_the_ayah_map():
+    from app import data
+    for id, key in (("duri-kfgqpc-1436", "duri"), ("warsh-kfgqpc-1442", "warsh"),
+                    ("qalun-kfgqpc-1443", "qalun"), ("shubah-kfgqpc-1443", "shubah")):
+        old = {(s, a): refs for (k, s, a), refs in data._kufi_refs.items() if k == key}
+        assert data._mushaf_refs(id) == old
+
+
 def test_version_names_every_ready_mushaf_with_its_hash():
     v = client.get("/version").json()
     index = json.loads((DATA / "mushafs.json").read_text(encoding="utf-8"))

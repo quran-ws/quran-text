@@ -106,6 +106,13 @@ class Ready(unittest.TestCase):
             for field in ("words", "numbering", "ayah_starts", "page_starts", "line_starts"):
                 self.assertEqual(new[field], old[field])
             self.assertEqual(new["layers"]["status"]["line"]["status"], "print")
+            self.assertEqual(new["layers"]["status"]["ayah"]["status"], "print")
+
+    def test_the_juz_source_is_the_evidence_and_not_the_layout_csv(self):
+        for row in read("mushafs.json")["mushafs"]:
+            if row["status"] == "published":
+                juz = read(f"mushafs/{row['id']}.json")["layers"]["status"]["juz"]
+                self.assertRegex(juz["from"], r"^(sources/divisions/|scan:)")
 
     def test_shubah_1443_breaks_lines_where_hafs_1441_does(self):
         """Two printings, read by different means."""
