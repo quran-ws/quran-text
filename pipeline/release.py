@@ -72,8 +72,8 @@ def release(version: str, root: Path, out: Path, commit: str) -> Path:
     manifest = {"version": f"v{version}", "release": f"v{version}", "base": f"{BASE}/v{version}/",
                 "encoding": "identity", "dataset": json.loads(index)["generated"],
                 "repository": REPOSITORY, "commit": commit,
-                "paths": "Inside the files, a path under data/ is relative to this folder without "
-                         "data/, and any other path is in the repository at this commit.",
+                "paths": "Inside the files, a path under data/ is in this folder without data/ if "
+                         "`files` lists it; any other path is in the repository at this commit.",
                 "publishers": PUBLISHERS, "mushafs": mushafs, "files": files}
     (folder / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
