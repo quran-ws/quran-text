@@ -220,6 +220,8 @@ export class Mushaf {
   has(layer: Layer): boolean;
   readonly counting: Record<string, unknown>;
   readonly provenance: Record<string, unknown>;
+  /** The date of the build this copy came from, `YYYY-MM-DD`. */
+  readonly generated: string;
   /** Where {@link Mushaf.checkForUpdate} looks by default. */
   static VERSION_URL: string;
   /**
@@ -347,6 +349,9 @@ export interface UpdateStatus {
   upToDate: boolean;
   localSource: string | null;
   latestSource: string | null;
+  /** The build date of the copy in hand. */
+  localDataset: string | null;
+  /** The build date of the service. */
   dataset: string | null;
   /** The built file on the host that answered: a mirror's `url` gives a mirror's link. */
   downloadUrl: string;
