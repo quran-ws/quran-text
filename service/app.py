@@ -155,7 +155,7 @@ def download(
         "Keep the ṣaḥḥa ࣌ the Warsh release prints after a word"))] = True,
     raised_dot: Annotated[bool, Query(description="Keep the raised round dot ࢈")] = True,
     lines: Annotated[bool, Query(description=(
-        "Break the text where the printed lines break (lines are reconstructed, see docs/format.md)"))] = False,
+        "Break the text where the printed lines break (those of the print the text follows; reconstructed in Sūsī and Bazzī by `edition`, see docs/format.md)"))] = False,
     pages: Annotated[bool, Query(description="txt/md: a `# page N` line at every page turn")] = False,
     fields: Annotated[str | None, Query(description=(
         "Extra columns, comma-separated, from: " + ", ".join(FIELDS) + ". `hafs` adds the Kūfī "
