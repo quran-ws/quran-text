@@ -109,9 +109,7 @@ class TestDivisionLayers(unittest.TestCase):
         for key, juzs in stated.items():
             with self.subTest(mushaf=key):
                 doc = self.docs[key]
-                differs = [j + 1 for j, start in enumerate(doc["juz_starts"])
-                           if doc["hizb_starts"][2 * j] != start]
-                self.assertEqual(differs, juzs)
+                self.assertEqual(doc["juz_starts"], doc["hizb_starts"][::2])
                 self.assertEqual(
                     [d["juz"] for d in doc["layers"]["derived"]["divisions"]["juz_differs_from_layout"]],
                     juzs)

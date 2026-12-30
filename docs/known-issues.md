@@ -45,16 +45,18 @@ taken up at the end of this entry. Al-Dānī records this exact position —
 (Bazzī) packages counting it is precisely what that says should happen.
 
 **The riwāyah does not determine the count.** KFGQPC's own printings of the
-Dūrī muṣḥaf settle it — all three state they follow **المدني الأول**, and all
-three disagree:
+Dūrī muṣḥaf settle it — all three state they follow **المدني الأول**, and they
+do not all count alike:
 
 | printing | āyāt |
 |---|---|
 | 1429 AH | 6,218 |
 | 1436 AH | 6,217 |
-| 1443 AH | 6,214 |
+| 1443 AH | 6,218 |
 
-The 1429 colophon states 6,214 *«مَا عَدَا الآيَاتِ المُخْتَلَفَ فِيهَا بَيْنَ أَبِي
+This is the count of the āyah marks on the pages of each scan. The closing pages
+of the 1443 printing state 6,214, and an earlier version of this table gave that
+figure. The 1429 colophon states 6,214 *«مَا عَدَا الآيَاتِ المُخْتَلَفَ فِيهَا بَيْنَ أَبِي
 جَعْفَرٍ وَشَيْبَةَ»* without saying where those positions are or how many; there
 are four, which is how that printing reaches 6,218. None of the three explains
 the editorial choices behind its division.
@@ -132,15 +134,30 @@ the 1443 artwork agree: 3:92, 37:167, 80:24 and 81:26 counted, 3:97 not. So the
 **6,218** āyāt; the 6,214 in the table above is what its colophon states, not
 what its pages carry. The 1429 scan counts 67:9 too, but it is another setting
 altogether — al-Mulk opens on its page 477, not 562 — so it is the page source
-of neither.
+of neither. All three printings are now published with their own āyāt, pages and
+lines, as `data/mushafs/duri-kfgqpc-{1429,1436,1443}.json`.
+
+**The package's āyāt are the 1436 printing's, all 6,217 of them.** Each āyah mark
+of that scan was held against the words on both sides of it, and every one stands
+where the package ends an āyah. The package's line breaks come from its Word
+document. They differ from all three printings and say nothing about which one
+the package follows, so `data/mushaf/duri.json` takes the lines of the 1436
+printing (§6).
+
+**Sūsī 1437 does not count 67:9 either.** Its pages carry 6,217 marks and its
+closing pages state 6,217, as the 2022 package has it. The 2026 package holds
+6,218, and its lines are not that print's: they break where Ḥafṣ 1441 does at
+all but two places. No Sūsī print with that setting was found, so
+`susi-kfgqpc-1437` has the package's words and the 1437 print's āyāt, pages and
+lines.
 
 Page 531 is not the same case. The package ends line 3 at «ونهر في» (54:55,
 word 1), and so does its CSV, which puts 54:54 wholly on line 3. The 1436
 printing ends that line at «المتقين» and the 1443 artwork at «المتقين في».
 There the package's line follows no Dūrī printing that was checked; Sūsī's
-package breaks at the same word. `line_disagreements` does not list either
-page, and cannot: it scores the document against the package's own CSV, and
-the two agree. It says nothing about a print.
+package breaks at the same word. The package and its CSV agree with each other
+on such a page and not with a print, so `data/mushaf/duri.json` takes its lines
+from the 1436 printing (§6).
 
 ### 1b. ~~Bazzī counts 78:40 ﴿قريبًا﴾, and no source yet says the Makkī count does~~ — cited
 
@@ -402,7 +419,36 @@ do neither (`docs/format.md`, *The text is the release's*).
 
 ---
 
-### 6. Printed lines are not encoded in any release, and were reconstructed wrong
+### 6. Printed lines are not encoded in any release
+
+**Current state.** `line_starts` in `data/mushaf/` comes from the printed muṣḥaf
+each package follows, found by its āyah ends and pages:
+
+| text | print it follows | line starts corrected, of 8,820 |
+|---|---|---|
+| Ḥafṣ | `hafs-kfgqpc-1441` | 2 |
+| Shuʿbah | `shubah-kfgqpc-1443` | 2 |
+| Warsh | `warsh-kfgqpc-1442` | 0 |
+| Qālūn | `qalun-kfgqpc-1443` | 2 |
+| Dūrī | `duri-kfgqpc-1436` | 573 |
+| Sūsī | none found | inferred lines kept |
+| Bazzī | none found | inferred lines kept |
+
+**How the match was made.** Every āyah mark of the print was compared with the
+package's āyah ends, on all 604 pages: by measurement on the page, and by eye
+where the measurement was not clear. For Ḥafṣ, Shuʿbah, Warsh and Qālūn the
+print is the Complex's page artwork; for Dūrī it is the scan of the 1436
+printing. No āyah end is in one and not in the other. Looked at by eye means a
+vision model compared the drawing, not a person.
+
+**What is open.** The Sūsī package counts 67:9 and the 1437 printing does not,
+so that printing is not the one it follows; its lines differ from the package's
+at 569 places. No Bazzī print was found. Both keep the lines inferred from the
+document, and `layers.derived.line.print` is `null` in their files.
+
+The rest of this entry is how that inference was made and corrected. It
+describes the lines before they were replaced by those of the prints.
+
 
 The `.docx` releases mark their **page** turns explicitly — 603
 `<w:br w:type="page"/>` elements, giving 604 pages — so a word's page is read
@@ -471,15 +517,8 @@ layout families, identical within each:
 Across the two families it is 96.66% — Warsh and Qālūn distribute words over the
 lines of a page differently, on the same pages.
 
-`ln` is still declared under `layers.derived` and still scored against the
-release that states it, and `line_disagreements` still lists every āyah that
-differs. **Bazzī has no v2 release to score against, but it is not therefore
-unknown**: its lines are identical, word for word, to Ḥafṣ's, which are now
-exact. Its file still says `"validated": false`, which understates what the
-other six establish about it.
-
-Per the standing rule, nothing here is a defect in the packages. The releases
-were not made to answer this question; the defect was in reading them.
+This agreement shows that the packages share one set of line breaks. It does not
+show that a print has them: the 1436 Dūrī printing breaks 573 lines elsewhere.
 
 ### 7. ۞ marks two different divisions, and the releases carry no marginal apparatus at all
 
@@ -626,10 +665,28 @@ Nothing here normalises them. There is no mapping in the sources from Warsh's
 general sign to the Ḥafṣ set, and any mapping this project supplied would be its
 own claim about where a reciter may make waqf.
 
+### 8b. A package's waqf signs are not always those of a print
+
+The Dūrī package ends every āyah and page where the 1436 printing does, and its
+waqf signs differ from that printing at 232 words. They are nearest to the 1429
+printing, from which they differ at 4. The Sūsī package differs from the 1437
+printing at 445. So the files by riwāyah (`data/mushaf/`, `data/texts/`) carry the
+package's signs, and each muṣḥaf by id carries those of its own print
+(`sources/waqf/`).
+
+**Eight words were stored with a sign on the wrong side, and are corrected.** Both
+were checked on the pages of the prints. In Qālūn 20:134 the package types ۖ
+before the superscript alef that ends the word, so the sign stayed in the word;
+the print draws it after the word, and it is now in `marks`. Dūrī writes the
+imālah dot (U+06EA) under the last letter of the words that open sūrahs 10–15 and
+20, and it was filed in `marks` as a waqf sign; it is now in the word, as the same
+dot is everywhere else in Dūrī. No word number changes.
+
 ### 9. Bazzī has no v2 release, so it has no juz layer
 
-`sources/` has `UthmanicBazzi-v-3.0.zip` and no `BazziData` package. The juz number
-comes from the v2 CSVs, so Bazzī has none, and its file names the absence in
+`sources/` has `UthmanicBazzi-v-3.0.zip` and no `BazziData` package. The juz
+starts of the other six were read from their prints (§11), and no Bazzī print was
+found, so Bazzī has none, and its file names the absence in
 `layers.absent` rather than emitting nulls. Its **pages are unaffected** — those
 come from the `.docx`, which every muṣḥaf has. The Bazzī document names no juz
 anywhere: it contains no occurrence of جزء, حزب or ربع.
@@ -638,7 +695,8 @@ anywhere: it contains no occurrence of جزء, حزب or ربع.
 gap to a single position, and both are readings of the sources rather than
 inferences of this project's own:
 
-- **26 of the 30 starts are the same word in all six editions that have juz.**
+- **26 of the 30 starts are the same word in all six v2 CSVs.** This list is about
+  the CSVs; where the prints start each juz is in §11.
   The raw CSVs appear to disagree far more widely than that, but most of the
   difference is āyah-*numbering*, not division: mapped through the shared word
   numbering it resolves to four genuine disagreements — juz 4, 7, 11 and 26.
@@ -710,19 +768,15 @@ juz 4 and juz 10 holding 9 apiece — because the CSV's juz start and the muṣ�
 own mark, 15 and 19 words apart, were being counted as two divisions rather than
 one. Taking the printed mark instead closes both: **240, every juz exactly 8.**
 
-**Nothing is corrected.** `juz_starts` is still read from the CSV, because that
-is what the package states and the standing rule holds. This entry records that
-at these two positions the same publisher's document and data file disagree, and
-that the document is the one consistent with the division it prints. A consumer
-computing rubu_al_hizbs from `juz_starts` will be one out in juz 4 and juz 11; one
-reading `marks` will not.
+**`juz_starts` follows the print.** At these two positions the same publisher's
+document and data file disagree, and the document is the one consistent with the
+division it prints. `juz_starts` held the CSV's value until December 2026.
 
 **Qālūn has the same disagreement, at juz 20 and 22.** Its v2 CSV starts them
 at 27:58 and 33:31; the docx prints its ۞ at **27:61** and **33:35**, and the
 KFGQPC Qālūn print (`qaloun-1.pdf`, §7) has the ۞ there with «حزب» in the
 margin, on pages 382 and 422. At 27:58 and 33:31 the print has no mark. Found by
-haythemgataa (#53), checked here against both. `juz_starts` is still read from
-the CSV, as for Ḥafṣ.
+haythemgataa (#53), checked here against both.
 
 **Dūrī and Sūsī have it too, at juz 11 and 26.** Their v2 CSVs start those
 juz at 9:93 and 45:32. The prints (`douri-1.pdf`, `sousi-1.pdf`) carry the
@@ -741,9 +795,12 @@ CSVs are where their prints put «الجزء N».
 | Qālūn | 20, 22 | 27:58, 33:31 | 27:61, 33:35 |
 | Dūrī, Sūsī | 11, 26 | 9:93, 45:32 | 9:95, 46:1 |
 
-`juz_starts` still follows the CSV in every file. `hizb_starts` follows the
-print, so `hizb_starts[2·(k−1)]` is where the print starts juz *k*, and each
-file lists its differences under `layers.derived.divisions.juz_differs_from_layout`.
+`juz_starts` is the print's in every file, and each file lists where the CSV
+differs under `layers.derived.divisions.juz_differs_from_layout`.
+
+**The Dūrī prints of 1429, 1436 and 1443 and the Sūsī print of 1437 divide at the
+same 480 places.** The label of every thumn was found in the margin of each scan,
+on the row where the data starts it, and the label at every juz start was read.
 
 *These are recorded here rather than in `open-findings.json`, which holds
 disagreements about **āyah** counting. This is a disagreement about division.*

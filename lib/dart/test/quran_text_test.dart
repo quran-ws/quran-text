@@ -95,8 +95,8 @@ void main() {
     expect([t.firstAyah!.key, t.hizb.number, t.numberInHizb], ['106:1', 60, 8]);
     expect(warsh.wordAt(0).thumn!.number, 1);
     expect(warsh.thumn(9).toString(), 'thumn 9');
-    // Where the print and the layout CSV start a juz at different āyāt, each layer keeps its own.
-    expect([hafs.juz(4).firstAyah!.key, hafs.hizb(7).firstAyah!.key], ['3:92', '3:93']);
+    // A juz starts where the print starts it, at every second ḥizb, not where the layout CSV does.
+    expect([hafs.juz(4).firstAyah!.key, hafs.hizb(7).firstAyah!.key], ['3:93', '3:93']);
     expect([hafs.has('hizb'), hafs.has('rubu_al_hizb'), hafs.has('thumn')], [true, true, false]);
     expect(
         () => hafs.thumn(1),
@@ -165,5 +165,13 @@ void main() {
     expect(hafs.surah(2).hasBasmalah, isTrue);
     expect(hafs.surah(2).basmalah, isNull);
     expect(warsh.surah(2).basmalah, isNull);
+  });
+
+  test('a ready mushaf loads like any other', () {
+    final m = Mushaf.fromJson(
+        jsonDecode(File('${out}mushafs/hafs-kfgqpc-1405.json').readAsStringSync()));
+    expect(m.key, 'hafs-kfgqpc-1405');
+    expect(m.page(5).start, 326);
+    expect(m.ayah(2, 26).text, hafs.ayah(2, 26).text);
   });
 }

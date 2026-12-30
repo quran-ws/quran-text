@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TP57T88PFY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TP57T88PFY');</script>
 <title>quran-text · the Qurʾān, as a file your app can read</title>
 <meta name="description" content="Download the Qurʾān as text in seven riwāyāt, letter for letter as the King Fahd Complex prints it. No key, no sign-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -318,7 +320,7 @@
   <h1 class="display" style="margin-top:24px;max-width:15em">The Qurʾān, as a file your app can read.</h1>
   <p class="lead" style="margin-top:24px">
     Seven riwāyāt, letter for letter as the King Fahd Complex prints them.
-    Pick a riwāyah and a format, and the URL you get is the file — the same bytes, forever.
+    Pick a riwāyah and a format, and the URL you get is the file.
   </p>
 </header>
 
@@ -330,6 +332,14 @@
       <div>
         <div class="opts" id="editions" style="min-height:40px"></div>
         <div class="hint" id="edition-note">Not sure which? Ḥafṣ — it is what most of the world reads.</div>
+      </div>
+    </div>
+
+    <div class="pick" id="mushaf-pick" hidden>
+      <div class="pick-key"><b>Muṣḥaf</b><small>mushaf</small></div>
+      <div>
+        <label class="field"><select id="mushaf" name="mushaf" aria-label="muṣḥaf"></select></label>
+        <div class="hint" id="mushaf-note"></div>
       </div>
     </div>
 
@@ -719,16 +729,56 @@ page3 = m[<span class="s">"words"</span>][p[<span class="s">2</span>]:p[<span cl
     $("#editions").innerHTML = '<span class="small err">Could not reach /editions. Reload the page.</span>';
   });
 
-  function onEdition() {
-    current = editions[value("edition")];
-    if (!current) return;
-    const c = current;
+  /* -- the muṣḥafs of the chosen riwāyah ------------------------------------- */
+  let mushafs = [];
+  fetch("/mushafs").then(r => r.json()).then(d => {
+    mushafs = d.mushafs.filter(m => m.status === "published");
+    editionsReady.then(() => { mushafOptions(); update(); });
+  }).catch(() => {});
+
+  // Newest first. The package on its own is offered only where the riwāyah has
+  // no muṣḥaf yet: its pages and signs are no one printing's.
+  function mushafOptions() {
+    const mine = mushafs.filter(m => m.riwayah === value("edition")).sort((x, y) => y.year_hijri - x.year_hijri);
+    $("#mushaf").replaceChildren(...mine.map(m => new Option(`${m.name_en} · ${m.id}`, m.id)));
+    $("#mushaf-pick").hidden = !mine.length;
+    mushafNote();
+  }
+
+  function mushafNote() {
+    const m = mushafs.find(x => x.id === $("#mushaf").value);
+    if (current) editionNote();
+    if (!m) { $("#mushaf-note").textContent = ""; return; }
+    const read = Object.keys(m.layer_status).filter(k => m.layer_status[k] === "print");
+    $("#mushaf-note").textContent = (read.length
+      ? `Read from this print or checked against it: ${read.join(", ")}. The other layers are the package's.`
+      : "Every layer is the package's; none was read from this print yet.") +
+      (m.letters === "compared" ? " The letters were compared with the print." : " The letters were not compared with the print.");
+    if (m.print_font) {
+      const a = document.createElement("a");
+      a.href = "/files/print-fonts/" + m.print_font;
+      a.download = "";
+      a.textContent = "Font with the signs of this print (.ttf)";
+      $("#mushaf-note").append(" ", a);
+    }
+  }
+
+  // The counts are those of the muṣḥaf chosen; the package's where there is none.
+  function editionNote() {
+    const c = current, m = mushafs.find(x => x.id === $("#mushaf").value) || c;
     $("#edition-note").innerHTML =
       `<b style="color:var(--forest)">${escape(c.name_en)}</b>, the qiraah of ${escape(c.qiraah_en)} · ` +
       `${escape((c.counting_system_en || c.counting_system).toLowerCase())} · ` +
-      `${c.ayah_count.toLocaleString()} āyāt · ${c.word_count.toLocaleString()} words · ${c.page_count} pages` +
+      `${m.ayah_count.toLocaleString()} āyāt · ${c.word_count.toLocaleString()} words · ${m.page_count} pages` +
       (c.has.juz ? ` · ${c.juz_count} ajzāʾ` : ` · <b style="color:var(--forest)">no juz layer</b>`) +
       (c.basmalah_counted ? "" : " · the basmalah of al-Fātiḥah is unnumbered here, and comes out as āyah 0");
+  }
+
+  function onEdition() {
+    current = editions[value("edition")];
+    if (!current) return;
+    mushafOptions();
+    const c = current;
     document.documentElement.style.setProperty("--edition-font", `"${c.font.family}"`);
     fontNotes(c);
     setEnabled("#lbl-rasm_imlai", c.has.rasm_imlai);
@@ -801,7 +851,8 @@ page3 = m[<span class="s">"words"</span>][p[<span class="s">2</span>]:p[<span cl
 
   function params() {
     const p = new URLSearchParams();
-    p.set("edition", value("edition") || "hafs");
+    const mushaf = $("#mushaf").value;
+    if (mushaf) p.set("mushaf", mushaf); else p.set("edition", value("edition") || "hafs");
     const forms = $$("[name=text]:checked", form).map(i => i.value);
     if (!forms.length) { $("[name=text][value=rasm_uthmani]", form).checked = true; forms.push("rasm_uthmani"); }
     if (forms.join(",") !== "rasm_uthmani") p.set("text", forms.join(","));
@@ -902,6 +953,7 @@ page3 = m[<span class="s">"words"</span>][p[<span class="s">2</span>]:p[<span cl
   form.addEventListener("change", e => {
     if (e.target.name === "edition") onEdition();
     else {
+      if (e.target.name === "mushaf") mushafNote();
       update();
       /* Picking a scope that takes a value puts the cursor straight in it. */
       if (e.target.name === "scope" && e.target.value !== "all") {
@@ -1022,7 +1074,7 @@ access-control-allow-origin: *`;
   function filename(r) {
     const cd = r.headers.get("content-disposition") || "";
     const m = /filename\*=UTF-8''([^;]+)/.exec(cd) || /filename="?([^";]+)"?/.exec(cd);
-    return m ? decodeURIComponent(m[1]) : `quran-${value("edition")}.${value("format")}`;
+    return m ? decodeURIComponent(m[1]) : `quran-${$("#mushaf").value || value("edition")}.${value("format")}`;
   }
 
   /* -- code samples ---------------------------------------------------------- */

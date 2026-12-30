@@ -103,8 +103,8 @@ class TestAyah(unittest.TestCase):
         self.assertEqual((t.first_ayah.key, t.hizb.number, t.number_in_hizb), ("106:1", 60, 8))
         self.assertEqual(warsh.word_at(0).thumn.number, 1)
         self.assertEqual(repr(warsh.thumn(9)), "Thumn(9)")
-        # Where the print and the layout CSV start a juz at different āyāt, each layer keeps its own.
-        self.assertEqual((hafs.juz(4).first_ayah.key, hafs.hizb(7).first_ayah.key), ("3:92", "3:93"))
+        # A juz starts where the print starts it, at every second ḥizb, not where the layout CSV does.
+        self.assertEqual((hafs.juz(4).first_ayah.key, hafs.hizb(7).first_ayah.key), ("3:93", "3:93"))
         self.assertTrue(hafs.has("hizb") and hafs.has("rubu_al_hizb") and not hafs.has("thumn"))
         with self.assertRaisesRegex(KeyError, "no thumn layer: this muṣḥaf divides the ḥizb into 4"):
             hafs.thumn(1)
@@ -181,6 +181,14 @@ class TestWordIndex(unittest.TestCase):
         self.assertTrue(hafs.surah(2).has_basmalah)
         self.assertIsNone(hafs.surah(2).basmalah)
         self.assertIsNone(warsh.surah(2).basmalah)
+
+
+class TestMushafById(unittest.TestCase):
+    def test_a_ready_mushaf_loads_like_any_other(self):
+        m = Mushaf.load(DATA / "mushafs" / "hafs-kfgqpc-1405.json")
+        self.assertEqual((m.key, m.page(5).start), ("hafs-kfgqpc-1405", 326))
+        self.assertEqual(m.ayah(2, 26).text, hafs.ayah(2, 26).text)
+        self.assertTrue(m.font.path)
 
 
 if __name__ == "__main__":

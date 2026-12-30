@@ -85,7 +85,6 @@ WAQF_MARKS = {
     "ۛ",  # ۛ  three dots - mu'ānaqah (waqf at one of two)
     "ۜ",  # ۜ  small high seen  (KFGQPC: saktah / sīn recitation cue)
     "۩",  # ۩  place of sajdah
-    "۪",  # ۪  ARABIC EMPTY CENTRE LOW STOP
     "۫",  # ۫  ARABIC EMPTY CENTRE HIGH STOP
     "۬",  # ۬  ARABIC ROUNDED HIGH STOP WITH FILLED CENTRE
 }
@@ -93,7 +92,7 @@ WAQF_MARKS = {
 #: Waqf marks that are *not* peeled in every riwāyah.  U+06EC is used by the
 #: Warsh/Qālūn/Dūrī/Sūsī sets as an orthographic hamzat-waṣl cue on alif rather
 #: than as a waqf sign, so it is only treated as waqf when it trails a word.
-CONTEXTUAL_WAQF = {"۬", "۪", "۫"}
+CONTEXTUAL_WAQF = {"۬", "۫"}
 
 # --- vowels, tanwīn, and recitation marks ----------------------------
 
@@ -134,6 +133,9 @@ ORTHOGRAPHIC_MARKS = {
     "ۧ",  # ۧ small high yeh
     "ۨ",  # ۨ small high noon
     "ۭ",  # ۭ small low meem (iqlāb)
+    "۪",  # ۪ empty centre low stop: never a waqf sign in these packages, but
+          #   the waṣl cue under an alef and the imālah dot under a letter, which
+          #   Dūrī also writes on the last letter of الٓر, الٓمٓر and طه
     "࢈",  # ࢈ raised round dot
     "࣌",  # small high word ṣaḥ
 } | OPEN_TANWIN

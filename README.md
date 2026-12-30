@@ -4,8 +4,6 @@
 
 **Source-verified Quran text in seven printed riwayat, with a shared word identity that connects corresponding words across them.**
 
-<a href="https://quran.ws/blocks/quran-text"><img alt="See it work" src="https://img.shields.io/badge/See_it_work-15705D?style=for-the-badge&labelColor=102F29"></a>
-<a href="https://quran.ws/docs/reference/quran-text"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-102F29?style=for-the-badge&labelColor=102F29"></a>
 <a href="https://text.quran.ws"><img alt="Download the text" src="https://img.shields.io/badge/Download_the_text-D6AD64?style=for-the-badge&labelColor=102F29"></a>
 
 </div>
@@ -18,7 +16,7 @@ Use it when your application needs Quran text, supports multiple riwayat, or nee
 
 | | |
 |---|---|
-| **Package** | `@quran.ws/text` · `0.1.0` |
+| **Package** | `@quran.ws/text` · `0.1.1` |
 | **Riwayat** | 7 printed |
 | **Words** | 77,434 numbered |
 | **Licence** | CC BY 4.0 (the work), attribution waived for use inside a product · KFGQPC terms (the text) |
@@ -29,25 +27,12 @@ pip install quran-text
 composer require quran-ws/quran-text
 ```
 
-## Where the documentation is
-
-Everything about using it lives on the site. This repository is the source.
-
-| | |
-|---|---|
-| **Overview and demo** | [quran.ws/blocks/quran-text](https://quran.ws/blocks/quran-text) |
-| **Reference** | [quran.ws/docs/reference/quran-text](https://quran.ws/docs/reference/quran-text) |
-| **Download the text** | [text.quran.ws](https://text.quran.ws) |
-| **Display Qur'an text** | [quran.ws/docs/build/display-text](https://quran.ws/docs/build/display-text) |
-| **Search the text** | [quran.ws/docs/build/search](https://quran.ws/docs/build/search) |
-| **Support multiple riwayat** | [quran.ws/docs/build/multiple-riwayat](https://quran.ws/docs/build/multiple-riwayat) |
-| **Licensing in full** | [quran.ws/docs/reference/licensing](https://quran.ws/docs/reference/licensing) |
-
 ## What is in here
 
 | | |
 |---|---|
 | `data/` | the seven built editions, plus the shared word index and the 277 differences |
+| `registry/` | every muṣḥaf by id, and the frozen word numbers; written by hand |
 | `lib/` | six client libraries — JavaScript, Python, PHP, Dart, Swift, Kotlin — one API, no dependencies |
 | `service/` | the download API behind text.quran.ws |
 | `pipeline/` | KFGQPC packages → `data/`, reproducible from `sources/` |

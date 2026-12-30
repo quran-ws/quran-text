@@ -364,8 +364,7 @@ abstract class Division internal constructor(m: Mushaf, val number: Int, starts:
 }
 
 /**
- * One of the 60 ḥizbs.  `hizb(2k-1)` starts where the print starts juz `k`,
- * which is not always where `juz_starts` does (docs/known-issues.md §11).
+ * One of the 60 ḥizbs.  `hizb(2k-1)` starts where juz `k` does.
  */
 class Hizb internal constructor(m: Mushaf, number: Int, starts: IntArray) : Division(m, number, starts, "hizb")
 
