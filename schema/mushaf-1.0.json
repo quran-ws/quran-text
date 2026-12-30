@@ -504,7 +504,7 @@
     },
     "line_starts": {
       "$ref": "#/$defs/starts",
-      "description": "Derived: see layers.derived.line."
+      "description": "Those of the printed mu\u1e63\u1e25af named in layers.derived.line.print; inferred from the package where that is null."
     },
     "juz_starts": {
       "$ref": "#/$defs/starts"

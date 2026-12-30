@@ -1,0 +1,58 @@
+{
+ "_description": "What the waqf signs of each muṣḥaf were compared with, and how. <id>.csv lists the words where the print differs from the KFGQPC package: shared word number, sign of the package, sign of the print; an empty field is no sign. A muṣḥaf with 0 differences has no csv. pipeline/qurantext/waqf.py applies them.",
+ "methods": {
+  "scan": [
+   "The shape of each sign was cut from the scan itself and searched for on every printed line, in the band above it. The signs found on each line were compared with those of the package, in order.",
+   "Every line where the two differ was looked at on the page, and the word under each doubtful sign was fixed by the place of the letters.",
+   "The rare signs ۘ and ۛ were looked at in every place where the package or the Dūrī 1443 print has one, and searched for elsewhere.",
+   "Every difference published was then drawn again with its word and sign, and looked at once more. Pages 1 and 2 were read by eye.",
+   "The same search on the Dūrī 1443 scan, whose signs are known from its page outlines, gave 8,803 or more of 8,807 lines right without help, and never a wrong sign; the lines it missed all show as differences, so they are looked at."
+  ],
+  "artwork": [
+   "The pages are vector outlines, so a sign has the same outline wherever it is printed. Every outline of the size of a sign was named by its shape, and the signs of every line were compared with those of the package, in order.",
+   "Every line where the two differ, and every sign that stands near a word boundary, was looked at on the drawing. Pages 1 and 2 were read by eye."
+  ]
+ },
+ "limits": [
+  "Read by programs and a vision model, not by a person.",
+  "Compared: ۖ ۗ ۘ ۙ ۚ ۛ, and the one general sign of Warsh and Qālūn. The saktah, the sajdah signs and ۞ are the package's."
+ ],
+ "mushafs": {
+  "duri-kfgqpc-1429": {
+   "from": "scan:duri-kfgqpc-1429",
+   "method": "scan",
+   "differences": 4
+  },
+  "duri-kfgqpc-1436": {
+   "from": "scan:duri-kfgqpc-1436",
+   "method": "scan",
+   "differences": 232
+  },
+  "duri-kfgqpc-1443": {
+   "from": "scan:duri-kfgqpc-1443",
+   "method": "scan",
+   "differences": 375,
+   "also": "The outlines of the same print, as traced in quran-svg mushafs/douri/kfqc, give the same signs on all 8,807 lines after page 2."
+  },
+  "susi-kfgqpc-1437": {
+   "from": "scan:susi-kfgqpc-1437",
+   "method": "scan",
+   "differences": 445
+  },
+  "shubah-kfgqpc-1443": {
+   "from": "artwork:1443-shubah.zip",
+   "method": "artwork",
+   "differences": 0
+  },
+  "warsh-kfgqpc-1442": {
+   "from": "artwork:1442-ai-warsh.zip",
+   "method": "artwork",
+   "differences": 2
+  },
+  "qalun-kfgqpc-1443": {
+   "from": "artwork:1443-qalon.zip",
+   "method": "artwork",
+   "differences": 2
+  }
+ }
+}

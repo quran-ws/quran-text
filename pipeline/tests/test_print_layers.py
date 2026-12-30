@@ -83,10 +83,13 @@ class TestPrintLayers1441(TestPrintLayers):
     """The same promises for the layer read from the vector pages."""
     KEY = "hafs-1441"
 
-    def test_it_breaks_two_lines_away_from_the_current_hafs(self):
+    def test_hafs_breaks_its_lines_where_this_print_does(self):
+        """Ḥafṣ follows this print; the package had these two lines a word later."""
         d = pl.differences(self.doc, self.base)
-        self.assertEqual([self.refs[i] for i in d["lines_only_print"]], ["23:50:2", "74:53:3"])
-        self.assertEqual([self.refs[i] for i in d["lines_only_base"]], ["23:50:3", "74:53:4"])
+        self.assertEqual((d["lines_only_print"], d["lines_only_base"]), ([], []))
+        starts = {self.refs[i] for i in self.base["line_starts"]}
+        self.assertLessEqual({"23:50:2", "74:53:3"}, starts)
+        self.assertFalse({"23:50:3", "74:53:4"} & starts)
         self.assertEqual((d["pages"], d["waqf"]), ([], []))
 
 

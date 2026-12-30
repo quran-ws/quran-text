@@ -88,13 +88,14 @@
   },
   "divisions": {
    "evidence": "sources/divisions/hafs-rubu-al-hizb.json",
-   "sha256": "851f54e36d9ab72909b0c77ae9116072f2a8f86ab428e74689d98935c3a37a3a",
+   "sha256": "d089f82c955608995fa01fce1083e76f7fa2fd6eb4a6f8f9a95105fdadc15b9c",
    "print": {
     "file": "standard39-2.pdf",
     "sha256": "5c4297de1fb6b654f641eed33242408d89432cbecf8a96ff5d297cb45fea7f07",
     "from": "https://cdn.quran.ws/KFGQPC/resources/quran-hafs/standard39-2/standard39-2.pdf"
    },
    "used_for": [
+    "juz",
     "hizb",
     "rubu_al_hizb"
    ]
@@ -134,11 +135,16 @@
   },
   "derived": {
    "line": {
-    "how": "reconstructed from the document's line breaks, paragraph boundaries and sūrah headings; printed lines are not encoded in the release",
+    "how": "taken from the printed muṣḥaf the package follows, whose āyāt and pages are the package's; the release itself does not encode printed lines",
     "validated": true,
-    "against": "UthmanicHafs_v2-0.zip :: UthmanicHafs_v2-0 data/hafsData_v2-0.csv",
-    "ayahs_checked": 6236,
-    "ayahs_agreeing": 6236
+    "print": "hafs-kfgqpc-1441",
+    "read_from": "sources/prints/hafs-1441",
+    "line_starts_corrected": 2,
+    "inferred_from_package": {
+     "against": "UthmanicHafs_v2-0.zip :: UthmanicHafs_v2-0 data/hafsData_v2-0.csv",
+     "ayahs_checked": 6236,
+     "ayahs_agreeing": 6236
+    }
    },
    "rasm_imlai": {
     "available": true,
@@ -151,7 +157,7 @@
     "note": "imlāʾī is published only where a release supplies it; it is never derived by rule"
    },
    "divisions": {
-    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 240. hizb_starts is every 4th of rubu_al_hizb_starts.",
+    "how": "the opening at 1:1, every inline ۞ of the release, and the divisions the printed muṣḥaf marks only in its margin, read from the print and recorded in the evidence file. The build fails unless they total 240. hizb_starts is every 4th of rubu_al_hizb_starts, and juz_starts every 2nd of hizb_starts.",
     "opening": 1,
     "inline_division_marks": 199,
     "margin_division_marks": 40,
@@ -175,7 +181,7 @@
    "kashida": "a kashida (U+0640) that carries a mark is a seat and is kept inside the word: where a hamzah, a small high yeh or a dagger alif has no letter of its own, the release writes it on a kashida. What precedes the seat belongs to the letter before it and what follows the seat belongs to the sign on it, which is the only place a stacked mark's owner is written down. A kashida carrying nothing is typography and is dropped",
    "waqf": "waqf-mark conventions differ by muṣḥaf and are not comparable across them: Warsh and Qālūn print one general sign where Ḥafṣ, Dūrī and Sūsī print seven distinct ones",
    "division": "the ۞ symbol is emitted exactly as the release prints it. The releases disagree about how often to print it — 199 times in Ḥafṣ, Shuʿbah and Bazzī against 433–437 in the others — and nothing here reconciles them",
-   "juz": "juz_starts is the layout CSV's; hizb_starts is the printed muṣḥaf's. They disagree at juz 4, 11: there hizb_starts[2·(juz−1)] is where the print starts the juz (layers.derived.divisions.juz_differs_from_layout)."
+   "juz": "juz_starts is the printed muṣḥaf's. The release's layout CSV starts juz 4, 11 at another āyah (layers.derived.divisions.juz_differs_from_layout)."
   }
  },
  "words": [
@@ -167131,7 +167137,7 @@
   44295,
   44303,
   44310,
-  44318,
+  44317,
   44327,
   44336,
   44345,
@@ -170505,7 +170511,7 @@
   74490,
   74498,
   74505,
-  74517,
+  74516,
   74526,
   74536,
   74545,
@@ -170847,14 +170853,14 @@
   0,
   2522,
   5101,
-  7708,
+  7723,
   10229,
   12808,
   15311,
   18085,
   20651,
   23138,
-  25546,
+  25527,
   28184,
   30877,
   33491,

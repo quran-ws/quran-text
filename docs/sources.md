@@ -174,13 +174,13 @@ then read by eye.
 
 **They were checked against this repository before being trusted.** On page 151
 of the Ḥafṣ print the thirteen text lines match `data/mushaf/hafs.json` word
-for word. In the Sūsī print the rows differ from the reconstruction on about
+for word. In the Sūsī print the rows differ from the lines inferred from the package on about
 seventeen pages, where a sūrah heading stands at the foot of the preceding
 page (`docs/known-issues.md` §7).
 
 **Where a print contradicts a package it is not silently preferred.** Six juz
 starts in the v2 CSVs are not where the prints put them. §11 records each, and
-`juz_starts` still follows the CSV.
+`juz_starts` follows the print.
 
 ## Counting-system boundaries
 
@@ -228,6 +228,14 @@ Two inputs exceed GitHub's hard 100 MB per-file limit and are excluded by
 Neither is used by the build, so the pipeline runs without them. Everything the
 build reads **is** committed, so `python3 pipeline/build.py` reproduces `data/`
 from a fresh clone.
+
+## The waqf signs of each print
+
+`sources/waqf/` holds the comparison of the package's waqf signs with seven
+prints: Dūrī 1429, 1436 and 1443 and Sūsī 1437 from their scans, and Shuʿbah
+1443, Warsh 1442 and Qālūn 1443 from the Complex's page artwork. Ḥafṣ 1405 and
+1441 have their own readings in `sources/prints/`. The scans and the artwork are
+not committed.
 
 ## The 1405H print, read for page starts, line starts and waqf signs
 

@@ -63,6 +63,21 @@ file says so and gives the two conventions that put the signs back.
 
 A sūrah, a page or a juz is one slice of `words`, so there is no per-sūrah file.
 
+## `data/mushafs.json`, `data/texts/`, `data/layers/`, `data/mushafs/`
+
+`data/mushafs.json` lists every muṣḥaf by id with its text, layers, font and
+files. To show one muṣḥaf, take `data/mushafs/<id>.json`: it is complete. To show
+several of one riwāyah, take `data/texts/<riwayah>.json` once and
+`data/layers/<id>.json` for each. See `docs/format.md`, *Muṣḥafs by id*.
+
+`sources/layouts/<id>/` is the evidence for a muṣḥaf read from its scan:
+`layout.json` names the scan, the method and the āyah count, and `lines.csv` has
+the page, the row and the first word number of every printed line.
+
+`sources/waqf/` is the evidence for the waqf signs: `readings.json` says what each
+muṣḥaf was compared with and how, and `<id>.csv` lists the words where its print
+differs from the package, with both signs.
+
 ## `data/print/<key>.json`
 
 Layers of another printed edition over the words of one muṣḥaf: page starts,
