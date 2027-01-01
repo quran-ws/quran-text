@@ -1,0 +1,147 @@
+# Publish the Python package to PyPI and the Kotlin package to Maven Central.
+#
+# Run it by hand on main, after the version in lib/python/pyproject.toml or
+# lib/kotlin/build.gradle.kts is merged. A version on a registry cannot be replaced, so each
+# job stops without an error if its version is there.
+#
+# - PyPI: trusted publishing, no token. The publisher on pypi.org is this repository, this
+#   file and the environment `pypi`.
+# - Maven Central: the secrets MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD,
+#   MAVEN_SIGNING_KEY and MAVEN_SIGNING_PASSWORD, as in quran-engine.
+name: publish-packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Which package to publish
+        type: choice
+        options: [pypi, maven, both]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  python:
+    name: Build and test the Python package
+    if: github.ref == 'refs/heads/main' && inputs.package != 'maven'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Is this version on PyPI?
+        id: version
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' lib/python/pyproject.toml)"
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/quran-text/$version/json")"
+          case "$code" in
+            200) echo "::notice::quran-text $version is on PyPI already"; echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::PyPI answered $code"; exit 1 ;;
+          esac
+      - name: Build
+        run: |
+          pip install --quiet build twine
+          python -m build --outdir dist/python lib/python
+          twine check --strict dist/python/*
+      - name: The built package holds the current data and passes the tests
+        run: |
+          python -m venv /tmp/v
+          /tmp/v/bin/pip install --quiet dist/python/*.whl
+          cd /tmp
+          installed="$(/tmp/v/bin/python -c 'import quran_text_data, pathlib; print(pathlib.Path(list(quran_text_data.__path__)[0]) / "hafs.json")')"
+          cmp "$installed" "$GITHUB_WORKSPACE/lib/python/quran_text_data/hafs.json"
+          cd "$GITHUB_WORKSPACE/lib/python"
+          python -m unittest test_quran_text
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python
+          path: dist/python
+
+  pypi:
+    name: PyPI
+    needs: python
+    if: needs.python.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  maven:
+    name: Maven Central
+    if: github.ref == 'refs/heads/main' && inputs.package != 'pypi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11'
+      - name: Test, sign and bundle
+        working-directory: lib/kotlin
+        env:
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.MAVEN_SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' build.gradle.kts)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://repo1.maven.org/maven2/ws/quran/quran-text/$version/quran-text-$version.pom")"
+          case "$code" in
+            200) echo "::notice::ws.quran:quran-text:$version is on Maven Central already"; exit 0 ;;
+            404) ;;
+            *) echo "::error::Maven Central answered $code"; exit 1 ;;
+          esac
+          for name in CENTRAL_USERNAME CENTRAL_PASSWORD ORG_GRADLE_PROJECT_signingInMemoryKey ORG_GRADLE_PROJECT_signingInMemoryKeyPassword; do
+            [ -n "${!name}" ] || { echo "::error::a MAVEN_ secret is not set ($name)"; exit 1; }
+          done
+          gradle --no-daemon test publish
+          ../../scripts/bundle-maven.sh "$version" "$RUNNER_TEMP/bundle.zip"
+          echo "BUNDLE=$RUNNER_TEMP/bundle.zip" >> "$GITHUB_ENV"
+      # https://central.sonatype.org/publish/publish-portal-api/
+      - name: Publish
+        if: env.BUNDLE != ''
+        env:
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          token="$(printf '%s:%s' "$CENTRAL_USERNAME" "$CENTRAL_PASSWORD" | base64 -w0)"
+          echo "::add-mask::$token"
+          api=https://central.sonatype.com/api/v1/publisher
+          id="$(curl -fsS -H "Authorization: Bearer $token" -F "bundle=@$BUNDLE" \
+            "$api/upload?name=quran-text-$VERSION&publishingType=AUTOMATIC")"
+          echo "deployment $id"
+          for i in $(seq 1 80); do
+            sleep 30
+            status="$(curl -fsS -X POST -H "Authorization: Bearer $token" "$api/status?id=$id")" || continue
+            state="$(jq -r .deploymentState <<<"$status")"
+            echo "$state"
+            case "$state" in
+              PUBLISHED) exit 0 ;;
+              FAILED) jq .errors <<<"$status"; exit 1 ;;
+            esac
+          done
+          echo "::error::Maven Central did not finish deployment $id. Look at https://central.sonatype.com/publishing/deployments before running this again."
+          exit 1
