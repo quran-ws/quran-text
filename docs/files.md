@@ -78,6 +78,10 @@ the page, the row and the first word number of every printed line.
 muṣḥaf was compared with and how, and `<id>.csv` lists the words where its print
 differs from the package, with both signs.
 
+`sources/signs/` is the evidence for ۩, the sajdah line and ۞: `<id>.csv` has one
+row for every such sign in that printed muṣḥaf, and `readings.json` says what was
+read and how, and lists every word where the print differs from the package.
+
 ## `data/print/<key>.json`
 
 Layers of another printed edition over the words of one muṣḥaf: page starts,
@@ -154,9 +158,9 @@ a text, its Ḥafṣ coordinates, and each riwāyah's form. Schema
 | `written_joined` | — | riwāyāt whose printed word here also covers the previous number: they write the two as one |
 | `resegmented` | — | riwāyāt where this build changed the source's spacing, and how (`joined_in_source`, `split_in_source`, `unresolved_boundary`) |
 | `waqf` | — | waqf marks that trailed the word, per riwāyah |
-| `division` | — | riwāyāt printing `۞` before this word |
-| `sajdah` | — | riwāyāt marking a sajdah `۩` on this word |
-| `sajdah_line` | — | riwāyāt drawing the sajdah line over this word |
+| `division` | — | riwāyāt whose KFGQPC Word package has `۞` before this word. Each muṣḥaf file has the `۞` of its own print |
+| `sajdah` | — | riwāyāt whose KFGQPC Word package has `۩` on this word. It is not a ruling of the riwāyah: see the muṣḥaf files |
+| `sajdah_line` | — | riwāyāt whose KFGQPC Word package has the sajdah line over this word |
 
 Optional fields are omitted when empty, so their presence is itself the signal.
 `forms` and `groups` say the same thing two ways: `forms` answers "how does

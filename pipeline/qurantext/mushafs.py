@@ -16,7 +16,7 @@ import copy
 import hashlib
 import json
 
-from . import layouts, paths, registry, stamp, waqf
+from . import layouts, paths, registry, signs, stamp, waqf
 from .mushaf import _text_note, numbers_of
 from .registry import RegistryError
 
@@ -143,14 +143,19 @@ def layers_document(entry: dict, text: dict, base: dict, print_doc: dict | None)
             return 0 if m["side"] == "before" else {"saktah": 1, "waqf": 2}.get(_kind(m), 3)
 
         kept = [(p, m) for p, m in marks if _kind(m) != "waqf"]
-        signs = [(p, print_doc["mark_types"][t]) for p, t in print_doc["marks"]]
-        marks = sorted(signs + kept, key=lambda x: (x[0], order(x[1])))
+        printed = [(p, print_doc["mark_types"][t]) for p, t in print_doc["marks"]]
+        marks = sorted(printed + kept, key=lambda x: (x[0], order(x[1])))
     signs_read = waqf.load(entry["layers"]["waqf"]) if "waqf" in entry["layers"] else None
     if signs_read:
         marks = waqf.apply(entry["id"], base, signs_read["rows"])
         for kind in {_kind(m) for _, m in marks if waqf.is_waqf(m)}:
             mark(kind, "print", signs_read["from"])
         extra = {**extra, "waqf": signs_read["provenance"]}
+    own = signs.load(entry["id"])
+    marks = signs.apply(entry["id"], base, marks, own)
+    for kind in signs.KINDS:
+        mark(kind, "print", own["from"])
+    extra = {**extra, "signs": own["provenance"]}
     types: list[dict] = []
     for _, m in marks:
         if m not in types:
@@ -171,7 +176,10 @@ def layers_document(entry: dict, text: dict, base: dict, print_doc: dict | None)
         "provenance": {**{k: v for k, v in base["provenance"].items() if k not in ("text", "policy")},
                        **extra,
                        **({"compared": compared} if compared else {})},
-        "notes": {k: v for k, v in base["layers"]["notes"].items() if k != "page" or status["page"]["status"] == "package"},
+        "notes": {**{k: v for k, v in base["layers"]["notes"].items() if k != "page" or status["page"]["status"] == "package"},
+                  "division": "the ۞ signs are those of this printed muṣḥaf, read from its pages (provenance.signs)",
+                  "sajdah": "the ۩ signs and the words under the sajdah line are those of this printed muṣḥaf, read from its "
+                            "pages (provenance.signs). They belong to this printing, not to the riwāyah"},
         "derived": {k: v for k, v in base["layers"].get("derived", {}).items() if k != "line" or not own_lines},
         "line_disagreements": [] if own_lines else base["line_disagreements"],
     }
@@ -331,17 +339,23 @@ def check(ready: dict[str, dict], docs: dict[str, dict], prints: dict[str, dict]
         if not set(doc["page_starts"]) <= set(doc["line_starts"]):
             bad("mushafs_pages", key, "a page does not start a line")
 
-        def signs(d: dict, stops: bool) -> list:
-            return [(p, d["mark_types"][t]) for p, t in d["marks"] if waqf.is_waqf(d["mark_types"][t]) is stops]
+        def waqf_signs(d: dict) -> list:
+            return [(p, d["mark_types"][t]) for p, t in d["marks"] if waqf.is_waqf(d["mark_types"][t])]
 
-        want = signs(printed or base, True)
+        def others(d: dict) -> list:
+            kinds = ((p, d["mark_types"][t]) for p, t in d["marks"])
+            return [(p, m) for p, m in kinds if not waqf.is_waqf(m) and not signs.is_read(m)]
+
+        want = waqf_signs(printed or base)
         if "waqf" in entry["layers"]:
             rows = waqf.load(entry["layers"]["waqf"])["rows"]
             want = [(p, m) for p, m in waqf.apply(key, base, rows) if waqf.is_waqf(m)]
         elif not printed:
             bad("mushafs_marks", key, "the waqf signs were not compared with the print")
-        if signs(doc, True) != want:
+        if waqf_signs(doc) != want:
             bad("mushafs_marks", key, "the waqf signs are not their source's")
-        if signs(doc, False) != signs(base, False):
+        if others(doc) != others(base):
             bad("mushafs_marks", key, "a sign that was not read from the print was lost or changed")
+        for detail in signs.problems(key, doc, base):
+            bad("mushafs_signs", key, detail)
     return problems

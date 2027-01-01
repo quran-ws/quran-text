@@ -53,7 +53,13 @@ def test_the_saktah_survives_in_every_hafs_mushaf():
 
 def test_the_header_says_what_was_read_from_the_print():
     text = client.get("/download?mushaf=hafs-kfgqpc-1405&surah=112").text
-    assert "read from this print or checked against it: page, line, waqf" in text
+    assert "read from this print or checked against it: page, line, division, sajdah, sajdah_line, waqf" in text
+
+
+def test_the_sajdah_signs_are_those_of_the_print_asked_for():
+    """84:21: the Warsh package has ۩ there, and the 1442 print has none."""
+    ayah = lambda q: client.get(f"/download?{q}&ayah=84:21&header=0").text
+    assert "۩" in ayah("edition=warsh") and "۩" not in ayah("mushaf=warsh-kfgqpc-1442")
 
 
 @pytest.mark.parametrize("query,fragment", [

@@ -6,6 +6,24 @@ Notable changes to the published format and the data. The format is
 `1.0.0` is the first tagged release of the data. The packages in the registries have
 versions of their own.
 
+## Unreleased
+
+- **Each muṣḥaf has the sajdah signs and ۞ of its own print.** They were copied
+  from the KFGQPC Word package, which does not always agree with the print
+  (`docs/known-issues.md` §7b). In `data/mushafs/` and `data/layers/`:
+  - Qālūn 1443: ۩ removed at 53:61. ۞ moved from 39:51 to 39:50, and added at 44:48,
+    80:33, 81:15 and 83:7. It now has 11 ۩ and 441 ۞.
+  - Warsh 1442: ۩ removed at 84:21 and 96:20. It now has 11.
+  - The sajdah line covers one more word at 84:21 in Ḥafṣ 1405, Dūrī 1429, Dūrī 1436
+    and Sūsī 1437, and one more at 27:25 in Ḥafṣ 1405 and Dūrī 1429.
+  - Ḥafṣ 1441, Shuʿbah 1443 and Dūrī 1443 agree with their prints and keep their signs.
+- **New `provenance.signs`** in those files, and `sources/signs/` with every sign read.
+  `layers.status` of `division`, `sajdah` and `sajdah_line` is now `print`.
+- **The build checks every muṣḥaf against the record of its own print.**
+- No word, word number, āyah, page or line changes. The files by riwāyah
+  (`data/mushaf/`, `data/texts/`, `data/word-index.json`) do not change. Their
+  descriptions now say that these signs are the package's.
+
 ## JavaScript package 1.0.0
 
 `@quran.ws/text` 1.0.0 carries the data of `v1.0.0`. The words of Ḥafṣ do not change from

@@ -68,7 +68,8 @@ ended the line before: 566 do, and none in 1441H. Five of them on page 24, three
 on page 6 and one on page 454 were looked at in a scan of the 1405H print; all
 stand as the drawing has them.
 
-The saktah, sajdah and ۞ signs are in no layer. They, and the numerals, are read
+The saktah, sajdah and ۞ signs are in neither layer of `data/print/`. The sajdah signs and ۞ of every
+muṣḥaf are in `data/layers/`, read from its own pages (`sources/signs/`). Here they, and the numerals, are read
 from the drawings of both editions into `marks.csv` and `marks-1405.csv`; a sign's row and the
 words beside it are taken from where it is drawn. **For 1405H these come from
 its drawings in quran-svg-elements, not from the scans**, so they are weaker
@@ -85,6 +86,8 @@ it covers by more than half.
   the print.
 - The Complex's original vector files were not compared.
 - Absent from the layer: letters and vowels, sajdah, saktah, ۞, ḥizb and juz.
+  ۩, the sajdah line and ۞ of this print are in
+  `data/mushafs/hafs-kfgqpc-1441.json`, with the evidence in `sources/signs/`.
 
 ## Use
 

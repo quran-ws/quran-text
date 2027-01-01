@@ -68,8 +68,10 @@ No text of Tanzil is published here.
   printed in both scans and covered by a drawn vowel. For ۘ, which resembles a
   ḍammah, only the search for unexplained ink counts.
 - Absent, because they were not read from the print: the letters and vowels,
-  the sajdah sign and line, the saktah sīn, ۞, the ḥizb and its parts, and the
-  juz. The list is in `layers.absent`.
+  the saktah sīn, the ḥizb and its parts, and the juz. The list is in
+  `layers.absent`.
+- ۩, the sajdah line and ۞ were read separately. They are in
+  `data/mushafs/hafs-kfgqpc-1405.json`, with the evidence in `sources/signs/`.
 
 ## Open questions
 

@@ -670,8 +670,38 @@ by the Quran.ws mirror of KFGQPC files; the PDF page is the muṣḥaf page + 3)
 | 81:15 | none | ۞ before فَلَآ أُقۡسِمُ, «نصف» | 586 |
 | 83:7 | none | ۞ before كَلَّآ إِنَّ كِتَٰبَ, «ثمن» | 588 |
 
-Recorded, not corrected: `marks` holds the docx's ۞. `thumn_starts` follows
-the print: it has these five, and not the ۞ at 39:51.
+In `qalun.json`, `marks` keeps the docx's ۞. The muṣḥaf file
+`qalun-kfgqpc-1443.json` has those of the print (7b). `thumn_starts` follows
+the print in both: it has these five, and not the ۞ at 39:51.
+
+### 7b. The Word packages do not always have the sajdah signs and ۞ of the prints
+
+The Complex's Word packages differ from its printed muṣḥafs at these places. The
+muṣḥaf files follow the print. The files by riwāyah keep the package.
+
+| muṣḥaf | place | package | print |
+|---|---|---|---|
+| Qālūn 1443 | 53:61 | ۩ | none |
+| Warsh 1442 | 84:21, 96:20 | ۩ | none |
+| Qālūn 1443 | 39:50 | none | ۞ |
+| Qālūn 1443 | 39:51 | ۞ | none |
+| Qālūn 1443 | 44:48, 80:33, 81:15, 83:7 | none | ۞ |
+| Ḥafṣ 1405, Dūrī 1429 | 27:25 | the sajdah line over two words | over three |
+| Ḥafṣ 1405, Dūrī 1429 and 1436, Sūsī 1437 | 84:21 | the sajdah line over one word | over two |
+
+| muṣḥaf | ۩ | words under the sajdah line | ۞ |
+|---|---|---|---|
+| Ḥafṣ 1405 | 15 | 28 | 199 |
+| Ḥafṣ 1441, Shuʿbah 1443 | 15 | 26 | 199 |
+| Dūrī 1429 | 15 | 28 | 433 |
+| Dūrī 1436, Sūsī 1437 | 15 | 27 | 433 |
+| Dūrī 1443 | 15 | 26 | 433 |
+| Warsh 1442 | 11 | 0 | 435 |
+| Qālūn 1443 | 11 | 0 | 441 |
+
+The difference in the sajdah line is between printings of one riwāyah: Dūrī 1429,
+1436 and 1443 draw it over 28, 27 and 26 words. The record of each print is in
+`sources/signs/`, and the build stops if a muṣḥaf file does not agree with it.
 
 ### 8. Waqf-mark conventions are not comparable between muṣḥafs
 
