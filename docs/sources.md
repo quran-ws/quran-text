@@ -237,6 +237,13 @@ prints: Dūrī 1429, 1436 and 1443 and Sūsī 1437 from their scans, and Shuʿba
 1441 have their own readings in `sources/prints/`. The scans and the artwork are
 not committed.
 
+## The sajdah signs and ۞ of each print
+
+`sources/signs/` records where each of the nine published muṣḥafs prints ۩, the
+sajdah line and ۞. Each was read from its own print: Dūrī 1429 and 1436 and Sūsī
+1437 from their scans, and the other six from the drawings of their pages in
+quran-svg. Ḥafṣ 1405 was also held against a scan. The scans are not committed.
+
 ## The 1405H print, read for page starts, line starts and waqf signs
 
 `sources/prints/hafs-1405/` holds what was read from two scans of the Madinah

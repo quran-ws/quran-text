@@ -579,7 +579,7 @@
     },
     "marks": {
       "type": "array",
-      "description": "[position, index into mark_types].",
+      "description": "[position, index into mark_types]. These files are named by riwāyah, and their ۩, sajdah line and ۞ are those of its KFGQPC Word package. They are not a ruling of the riwāyah, and a printed muṣḥaf can differ: use data/mushafs/<id>.json.",
       "items": {
         "type": "array",
         "minItems": 2,

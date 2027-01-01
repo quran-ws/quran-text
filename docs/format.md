@@ -328,6 +328,13 @@ nowhere else in it, always word-final, and the 26 words are the sajdah phrases
 of all 15 sajdah places and nothing else. Shuʿbah, Bazzī, Dūrī and Sūsī carry the same 26; Warsh
 and Qālūn, whose typesetting draws no such line, carry none.
 
+**The sajdah signs and ۞ belong to a printed muṣḥaf, not to a riwāyah.** The
+files by riwāyah (`data/mushaf/`, and `sajdah`, `sajdah_line` and `division` in
+`data/word-index.json`) copy them from the KFGQPC Word package. That is not a
+ruling of the riwāyah, and the package does not always agree with the Complex's
+own print: for Warsh it has 13 ۩ and the printed muṣḥaf 11. For the signs of a
+printed muṣḥaf, use `data/mushafs/<id>.json`.
+
 **`words` is the text without the marks; re-attaching them gives the printed
 text exactly.** Two conventions, and both are needed:
 
@@ -465,6 +472,10 @@ The ready file is `quran-mushaf 1.1` (`schema/mushaf-1.1.json`): everything of
   Dūrī 1436 at 232, Dūrī 1443 at 375, Sūsī 1437 at 445, Warsh 1442 and Qālūn 1443
   at 2 each (7:122 and 43:65), Shuʿbah 1443 at none. The files by riwāyah,
   `data/mushaf/` and `data/texts/`, keep the package as it is.
+- **۩, the sajdah line and ۞ are those of the print**, in every published muṣḥaf.
+  Each was read from its own pages into `sources/signs/<id>.csv`, and
+  `provenance.signs` gives the counts and every difference from the package. The
+  build checks each file against that record. The saktah is the package's.
 - **`status` says where each layer came from.** `print`: read from this printed
   muṣḥaf, or held against its pages and corrected to them. `package`: taken from the text package, and not checked against the
   print. `absent`: not known. A sign that was not looked for in a print is never

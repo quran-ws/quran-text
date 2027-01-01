@@ -1,0 +1,224 @@
+{
+ "_description": "The place of ۩, the sajdah line and ۞ in each printed muṣḥaf, read from its own pages. <id>.csv has one row for every sign: its kind, the page, the āyah as that print counts it, and the shared number of the word. `count` is the number of each kind. `differences` lists every word where the print and the KFGQPC Word package of its riwāyah differ: `package` and `print` say which of the two has the sign. pipeline/qurantext/signs.py reads them. Each muṣḥaf has the signs seen on its own pages.",
+ "methods": {
+  "drawing": [
+   "The pages are line drawings traced from the print. The shape of ۞ and of ۩ was cut from a page of the same muṣḥaf and searched for on every page. Each sign found was given its word by the numbered āyah markers beside it, in reading order.",
+   "A ۞ inside an āyah, and every sign where the print and the package differ, was looked at on the page.",
+   "The sajdah line was searched for as a level stroke on every page of the book. Each one found was then looked at with the words under it."
+  ],
+  "scan": [
+   "The shape of ۞ and of ۩ was cut from a page of the same scan and searched for on every page. In Dūrī 1436 and Sūsī 1437, whose ۞ is a ring of small separate petals, the ring of petals was searched for instead.",
+   "Each sign found was given its word by the āyah markers beside it, in reading order. In Dūrī 1436 and Sūsī 1437 the printed line of every ۞ was also compared with the line of its word. On some of their pages the number of markers found did not match the text, so 28 ۞ (16 and 12) were first given the word that the package has, and each was then looked at on the page. All were right. A ۞ inside an āyah was looked at on the page.",
+   "The sajdah line was searched for as a level stroke, and at each of the 15 sajdah places it was looked at with the words under it."
+  ]
+ },
+ "limits": [
+  "Read by programs and a vision model, not by a person.",
+  "A word is under the sajdah line when the line covers more than half of the width of its letters. In 84:21 the line covers 77% or more of the word 84:21:5 in Ḥafṣ 1405, Dūrī 1429 and 1436 and Sūsī 1437, and 37% in Ḥafṣ 1441, Shuʿbah 1443 and Dūrī 1443.",
+  "Ḥafṣ 1441, Shuʿbah 1443, Warsh 1442, Qālūn 1443 and Dūrī 1443 were read from drawings of their pages, not from photographs. Ḥafṣ 1405 was read from drawings and held against a scan."
+ ],
+ "mushafs": {
+  "duri-kfgqpc-1429": {
+   "from": "scan:duri-kfgqpc-1429",
+   "method": "scan",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 28,
+    "division": 433
+   },
+   "differences": [
+    {
+     "sign": "sajdah_line",
+     "ayah": "27:25",
+     "number": 48741,
+     "package": false,
+     "print": true
+    },
+    {
+     "sign": "sajdah_line",
+     "ayah": "84:21",
+     "number": 76050,
+     "package": false,
+     "print": true
+    }
+   ]
+  },
+  "duri-kfgqpc-1436": {
+   "from": "scan:duri-kfgqpc-1436",
+   "method": "scan",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 27,
+    "division": 433
+   },
+   "differences": [
+    {
+     "sign": "sajdah_line",
+     "ayah": "84:21",
+     "number": 76050,
+     "package": false,
+     "print": true
+    }
+   ]
+  },
+  "duri-kfgqpc-1443": {
+   "from": "quran-svg v3.0.0 mushafs/duri/kfgqpc-1443",
+   "method": "drawing",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 26,
+    "division": 433
+   },
+   "differences": []
+  },
+  "hafs-kfgqpc-1405": {
+   "from": "quran-svg v3.0.0 mushafs/hafs/kfgqpc-1405",
+   "method": "drawing",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 28,
+    "division": 199
+   },
+   "differences": [
+    {
+     "sign": "sajdah_line",
+     "ayah": "27:25",
+     "number": 48741,
+     "package": false,
+     "print": true
+    },
+    {
+     "sign": "sajdah_line",
+     "ayah": "84:21",
+     "number": 76050,
+     "package": false,
+     "print": true
+    }
+   ],
+   "also": "The pages were traced from a copy of this writing printed in 1414. The scan of the copy printed in 1406 (sources/prints/hafs-1405/print.json, prints, a) was searched on all 604 pages and agrees: 199 ۞ and 15 ۩ on the same pages. Its 15 sajdah lines were looked at and cover the same words."
+  },
+  "hafs-kfgqpc-1441": {
+   "from": "quran-svg v3.0.0 mushafs/hafs/kfgqpc-1441",
+   "method": "drawing",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 26,
+    "division": 199
+   },
+   "differences": []
+  },
+  "qalun-kfgqpc-1443": {
+   "from": "quran-svg v3.0.0 mushafs/qalun/kfgqpc-1443",
+   "method": "drawing",
+   "count": {
+    "sajdah": 11,
+    "sajdah_line": 0,
+    "division": 441
+   },
+   "differences": [
+    {
+     "sign": "sajdah",
+     "ayah": "53:61",
+     "number": 68200,
+     "package": true,
+     "print": false
+    },
+    {
+     "sign": "division",
+     "ayah": "39:50",
+     "number": 59845,
+     "package": false,
+     "print": true
+    },
+    {
+     "sign": "division",
+     "ayah": "39:51",
+     "number": 59865,
+     "package": true,
+     "print": false
+    },
+    {
+     "sign": "division",
+     "ayah": "44:48",
+     "number": 64172,
+     "package": false,
+     "print": true
+    },
+    {
+     "sign": "division",
+     "ayah": "80:33",
+     "number": 75579,
+     "package": false,
+     "print": true
+    },
+    {
+     "sign": "division",
+     "ayah": "81:15",
+     "number": 75655,
+     "package": false,
+     "print": true
+    },
+    {
+     "sign": "division",
+     "ayah": "83:7",
+     "number": 75821,
+     "package": false,
+     "print": true
+    }
+   ]
+  },
+  "shubah-kfgqpc-1443": {
+   "from": "quran-svg v3.0.0 mushafs/shubah/kfgqpc-1443",
+   "method": "drawing",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 26,
+    "division": 199
+   },
+   "differences": []
+  },
+  "susi-kfgqpc-1437": {
+   "from": "scan:susi-kfgqpc-1437",
+   "method": "scan",
+   "count": {
+    "sajdah": 15,
+    "sajdah_line": 27,
+    "division": 433
+   },
+   "differences": [
+    {
+     "sign": "sajdah_line",
+     "ayah": "84:21",
+     "number": 76050,
+     "package": false,
+     "print": true
+    }
+   ]
+  },
+  "warsh-kfgqpc-1442": {
+   "from": "quran-svg v3.0.0 mushafs/warsh/kfgqpc-1442",
+   "method": "drawing",
+   "count": {
+    "sajdah": 11,
+    "sajdah_line": 0,
+    "division": 435
+   },
+   "differences": [
+    {
+     "sign": "sajdah",
+     "ayah": "84:21",
+     "number": 76051,
+     "package": true,
+     "print": false
+    },
+    {
+     "sign": "sajdah",
+     "ayah": "96:20",
+     "number": 76922,
+     "package": true,
+     "print": false
+    }
+   ]
+  }
+ }
+}

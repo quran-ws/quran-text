@@ -403,6 +403,18 @@
             "evidence"
           ]
         },
+        "signs": {
+          "type": "object",
+          "description": "Where ۩, the sajdah line and ۞ of this printed muṣḥaf were read, how, how many there are, and every word where they differ from the package.",
+          "required": [
+            "from",
+            "count",
+            "differences",
+            "method",
+            "limits",
+            "evidence"
+          ]
+        },
         "compared": {
           "type": "object",
           "description": "The page artwork the package's layers were held against, and the line starts moved to agree with it, by shared word number.",
@@ -704,7 +716,7 @@
     },
     "marks": {
       "type": "array",
-      "description": "[position, index into mark_types].",
+      "description": "[position, index into mark_types]. The ۩, the sajdah line and the ۞ are those of this printed muṣḥaf, read from its pages (provenance.signs).",
       "items": {
         "type": "array",
         "minItems": 2,
