@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "ws.quran"
-version = "0.1.0"
+version = "1.0.0"
 
 repositories { mavenCentral() }
 
@@ -27,7 +27,7 @@ publishing {
             artifactId = "quran-text"
             pom {
                 name.set("quran-text")
-                description.set("Read the quran-text dataset: the Qurʾān in seven riwāyāt with pages, lines, āyāt, pause marks and one shared word numbering. Ḥafṣ bundled.")
+                description.set("Read the quran-text dataset: the Qurʾān in seven riwāyāt with pages, lines, āyāt, waqf marks and one shared word numbering. Ḥafṣ bundled.")
                 url.set("https://quran.ws")
                 licenses {
                     license {
@@ -68,5 +68,7 @@ signing {
     useGpgCmd()
     sign(publishing.publications["maven"])
 }
+
+tasks.jar { metaInf { from("LICENSE", "NOTICE.md"); from("LICENSES") { into("LICENSES") } } }
 
 tasks.test { useJUnitPlatform() }

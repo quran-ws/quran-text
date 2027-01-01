@@ -49,3 +49,9 @@ a CLI or a queue worker, not a web request. The full API is in
 [the repository README](https://github.com/quran-ws/quran-text/blob/main/README.md).
 
 Test: `php -d memory_limit=1G tests/run.php` in this directory.
+
+## Licence
+
+CC BY 4.0, with attribution waived for use inside a product. The Quranic text and the font are
+the King Fahd Glorious Qur'an Printing Complex's and stay under the Complex's own terms, which
+`LICENSE` gives in full. `NOTICE.md` says what the licence covers and what it cannot.

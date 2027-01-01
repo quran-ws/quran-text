@@ -60,10 +60,20 @@ class Release(unittest.TestCase):
             release.release("9.9.9", ROOT, self.out, "0" * 40)
 
 
-class JavaScriptPackage(unittest.TestCase):
+class Packages(unittest.TestCase):
+    HAFS = {"js": "data/hafs.json", "python": "quran_text_data/hafs.json", "dart": "assets/hafs.json",
+            "kotlin": "src/main/resources/hafs.json", "php": "data/hafs.json",
+            "swift": "Sources/QuranText/Resources/hafs.json"}
+
     def test_it_carries_the_licence_of_the_repository(self):
-        for name in ("LICENSE", "NOTICE.md", "LICENSES/CC-BY-4.0.txt"):
-            self.assertEqual((ROOT / "lib/js" / name).read_bytes(), (ROOT / name).read_bytes(), name)
+        for lib in self.HAFS:
+            for name in ("LICENSE", "NOTICE.md", "LICENSES/CC-BY-4.0.txt"):
+                self.assertEqual((ROOT / "lib" / lib / name).read_bytes(), (ROOT / name).read_bytes(), (lib, name))
+
+    def test_it_carries_the_current_hafs(self):
+        current = json.loads((ROOT / "data/mushaf/hafs.json").read_text(encoding="utf-8"))
+        for lib, path in self.HAFS.items():
+            self.assertEqual(json.loads((ROOT / "lib" / lib / path).read_text(encoding="utf-8")), current, lib)
 
 
 if __name__ == "__main__":
