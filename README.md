@@ -48,8 +48,8 @@ approved. `year_basis` in [`mushafs.json`](data/mushafs.json) says what each yea
 On the CDN, in folders that never change ([`latest.json`](https://cdn.quran.ws/text/latest.json) names the current version):
 
 ```sh
-curl --compressed -O https://cdn.quran.ws/text/v1.0.0/mushafs/duri-kfgqpc-1443.json   # one mushaf, ready to use
-curl --compressed -O https://cdn.quran.ws/text/v1.0.0/manifest.json                   # every mushaf and file, with SHA-256
+curl --compressed -O https://cdn.quran.ws/text/v1.0.1/mushafs/duri-kfgqpc-1443.json   # one mushaf, ready to use
+curl --compressed -O https://cdn.quran.ws/text/v1.0.1/manifest.json                   # every mushaf and file, with SHA-256
 ```
 
 The seventh riwayah, al-Bazzi, has its text in `data/` and no print yet.

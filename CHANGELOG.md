@@ -6,7 +6,10 @@ Notable changes to the published format and the data. The format is
 `1.0.0` is the first tagged release of the data. The packages in the registries have
 versions of their own.
 
-## Unreleased
+## 1.0.1
+
+The `generated` date stays 2026-12-31: the files by riwāyah do not change, and that date
+tells the JavaScript package whether its copy is stale.
 
 - **Each muṣḥaf has the sajdah signs and ۞ of its own print.** They were copied
   from the KFGQPC Word package, which does not always agree with the print
