@@ -27,6 +27,13 @@ tells the JavaScript package whether its copy is stale.
   (`data/mushaf/`, `data/texts/`, `data/word-index.json`) do not change. Their
   descriptions now say that these signs are the package's.
 
+## Python, Dart, Kotlin, PHP and Swift packages 1.0.0
+
+They carry the same Ḥafṣ data as `@quran.ws/text` 1.0.0. Against 0.1.0 no word or sign
+changes. Two line starts and the starts of juz 4 and 11 are corrected, and the starts of the
+ḥizbs and their quarters are new, with `hizb`, `rubuAlHizb` and `thumn` in every library. Each
+package now has the full `LICENSE`, with the Complex's terms, and `NOTICE.md`.
+
 ## JavaScript package 1.0.0
 
 `@quran.ws/text` 1.0.0 carries the data of `v1.0.0`. The words of Ḥafṣ do not change from

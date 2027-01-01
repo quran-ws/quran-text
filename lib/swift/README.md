@@ -1,7 +1,7 @@
 # QuranText for Swift
 
 ```swift
-.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")
+.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "1.0.0")
 ```
 
 > SwiftPM resolves this directory through
@@ -42,6 +42,12 @@ Layers a file may lack come back as `nil`: `bazzi.juz(1)` is `nil` and
 `whyAbsent("juz")` says why; so is `m.thumn(1)` for Ḥafṣ, which divides the
 ḥizb into four (`rubuAlHizb`), not eight. Waqf marks are combining characters, so inspect
 `unicodeScalars` rather than `Character`s when you need to find one in rendered
-text. The full API is in [`../README.md`](../README.md).
+text. The full API is in [`../README.md`](https://github.com/quran-ws/quran-text/blob/main/lib/README.md).
 
 Test: `swift test` in this directory.
+
+## Licence
+
+CC BY 4.0, with attribution waived for use inside a product. The Quranic text and the font are
+the King Fahd Glorious Qur'an Printing Complex's and stay under the Complex's own terms, which
+`LICENSE` gives in full. `NOTICE.md` says what the licence covers and what it cannot.

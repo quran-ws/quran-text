@@ -31,6 +31,12 @@ For another riwāyah put its `.ttf` from `data/fonts/` in `assets/`.
 
 Wrong numbers throw `IllegalArgumentException`; a layer the file lacks (juz in
 Bazzī, thumn in Ḥafṣ) throws `IllegalStateException` with the reason from the file. The full
-API is in [`../README.md`](../README.md).
+API is in [`../README.md`](https://github.com/quran-ws/quran-text/blob/main/lib/README.md).
 
 Test: `gradle test` in this directory (`-Dquran.data=…` to point at another `data/`).
+
+## Licence
+
+CC BY 4.0, with attribution waived for use inside a product. The Quranic text and the font are
+the King Fahd Glorious Qur'an Printing Complex's and stay under the Complex's own terms, which
+`LICENSE` gives in full. `NOTICE.md` says what the licence covers and what it cannot.
