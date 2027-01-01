@@ -1,0 +1,55 @@
+# Publish the Dart package to pub.dev, without a token.
+#
+# pub.dev takes a package from GitHub Actions only in a run that a tag started:
+#
+#   git tag quran_text-v1.0.0 origin/main && git push origin quran_text-v1.0.0
+#
+# The Admin page of the package on pub.dev names this repository and the tag pattern
+# quran_text-v{{version}}. A version on pub.dev cannot be replaced, so the job stops without
+# an error if the version is there.
+name: publish-dart
+
+on:
+  push:
+    tags: ['quran_text-v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  pub:
+    name: pub.dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: lib/dart
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The tag is on main and names the version of the package
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::the tag is not on main"; exit 1; }
+          version="$(sed -n 's/^version: //p' pubspec.yaml)"
+          [ "$GITHUB_REF_NAME" = "quran_text-v$version" ] || { echo "::error::pubspec.yaml says $version"; exit 1; }
+          cmp assets/hafs.json ../python/quran_text_data/hafs.json
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://pub.dev/api/packages/quran_text/versions/$version")"
+          case "$code" in
+            200) echo "::notice::quran_text $version is on pub.dev already" ;;
+            404) echo "PUBLISH=true" >> "$GITHUB_ENV" ;;
+            *) echo "::error::pub.dev answered $code"; exit 1 ;;
+          esac
+      - uses: dart-lang/setup-dart@v1
+      - name: Test
+        run: |
+          dart pub get
+          dart test
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        run: |
+          dart pub publish --dry-run
+          dart pub publish --force
