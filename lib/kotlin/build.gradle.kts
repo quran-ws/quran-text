@@ -63,7 +63,7 @@ signing {
     setRequired({ gradle.taskGraph.hasTask("publish") })
     val key = findProperty("signingInMemoryKey") as String?
     if (key.isNullOrBlank()) useGpgCmd()
-    else useInMemoryPgpKeys(key, findProperty("signingInMemoryKeyPassword") as String?)
+    else useInMemoryPgpKeys(key, findProperty("signingInMemoryKeyPassword") as String? ?: "")
     sign(publishing.publications["maven"])
 }
 
