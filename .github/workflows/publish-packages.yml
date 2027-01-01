@@ -7,7 +7,8 @@
 # - PyPI: trusted publishing, no token. The publisher on pypi.org is this repository, this
 #   file and the environment `pypi`.
 # - Maven Central: the secrets MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD,
-#   MAVEN_SIGNING_KEY and MAVEN_SIGNING_PASSWORD, as in quran-engine.
+#   MAVEN_SIGNING_KEY and MAVEN_SIGNING_PASSWORD, as in quran-engine. Leave the last one out
+#   if the key has no password. With a wrong one the signing fails, before anything is sent.
 name: publish-packages
 
 on:
@@ -114,7 +115,7 @@ jobs:
             404) ;;
             *) echo "::error::Maven Central answered $code"; exit 1 ;;
           esac
-          for name in CENTRAL_USERNAME CENTRAL_PASSWORD ORG_GRADLE_PROJECT_signingInMemoryKey ORG_GRADLE_PROJECT_signingInMemoryKeyPassword; do
+          for name in CENTRAL_USERNAME CENTRAL_PASSWORD ORG_GRADLE_PROJECT_signingInMemoryKey; do
             [ -n "${!name}" ] || { echo "::error::a MAVEN_ secret is not set ($name)"; exit 1; }
           done
           gradle --no-daemon test publish
